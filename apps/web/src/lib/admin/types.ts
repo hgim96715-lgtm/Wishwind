@@ -220,6 +220,7 @@ export interface NewsItem {
 }
 
 export interface InstagramPostRow {
+  instagramMediaId?: string | null;
   id: string;
   postedOn: string;
   kind: "STORY" | "FEED" | "REEL";

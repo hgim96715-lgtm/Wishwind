@@ -40,6 +40,11 @@ export const envSchema = z
 
     ADMIN_PASSWORD: optional(z.string().min(12, '12자 이상이어야 합니다')),
     ADMIN_SESSION_SECRET: optional(z.string().min(32, '32자 이상이어야 합니다')),
+    INSTAGRAM_ACCESS_TOKEN: optional(z.string().min(1)),
+    INSTAGRAM_API_MODE: z.enum(['instagram', 'unified']).default('instagram'),
+    INSTAGRAM_ACCOUNT_USERNAME: z.string().min(1).default('wishwind.official'),
+    INSTAGRAM_SYNC_ENABLED: z.stringbool().default(false),
+    INSTAGRAM_SYNC_INTERVAL_HOURS: z.coerce.number().min(1).max(168).default(6),
 
     /** 선택 로그인(네이버·구글). 세션 서명 키와 공급자 키가 있어야 해당 버튼이 켜짐 */
     USER_SESSION_SECRET: optional(z.string().min(32, '32자 이상이어야 합니다')),

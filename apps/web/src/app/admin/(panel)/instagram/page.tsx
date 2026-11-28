@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { addInstagramPost, deleteInstagramPost, updateInstagramPost } from "@/app/admin/actions";
+import { addInstagramPost, deleteInstagramPost, linkInstagramPost, syncInstagram, updateInstagramPost } from "@/app/admin/actions";
 import { ActionForm, Button } from "@/components/admin/ActionForm";
 import { InstagramPostFields } from "@/components/admin/InstagramPostFields";
 import { Card, Empty, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
@@ -11,6 +11,7 @@ import type { AdminCaseList, Analytics, InstagramPostRow, InstagramPosts } from 
 export const metadata: Metadata = { title: "인스타 성과" };
 
 const KIND_LABEL = { STORY: "스토리", FEED: "피드", REEL: "릴스" } as const;
+type SyncStatus = { configured: boolean; enabled: boolean; lastResult: { at: string; created: number; updated: number; skipped: number; failed: number } | null; lastError: string | null };
 const pct = (a: number, b: number) => (b > 0 ? `${((a / b) * 100).toFixed(1)}%` : "-");
 const sum = (rows: InstagramPostRow[], k: keyof Pick<InstagramPostRow, "reach" | "likes" | "saves" | "shares" | "profileVisits" | "followsGained">) =>
   rows.reduce((n, r) => n + r[k], 0);
@@ -20,7 +21,7 @@ export default function InstagramPage() {
     <>
       <PageTitle
         title="인스타 성과"
-        description="올린 게시물과 반응 숫자를 기록하고, 올린 날 사이트 방문이 얼마나 늘었는지 함께 봅니다. 숫자는 인스타 인사이트 화면을 보고 직접 입력합니다."
+        description="게시물 성과를 자동으로 수집하거나 직접 기록하고 사이트 방문과 함께 봅니다."
       />
       <div className="space-y-8">
         <Suspense fallback={<Skeleton />}>
@@ -56,8 +57,10 @@ async function Dashboard() {
   let data: InstagramPosts;
   let daily: Analytics["daily"] = [];
   let cases: { slug: string; title: string }[] = [];
+  let sync: SyncStatus | null = null;
   try {
     data = await adminGet<InstagramPosts>("/instagram/posts");
+    sync = await adminGet<SyncStatus>("/instagram/sync").catch(() => null);
     daily = (await adminGet<Analytics>("/analytics?days=60").catch(() => null))?.daily ?? [];
     cases = ((await adminGet<AdminCaseList>("/cases?published=true").catch(() => null))?.items ?? []).map((c) => ({ slug: c.slug, title: c.title }));
   } catch (error) {
@@ -73,6 +76,14 @@ async function Dashboard() {
 
   return (
     <>
+      <Card>
+        <h2 className="font-semibold">인스타그램 자동 수집</h2>
+        <p className="mt-1 text-sm text-muted">{!sync ? "연결 상태를 확인할 수 없습니다." : !sync.configured ? "아직 연결되지 않았습니다. Meta 개발자 앱과 Instagram 액세스 토큰 설정이 필요합니다." : sync.enabled ? "자동 수집이 켜져 있습니다." : "토큰이 설정되어 있습니다. 자동 수집은 꺼져 있습니다."}</p>
+        {sync?.lastResult && <p className="mt-1 text-xs text-muted">최근 수집: {new Date(sync.lastResult.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })} · 새 릴스 {sync.lastResult.created}개 · 갱신 {sync.lastResult.updated}개 · 확인 필요 {sync.lastResult.skipped}개 · 실패 {sync.lastResult.failed}개</p>}
+        {sync?.lastError && <p className="mt-1 text-xs text-clay-ink">{sync.lastError}</p>}
+        <p className="mt-1 text-xs text-subtle">기존 수동 기록과 날짜가 겹치면 덮어쓰지 않습니다. 수집되지 않은 항목은 기존 값을 유지합니다. 수집 결과는 서버 재시작 시 초기화됩니다.</p>
+        {sync?.configured && <div className="mt-3"><ActionForm action={syncInstagram}><Button tone="primary">지금 수집</Button></ActionForm></div>}
+      </Card>
       <section>
         <h2 className="text-lg font-semibold">최근 30일</h2>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-5">
@@ -165,6 +176,14 @@ async function Dashboard() {
                   </ActionForm>
                 </div>
               </div>
+              {sync?.configured && p.kind === "REEL" && !p.instagramMediaId && <details className="mt-3 rounded-md border border-line px-3 py-2">
+                <summary className="cursor-pointer text-sm font-medium">기존 릴스 연결</summary>
+                <p className="mt-2 text-xs text-muted">이 기록에 해당하는 인스타그램 릴스 링크를 입력합니다. 연결된 계정에서만 찾습니다.</p>
+                <ActionForm action={linkInstagramPost.bind(null, p.id)}>
+                  <input name="url" type="url" required placeholder="https://www.instagram.com/reel/.../" aria-label="인스타그램 릴스 링크" className="mt-2 w-full rounded-md border border-line bg-transparent px-3 py-2 text-sm" />
+                  <Button tone="primary">연결</Button>
+                </ActionForm>
+              </details>}
               <details className="mt-3 rounded-md border border-line px-3 py-2">
                 <summary className="cursor-pointer text-sm font-medium">수정</summary>
                 <div className="mt-3">

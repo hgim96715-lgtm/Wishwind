@@ -847,6 +847,7 @@ model UserAccount {
 /** 관리자가 직접 기록하는 인스타 게시물과 성과 숫자 */
 model InstagramPost {
   id            String   @id @default(uuid(7)) @db.Uuid
+  instagramMediaId String? @unique @map("instagram_media_id") @db.VarChar(64)
   postedOn      DateTime @map("posted_on") @db.Date
   kind          String   @db.VarChar(20)
   title         String   @db.VarChar(200)

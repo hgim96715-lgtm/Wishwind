@@ -386,6 +386,21 @@ export async function dismissAllNews() {
 
 // ---- 인스타 성과 기록 ----
 
+export async function linkInstagramPost(id: string, _: ActionState, form: FormData) {
+  return run(() => adminSend(`/instagram/posts/${id}/link`, "POST", { url: text(form, "url") }), "릴스를 연결했습니다. 지금 수집을 누르면 수치가 갱신됩니다.");
+}
+
+export async function syncInstagram(_: ActionState, __: FormData) {
+  try {
+    const result = await adminSend<{ created: number; updated: number; skipped: number; failed: number }>("/instagram/sync", "POST");
+    refresh();
+    return { ok: `새 릴스 ${result.created}개, 갱신 ${result.updated}개, 확인 필요 ${result.skipped}개, 실패 ${result.failed}개` };
+  } catch (error) {
+    if (error instanceof AdminApiError) return { error: error.message };
+    throw error;
+  }
+}
+
 const num = (form: FormData, key: string) => Math.max(0, Math.round(Number(text(form, key)) || 0));
 
 /** 비어 있으면 null, 값이 있으면 숫자 (릴스 상세는 선택 입력) */

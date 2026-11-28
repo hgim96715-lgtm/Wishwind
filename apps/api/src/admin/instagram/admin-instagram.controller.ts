@@ -3,9 +3,11 @@ import { Prisma } from '../../generated/prisma/client.js';
 import { ZodPipe } from '../../common/pipes/zod-validation.pipe.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { AdminGuard } from '../auth/admin.guard.js';
+import { InstagramSyncService } from './instagram-sync.service.js';
 import {
   featureSchema,
   instagramPostSchema,
+  linkSchema,
   type InstagramPostInput,
 } from './admin-instagram.dto.js';
 
@@ -21,7 +23,18 @@ function toData(body: InstagramPostInput) {
 @Controller('admin/instagram')
 @UseGuards(AdminGuard)
 export class AdminInstagramController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private readonly syncService: InstagramSyncService) {}
+
+  @Get('sync')
+  syncStatus() { return this.syncService.status(); }
+
+  @Post('sync')
+  syncNow() { return this.syncService.sync(); }
+
+  @Post('posts/:id/link')
+  bind(@Param('id', ParseUUIDPipe) id: string, @Body(new ZodPipe(linkSchema)) body: { url: string }) {
+    return this.syncService.bind(id, body.url);
+  }
 
   @Get('posts')
   async list() {

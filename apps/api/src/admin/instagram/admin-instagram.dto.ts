@@ -38,3 +38,4 @@ export const instagramPostSchema = z.object({
 export type InstagramPostInput = z.infer<typeof instagramPostSchema>;
 
 export const featureSchema = z.object({ featured: z.boolean() });
+export const linkSchema = z.object({ url: z.url().max(500) });

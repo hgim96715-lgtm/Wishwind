@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AdminAuthController } from './auth/admin-auth.controller.js';
 import { AdminInstagramController } from './instagram/admin-instagram.controller.js';
+import { InstagramSyncService } from './instagram/instagram-sync.service.js';
 import { AdminCasesController } from './cases/admin-cases.controller.js';
 import { AdminCasesRepository } from './cases/admin-cases.repository.js';
 import { AdminCasesService } from './cases/admin-cases.service.js';
@@ -18,6 +19,7 @@ import { AdminOverviewService } from './overview/admin-overview.service.js';
 @Module({
   controllers: [AdminAuthController, AdminOverviewController, AdminCasesController, AdminModerationController, AdminInstagramController],
   providers: [
+    InstagramSyncService,
     AdminOverviewRepository,
     AdminOverviewService,
     AdminCasesRepository,
