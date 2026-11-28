@@ -5,28 +5,21 @@ import {
   LuExternalLink,
   LuFilm,
   LuLandmark,
-  LuMic,
   LuMonitorPlay,
-  LuNewspaper,
-  LuTv,
-  LuYoutube,
 } from "react-icons/lu";
 import { formatCaseDate } from "@/lib/cases/labels";
 import type { CaseDetail, RelatedContent, RelatedKind, SourceType } from "@/lib/cases/types";
 
-const KIND: Record<RelatedKind, { label: string; icon: IconType }> = {
+const KIND: Partial<Record<RelatedKind, { label: string; icon: IconType }>> = {
   DOCUMENTARY: { label: "다큐멘터리", icon: LuClapperboard },
-  TV_PROGRAM: { label: "방송", icon: LuTv },
-  YOUTUBE: { label: "유튜브", icon: LuYoutube },
-  PODCAST: { label: "팟캐스트", icon: LuMic },
   MOVIE: { label: "영화", icon: LuFilm },
   SERIES: { label: "시리즈", icon: LuMonitorPlay },
   BOOK: { label: "책", icon: LuBookOpen },
 };
 
-/** 화면에서 묶는 순서: 사실을 다룬 것 → 각색 작품 → 책 */
+/** 화면에서 묶는 순서: 다큐 → 영화·시리즈 → 책 (유튜브·팟캐스트·방송 제외) */
 const GROUPS: { title: string; kinds: RelatedKind[] }[] = [
-  { title: "다큐·방송·영상", kinds: ["DOCUMENTARY", "TV_PROGRAM", "YOUTUBE", "PODCAST"] },
+  { title: "다큐", kinds: ["DOCUMENTARY"] },
   { title: "영화·시리즈", kinds: ["MOVIE", "SERIES"] },
   { title: "책", kinds: ["BOOK"] },
 ];
@@ -58,12 +51,11 @@ function safeHost(url: string) {
 export function RelatedPanel({ data }: { data: CaseDetail }) {
   const related = data.relatedContents ?? [];
   const sources = data.sources ?? [];
-  const newsUrls = new Set((data.newsItems ?? []).map((n) => n.url));
-  const articles = sources.filter((s) => !OFFICIAL.includes(s.type) && !newsUrls.has(s.url));
   const official = sources.filter((s) => OFFICIAL.includes(s.type));
-  const news = data.newsItems ?? [];
 
-  if (related.length + sources.length + news.length === 0) {
+  const hasMedia = GROUPS.some(({ kinds }) => related.some((r) => kinds.includes(r.kind)));
+
+  if (!hasMedia && official.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-subtle">
         아직 모아 둔 콘텐츠가 없습니다.
@@ -89,32 +81,6 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
           </Section>
         );
       })}
-
-      {news.length + articles.length > 0 && (
-        <Section title="뉴스">
-          <ul className="divide-y divide-line rounded-xl border border-line bg-surface">
-            {news.map((n) => (
-              <LinkRow
-                key={n.id}
-                href={n.url}
-                icon={LuNewspaper}
-                title={n.titleKo ?? n.title}
-                meta={[n.publisher, n.publishedAt && formatCaseDate(n.publishedAt, "DAY", "Asia/Seoul")]}
-                badge="새 소식"
-              />
-            ))}
-            {articles.map((s) => (
-              <LinkRow
-                key={s.id}
-                href={s.url}
-                icon={LuNewspaper}
-                title={s.title}
-                meta={[s.publisher, s.publishedAt && formatCaseDate(s.publishedAt, "DAY")]}
-              />
-            ))}
-          </ul>
-        </Section>
-      )}
 
       {official.length > 0 && (
         <Section title="판결·공식 자료">
@@ -149,7 +115,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function ContentCard({ item }: { item: RelatedContent }) {
-  const { label, icon: Icon } = KIND[item.kind];
+  const kindMeta = KIND[item.kind] ?? { label: item.kind, icon: LuClapperboard };
+  const { label, icon: Icon } = kindMeta;
   const year = item.releaseYear;
   return (
     <a
@@ -157,6 +124,7 @@ function ContentCard({ item }: { item: RelatedContent }) {
       target="_blank"
       rel="noreferrer noopener"
       className="group flex h-full gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand/40"
+      style={{ textDecoration: "none" }}
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand-fg">
         <Icon aria-hidden className="size-5" />
@@ -177,7 +145,7 @@ function ContentCard({ item }: { item: RelatedContent }) {
             <span className="rounded border border-line px-1.5 py-px text-[11px]">각색</span>
           )}
         </span>
-        <span className="mt-1 block font-semibold leading-snug transition-colors group-hover:text-brand-fg">{item.title}</span>
+        <span className="mt-1 block font-semibold leading-snug transition-colors group-hover:text-brand-fg" style={{ textDecoration: "none" }}>{item.title}</span>
         {item.creator && <span className="mt-0.5 block text-xs text-subtle">{item.creator}</span>}
         {item.note && <span className="mt-1.5 block text-sm leading-6 text-muted">{item.note}</span>}
       </span>

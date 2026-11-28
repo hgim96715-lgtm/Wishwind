@@ -13,15 +13,15 @@ import {
   formatCaseDate,
 } from "@/lib/cases/labels";
 import type { CaseDetail, Sentence, Suspect } from "@/lib/cases/types";
+import { CaseActions } from "./CaseActions";
 import { CaseChanges } from "./CaseChanges";
 import { CaseNotes } from "./CaseNotes";
 import { CaseTabs, type CaseTab } from "./CaseTabs";
 import { Notice } from "./Notice";
 import { RelatedPanel } from "./RelatedPanel";
-import { RememberButton } from "./RememberButton";
 import { SentenceVote } from "./SentenceVote";
 import { ReviewStamp, StatusStamp } from "./StatusStamp";
-import { FileShareBar } from "@/components/files/FileShareBar";
+import { TimelineView } from "./TimelineView";
 export { CaseDetailSkeleton } from "./CaseDetailSkeleton";
 
 /** 개발 중에만 서버 실행 방법 같은 안내를 보여 줌 (배포 사이트에는 노출하지 않음) */
@@ -49,6 +49,11 @@ export async function CaseDetailView({ slug }: { slug: string }) {
   }
   if (!data) notFound();
 
+  const peopleCount =
+    (data.victimCountNote ? 1 : data.victims.length) +
+    data.suspects.length +
+    (data.status === "SOLVED" ? sentencedSuspects(data).length : data.suspiciousCircumstances.length);
+
   const tabs: CaseTab[] = [
     { id: "overview", label: "개요", panel: <OverviewPanel data={data} /> },
     {
@@ -58,39 +63,15 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       panel: <TimelinePanel data={data} />,
     },
     {
-      id: "victims",
-      label: "피해자",
-      count: data.victimCountNote ? undefined : data.victims.length,
-      panel: <VictimsPanel data={data} />,
+      id: "people",
+      label: "인물 · 사실 · 정황",
+      count: peopleCount || undefined,
+      panel: <PeopleFactsPanel data={data} />,
     },
-    {
-      id: "suspects",
-      label: "가해자",
-      count: data.suspects.length,
-      panel: <SuspectsPanel data={data} />,
-    },
-    // 해결된 사건은 의심 정황 대신 확정 형량과 투표를 보여줌
-    ...(data.status === "SOLVED"
-      ? [
-          {
-            id: "sentence",
-            label: "형량",
-            count: sentencedSuspects(data).length,
-            panel: <SentencePanel data={data} />,
-          },
-        ]
-      : [
-          {
-            id: "circumstances",
-            label: "의심 정황",
-            count: data.suspiciousCircumstances.length,
-            panel: <CircumstancesPanel data={data} />,
-          },
-        ]),
     {
       id: "questions",
-      label: data.status === "SOLVED" ? "생각해볼 점" : "질문",
-      count: data.unsolvedQuestions.length,
+      label: "핵심질문",
+      count: data.unsolvedQuestions.length || undefined,
       panel: <QuestionsPanel data={data} />,
     },
     {
@@ -99,39 +80,80 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       count:
         (data.relatedContents?.length ?? 0) +
         (data.newsItems?.length ?? 0) +
-        (data.sources?.filter((s) => !data.newsItems?.some((n) => n.url === s.url)).length ?? 0),
+        (data.sources?.filter((s) => !data.newsItems?.some((n) => n.url === s.url)).length ?? 0) ||
+        undefined,
       panel: <RelatedPanel data={data} />,
     },
   ];
 
   return (
     <article>
-      <header className="pb-6">
-        {/* 도장은 오른쪽 위 닫기(X) 버튼과 겹쳐 보이지 않게 왼쪽 줄 맨 앞에 둠 */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
-          <div className="flex shrink-0 items-center gap-2">
-            {data.reviewPending && <ReviewStamp />}
-            <StatusStamp status={data.status} closure={data.closure} className="text-sm" />
-          </div>
-          <p className="text-sm font-medium text-subtle">
-            {COUNTRY_LABEL[caseRoomCountry(data.country)]} · {CATEGORY_LABEL[data.category]} ·{" "}
-            {formatCaseDate(data.occurredAt, data.occurredAtPrecision)}
-          </p>
-        </div>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">
+      {/* 도장 행 — CONFIDENTIAL + TOP SECRET */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.25rem", marginTop: "0.5rem" }}>
+        <span
+          aria-hidden
+          style={{
+            display: "inline-block",
+            border: "2px solid #9c2c22",
+            borderRadius: "4px",
+            fontFamily: "monospace",
+            fontWeight: 800,
+            fontSize: "9px",
+            letterSpacing: "0.1em",
+            color: "#9c2c22",
+            padding: "2px 8px",
+            transform: "rotate(-3deg)",
+            opacity: 0.7,
+            userSelect: "none",
+          }}
+        >
+          CONFIDENTIAL
+        </span>
+        <span
+          aria-hidden
+          style={{
+            display: "inline-block",
+            border: "2px solid #9c2c22",
+            borderRadius: "50px",
+            fontFamily: "monospace",
+            fontWeight: 800,
+            fontSize: "8px",
+            letterSpacing: "0.08em",
+            color: "#9c2c22",
+            padding: "3px 10px",
+            transform: "rotate(2deg)",
+            opacity: 0.65,
+            userSelect: "none",
+          }}
+        >
+          TOP SECRET
+        </span>
+      </div>
+
+      <header style={{ paddingBottom: "1.25rem", borderBottom: "1px solid rgba(0,0,0,0.12)" }}>
+        {/* CASE FILE 레이블 */}
+        <p style={{ fontFamily: "monospace", fontSize: "11px", letterSpacing: "0.08em", color: "var(--subtle)", marginBottom: "0.5rem" }}>
+          CASE FILE · {formatCaseDate(data.occurredAt, "YEAR")}
+        </p>
+
+        <h1 style={{ fontSize: "1.75rem", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.2, color: "var(--foreground)", marginBottom: "0.75rem" }}>
           {data.title}
         </h1>
-        {data.location && (
-          <p className="mt-2 inline-flex items-center gap-1 text-sm text-subtle">
-            <LuMapPin aria-hidden className="size-4" />
-            {data.location}
+
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
+          {data.reviewPending && <ReviewStamp />}
+          <StatusStamp status={data.status} closure={data.closure} className="text-sm" />
+          <p style={{ fontSize: "0.8125rem", color: "var(--subtle)" }}>
+            {COUNTRY_LABEL[caseRoomCountry(data.country)]} · {CATEGORY_LABEL[data.category]}
+            {data.location && ` · ${data.location}`}
           </p>
-        )}
-        <FileShareBar type="case" fileKey={data.slug} title={data.title} />
+        </div>
       </header>
 
+      <div style={{ paddingTop: "1rem" }}>
+        <CaseActions slug={data.slug} title={data.title} />
+      </div>
       <CaseTabs tabs={tabs} />
-      <RememberButton slug={data.slug} />
     </article>
   );
 }
@@ -231,21 +253,45 @@ function SentencePanel({ data }: { data: CaseDetail }) {
 }
 
 function OverviewPanel({ data }: { data: CaseDetail }) {
+  const victimValue =
+    data.victims.length === 0 && data.victimCountNote
+      ? data.victimCountNote
+      : `${data.victims.length}명`;
   return (
     <div className="space-y-5">
-      <p className="text-lg leading-8 font-medium">{data.summary}</p>
+      {data.summary && <p className="text-lg leading-8 font-medium">{data.summary}</p>}
       {data.overview && (
         <p className="leading-8 whitespace-pre-line text-muted">{data.overview}</p>
       )}
-      <dl className="grid grid-cols-2 gap-3 rounded-xl border border-line bg-surface p-4 text-sm sm:grid-cols-4">
-        <Fact label="발생" value={formatCaseDate(data.occurredAt, data.occurredAtPrecision)} />
-        <Fact label="국가" value={COUNTRY_LABEL[caseRoomCountry(data.country)]} />
-        <Fact label="유형" value={CATEGORY_LABEL[data.category]} />
-        {/* 대형 참사처럼 피해자 명단 없이 수만 적은 사건은 그 수를 보여 줌 (명단 0명으로 보이지 않게) */}
-        <Fact label="피해자" value={data.victims.length === 0 && data.victimCountNote ? data.victimCountNote : `${data.victims.length}명`} />
+      {/* 핵심 사건 정보 카드 */}
+      <dl className="rounded-xl border border-line bg-surface overflow-hidden text-sm">
+        <div className="grid grid-cols-2 divide-x divide-y divide-line">
+          <FactRow label="발생 일자" value={formatCaseDate(data.occurredAt, data.occurredAtPrecision)} />
+          <FactRow label="발생 국가" value={COUNTRY_LABEL[caseRoomCountry(data.country)]} />
+          <FactRow label="사건 유형" value={CATEGORY_LABEL[data.category]} />
+          <FactRow label="피해자" value={victimValue} />
+          {data.location && <FactRow label="발생 장소" value={data.location} wide />}
+        </div>
       </dl>
       <CaseChanges items={data.changes ?? []} />
       <RecentNews data={data} />
+    </div>
+  );
+}
+
+function FactRow({
+  label,
+  value,
+  wide,
+}: {
+  label: string;
+  value: string;
+  wide?: boolean;
+}) {
+  return (
+    <div className={`flex flex-col gap-0.5 p-3 ${wide ? "col-span-2" : ""}`}>
+      <dt className="text-xs text-subtle">{label}</dt>
+      <dd className="font-semibold">{value}</dd>
     </div>
   );
 }
@@ -274,66 +320,9 @@ function RecentNews({ data }: { data: CaseDetail }) {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-xs text-subtle">{label}</dt>
-      <dd className="mt-0.5 font-semibold">{value}</dd>
-    </div>
-  );
-}
-
 function TimelinePanel({ data }: { data: CaseDetail }) {
   if (data.timeline.length === 0) return <Empty>정리된 타임라인이 아직 없습니다.</Empty>;
-  return (
-    <ol className="relative ml-2 border-l-2 border-dashed border-line">
-      {data.timeline.map((e) => (
-        <li key={e.id} className="relative pb-7 pl-6 last:pb-0">
-          <span
-            aria-hidden
-            className="absolute top-1.5 -left-[7px] size-3 rounded-full border-2 border-surface bg-brand"
-          />
-          <p className="font-mono text-xs font-semibold text-brand-fg">
-            {formatCaseDate(e.occurredAt, e.occurredAtPrecision, "Asia/Seoul")}
-          </p>
-          <p className="mt-1 font-semibold">{e.title}</p>
-          {e.description && (
-            <p className="mt-1 text-sm leading-6 text-muted">{e.description}</p>
-          )}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function VictimsPanel({ data }: { data: CaseDetail }) {
-  if (data.victims.length === 0 && !data.victimCountNote)
-    return <Empty>등록된 피해자 정보가 없습니다.</Empty>;
-  return (
-    <>
-    {data.victimCountNote && (
-      <p className="mb-3 rounded-xl border border-line bg-surface p-4 text-sm font-semibold">
-        피해자 수: {data.victimCountNote}
-      </p>
-    )}
-    <ul className="grid gap-3 sm:grid-cols-2">
-      {data.victims.map((v) => (
-        <li key={v.id} className="rounded-xl border border-line bg-surface p-4">
-          <p className="font-semibold">
-            {v.name ?? v.alias ?? "이름 비공개"}
-            {v.age !== null && (
-              <span className="ml-1.5 text-sm font-normal text-subtle">당시 {v.age}세</span>
-            )}
-          </p>
-          <p className="mt-1 text-xs text-subtle">{VICTIM_STATUS_LABEL[v.status]}</p>
-          {v.description && (
-            <p className="mt-2 text-sm leading-6 text-muted">{v.description}</p>
-          )}
-        </li>
-      ))}
-    </ul>
-    </>
-  );
+  return <TimelineView items={data.timeline} />;
 }
 
 /** API가 공개 조건을 통과한 가해자에게만 신상공개 정보를 내려줌 */
@@ -364,65 +353,140 @@ function SuspectDisclosure({ suspect }: { suspect: Suspect }) {
   );
 }
 
-function SuspectsPanel({ data }: { data: CaseDetail }) {
-  if (data.suspects.length === 0)
-    return <Empty>아직 특정된 가해자나 용의자가 없습니다.</Empty>;
-  const representative = new Map(
-    sentencedSuspects(data).map(({ suspect, sentence }) => [suspect.id, sentence]),
-  );
-  return (
-    <ul className="space-y-3">
-      {data.suspects.map((s) => (
-        <li key={s.id} className="rounded-xl border border-line bg-surface p-4">
-          <div className="flex items-center justify-between gap-3">
-            <p className="font-semibold">{s.name ?? s.alias ?? "신원 미상"}</p>
-            <span className="rounded-full bg-line/60 px-2.5 py-0.5 text-xs text-muted">
-              {SUSPECT_STATUS_LABEL[s.status]}
-            </span>
-          </div>
-          <SuspectDisclosure suspect={s} />
-          {s.charges && (
-            <p className="mt-2 text-sm">
-              <span className="text-subtle">혐의 </span>
-              {s.charges}
-            </p>
-          )}
-          {s.description && (
-            <p className="mt-1 text-sm leading-6 text-muted">{s.description}</p>
-          )}
-          {s.sentences.length > 0 && (
-            <div className="mt-4 border-t border-line pt-3">
-              {/* 해결된 사건의 판결 상세는 형량 탭에서 보여주므로 한 줄로 요약함 */}
-              <SentenceList
-                sentences={
-                  data.status === "SOLVED"
-                    ? [{ ...representative.get(s.id)!, verdict: null }]
-                    : s.sentences
-                }
-              />
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
-  );
-}
+/** 피해자 · 가해자 · 의심 정황(또는 형량) 통합 패널 */
+function PeopleFactsPanel({ data }: { data: CaseDetail }) {
+  const hasVictims = data.victims.length > 0 || !!data.victimCountNote;
+  const hasSuspects = data.suspects.length > 0;
+  const hasCircumstances = data.suspiciousCircumstances.length > 0;
+  const isSolved = data.status === "SOLVED";
+  const sentenced = sentencedSuspects(data);
 
-function CircumstancesPanel({ data }: { data: CaseDetail }) {
-  if (data.suspiciousCircumstances.length === 0)
-    return <Empty>정리된 의심 정황이 아직 없습니다.</Empty>;
   return (
-    <ul className="space-y-3">
-      {data.suspiciousCircumstances.map((c) => (
-        <li
-          key={c.id}
-          className="rounded-xl border border-line bg-surface p-4 shadow-[2px_2px_0_rgb(47_44_40/0.06)]"
-        >
-          <p className="font-semibold">📌 {c.title}</p>
-          {c.description && <p className="mt-1 text-sm leading-6 text-muted">{c.description}</p>}
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-8">
+      {/* 피해자 */}
+      <section aria-labelledby="section-victims">
+        <h3 id="section-victims" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
+          피해자
+        </h3>
+        {!hasVictims ? (
+          <Empty>등록된 피해자 정보가 없습니다.</Empty>
+        ) : (
+          <>
+            {data.victimCountNote && (
+              <p className="mb-3 rounded-xl border border-line bg-surface p-4 text-sm font-semibold">
+                피해자 수: {data.victimCountNote}
+              </p>
+            )}
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {data.victims.map((v) => (
+                <li key={v.id} className="rounded-xl border border-line bg-surface p-4">
+                  <p className="font-semibold">
+                    {v.name ?? v.alias ?? "이름 비공개"}
+                    {v.age !== null && (
+                      <span className="ml-1.5 text-sm font-normal text-subtle">당시 {v.age}세</span>
+                    )}
+                  </p>
+                  <p className="mt-1 text-xs text-subtle">{VICTIM_STATUS_LABEL[v.status]}</p>
+                  {v.description && (
+                    <p className="mt-2 text-sm leading-6 text-muted">{v.description}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+
+      {/* 가해자 · 용의자 */}
+      <section aria-labelledby="section-suspects">
+        <h3 id="section-suspects" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
+          가해자 · 용의자
+        </h3>
+        {!hasSuspects ? (
+          <Empty>아직 특정된 가해자나 용의자가 없습니다.</Empty>
+        ) : (
+          <ul className="space-y-3">
+            {data.suspects.map((s) => {
+              const rep = sentencedSuspects(data).find((x) => x.suspect.id === s.id);
+              return (
+                <li key={s.id} className="rounded-xl border border-line bg-surface p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="font-semibold">{s.name ?? s.alias ?? "신원 미상"}</p>
+                    <span className="rounded-full bg-line/60 px-2.5 py-0.5 text-xs text-muted">
+                      {SUSPECT_STATUS_LABEL[s.status]}
+                    </span>
+                  </div>
+                  <SuspectDisclosure suspect={s} />
+                  {s.charges && (
+                    <p className="mt-2 text-sm">
+                      <span className="text-subtle">혐의 </span>
+                      {s.charges}
+                    </p>
+                  )}
+                  {s.description && (
+                    <p className="mt-1 text-sm leading-6 text-muted">{s.description}</p>
+                  )}
+                  {s.sentences.length > 0 && (
+                    <div className="mt-4 border-t border-line pt-3">
+                      <SentenceList
+                        sentences={
+                          isSolved && rep
+                            ? [{ ...rep.sentence, verdict: null }]
+                            : s.sentences
+                        }
+                      />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      {/* 형량 (해결된 사건) */}
+      {isSolved && sentenced.length > 0 && (
+        <section aria-labelledby="section-sentence">
+          <h3 id="section-sentence" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
+            확정 형량
+          </h3>
+          <div className="space-y-5">
+            {sentenced.map(({ suspect, sentence }) => (
+              <FinalSentenceCard
+                key={sentence.id}
+                suspect={suspect}
+                sentence={sentence}
+                canVote={!data.unpublished}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 의심 정황 (미해결 사건) */}
+      {!isSolved && (
+        <section aria-labelledby="section-circumstances">
+          <h3 id="section-circumstances" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
+            의심되는 정황
+          </h3>
+          {!hasCircumstances ? (
+            <Empty>정리된 의심 정황이 아직 없습니다.</Empty>
+          ) : (
+            <ul className="space-y-3">
+              {data.suspiciousCircumstances.map((c) => (
+                <li
+                  key={c.id}
+                  className="rounded-xl border border-line bg-surface p-4 shadow-[2px_2px_0_rgb(47_44_40/0.06)]"
+                >
+                  <p className="font-semibold">📌 {c.title}</p>
+                  {c.description && <p className="mt-1 text-sm leading-6 text-muted">{c.description}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+    </div>
   );
 }
 
@@ -431,7 +495,7 @@ function QuestionsPanel({ data }: { data: CaseDetail }) {
     <CaseNotes
       slug={data.slug}
       solved={data.status === "SOLVED"}
-      questions={data.unsolvedQuestions}
+      questions={data.unsolvedQuestions.slice(0, 1)}
       readOnly={data.unpublished}
     />
   );

@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { TechTabs } from "@/components/briefing/TechTabs";
+import { TechCorkBoard } from "@/components/briefing/TechCorkBoard";
 import { INVESTIGATION_TECHNIQUES } from "@/lib/briefing/techniques";
 import { getCase } from "@/lib/cases/api";
 
@@ -36,16 +36,13 @@ export async function CaseSolvingTech() {
   }));
 
   return (
-    <details className="group rounded-xl border border-line bg-surface px-4 py-3 sm:px-5">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-        <span className="min-w-0">
-          <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">How Cases Get Solved</span>
-          <span className="block font-semibold">사건을 푸는 기술</span>
-        </span>
-        <span aria-hidden className="shrink-0 text-xs text-muted group-open:hidden">펼치기 ↓</span>
-        <span aria-hidden className="hidden shrink-0 text-xs text-muted group-open:inline">접기 ↑</span>
-      </summary>
-      <TechTabs techs={techs} initial={initial} titles={titles} />
-    </details>
+    <div>
+      <div className="mb-3 flex items-center gap-2">
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">How Cases Get Solved</span>
+        <span className="text-subtle">·</span>
+        <span className="font-semibold text-sm">사건을 푸는 기술</span>
+      </div>
+      <TechCorkBoard techs={techs} initial={initial} titles={titles} />
+    </div>
   );
 }

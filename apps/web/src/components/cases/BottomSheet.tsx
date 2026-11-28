@@ -2,19 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useDragControls,
-  type PanInfo,
-} from "motion/react";
-import { LuFolderOpen, LuX } from "react-icons/lu";
+import { AnimatePresence, motion } from "motion/react";
 import { sheetPending } from "@/components/cases/sheet-pending";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/** 시트 안에서 Tab / Shift+Tab이 처음과 끝을 넘어가면 반대쪽으로 순환시킴 */
 function trapTab(e: KeyboardEvent, sheet: HTMLElement) {
   const items = [...sheet.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) =>
     el.checkVisibility(),
@@ -38,11 +31,9 @@ function trapTab(e: KeyboardEvent, sheet: HTMLElement) {
 }
 
 /**
- * 아래에서 올라오는 시트. 인터셉팅 라우트(@modal/(.)[slug])에서 감싸는 용도.
- * - 닫기 = router.back() → URL이 /cases로 돌아가고 브라우저 뒤로가기와도 일치함
- * - 닫힘 애니메이션이 끝난 뒤(onExitComplete)에 back()을 호출해야 시트가 뚝 끊기지 않음
- * - 드래그는 손잡이 영역에서만 시작 → 본문 스크롤과 충돌하지 않음
- * - 열린 동안 포커스를 시트 안에 가두고, 닫히면 시트를 연 서류철로 되돌림
+ * 중앙 플랩 패널.
+ * 표지(flap)가 perspective+rotateX로 뒤로 젖혀지면서 열리고,
+ * 내부에 사건 파일 콘텐츠가 보임.
  */
 export function BottomSheet({
   label,
@@ -55,12 +46,10 @@ export function BottomSheet({
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(true);
-  // 임시 시트(SheetPending)가 이미 떠 있었다면 같은 자리에서 이어받으므로 열림 애니메이션을 건너뜀
   const [takeover] = useState(() => sheetPending.active);
-  const dragControls = useDragControls();
   const sheetRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const close =useCallback(() => setOpen(false), []);
+  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     const opener = document.activeElement;
@@ -68,7 +57,6 @@ export function BottomSheet({
       if (e.key === "Escape") close();
       if (e.key === "Tab" && sheetRef.current) trapTab(e, sheetRef.current);
     };
-    // 시트가 열린 동안 뒤 페이지 스크롤 잠금
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -82,21 +70,23 @@ export function BottomSheet({
     };
   }, [close]);
 
-  // cacheComponents의 Activity가 닫힌 시트의 state를 보존하므로, 숨겨질 때 다시 열 수 있게 되돌리고
-  // 다시 보일 때 본문 스크롤을 맨 위로 초기화함
   useLayoutEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
     return () => setOpen(true);
   }, []);
 
-  const onDragEnd = (_: unknown, info: PanInfo) => {
-    if (info.offset.y > 120 || info.velocity.y > 600) close();
-  };
-
   return (
-    <AnimatePresence onExitComplete={() => closeHref ? router.replace(closeHref, { scroll: false }) : router.back()}>
+    <AnimatePresence
+      onExitComplete={() =>
+        closeHref ? router.replace(closeHref, { scroll: false }) : router.back()
+      }
+    >
       {open && (
-        <div className="fixed inset-0 z-50">
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-4 py-10 md:py-16"
+          style={{ perspective: "1400px" }}
+        >
+          {/* 배경 딤 */}
           <motion.div
             aria-hidden
             onClick={close}
@@ -104,54 +94,115 @@ export function BottomSheet({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="absolute inset-0 bg-[#2f2c28]/40 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#0a0806]/72 backdrop-blur-[2px]"
           />
+
+          {/* 패널 wrapper */}
           <motion.div
-            ref={sheetRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={label}
-            tabIndex={-1}
-            drag="y"
-            dragListener={false}
-            dragControls={dragControls}
-            dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0, bottom: 0.6 }}
-            onDragEnd={onDragEnd}
-            initial={{ y: takeover ? 0 : "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", stiffness: 300, damping: 34 }}
-            className="absolute inset-x-0 bottom-0 mx-auto flex max-h-[90dvh] w-full max-w-3xl flex-col rounded-t-3xl border border-b-0 border-line bg-paper shadow-[0_-12px_40px_rgb(47_44_40/0.18)] outline-none"
+            style={{ width: "min(720px, 92vw)", transformOrigin: "top center", position: "relative", zIndex: 1 }}
+            initial={{ opacity: takeover ? 1 : 0, y: takeover ? 0 : 26, scale: takeover ? 1 : 0.88 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 26, scale: 0.88 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* 손잡이: 여기서만 드래그 시작 */}
+            {/* 플랩 — perspective rotateX 애니메이션 */}
+            <motion.div
+              style={{
+                height: "40px",
+                borderRadius: "10px 10px 0 0",
+                background: "linear-gradient(160deg, #4a3b2d, #332821)",
+                border: "1px solid #5a493a",
+                borderBottom: "none",
+                transformOrigin: "top center",
+                boxShadow: "0 -8px 18px rgba(0,0,0,0.35)",
+              }}
+              initial={{ rotateX: takeover ? 8 : -125 }}
+              animate={{ rotateX: 8 }}
+              exit={{ rotateX: -125 }}
+              transition={{ duration: 0.55, ease: [0.3, 1.5, 0.5, 1] }}
+            />
+
+            {/* 종이 본문 */}
             <div
-              onPointerDown={(e) => dragControls.start(e)}
-              className="relative z-20 flex h-12 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
+              ref={sheetRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={label}
+              tabIndex={-1}
+              style={{
+                background: "#efe4d2",
+                borderRadius: "0 0 10px 10px",
+                boxShadow: "0 30px 60px rgba(0,0,0,0.45)",
+                position: "relative",
+                overflow: "hidden",
+                outline: "none",
+              }}
             >
-              <span aria-hidden className="pointer-events-none absolute top-1/2 left-6 flex -translate-y-1/2 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-subtle md:left-10">
-                <LuFolderOpen className="size-3.5" />
-                Case File
+              {/* 도장 장식 */}
+              <span
+                aria-hidden
+                style={{
+                  position: "absolute",
+                  top: "10px",
+                  left: "34px",
+                  transform: "rotate(-8deg)",
+                  border: "2px double #9c2c22",
+                  borderRadius: "4px",
+                  fontWeight: 800,
+                  fontSize: "10px",
+                  letterSpacing: "0.06em",
+                  color: "#9c2c22",
+                  opacity: 0.6,
+                  fontFamily: "monospace",
+                  padding: "2px 8px",
+                  pointerEvents: "none",
+                  userSelect: "none",
+                }}
+              >
+                CONFIDENTIAL
               </span>
-              <span aria-hidden className="h-1.5 w-12 rounded-full bg-line" />
+
+              {/* 닫기 버튼 */}
               <button
                 type="button"
                 onClick={close}
-                onPointerDown={(e) => e.stopPropagation()}
                 aria-label="닫기"
-                className="absolute top-1/2 right-4 -translate-y-1/2 rounded-full p-1.5 text-subtle transition-colors hover:bg-line/60 hover:text-foreground"
+                style={{
+                  position: "absolute",
+                  top: "14px",
+                  right: "14px",
+                  width: "34px",
+                  height: "34px",
+                  borderRadius: "50%",
+                  border: "none",
+                  background: "#2a2117",
+                  color: "#efe4d2",
+                  fontSize: "18px",
+                  cursor: "pointer",
+                  zIndex: 5,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  lineHeight: 1,
+                }}
               >
-                <LuX aria-hidden className="size-5" />
+                ×
               </button>
-            </div>
-            {/* tabIndex: 키보드만으로도 본문을 스크롤할 수 있게 함 */}
-            {/* 윗 여백을 스크롤 컨테이너에 주면 sticky 탭바가 그만큼 내려와 틈으로 본문이 비침 */}
-            <div
-              ref={scrollRef}
-              tabIndex={0}
-              className="overflow-y-auto overscroll-contain px-6 pb-12 [scrollbar-width:none] md:px-10 [&::-webkit-scrollbar]:hidden"
-            >
-              <div className="pt-4">{children}</div>
+
+              {/* 콘텐츠 스크롤 영역 */}
+              <div
+                ref={scrollRef}
+                tabIndex={0}
+                style={{
+                  overflowY: "auto",
+                  maxHeight: "80dvh",
+                  overscrollBehavior: "contain",
+                  padding: "36px 36px 32px",
+                  scrollbarWidth: "none",
+                }}
+              >
+                {children}
+              </div>
             </div>
           </motion.div>
         </div>

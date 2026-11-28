@@ -5,6 +5,7 @@ import { LuMegaphone, LuSend } from "react-icons/lu";
 import { BriefingAutoRefresh } from "@/components/briefing/BriefingAutoRefresh";
 import { BriefingFeed, BriefingSkeleton } from "@/components/briefing/BriefingFeed";
 import { RoomHeader } from "@/components/room/RoomHeader";
+import { RoomEntrance } from "@/components/room/RoomEntrance";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/briefing" },
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function BriefingPage() {
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-16">
+      <RoomEntrance>
       <RoomHeader slug="briefing" />
       <BriefingAutoRefresh />
       <Suspense fallback={<BriefingSkeleton />}>
@@ -34,6 +36,7 @@ export default function BriefingPage() {
           문의·의견 보내기
         </Link>
       </section>
+      </RoomEntrance>
     </main>
   );
 }
