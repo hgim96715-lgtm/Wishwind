@@ -228,7 +228,7 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
             <LuHeartHandshake aria-hidden className="size-3 shrink-0 text-jade-ink max-[350px]:hidden sm:size-3.5" />
             {t.helpTitle}
           </span>
-          <span aria-hidden className="min-w-0 max-w-24 flex-1" />
+          <span aria-hidden className="min-w-0 max-w-24 flex-1 md:max-w-none" />
           {[
             { label: t.emergencyLabel, n: "112", color: "home-help-emergency" },
             { label: t.missingLabel, n: "182", color: "home-help-missing" },

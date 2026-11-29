@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AnalysisNav } from "@/components/admin/AnalysisNav";
 import { AnalyticsTabs } from "@/components/admin/AnalyticsTabs";
 import { Card, ErrorBox, FilterTabs, PageTitle, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
@@ -15,6 +16,7 @@ export default function EngagementAnalyticsPage({ searchParams }: { searchParams
         title="참여 분석"
         description="사람들이 어떤 질문과 사건에 반응하는지 살펴보고, 홈과 브리핑에 이어 갈 주제를 찾습니다."
       />
+      <AnalysisNav current="analytics" />
       <AnalyticsTabs current="engagement" />
       <Suspense fallback={<Skeleton />}>
         {searchParams.then((sp) => {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { setDeviceExcluded } from "@/app/admin/actions";
 import { AnalyticsTabs } from "@/components/admin/AnalyticsTabs";
+import { AnalysisNav } from "@/components/admin/AnalysisNav";
 import { Card, ErrorBox, FilterTabs, PageTitle, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, NO_ANALYTICS_COOKIE, adminGet } from "@/lib/admin/session";
 import type { Analytics } from "@/lib/admin/types";
@@ -25,6 +26,7 @@ export default function AnalyticsPage({ searchParams }: { searchParams: Promise<
         title="방문자 분석"
         description="쿠키 없이 하루 단위로만 방문자를 셉니다. IP와 브라우저 정보는 저장하지 않고, 날마다 바뀌는 해시만 남깁니다."
       />
+      <AnalysisNav current="analytics" />
       <Suspense fallback={null}>
         <ThisDevice />
       </Suspense>
@@ -71,7 +73,7 @@ async function ThisDevice() {
 
 function Number_({ label, value, hint }: { label: string; value: number | string; hint?: string }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-4">
+    <div className="rounded-xl border border-line bg-surface p-4">
       <p className="text-xs text-muted">{label}</p>
       <p className="mt-1 text-2xl font-semibold tabular-nums">
         {typeof value === "number" ? value.toLocaleString("ko-KR") : value}
@@ -335,7 +337,7 @@ async function Report({ days }: { days: number }) {
             </p>
           </div>
           <div className="rounded-lg border border-line/80 bg-background/50 p-4">
-            <p className="text-xs text-subtle">새로운 사람을 만난 경로</p>
+            <p className="text-xs text-subtle">검색·SNS·외부 유입</p>
             <p className="mt-1 text-xl font-semibold tabular-nums">{discoveryVisitors.toLocaleString("ko-KR")}명</p>
             <p className="mt-1 text-xs leading-5 text-muted">
               검색·SNS·외부 사이트 유입 합계 · 직접 유입 {directShare}%
@@ -349,7 +351,8 @@ async function Report({ days }: { days: number }) {
         </div>
       </Card>
       <Card>
-        <h2 className="mb-4 text-sm font-semibold">일별 방문</h2>
+        <h2 className="mb-1 text-base font-semibold">방문 흐름</h2>
+        <p className="mb-4 text-xs text-muted">선택 기간 {days}일 · 날짜별 방문자와 페이지 조회</p>
         <DailyChart daily={a.daily} />
       </Card>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -361,7 +364,7 @@ async function Report({ days }: { days: number }) {
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
             <div>
               <h3 className="mb-1 text-xs font-semibold text-muted">처음 들어온 방식 · 방문자 기준</h3>
-              <p className="mb-4 text-xs text-subtle">검색과 SNS가 늘수록 처음 보는 사람이 발견할 가능성이 커집니다.</p>
+              <p className="mb-4 text-xs text-subtle">첫 유입 경로 기준입니다. 인스타그램 등 일부 유입은 직접 유입으로 분류될 수 있습니다.</p>
               {sourceTotal ? (
                 <Bars
                   unit="명"
