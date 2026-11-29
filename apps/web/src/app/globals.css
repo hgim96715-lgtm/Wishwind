@@ -18,6 +18,14 @@
   --cabinet-slot: #d4c9b4;
   --cabinet-handle: #b9ab95;
   --cabinet-handle-shadow: rgb(0 0 0 / 0.25);
+  /* 코르크보드 (사건을 푸는 기술) */
+  --cork-bg: #b8884a;
+  --cork-border: #7a5820;
+  --cork-card: #faf8f2;
+  --cork-title: #1a1208;
+  --cork-desc: #5a4830;
+  --cork-line: #e0d4b4;
+  --cork-label: #8a7050;
   /* 강조색 토큰: 라이트 값은 기존 직접 색과 같고, 글자색(-ink·-fg)만 다크에서 밝게 바뀜 */
   --brand-fg: #c46a4b;
   --jade-ink: #2f7469;
@@ -48,6 +56,14 @@
   --cabinet-slot: #161310;
   --cabinet-handle: #2c2c26;
   --cabinet-handle-shadow: rgb(0 0 0 / 0.65);
+  /* 코르크보드 다크 — 보드는 어둡게, 카드는 크림 종이색 유지 (명도 대비 확보) */
+  --cork-bg: #3d2e14;
+  --cork-border: #5a3e10;
+  --cork-card: #e8dcc8;
+  --cork-title: #1a1208;
+  --cork-desc: #5a4830;
+  --cork-line: #c8b898;
+  --cork-label: #8a7050;
   --brand-fg: #e8906f;
   --jade-ink: #82d2bf;
   --jade-ink-soft: #74c7b9;
@@ -71,6 +87,13 @@
     --muted: #b3aa9c;
     --subtle: #8b8378;
     --dots: rgb(235 229 218 / 0.05);
+    --cork-bg: #3d2e14;
+    --cork-border: #5a3e10;
+    --cork-card: #e8dcc8;
+    --cork-title: #1a1208;
+    --cork-desc: #5a4830;
+    --cork-line: #c8b898;
+    --cork-label: #8a7050;
   }
 }
 
@@ -277,16 +300,39 @@ input.admin-input::-webkit-datetime-edit {
   }
 }
 
-/* 모바일: 카드 콘텐츠 패딩 축소 */
+/* 코르크보드 그리드: 데스크톱 auto-fill, 모바일 2열 고정 */
+.cork-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 639px) {
+  .cork-tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+/* 모바일: 카드 콘텐츠 패딩 축소 + 고정 하단 nav 가림 방지 */
 @media (max-width: 639px) {
   .case-card-content {
-    padding: 20px 14px 20px !important;
+    /* 하단 90px: 고정 nav가 콘텐츠를 가리지 않도록 */
+    padding: 20px 14px 90px !important;
   }
   .cases-panel-content > .space-y-8 > section {
     gap: 0.5rem;
   }
+  /* 모바일: sticky 대신 fixed — 콘텐츠 길이와 무관하게 항상 하단 고정 */
   .cases-tab-nav {
-    margin-top: 1.5rem !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+    z-index: 100;
   }
 }
 

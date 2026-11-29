@@ -227,20 +227,20 @@ function FileTab({
         outline: "none",
       }}
     >
-      {/* 상단 노치 — 반원 컷아웃 (슬롯 색으로 뚫린 구멍처럼 보이게) */}
+      {/* 상단 노치 — 돔 반원으로 슬롯 색 맞춤 (위가 둥글고 아래가 평평해야 구멍처럼 보임) */}
       <span
         aria-hidden
         style={{
           position: "absolute",
-          top: "-7px",
+          top: "-8px",
           left: "50%",
           transform: "translateX(-50%)",
           width: "16px",
           height: "8px",
-          borderRadius: "0 0 8px 8px",
+          borderRadius: "8px 8px 0 0",
           background: "var(--cabinet-slot)",
           display: "block",
-          boxShadow: "inset 0 1px 2px rgba(0,0,0,0.07)",
+          boxShadow: "inset 0 2px 5px rgba(0,0,0,0.18)",
         }}
       />
 

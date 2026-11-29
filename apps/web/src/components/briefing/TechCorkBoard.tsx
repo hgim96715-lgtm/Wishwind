@@ -46,7 +46,7 @@ export function TechCorkBoard({
           borderRadius: "0.75rem",
           padding: "1.5rem 1.25rem 1.25rem",
           /* 코르크 텍스처: 여러 겹의 radial gradient로 나무결·알갱이 흉내 */
-          background: "#b8884a",
+          backgroundColor: "var(--cork-bg)",
           backgroundImage: [
             "radial-gradient(ellipse 3px 2px at 12% 18%, rgba(255,220,140,0.18) 0%, transparent 100%)",
             "radial-gradient(ellipse 2px 3px at 28% 44%, rgba(140,80,20,0.22) 0%, transparent 100%)",
@@ -74,17 +74,11 @@ export function TechCorkBoard({
             "0 8px 32px rgba(0,0,0,0.35)",
             "0 2px 8px rgba(0,0,0,0.2)",
           ].join(", "),
-          border: "3px solid #7a5820",
-          outline: "1px solid rgba(255,200,100,0.15)",
+          border: "3px solid var(--cork-border)",
+          outline: "1px solid rgba(255,200,100,0.10)",
         }}
       >
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))",
-            gap: "1rem",
-          }}
-        >
+        <div className="cork-tech-grid">
           {techs.map((tech, i) => {
             const color = TONE[tech.badge] ?? "#4f78a8";
             const Icon = ICON[tech.icon];
@@ -98,7 +92,7 @@ export function TechCorkBoard({
                 style={{
                   position: "relative",
                   textAlign: "left",
-                  background: "#faf8f2",
+                  background: "var(--cork-card)",
                   borderRadius: "3px",
                   padding: "0.875rem 0.75rem 0.75rem",
                   boxShadow:
@@ -175,7 +169,7 @@ export function TechCorkBoard({
                   style={{
                     fontWeight: 700,
                     fontSize: "0.78rem",
-                    color: "#1a1208",
+                    color: "var(--cork-title)",
                     lineHeight: 1.35,
                     margin: 0,
                   }}
@@ -187,7 +181,7 @@ export function TechCorkBoard({
                 <p
                   style={{
                     fontSize: "0.68rem",
-                    color: "#5a4830",
+                    color: "var(--cork-desc)",
                     lineHeight: 1.4,
                     marginTop: "0.3rem",
                     display: "-webkit-box",
@@ -228,7 +222,7 @@ export function TechCorkBoard({
             aria-label={modal.title}
             style={{
               position: "relative",
-              background: "#faf8f2",
+              background: "var(--cork-card)",
               borderRadius: "0.75rem",
               padding: "1.5rem",
               maxWidth: "28rem",
@@ -250,7 +244,7 @@ export function TechCorkBoard({
                 border: "none",
                 cursor: "pointer",
                 padding: "0.25rem",
-                color: "#8a7050",
+                color: "var(--cork-label)",
               }}
             >
               <LuX aria-hidden className="size-5" />
@@ -294,19 +288,19 @@ export function TechCorkBoard({
                     </span>
                   </div>
 
-                  <h3 style={{ marginTop: "0.75rem", fontSize: "1.1rem", fontWeight: 700, color: "#1a1208", lineHeight: 1.3 }}>
+                  <h3 style={{ marginTop: "0.75rem", fontSize: "1.1rem", fontWeight: 700, color: "var(--cork-title)", lineHeight: 1.3 }}>
                     {modal.title}
                   </h3>
-                  <p style={{ marginTop: "0.75rem", fontWeight: 600, fontSize: "0.9rem", lineHeight: 1.7, color: "#2a2010" }}>
+                  <p style={{ marginTop: "0.75rem", fontWeight: 600, fontSize: "0.9rem", lineHeight: 1.7, color: "var(--cork-title)" }}>
                     {modal.definition}
                   </p>
-                  <p style={{ marginTop: "0.5rem", fontSize: "0.85rem", lineHeight: 1.75, color: "#5a4830" }}>
+                  <p style={{ marginTop: "0.5rem", fontSize: "0.85rem", lineHeight: 1.75, color: "var(--cork-desc)" }}>
                     {modal.detail}
                   </p>
 
                   {related.length > 0 && (
-                    <div style={{ marginTop: "1rem", borderTop: "1px solid #e0d4b4", paddingTop: "0.875rem" }}>
-                      <p style={{ fontSize: "0.75rem", fontWeight: 700, color: "#8a7050", marginBottom: "0.5rem" }}>
+                    <div style={{ marginTop: "1rem", borderTop: "1px solid var(--cork-line)", paddingTop: "0.875rem" }}>
+                      <p style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--cork-label)", marginBottom: "0.5rem" }}>
                         관련 사건
                       </p>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>

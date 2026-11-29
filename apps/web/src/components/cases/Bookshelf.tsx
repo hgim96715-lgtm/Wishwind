@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { LuClapperboard, LuDices, LuLayoutList, LuLibrary } from "react-icons/lu";
+import { LuClapperboard, LuLayoutList, LuLibrary } from "react-icons/lu";
 import {
   CATEGORY_COLOR,
   CATEGORY_LABEL,
@@ -55,7 +55,6 @@ export function Bookshelf({
   /** 오늘의 영상 연결 사건 (최대 1건). 있으면 '오늘의 사건 파일' 자리에 먼저 보여 줌 */
   mediaItems?: MediaCaseItem[];
 }) {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [view, setView] = useState<"shelf" | "list">("shelf");
   // 날짜는 브라우저에서 정해 prerender 때 시각 값이 굳지 않게 함 (그 전에는 추천 칸을 비움)
@@ -65,11 +64,6 @@ export function Bookshelf({
 
   // 오늘의 한 건은 서버가 날짜로 골라 보냄 (하루 동안 같은 사건)
   const todayMedia = mediaItems[0] ?? null;
-
-  const openRandom = () => {
-    const pick = items[Math.floor(Math.random() * items.length)];
-    if (pick) router.push(fileHref(searchParams, pick.slug), { scroll: false });
-  };
 
   return (
     <div>
@@ -133,25 +127,15 @@ export function Bookshelf({
 
       <div className="mt-10 mb-6 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5">
         <p className="text-sm font-semibold text-subtle">전체 사건 파일 {items.length}건</p>
-        <span className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={openRandom}
-            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-sm transition-colors hover:border-foreground/40"
-          >
-            <LuDices aria-hidden className="size-4" />
-            랜덤 파일 열기
-          </button>
-          <button
-            type="button"
-            onClick={() => setView(view === "shelf" ? "list" : "shelf")}
-            aria-label={view === "shelf" ? "목록으로 보기" : "책장으로 보기"}
-            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-sm transition-colors hover:border-foreground/40"
-          >
-            {view === "shelf" ? <LuLayoutList aria-hidden className="size-4" /> : <LuLibrary aria-hidden className="size-4" />}
-            {view === "shelf" ? "목록" : "캐비닛"}
-          </button>
-        </span>
+        <button
+          type="button"
+          onClick={() => setView(view === "shelf" ? "list" : "shelf")}
+          aria-label={view === "shelf" ? "목록으로 보기" : "책장으로 보기"}
+          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-sm transition-colors hover:border-foreground/40"
+        >
+          {view === "shelf" ? <LuLayoutList aria-hidden className="size-4" /> : <LuLibrary aria-hidden className="size-4" />}
+          {view === "shelf" ? "목록" : "캐비닛"}
+        </button>
       </div>
 
       {view === "shelf" ? (
