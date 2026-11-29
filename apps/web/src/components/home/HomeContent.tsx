@@ -169,7 +169,7 @@ export function HomeMobileHeader({ accountLink }: { accountLink?: React.ReactNod
     <>
       {/* 모바일 헤더 (md 미만) */}
       <div className="mb-6 flex items-center justify-between gap-4 md:hidden">
-        <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-logo.png" alt="Wishwind" width={120} height={40} priority className="brand-logo h-[2.375rem] w-auto" /></Link>
+        <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={120} height={40} priority className="brand-logo home-brand-logo h-[2.375rem] w-auto" /></Link>
         <div className="flex shrink-0 items-center gap-2">
           {/* 바람개비 토글 (레이블 숨김) */}
           <ThemeToggle labelsHidden />
@@ -209,7 +209,7 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
 
       {/* 시안: 소개 문구 다음에 방 카드를 배치 */}
       <section className="mb-7 md:mb-9">
-        <Image src="/wishwind-logo.png" alt="Wishwind" width={720} height={240} priority className="brand-logo mb-4 hidden h-12 w-auto md:block md:h-[4.125rem]" />
+        <Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={720} height={240} priority className="brand-logo home-brand-logo mb-4 hidden h-12 w-auto md:block md:h-[4.125rem]" />
         <h1 className="text-[clamp(1.5rem,6vw,1.875rem)] font-bold leading-[1.25] tracking-tight md:text-4xl md:leading-tight">
           {t.headline}
         </h1>

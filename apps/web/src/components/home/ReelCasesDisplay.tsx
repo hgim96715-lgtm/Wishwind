@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { LuPlay } from "react-icons/lu";
 import { useLang } from "@/components/home/HomeLangContext";
-import { CATEGORY_LABEL, CATEGORY_COLOR } from "@/lib/cases/labels";
-import type { CaseCategory } from "@/lib/cases/types";
+import { CATEGORY_LABEL, CATEGORY_COLOR, CASE_STAMP } from "@/lib/cases/labels";
+import type { CaseCategory, CaseStatus } from "@/lib/cases/types";
 
 export interface ReelItem {
   slug: string;
   title: string;
   category: CaseCategory;
+  status: CaseStatus;
   occurredAt: string | null;
   location: string | null;
   thumbnailUrl?: string | null;
@@ -43,12 +44,15 @@ function ArchivePlaceholder({ category }: { category: CaseCategory }) {
   );
 }
 
-function ReelThumbnail({ url, category }: { url: string | null | undefined; category: CaseCategory }) {
+function ReelThumbnail({ url, category, eager, highPriority }: { url: string | null | undefined; category: CaseCategory; eager: boolean; highPriority: boolean }) {
   const [failed, setFailed] = useState(false);
   if (!url || failed) return <ArchivePlaceholder category={category} />;
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={url} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setFailed(true)} />
+    <div className="relative h-full w-full">
+      <div className="absolute inset-0 bg-line/60 motion-safe:animate-pulse" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={url} alt="" className="relative h-full w-full object-cover" loading={eager ? "eager" : "lazy"} fetchPriority={highPriority ? "high" : "auto"} decoding="async" onError={() => setFailed(true)} />
+    </div>
   );
 }
 
@@ -78,9 +82,9 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
 
       {/* 모든 카드가 가장 긴 내용에 맞춰 같은 높이로 늘어남 */}
       <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 items-stretch gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {items.map((c) => (
-          <li key={c.slug} className="flex w-[190px] shrink-0 snap-start">
-            <ReelCaseCard c={c} />
+        {items.map((c, index) => (
+          <li key={c.slug} className="flex min-h-[19rem] w-[190px] shrink-0 snap-start">
+            <ReelCaseCard c={c} eager={index < 5} highPriority={index === 0} />
           </li>
         ))}
       </ul>
@@ -89,7 +93,11 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
 }
 
 /** 홈과 전체 목록에서 같은 사건 카드 디자인을 사용함 */
-export function ReelCaseCard({ c }: { c: ReelItem }) {
+export function ReelCaseCard({ c, eager = false, highPriority = false }: { c: ReelItem; eager?: boolean; highPriority?: boolean }) {
+  // 범죄 유형을 확정할 수 없는 미해결 사건은 기타 대신 사건 상태를 보여 줌.
+  const showUnsolved = c.category === "OTHER" && c.status === "UNSOLVED";
+  const badgeColor = showUnsolved ? CASE_STAMP.UNSOLVED.color : (CATEGORY_COLOR[c.category] ?? "#888");
+  const badgeLabel = showUnsolved ? CASE_STAMP.UNSOLVED.label : CATEGORY_LABEL[c.category];
   return (
   <Link
     href={`/cases/${c.slug}`}
@@ -100,16 +108,16 @@ export function ReelCaseCard({ c }: { c: ReelItem }) {
       <div className="absolute left-1/2 top-0 z-10 h-3 w-12 -translate-x-1/2 rounded-sm bg-[#d7c9ad]/90 shadow-sm" />
       <div className="rounded-sm bg-[#eee6d5] p-1.5 pb-4 shadow-[0_3px_12px_rgba(0,0,0,0.28)]">
         <div className="aspect-[4/3] overflow-hidden bg-[#e2d8c5]">
-          <ReelThumbnail key={c.thumbnailUrl ?? "placeholder"} url={c.thumbnailUrl} category={c.category} />
+          <ReelThumbnail key={c.thumbnailUrl ?? "placeholder"} url={c.thumbnailUrl} category={c.category} eager={eager} highPriority={highPriority} />
         </div>
       </div>
     </div>
     <div className="flex flex-1 flex-col items-start">
       <span
         className="inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold"
-        style={{ color: CATEGORY_COLOR[c.category] ?? "#888", background: `${CATEGORY_COLOR[c.category] ?? "#888"}18` }}
+        style={{ color: badgeColor, background: `${badgeColor}18` }}
       >
-        {CATEGORY_LABEL[c.category]}
+        {badgeLabel}
       </span>
       <p className="mt-2 w-full text-sm font-semibold leading-snug [overflow-wrap:anywhere]">{c.title}</p>
       <p className="mt-1 w-full text-xs leading-relaxed text-muted [overflow-wrap:anywhere]">

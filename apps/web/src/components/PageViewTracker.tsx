@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
 /**
@@ -9,14 +9,18 @@ import { useEffect } from "react";
  */
 export function PageViewTracker() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const file = pathname === "/cases" ? searchParams.get("file") : null;
   useEffect(() => {
     if (!pathname || pathname.startsWith("/admin")) return;
     const source = new URLSearchParams(window.location.search).get("utm_source") ?? undefined;
-    const body = JSON.stringify({ path: pathname, referrer: document.referrer || undefined, source });
+    // 사건방은 ?file=슬러그로 파일을 열기 때문에 통계에는 동일한 사건 상세 경로로 기록함.
+    const path = file && /^[a-zA-Z0-9_-]{1,200}$/.test(file) ? `/cases/${file}` : pathname;
+    const body = JSON.stringify({ path, referrer: document.referrer || undefined, source });
     const blob = new Blob([body], { type: "application/json" });
     if (!navigator.sendBeacon?.("/api/pageview", blob)) {
       void fetch("/api/pageview", { method: "POST", body, keepalive: true, headers: { "content-type": "application/json" } });
     }
-  }, [pathname]);
+  }, [pathname, file]);
   return null;
 }

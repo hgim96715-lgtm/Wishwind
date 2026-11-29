@@ -24,7 +24,7 @@ export default function AnalyticsPage({ searchParams }: { searchParams: Promise<
     <>
       <PageTitle
         title="방문자 분석"
-        description="쿠키 없이 하루 단위로만 방문자를 셉니다. IP와 브라우저 정보는 저장하지 않고, 날마다 바뀌는 해시만 남깁니다."
+        description="쿠키 없이 하루 단위로 방문을 추정합니다. IP와 브라우저 정보는 원문을 저장하지 않고, 날마다 바뀌는 해시만 남깁니다."
       />
       <AnalysisNav current="analytics" />
       <Suspense fallback={null}>
@@ -308,7 +308,7 @@ async function Report({ days }: { days: number }) {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Number_ label="오늘 방문자 (명)" value={a.today.visitors} hint={`오늘 페이지를 연 횟수 ${a.today.views}번`} />
         <Number_ label={`${days}일 페이지 조회 (번)`} value={a.totals.views} hint="페이지를 연 횟수 합계" />
-        <Number_ label={`${days}일 방문자 (명)`} value={a.totals.visitorDays} hint="같은 사람도 다른 날 오면 따로 셉니다" />
+        <Number_ label={`${days}일 방문자 (명)`} value={a.totals.visitorDays} hint="기기·접속 환경 기준 추정치 · 다른 날에는 다시 셈" />
         <Number_
           label="하루 평균 방문자 (명)"
           value={(a.totals.visitorDays / Math.max(1, days)).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}
@@ -392,12 +392,12 @@ async function Report({ days }: { days: number }) {
                 <p className="text-sm text-subtle">아직 기록이 없습니다.</p>
               )}
               <p className="mt-4 rounded-md bg-background/60 px-3 py-2 text-xs text-muted">
-                한 페이지만 보고 나간 방문자 {a.singlePageVisitors.toLocaleString("ko-KR")}명
+                하루 동안 한 페이지만 연 방문 {a.singlePageVisitors.toLocaleString("ko-KR")}건
                 {sourceTotal > 0 && ` · ${Math.round((a.singlePageVisitors / sourceTotal) * 100)}%`}
               </p>
-              <h3 className="mt-6 mb-1 text-xs font-semibold text-muted">들어온 곳별 이탈</h3>
+              <h3 className="mt-6 mb-1 text-xs font-semibold text-muted">들어온 곳별 페이지 이용</h3>
               <p className="mb-3 text-xs leading-5 text-subtle">
-                &lsquo;한 페이지만&rsquo;은 한 곳만 보고 나간 방문자이고, &lsquo;홈만&rsquo;은 그중 홈에서 나간 방문자입니다. 인스타 링크에는 <code>?utm_source=ig</code>, 쇼츠 링크에는 <code>?utm_source=youtube_shorts</code>를 붙이면 출처가 전달되지 않는 경우에도 링크를 통한 방문을 구분할 수 있습니다.
+                &lsquo;한 페이지만&rsquo;은 하루 동안 한 종류의 페이지만 기록된 방문이며, &lsquo;홈만&rsquo;은 그 페이지가 홈인 경우입니다. 같은 페이지를 다시 열어도 한 페이지로 셉니다. 실제로 사이트를 떠났는지 또는 한 번의 방문에서 머문 시간은 측정하지 않습니다. 인스타 링크에는 <code>?utm_source=ig</code>, 쇼츠 링크에는 <code>?utm_source=youtube_shorts</code>를 붙이면 출처가 전달되지 않는 경우에도 링크를 통한 방문을 구분할 수 있습니다.
               </p>
               {a.bounceBySource?.length ? (
                 <div className="overflow-x-auto">
@@ -479,25 +479,9 @@ async function Report({ days }: { days: number }) {
             <p className="text-sm text-subtle">아직 기록이 없습니다.</p>
           )}
         </Card>
-        {a.tips.length > 0 && (
-          <Card className="lg:col-span-2">
-            <h2 className="mb-1 text-sm font-semibold">다음 행동</h2>
-            <p className="mb-3 text-xs text-subtle">현재 숫자에서 바로 실행할 수 있는 일을 우선순위로 정리했습니다.</p>
-            <ol className="grid gap-3 sm:grid-cols-2">
-              {a.tips.map((tip, index) => (
-                <li key={tip} className="flex gap-3 rounded-lg border border-line/80 bg-background/50 p-3 text-sm leading-6">
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-surface">
-                    {index + 1}
-                  </span>
-                  <span>{tip}</span>
-                </li>
-              ))}
-            </ol>
-          </Card>
-        )}
         <Card>
           <h2 className="mb-1 text-sm font-semibold">많이 본 페이지</h2>
-          <p className="mb-4 text-xs text-subtle">연 횟수 · 연 사람 수</p>
+          <p className="mb-4 text-xs text-subtle">페이지 조회 횟수 · 일별 기기 추정 수. 같은 기기도 다른 날에는 다시 셉니다.</p>
           {a.topPaths.length ? (
             <Bars rows={a.topPaths.map((r) => ({ label: r.label, value: r.views, sub: `${r.visitors}명`, title: safeDecode(r.path) }))} />
           ) : (
@@ -506,7 +490,7 @@ async function Report({ days }: { days: number }) {
         </Card>
         <Card>
           <h2 className="mb-1 text-sm font-semibold">많이 본 사건</h2>
-          <p className="mb-4 text-xs text-subtle">연 횟수 · 연 사람 수</p>
+          <p className="mb-4 text-xs text-subtle">사건 상세를 연 횟수 · 일별 기기 추정 수. 이전에 사건방에서 파일 형태로 연 기록은 누락됐을 수 있습니다.</p>
           {a.topCases.length ? (
             <Bars
               rows={a.topCases.map((r) => ({

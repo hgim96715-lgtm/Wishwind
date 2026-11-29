@@ -5,6 +5,11 @@ export function kstDay(now = Date.now()) {
   return new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
+/** 선택 기간을 오늘 포함 한국 시간의 날짜 단위로 계산함 */
+export function kstPeriodStart(days: number, now = Date.now()) {
+  return new Date(`${kstDay(now - (days - 1) * DAY_MS)}T00:00:00+09:00`);
+}
+
 /** 내 컴퓨터(개발)·사설 주소 */
 export const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[?::1\]?|0\.0\.0\.0|.*\.local)$/i;
 
@@ -186,7 +191,7 @@ export function growthTips(a: {
     tips.push('인스타그램 등 SNS에서 들어온 방문이 아직 없습니다. 인스타그램 프로필 링크와 게시물 글에 사이트 주소를 넣어 보세요.');
   }
   if (total >= 5 && a.singlePageVisitors / total > 0.6) {
-    tips.push(`방문자의 ${Math.round((a.singlePageVisitors / total) * 100)}%가 한 페이지만 보고 나갔습니다.${a.topLanding ? ` 가장 많이 들어오는 ‘${a.topLanding}’에서` : ''} 다른 사건이나 실종자들의 정원으로 이어지는 길을 더 눈에 띄게 만들어 보세요.`);
+    tips.push(`하루 단위 기록의 ${Math.round((a.singlePageVisitors / total) * 100)}%가 한 종류의 페이지만 열었습니다.${a.topLanding ? ` 가장 많이 들어오는 ‘${a.topLanding}’에서` : ''} 다른 사건이나 실종자들의 정원으로 이어지는 길을 더 눈에 띄게 만들어 보세요.`);
   }
   if (a.topCase) tips.push(`가장 많이 본 사건은 ‘${a.topCase}’입니다. 이 사건을 인스타그램에 소개하거나 관련 영화·다큐를 더 붙여 보세요.`);
   if (a.peakHour !== undefined) {

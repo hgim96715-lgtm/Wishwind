@@ -4,14 +4,13 @@ import { ConfigService } from '@nestjs/config';
 import { processSalt } from '../admin/auth/admin-auth.js';
 import type { Env } from '../config/env.js';
 import type { PageViewInput } from './dto/analytics.dto.js';
-import { caseSlugOf, fillDays, growthTips, kstDay, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, socialChannelOf, type TrafficSource, type SocialChannel } from './analytics.mapper.js';
+import { caseSlugOf, fillDays, growthTips, kstDay, kstPeriodStart, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, socialChannelOf, type TrafficSource, type SocialChannel } from './analytics.mapper.js';
 import { AnalyticsRepository } from './analytics.repository.js';
 
 const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|monitor|curl|wget|python|axios|node-fetch/i;
 /** 개발 중 내 컴퓨터(localhost)·사설망에서 본 것은 방문자 분석에 넣지 않음 */
 const LOCAL_IP = /^(::1|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::ffff:127\.)/;
 const SKIP = /^\/(admin|api|_next)(\/|$)/;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * 쿠키 없는 방문자 집계. IP·브라우저 정보를 그대로 저장하지 않고,
@@ -71,7 +70,7 @@ export class AnalyticsService {
   }
 
   async stats(days: number) {
-    const since = new Date(Date.now() - days * DAY_MS);
+    const since = kstPeriodStart(days);
     const todayStart = new Date(`${kstDay()}T00:00:00+09:00`);
     const [daily, topPaths, topCases, referrers, rooms, today, participation, topAnsweredQuestions, firstVisits, singlePageVisitors, hourlyRows, bounceRows] = await Promise.all([
       this.repo.daily(since),

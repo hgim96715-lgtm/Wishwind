@@ -1,4 +1,4 @@
-import { appFromUserAgent, fillDays, growthTips, pathLabel, referrerLabel, sourceOf, socialChannelOf } from './analytics.mapper.js';
+import { appFromUserAgent, fillDays, growthTips, kstPeriodStart, pathLabel, referrerLabel, sourceOf, socialChannelOf } from './analytics.mapper.js';
 
 describe('fillDays', () => {
   it('빈 날을 0으로 채우고 날짜 순서를 유지함', () => {
@@ -34,7 +34,7 @@ describe('들어온 곳 분류와 할 일 제안', () => {
     const tips = growthTips({ days: 7, visitorDays: 6, sources: { search: 0, sns: 0, direct: 6, other: 0 }, singlePageVisitors: 5, peakHour: 21 });
     expect(tips.some((t) => t.includes('검색으로 들어온 방문이 0%'))).toBe(true);
     expect(tips.some((t) => t.includes('SNS에서 들어온 방문이 아직 없습니다'))).toBe(true);
-    expect(tips.some((t) => t.includes('한 페이지만 보고'))).toBe(true);
+    expect(tips.some((t) => t.includes('한 종류의 페이지만 열었습니다'))).toBe(true);
     expect(tips.some((t) => t.includes('오후 9시대'))).toBe(true);
   });
 });
@@ -78,5 +78,15 @@ describe('유튜브·쇼츠 유입 구분', () => {
     }
     expect(referrerLabel('utm:youtube_shorts')).toBe('유튜브 쇼츠 (태그된 링크)');
     expect(referrerLabel('youtu.be')).toBe('유튜브');
+  });
+});
+
+
+describe('방문 통계 기간', () => {
+  it('오늘을 포함한 한국 시간 날짜의 시작부터 집계한다', () => {
+    const now = Date.parse('2026-11-29T14:59:00Z');
+    expect(kstPeriodStart(7, now).toISOString()).toBe('2026-11-22T15:00:00.000Z');
+    expect(kstPeriodStart(30, now).toISOString()).toBe('2026-10-30T15:00:00.000Z');
+    expect(kstPeriodStart(7, Date.parse('2026-11-29T15:00:00Z')).toISOString()).toBe('2026-11-23T15:00:00.000Z');
   });
 });

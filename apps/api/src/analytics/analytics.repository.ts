@@ -64,32 +64,32 @@ export class AnalyticsRepository {
       ORDER BY visitor_hash, created_at`;
   }
 
-  /** 한 페이지만 보고 나간 방문자 수 */
+  /** 하루 단위 방문자 중 한 종류의 페이지만 연 수. 실제 이탈·세션 종료는 측정하지 않음 */
   async singlePageVisitors(since: Date) {
     const rows = await this.prisma.$queryRaw<{ n: number }[]>`
       SELECT count(*)::int AS n FROM (
         SELECT visitor_hash FROM page_views WHERE created_at >= ${since}
-        GROUP BY visitor_hash HAVING count(*) = 1
+        GROUP BY visitor_hash HAVING count(DISTINCT path) = 1
       ) t`;
     return rows[0]?.n ?? 0;
   }
 
-  /** 들어온 곳별: 방문자 수, 한 페이지만 보고 나간 수, 그중 홈만 보고 나간 수 (방문자=하루 단위 해시) */
+  /** 들어온 곳별 하루 단위 방문자와 한 종류의 페이지만 연 수 */
   sourceBounce(since: Date) {
     return this.prisma.$queryRaw<{ host: string; visitors: number; single: number; homeOnly: number }[]>`
       WITH v AS (
         SELECT visitor_hash,
                (array_agg(path ORDER BY created_at))[1] AS landing,
                coalesce((array_agg(referrer_host ORDER BY created_at))[1], '') AS host,
-               count(*)::int AS views
+               count(DISTINCT path)::int AS distinct_paths
         FROM page_views
         WHERE created_at >= ${since}
         GROUP BY visitor_hash
       )
       SELECT host,
              count(*)::int AS visitors,
-             (count(*) FILTER (WHERE views = 1))::int AS single,
-             (count(*) FILTER (WHERE views = 1 AND landing = '/'))::int AS "homeOnly"
+             (count(*) FILTER (WHERE distinct_paths = 1))::int AS single,
+             (count(*) FILTER (WHERE distinct_paths = 1 AND landing = '/'))::int AS "homeOnly"
       FROM v
       GROUP BY host
       ORDER BY visitors DESC
