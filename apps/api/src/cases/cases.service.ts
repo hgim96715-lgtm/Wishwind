@@ -28,9 +28,9 @@ export class CasesService {
   }
 
   /** 인스타 릴스에서 최근 다룬 사건: 릴스를 보고 프로필 링크로 들어온 사람이 홈에서 바로 찾도록 */
-  async reelCases() {
+  async reelCases(all = false) {
     const preview = draftsVisible();
-    const rows = await this.repo.findReelCases(preview);
+    const rows = await this.repo.findReelCases(preview, all ? null : 6);
     return { items: rows.map(({ thumbnailPostId, thumbnailUpdatedAt, ...row }) => ({
       ...toCaseListItem(row, preview),
       thumbnailUrl: thumbnailPostId && thumbnailUpdatedAt

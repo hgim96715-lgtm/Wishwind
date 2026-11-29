@@ -158,11 +158,11 @@ export class CasesRepository {
   }
 
   /** 최근 인스타 릴스에서 다룬 공개 사건 (관리실 '인스타 성과'에 사건 주소를 적어 둔 것). 최근 올린 순 */
-  async findReelCases(preview: boolean, take = 6) {
+  async findReelCases(preview: boolean, take: number | null = 6) {
     const posts = await this.prisma.instagramPost.findMany({
       where: { kind: 'REEL', caseSlug: { not: null } },
-      orderBy: { postedOn: 'desc' },
-      take: 20,
+      orderBy: [{ postedOn: 'desc' }, { id: 'desc' }],
+      ...(take === null ? {} : { take: 20 }),
       select: { id: true, caseSlug: true, updatedAt: true },
     });
     const images = await this.prisma.instagramPost.findMany({
@@ -176,11 +176,16 @@ export class CasesRepository {
       where: { ...visibilityWhere(preview), slug: { in: slugs } },
       select: caseListSelect,
     });
+    const rowsBySlug = new Map(rows.map((row) => [row.slug, row]));
+    const latestPostBySlug = new Map<string, (typeof posts)[number]>();
+    for (const post of posts) {
+      if (post.caseSlug && !latestPostBySlug.has(post.caseSlug)) latestPostBySlug.set(post.caseSlug, post);
+    }
     return slugs.flatMap((slug) => {
-      const row = rows.find((r) => r.slug === slug);
-      const post = posts.find((p) => p.caseSlug === slug);
+      const row = rowsBySlug.get(slug);
+      const post = latestPostBySlug.get(slug);
       return row ? [{ ...row, thumbnailPostId: post && imageIds.has(post.id) ? post.id : null, thumbnailUpdatedAt: post?.updatedAt ?? null }] : [];
-    }).slice(0, take);
+    }).slice(0, take ?? undefined);
   }
 
   /** 공개된 사건에 연결된 릴스의 이미지. 비공개 사건 이미지는 내보내지 않음 */

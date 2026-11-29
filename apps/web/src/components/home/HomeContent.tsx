@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { LuHeartHandshake, LuX, LuMenu } from "react-icons/lu";
+import { LuHeartHandshake, LuX, LuMenu, LuPhone, LuMail } from "react-icons/lu";
+import { FaInstagram } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { RoomGrid } from "@/components/home/RoomGrid";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
@@ -26,6 +27,7 @@ const KO = {
   missingLabel: "실종",
   mentalLabel: "마음",
   instagram: "인스타그램 @wishwind.official",
+  contact: "문의",
 };
 
 const EN = {
@@ -45,6 +47,7 @@ const EN = {
   missingLabel: "Missing",
   mentalLabel: "Crisis",
   instagram: "Instagram @wishwind.official",
+  contact: "Contact",
 };
 
 const NAV_LINKS = [
@@ -220,12 +223,11 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
       {/* Help banner — 한 줄 레이아웃 */}
       <div className="relative mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-2.5 py-3 sm:px-4 dark:border-line dark:bg-surface">
         <Link href="/help" aria-label={t.helpTitle} className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade-ink" />
-        <div className="pointer-events-none relative flex min-w-0 flex-nowrap items-center gap-1 sm:gap-2">
+        <div className="pointer-events-none relative flex min-w-0 flex-nowrap items-center gap-1 min-[375px]:gap-1.5 sm:gap-2">
           <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[clamp(10px,3vw,14px)] font-semibold text-foreground sm:gap-1.5">
             <LuHeartHandshake aria-hidden className="size-3 shrink-0 text-jade-ink max-[350px]:hidden sm:size-3.5" />
             {t.helpTitle}
           </span>
-          <span className="min-w-0 flex-1" aria-hidden />
           {[
             { label: t.emergencyLabel, n: "112", color: "home-help-emergency" },
             { label: t.missingLabel, n: "182", color: "home-help-missing" },
@@ -244,10 +246,19 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
       </div>
 
       {/* Footer */}
-      <footer className="mt-8 flex justify-center border-t border-line pt-5 text-sm text-muted">
-        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className="transition-colors hover:text-foreground">
-          {t.instagram}
+      <footer className="mt-8 flex items-center justify-center gap-1.5 whitespace-nowrap border-t border-line pt-3 text-[clamp(9px,2.7vw,12px)] text-muted sm:gap-4 sm:text-sm">
+        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" aria-label={t.instagram} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
+          <FaInstagram aria-hidden="true" className="size-4" />
+          <span>@wishwind.official</span>
         </a>
+        <a href="mailto:hgim96715@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
+          <LuMail aria-hidden="true" className="size-4" />
+          <span>{t.contact}</span>
+        </a>
+        <a href="tel:01047371692" aria-label={lang === "ko" ? "전화 문의" : "Call us"} className="inline-flex min-h-10 min-w-8 items-center justify-center transition-colors hover:text-foreground">
+          <LuPhone aria-hidden="true" className="size-4" />
+        </a>
+        <p className="text-subtle">© Wishwind</p>
       </footer>
     </main>
   );

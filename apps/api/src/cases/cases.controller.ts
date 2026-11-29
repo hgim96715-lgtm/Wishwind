@@ -29,6 +29,11 @@ export class CasesController {
     return this.cases.reelCases();
   }
 
+  @Get('reels/all')
+  allReelCases() {
+    return this.cases.reelCases(true);
+  }
+
   @Get('reels/:id/image')
   async reelImage(@Param('id', ParseUUIDPipe) id: string, @Res() res: Response) {
     const image = await this.cases.reelThumbnail(id);

@@ -39,3 +39,21 @@ describe('case search visibility and parameter binding', () => {
     expect(db.case.findMany.mock.calls[0][0].where.id).toEqual({ in: [] });
   });
 });
+
+
+describe('reel case listing', () => {
+  it('returns all visible cases in latest reel order, deduplicated beyond 20 posts', async () => {
+    const posts = Array.from({ length: 25 }, (_, i) => ({ id: `post-${i}`, caseSlug: i === 1 ? 'case-0' : `case-${i}`, updatedAt: new Date('2026-01-01') }));
+    const db = {
+      instagramPost: { findMany: vi.fn().mockResolvedValueOnce(posts).mockResolvedValueOnce([{ id: 'post-0' }]) },
+      case: { findMany: vi.fn().mockResolvedValue(posts.filter((p) => p.caseSlug !== 'case-3').map((p) => ({ slug: p.caseSlug }))) },
+    };
+    const repo = new CasesRepository(db as unknown as PrismaService);
+    const result = await repo.findReelCases(false, null);
+    expect(db.instagramPost.findMany.mock.calls[0][0]).not.toHaveProperty('take');
+    expect(db.case.findMany.mock.calls[0][0].where).toMatchObject({ isPublished: true });
+    expect(result.map((row) => row.slug)).toEqual(posts.map((p) => p.caseSlug).filter((slug, i, all) => slug !== 'case-3' && all.indexOf(slug) === i));
+    expect(result[0].thumbnailPostId).toBe('post-0');
+    expect(result.at(-1)?.slug).toBe('case-24');
+  });
+});

@@ -7,7 +7,7 @@ import { useLang } from "@/components/home/HomeLangContext";
 import { CATEGORY_LABEL, CATEGORY_COLOR } from "@/lib/cases/labels";
 import type { CaseCategory } from "@/lib/cases/types";
 
-interface ReelItem {
+export interface ReelItem {
   slug: string;
   title: string;
   category: CaseCategory;
@@ -69,7 +69,7 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
           {lang === "en" ? "Recent Cases" : "최근 다룬 사건"}
         </h2>
         <Link
-          href="/cases"
+          href="/reels"
           className="text-xs text-muted transition-colors hover:text-foreground"
         >
           {lang === "en" ? "See all →" : "전체 보기 →"}
@@ -80,35 +80,42 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
       <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 items-stretch gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((c) => (
           <li key={c.slug} className="flex w-[190px] shrink-0 snap-start">
-            <Link
-              href={`/cases/${c.slug}`}
-              className="group flex h-full w-full flex-col rounded-xl border border-line bg-surface p-3 outline-none transition-colors hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-brand-fg"
-            >
-              {/* 사건별 실제 이미지가 없어 기존 아카이브 그림을 폴라로이드 틀에 담음 */}
-              <div className="relative mt-2 mb-4 px-1 pt-1" aria-hidden="true">
-                <div className="absolute left-1/2 top-0 z-10 h-3 w-12 -translate-x-1/2 rounded-sm bg-[#d7c9ad]/90 shadow-sm" />
-                <div className="rounded-sm bg-[#eee6d5] p-1.5 pb-4 shadow-[0_3px_12px_rgba(0,0,0,0.28)]">
-                  <div className="aspect-[4/3] overflow-hidden bg-[#e2d8c5]">
-                    <ReelThumbnail key={c.thumbnailUrl ?? "placeholder"} url={c.thumbnailUrl} category={c.category} />
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-1 flex-col items-start">
-                <span
-                  className="inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                  style={{ color: CATEGORY_COLOR[c.category] ?? "#888", background: `${CATEGORY_COLOR[c.category] ?? "#888"}18` }}
-                >
-                  {CATEGORY_LABEL[c.category]}
-                </span>
-                <p className="mt-2 w-full text-sm font-semibold leading-snug [overflow-wrap:anywhere]">{c.title}</p>
-                <p className="mt-1 w-full text-xs leading-relaxed text-muted [overflow-wrap:anywhere]">
-                  {[occurredYear(c.occurredAt), c.location].filter(Boolean).join(" · ")}
-                </p>
-              </div>
-            </Link>
+            <ReelCaseCard c={c} />
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+/** 홈과 전체 목록에서 같은 사건 카드 디자인을 사용함 */
+export function ReelCaseCard({ c }: { c: ReelItem }) {
+  return (
+  <Link
+    href={`/cases/${c.slug}`}
+    className="group flex h-full w-full flex-col rounded-xl border border-line bg-surface p-3 outline-none transition-colors hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-brand-fg"
+  >
+    {/* 사건별 실제 이미지가 없어 기존 아카이브 그림을 폴라로이드 틀에 담음 */}
+    <div className="relative mt-2 mb-4 px-1 pt-1" aria-hidden="true">
+      <div className="absolute left-1/2 top-0 z-10 h-3 w-12 -translate-x-1/2 rounded-sm bg-[#d7c9ad]/90 shadow-sm" />
+      <div className="rounded-sm bg-[#eee6d5] p-1.5 pb-4 shadow-[0_3px_12px_rgba(0,0,0,0.28)]">
+        <div className="aspect-[4/3] overflow-hidden bg-[#e2d8c5]">
+          <ReelThumbnail key={c.thumbnailUrl ?? "placeholder"} url={c.thumbnailUrl} category={c.category} />
+        </div>
+      </div>
+    </div>
+    <div className="flex flex-1 flex-col items-start">
+      <span
+        className="inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold"
+        style={{ color: CATEGORY_COLOR[c.category] ?? "#888", background: `${CATEGORY_COLOR[c.category] ?? "#888"}18` }}
+      >
+        {CATEGORY_LABEL[c.category]}
+      </span>
+      <p className="mt-2 w-full text-sm font-semibold leading-snug [overflow-wrap:anywhere]">{c.title}</p>
+      <p className="mt-1 w-full text-xs leading-relaxed text-muted [overflow-wrap:anywhere]">
+        {[occurredYear(c.occurredAt), c.location].filter(Boolean).join(" · ")}
+      </p>
+    </div>
+  </Link>
   );
 }
