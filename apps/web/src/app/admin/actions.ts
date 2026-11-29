@@ -425,6 +425,7 @@ function instagramBody(form: FormData) {
     kind: text(form, "kind"),
     title: text(form, "title"),
     caseSlug: text(form, "caseSlug") || null,
+    ...(text(form, "thumbnailData") === "remove" ? { thumbnailData: null } : text(form, "thumbnailData") ? { thumbnailData: text(form, "thumbnailData") } : {}),
     reach: num(form, "reach"),
     likes: num(form, "likes"),
     saves: num(form, "saves"),
@@ -446,10 +447,12 @@ function instagramBody(form: FormData) {
 }
 
 export async function addInstagramPost(_: ActionState, form: FormData) {
+  if (text(form, "thumbnailState") === "processing" || text(form, "thumbnailState") === "error") return { error: "이미지 처리를 완료하거나 다시 선택해 주세요." };
   return run(() => adminSend("/instagram/posts", "POST", instagramBody(form)), "게시물을 기록했습니다.");
 }
 
 export async function updateInstagramPost(id: string, _: ActionState, form: FormData) {
+  if (text(form, "thumbnailState") === "processing" || text(form, "thumbnailState") === "error") return { error: "이미지 처리를 완료하거나 다시 선택해 주세요." };
   return run(() => adminSend(`/instagram/posts/${id}`, "PATCH", instagramBody(form)), "수정했습니다.");
 }
 

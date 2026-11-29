@@ -31,7 +31,17 @@ export class CasesService {
   async reelCases() {
     const preview = draftsVisible();
     const rows = await this.repo.findReelCases(preview);
-    return { items: rows.map((row) => toCaseListItem(row, preview)) };
+    return { items: rows.map(({ thumbnailPostId, thumbnailUpdatedAt, ...row }) => ({
+      ...toCaseListItem(row, preview),
+      thumbnailUrl: thumbnailPostId && thumbnailUpdatedAt
+        ? `/api/reel-images/${thumbnailPostId}?v=${thumbnailUpdatedAt.getTime()}` : null,
+    })) };
+  }
+
+  async reelThumbnail(id: string) {
+    const image = await this.repo.findReelThumbnail(id);
+    if (!image) throw new NotFoundException('이미지를 찾을 수 없습니다.');
+    return Buffer.from(image.slice('data:image/webp;base64,'.length), 'base64');
   }
 
   /** 다큐·방송·영화로 다뤄진 사건 중 오늘의 한 건 (없으면 빈 목록) */

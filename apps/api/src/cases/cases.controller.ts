@@ -1,4 +1,5 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, ParseUUIDPipe, Query, Res } from '@nestjs/common';
+import type { Response } from 'express';
 import { ZodPipe } from '../common/pipes/zod-validation.pipe.js';
 import { CasesService } from './cases.service.js';
 import { listCasesSchema, type ListCasesQuery } from './dto/cases.dto.js';
@@ -26,6 +27,13 @@ export class CasesController {
   @Get('reels')
   reels() {
     return this.cases.reelCases();
+  }
+
+  @Get('reels/:id/image')
+  async reelImage(@Param('id', ParseUUIDPipe) id: string, @Res() res: Response) {
+    const image = await this.cases.reelThumbnail(id);
+    res.set({ 'Content-Type': 'image/webp', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    res.send(image);
   }
 
   @Get('media')
