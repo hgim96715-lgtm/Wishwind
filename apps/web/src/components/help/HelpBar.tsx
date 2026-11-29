@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { LuHeartHandshake } from "react-icons/lu";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 
@@ -24,9 +24,11 @@ export function HelpLink({ className = "" }: { className?: string }) {
  */
 export function HelpBar() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const hasMobileHeader = (pathname === "/cases" && !searchParams.has("file")) || ["/help", "/changes", "/briefing"].includes(pathname);
   if (pathname === "/" || pathname.startsWith("/missing") || pathname.startsWith("/admin")) return null;
   return (
-    <div className="mx-auto flex w-full max-w-5xl items-center justify-end gap-2 px-6 pt-3">
+    <div className={`mx-auto w-full max-w-5xl items-center justify-end gap-2 px-6 pt-3 ${hasMobileHeader ? "hidden md:flex" : "flex"}`}>
       <ThemeToggle />
       {/* 도움받는 곳 페이지에서는 자기 자신을 가리키는 링크라 뺌 */}
       {!pathname.startsWith("/help") && <HelpLink />}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { HomeLogo } from "@/components/common/HomeLogo";
+import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { CHANGE_KIND_LABEL, getChanges, observedLabel } from "@/lib/cases/changes";
 import { COUNTRY_LABEL } from "@/lib/cases/labels";
 import type { CaseChangeWithCase, ChangeKind } from "@/lib/cases/types";
@@ -16,9 +17,10 @@ const KIND_ORDER: ChangeKind[] = ["LAW", "SYSTEM", "DAY"];
 
 export default function ChangesPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:py-16">
-      <HomeLogo />
-      <p className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-subtle">What changed</p>
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 pb-12 pt-6 md:py-16">
+      <MobileSiteHeader />
+      <div className="hidden md:block"><HomeLogo /></div>
+      <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-subtle md:mt-8">What changed</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">사건이 바꾼 것들</h1>
       <p className="mt-3 leading-7 text-muted">
         어떤 사건은 법이 되고, 기념일이 되고, 아이를 지키는 제도가 되었습니다. 우리가 지금 누리는 안전장치가 어떤 아픔에서 시작됐는지

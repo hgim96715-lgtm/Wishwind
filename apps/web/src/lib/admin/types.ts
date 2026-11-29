@@ -220,6 +220,7 @@ export interface NewsItem {
 }
 
 export interface InstagramPostRow {
+  hasThumbnail: boolean;
   instagramMediaId?: string | null;
   id: string;
   postedOn: string;

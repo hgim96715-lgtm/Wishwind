@@ -1,3 +1,4 @@
+import { ReelThumbnailField } from "@/components/admin/ReelThumbnailField";
 import { CaseSlugPicker, type CaseOption } from "@/components/admin/CaseSlugPicker";
 import { Field, inputClass } from "@/components/admin/ui";
 import type { InstagramPostRow } from "@/lib/admin/types";
@@ -45,6 +46,7 @@ export function InstagramPostFields({ post, today, cases = [] }: { post?: Instag
           <CaseSlugPicker cases={cases} initial={post?.caseSlug} />
         </Field>
       </div>
+      <ReelThumbnailField hasThumbnail={post?.hasThumbnail ?? false} />
       <Field label="제목·메모용 이름">
         <input name="title" required maxLength={200} defaultValue={post?.title ?? ""} className={inputClass} />
       </Field>

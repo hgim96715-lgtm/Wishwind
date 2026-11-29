@@ -182,7 +182,8 @@ export class NewsSyncService implements OnApplicationBootstrap, OnApplicationShu
       const verdicts = await this.classifier.classify(batch);
       for (const [index, v] of verdicts) {
         const row = batch[index];
-        const titleKo = row.titleKo ?? (row.lang !== 'ko' && v.titleKo.trim() ? v.titleKo.trim().slice(0, 300) : null);
+        const claudeTitle = row.lang !== 'ko' && v.titleKo.trim() ? v.titleKo.trim().slice(0, 300) : null;
+        const titleKo = claudeTitle ?? row.titleKo ?? null;
         // 해외 기사인데 한국어 제목이 없으면 공개하지 않고 사람에게 넘김
         const verdict = v.verdict === 'PUBLISH' && row.lang !== 'ko' && !titleKo ? 'HOLD' : v.verdict;
         const status =

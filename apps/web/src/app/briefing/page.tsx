@@ -5,6 +5,7 @@ import { LuMegaphone, LuSend } from "react-icons/lu";
 import { BriefingAutoRefresh } from "@/components/briefing/BriefingAutoRefresh";
 import { BriefingFeed, BriefingSkeleton } from "@/components/briefing/BriefingFeed";
 import { RoomHeader } from "@/components/room/RoomHeader";
+import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { RoomEntrance } from "@/components/room/RoomEntrance";
 
 export const metadata: Metadata = {
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
 
 export default function BriefingPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-16">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
+      <MobileSiteHeader />
       <RoomEntrance>
       <RoomHeader slug="briefing" />
       <BriefingAutoRefresh />

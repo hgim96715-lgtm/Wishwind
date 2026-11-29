@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomeLogo } from "@/components/common/HomeLogo";
+import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { LuHeartHandshake, LuPhone } from "react-icons/lu";
 import { ContactCard } from "@/components/help/ContactCard";
 import {
@@ -40,10 +41,11 @@ const ABROAD: HelpCountry[] = ["US", "GB", "JP"];
 
 export default function HelpPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:py-16">
-      <HomeLogo />
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 pb-12 pt-6 md:py-16">
+      <MobileSiteHeader />
+      <div className="hidden md:block"><HomeLogo /></div>
 
-      <p className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-subtle">Help</p>
+      <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-subtle md:mt-8">Help</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">도움받는 곳</h1>
       <p className="mt-3 leading-7 text-muted">
         어디에 연락해야 할지 몰라서 도움을 받지 못하는 일이 없도록, 신고·상담 번호를 상황별로 모았습니다. 휴대폰에서는 번호를 누르면

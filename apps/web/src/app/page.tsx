@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { AccountLink } from "@/components/home/AccountLink";
 import { DidYouKnow } from "@/components/home/DidYouKnow";
 import { ReelCases } from "@/components/home/ReelCases";
+import { HomeNewsServer } from "@/components/home/HomeNewsServer";
+import { HomeNewsSkeleton } from "@/components/home/HomeNews";
 import { AccountLinkSkeleton, DidYouKnowSkeleton, ReelCasesSkeleton } from "@/components/home/HomeSkeletons";
 import { HomeContent } from "@/components/home/HomeContent";
 
@@ -27,6 +29,11 @@ export default function Home() {
       <Suspense fallback={<DidYouKnowSkeleton />}>
         <DidYouKnow />
       </Suspense>
+
+      {/* 홈 새소식 미리보기 — 임시 비활성화 */}
+      {/* <Suspense fallback={<HomeNewsSkeleton />}>
+        <HomeNewsServer />
+      </Suspense> */}
     </HomeContent>
   );
 }

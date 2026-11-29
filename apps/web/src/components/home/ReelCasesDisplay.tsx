@@ -1,44 +1,110 @@
 "use client";
 
 import Link from "next/link";
-import { FaInstagram } from "react-icons/fa6";
+import { useState } from "react";
+import { LuPlay } from "react-icons/lu";
 import { useLang } from "@/components/home/HomeLangContext";
-import { CATEGORY_LABEL } from "@/lib/cases/labels";
+import { CATEGORY_LABEL, CATEGORY_COLOR } from "@/lib/cases/labels";
 import type { CaseCategory } from "@/lib/cases/types";
 
 interface ReelItem {
   slug: string;
   title: string;
   category: CaseCategory;
+  occurredAt: string | null;
+  location: string | null;
+  thumbnailUrl?: string | null;
 }
 
-const T = {
-  ko: { heading: "방금 릴스에서 보셨나요?", cta: "사건 파일 열기" },
-  en: { heading: "Just saw this on Instagram Reels?", cta: "Open case file" },
-};
+/** 카테고리별 아카이브 플레이스홀더 패턴 (SVG) */
+function ArchivePlaceholder({ category }: { category: CaseCategory }) {
+  const color = CATEGORY_COLOR[category] ?? "#888";
+  return (
+    <svg viewBox="0 0 112 84" xmlns="http://www.w3.org/2000/svg" className="h-full w-full">
+      {/* 배경 */}
+      <rect width="112" height="84" fill={`${color}18`} />
+      {/* 그리드 패턴 */}
+      {[14, 28, 42, 56, 70, 84, 98].map((x) => (
+        <line key={`v${x}`} x1={x} y1="0" x2={x} y2="84" stroke={`${color}22`} strokeWidth="0.5" />
+      ))}
+      {[14, 28, 42, 56, 70].map((y) => (
+        <line key={`h${y}`} x1="0" y1={y} x2="112" y2={y} stroke={`${color}22`} strokeWidth="0.5" />
+      ))}
+      {/* 중앙 아카이브 아이콘 */}
+      <g transform="translate(56,42)" opacity="0.5">
+        <rect x="-14" y="-10" width="28" height="22" rx="2" fill="none" stroke={color} strokeWidth="1.5" />
+        <rect x="-10" y="-7" width="20" height="3" rx="1" fill={color} fillOpacity="0.6" />
+        <rect x="-10" y="-1" width="14" height="2" rx="1" fill={color} fillOpacity="0.4" />
+        <rect x="-10" y="4" width="10" height="2" rx="1" fill={color} fillOpacity="0.3" />
+        <circle cx="8" cy="5" r="3" fill="none" stroke={color} strokeWidth="1.2" />
+        <line x1="10" y1="7" x2="13" y2="10" stroke={color} strokeWidth="1.2" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+function ReelThumbnail({ url, category }: { url: string | null | undefined; category: CaseCategory }) {
+  const [failed, setFailed] = useState(false);
+  if (!url || failed) return <ArchivePlaceholder category={category} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={url} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setFailed(true)} />
+  );
+}
+
+function occurredYear(iso: string | null): string | null {
+  if (!iso) return null;
+  return new Date(iso).getFullYear().toString();
+}
 
 export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
   const { lang } = useLang();
-  const t = T[lang];
 
   return (
     <section aria-labelledby="reel-cases-title" className="mb-8">
-      <h2 id="reel-cases-title" className="flex items-center gap-2 text-sm font-semibold">
-        <FaInstagram aria-hidden className="size-4 text-brand-fg" />
-        {t.heading}
-      </h2>
-      <ul className="-mx-6 mt-3 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* 헤더 */}
+      <div className="mb-3 flex items-center justify-between">
+        <h2 id="reel-cases-title" className="flex items-center gap-1.5 text-sm font-semibold">
+          <LuPlay aria-hidden className="size-3.5 fill-brand-fg text-brand-fg" />
+          {lang === "en" ? "Recent Cases" : "최근 다룬 사건"}
+        </h2>
+        <Link
+          href="/cases"
+          className="text-xs text-muted transition-colors hover:text-foreground"
+        >
+          {lang === "en" ? "See all →" : "전체 보기 →"}
+        </Link>
+      </div>
+
+      {/* 모든 카드가 가장 긴 내용에 맞춰 같은 높이로 늘어남 */}
+      <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 items-stretch gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((c) => (
-          <li key={c.slug} className="flex min-w-[15rem] flex-1 snap-start">
+          <li key={c.slug} className="flex w-[190px] shrink-0 snap-start">
             <Link
               href={`/cases/${c.slug}`}
-              className="group flex min-h-[8.5rem] w-full flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-brand/50"
+              className="group flex h-full w-full flex-col rounded-xl border border-line bg-surface p-3 outline-none transition-colors hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-brand-fg"
             >
-              <span className="w-fit rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-medium text-brand-fg">
-                {CATEGORY_LABEL[c.category]}
-              </span>
-              <span className="line-clamp-2 font-semibold leading-snug">{c.title}</span>
-              <span className="text-xs text-brand-fg transition-transform group-hover:translate-x-0.5">{t.cta}</span>
+              {/* 사건별 실제 이미지가 없어 기존 아카이브 그림을 폴라로이드 틀에 담음 */}
+              <div className="relative mt-2 mb-4 px-1 pt-1" aria-hidden="true">
+                <div className="absolute left-1/2 top-0 z-10 h-3 w-12 -translate-x-1/2 rounded-sm bg-[#d7c9ad]/90 shadow-sm" />
+                <div className="rounded-sm bg-[#eee6d5] p-1.5 pb-4 shadow-[0_3px_12px_rgba(0,0,0,0.28)]">
+                  <div className="aspect-[4/3] overflow-hidden bg-[#e2d8c5]">
+                    <ReelThumbnail key={c.thumbnailUrl ?? "placeholder"} url={c.thumbnailUrl} category={c.category} />
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col items-start">
+                <span
+                  className="inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                  style={{ color: CATEGORY_COLOR[c.category] ?? "#888", background: `${CATEGORY_COLOR[c.category] ?? "#888"}18` }}
+                >
+                  {CATEGORY_LABEL[c.category]}
+                </span>
+                <p className="mt-2 w-full text-sm font-semibold leading-snug [overflow-wrap:anywhere]">{c.title}</p>
+                <p className="mt-1 w-full text-xs leading-relaxed text-muted [overflow-wrap:anywhere]">
+                  {[occurredYear(c.occurredAt), c.location].filter(Boolean).join(" · ")}
+                </p>
+              </div>
             </Link>
           </li>
         ))}

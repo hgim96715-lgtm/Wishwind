@@ -36,7 +36,7 @@ function Pinwheel({ dark }: { dark: boolean }) {
 }
 
 /** 낮·밤 전환 스위치. 고른 값은 이 브라우저에 기억됨 (고르기 전엔 폰 설정 따름) */
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({ className = "", labelsHidden = false }: { className?: string; labelsHidden?: boolean }) {
   const [theme, setTheme] = useState<Theme | null>(null);
   const [animate, setAnimate] = useState(false);
 
@@ -78,7 +78,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
   return (
     <div className={`inline-flex items-center gap-2 text-xs ${className}`}>
-      <span className={dark ? "text-subtle" : "font-semibold text-foreground"}>낮</span>
+      {!labelsHidden && <span className={dark ? "text-subtle" : "font-semibold text-foreground"}>낮</span>}
       <button
         type="button"
         role="switch"
@@ -111,7 +111,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
           <Pinwheel dark={dark} />
         </span>
       </button>
-      <span className={dark ? "font-semibold text-foreground" : "text-subtle"}>밤</span>
+      {!labelsHidden && <span className={dark ? "font-semibold text-foreground" : "text-subtle"}>밤</span>}
     </div>
   );
 }

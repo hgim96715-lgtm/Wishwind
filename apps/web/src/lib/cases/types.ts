@@ -58,6 +58,7 @@ export interface CaseListItem {
   location: string | null;
   occurredAt: string | null;
   occurredAtPrecision: DatePrecision;
+  thumbnailUrl?: string | null;
   /** 개발 환경 미리보기에서만 true가 될 수 있음 */
   reviewPending?: boolean;
   unpublished?: boolean;

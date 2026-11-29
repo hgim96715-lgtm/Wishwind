@@ -61,7 +61,7 @@ function TimelineItem({
             fontFamily: "monospace",
             fontSize: "0.6875rem",
             fontWeight: 700,
-            color: "#c46a4b",
+            color: "var(--brand-fg)",
             letterSpacing: "0.04em",
             lineHeight: 1.4,
           }}
@@ -74,7 +74,7 @@ function TimelineItem({
           style={{
             fontWeight: 700,
             fontSize: "0.9375rem",
-            color: "#f0e8d8",
+            color: "var(--foreground)",
             marginTop: "0.2rem",
             lineHeight: 1.45,
             display: "flex",
@@ -89,7 +89,7 @@ function TimelineItem({
               style={{
                 flexShrink: 0,
                 fontSize: "10px",
-                color: "#9a8a74",
+                color: "var(--subtle)",
                 marginTop: "4px",
                 transform: expanded ? "rotate(90deg)" : "rotate(0deg)",
                 transition: "transform 0.2s ease",
@@ -114,7 +114,7 @@ function TimelineItem({
           <p
             style={{
               fontSize: "0.8125rem",
-              color: "#9a8a74",
+              color: "var(--muted)",
               marginTop: "0.375rem",
               lineHeight: 1.65,
               paddingBottom: "0.25rem",
@@ -132,10 +132,10 @@ export function TimelineView({ items }: { items: TimelineEvent[] }) {
   return (
     <div
       style={{
-        background: "#1a1612",
+        background: "var(--surface)",
         borderRadius: "0.875rem",
         padding: "1.5rem 1.25rem 1.5rem 1.75rem",
-        boxShadow: "inset 0 2px 12px rgb(0 0 0 / 0.3)",
+        border: "1px solid var(--line)",
       }}
     >
       <ol style={{ position: "relative", paddingLeft: "1.75rem" }}>
@@ -149,7 +149,7 @@ export function TimelineView({ items }: { items: TimelineEvent[] }) {
             bottom: "0.5rem",
             width: "2px",
             background:
-              "linear-gradient(to bottom, #c46a4b 0%, #c46a4b66 60%, transparent 100%)",
+              "linear-gradient(to bottom, var(--brand-fg) 0%, color-mix(in srgb, var(--brand-fg) 40%, transparent) 70%, transparent 100%)",
             borderRadius: "1px",
           }}
         />

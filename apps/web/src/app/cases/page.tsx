@@ -7,6 +7,10 @@ import { CaseSolvingTech } from "@/components/briefing/CaseSolvingTech";
 import { CaseFiltersForm } from "@/components/cases/CaseFilters";
 import { CaseList, CaseListSkeleton } from "@/components/cases/CaseList";
 import { RoomHeader } from "@/components/room/RoomHeader";
+import { HomeMobileHeader } from "@/components/home/HomeContent";
+import { HomeLangProvider } from "@/components/home/HomeLangContext";
+import { AccountLink } from "@/components/home/AccountLink";
+import { AccountLinkSkeleton } from "@/components/home/HomeSkeletons";
 import { RoomEntrance } from "@/components/room/RoomEntrance";
 import { hasActiveFilters, parseCaseFilters } from "@/lib/cases/filters";
 import { getCase } from "@/lib/cases/api";
@@ -130,7 +134,10 @@ export default function CasesPage({ searchParams }: PageProps<"/cases">) {
 
         // 기본 캐비닛 목록
         return (
-          <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-16">
+          <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
+            <HomeLangProvider>
+              <HomeMobileHeader accountLink={<Suspense fallback={<AccountLinkSkeleton />}><AccountLink /></Suspense>} />
+            </HomeLangProvider>
             <RoomEntrance>
               <RoomHeader slug="cases" />
               <section className="mt-8">

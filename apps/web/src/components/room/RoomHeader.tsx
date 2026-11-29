@@ -11,9 +11,9 @@ export function RoomHeader({ slug }: RoomHeaderProps) {
 
   return (
     <header className="border-b border-line pb-8">
-      <HomeLogo large />
+      <div className={["cases", "briefing"].includes(slug) ? "hidden md:block" : ""}><HomeLogo large /></div>
 
-      <div className="mt-10 flex items-center gap-4">
+      <div className={`flex items-center gap-4 ${["cases", "briefing"].includes(slug) ? "mt-2 md:mt-10" : "mt-10"}`}>
         <Icon aria-hidden className="size-8" style={{ color: room.accent }} />
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">

@@ -852,6 +852,7 @@ model InstagramPost {
   kind          String   @db.VarChar(20)
   title         String   @db.VarChar(200)
   caseSlug      String?  @map("case_slug") @db.VarChar(200)
+  thumbnailData String?  @map("thumbnail_data") @db.Text
   reach         Int      @default(0)
   likes         Int      @default(0)
   saves         Int      @default(0)

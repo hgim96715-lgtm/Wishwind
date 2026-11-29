@@ -11,7 +11,6 @@ const gridVariants: Variants = {
 
 export function RoomGrid({ lang = "ko" }: { lang?: "ko" | "en" }) {
   const rooms = lang === "en" ? ROOMS_EN : ROOMS;
-  const enterLabel = lang === "en" ? "Enter" : "들어가기";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -20,10 +19,10 @@ export function RoomGrid({ lang = "ko" }: { lang?: "ko" | "en" }) {
         variants={gridVariants}
         initial="hidden"
         animate="show"
-        className="grid w-full gap-x-5 gap-y-8 md:grid-cols-3"
+        className="mb-8 grid w-full grid-cols-3 gap-2.5 sm:gap-3"
       >
         {rooms.map((room) => (
-          <RoomCard key={room.slug} room={room} enterLabel={enterLabel} />
+          <RoomCard key={room.slug} room={room} />
         ))}
       </motion.nav>
     </MotionConfig>
