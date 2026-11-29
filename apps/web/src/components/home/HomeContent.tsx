@@ -224,10 +224,11 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
       <div className="relative mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-2.5 py-3 sm:px-4 dark:border-line dark:bg-surface">
         <Link href="/help" aria-label={t.helpTitle} className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade-ink" />
         <div className="pointer-events-none relative flex min-w-0 flex-nowrap items-center gap-1 min-[375px]:gap-1.5 sm:gap-2">
-          <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[clamp(10px,3vw,14px)] font-semibold text-foreground sm:gap-1.5">
+          <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[clamp(10px,3vw,14px)] font-semibold text-foreground min-[375px]:mr-1 sm:mr-3 sm:gap-1.5">
             <LuHeartHandshake aria-hidden className="size-3 shrink-0 text-jade-ink max-[350px]:hidden sm:size-3.5" />
             {t.helpTitle}
           </span>
+          <span aria-hidden className="min-w-0 max-w-24 flex-1" />
           {[
             { label: t.emergencyLabel, n: "112", color: "home-help-emergency" },
             { label: t.missingLabel, n: "182", color: "home-help-missing" },
