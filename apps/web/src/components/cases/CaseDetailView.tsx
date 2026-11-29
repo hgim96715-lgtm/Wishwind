@@ -87,23 +87,23 @@ export async function CaseDetailView({ slug }: { slug: string }) {
   ];
 
   return (
-    <article>
+    <article className="case-detail-article">
       {/* 도장 행 — CONFIDENTIAL + TOP SECRET */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.25rem", marginTop: "0.5rem" }}>
         <span
           aria-hidden
+          className="case-stamp-mark"
           style={{
             display: "inline-block",
-            border: "2px solid #9c2c22",
+            border: "2px solid",
             borderRadius: "4px",
             fontFamily: "monospace",
             fontWeight: 800,
             fontSize: "9px",
             letterSpacing: "0.1em",
-            color: "#9c2c22",
             padding: "2px 8px",
             transform: "rotate(-3deg)",
-            opacity: 0.7,
+            opacity: 0.8,
             userSelect: "none",
           }}
         >
@@ -111,18 +111,18 @@ export async function CaseDetailView({ slug }: { slug: string }) {
         </span>
         <span
           aria-hidden
+          className="case-stamp-mark"
           style={{
             display: "inline-block",
-            border: "2px solid #9c2c22",
+            border: "2px solid",
             borderRadius: "50px",
             fontFamily: "monospace",
             fontWeight: 800,
             fontSize: "8px",
             letterSpacing: "0.08em",
-            color: "#9c2c22",
             padding: "3px 10px",
             transform: "rotate(2deg)",
-            opacity: 0.65,
+            opacity: 0.8,
             userSelect: "none",
           }}
         >
@@ -202,32 +202,26 @@ function FinalSentenceCard({
 }) {
   const court = sentence.courtName ?? COURT_LEVEL_LABEL[sentence.courtLevel];
   const history = suspect.sentences.filter((s) => s.id !== sentence.id);
-  const heading = sentence.isFinal ? "확정 형량" : "최근 판결";
+  const meta = [
+    suspect.name ?? suspect.alias ?? "신원 미상",
+    court,
+    sentence.decidedAt ? formatCaseDate(sentence.decidedAt, "DAY") : null,
+  ].filter(Boolean).join(" · ");
   return (
     <section
-      aria-label={heading}
-      className="rounded-2xl border border-line bg-surface p-5 md:p-7"
+      aria-label={sentence.isFinal ? "확정 형량" : "최근 판결"}
+      style={{ borderRadius: "0.75rem", border: "1px solid var(--line)", background: "var(--surface)", padding: "14px" }}
     >
-      <p className="flex items-center justify-center gap-1.5 text-sm font-semibold text-brand-fg">
-        <LuGavel aria-hidden className="size-4" />
-        {heading}
-      </p>
-      <p className="mt-4 text-center text-sm text-muted">
-        {suspect.name ?? suspect.alias ?? "신원 미상"}
-      </p>
-      <p className="mt-1 text-center text-4xl leading-tight font-black tracking-tight break-keep md:text-5xl">
+      <p style={{ fontSize: "18px", fontWeight: 800, lineHeight: 1.3, letterSpacing: "-0.02em" }}>
         {sentence.penalty ?? SENTENCE_TYPE_LABEL[sentence.type]}
       </p>
-      <p className="mt-3 text-center text-xs text-subtle">
-        {court}
-        {sentence.decidedAt && ` · ${formatCaseDate(sentence.decidedAt, "DAY")}`}
-      </p>
+      <p style={{ fontSize: "13px", color: "var(--muted)", marginTop: "4px" }}>{meta}</p>
       {canVote && sentence.isFinal && sentence.type !== "ACQUITTAL" && (
-        <SentenceVote sentenceId={sentence.id} />
+        <SentenceVote sentenceId={sentence.id} compact />
       )}
       {history.length > 0 && (
-        <div className="mt-6 border-t border-line pt-5">
-          <h3 className="mb-3 text-sm font-semibold text-muted">재판 경과</h3>
+        <div style={{ marginTop: "12px", borderTop: "1px solid var(--line)", paddingTop: "12px" }}>
+          <h3 style={{ fontSize: "12px", fontWeight: 600, color: "var(--muted)", marginBottom: "8px" }}>재판 경과</h3>
           <SentenceList sentences={history} />
         </div>
       )}
@@ -259,11 +253,9 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
       : `${data.victims.length}명`;
   return (
     <div className="space-y-5">
-      {data.summary && <p className="text-lg leading-8 font-medium">{data.summary}</p>}
-      {data.overview && (
-        <p className="leading-8 whitespace-pre-line text-muted">{data.overview}</p>
-      )}
-      {/* 핵심 사건 정보 카드 */}
+      {/* 리드 문장 — 굵게 */}
+      {data.summary && <p className="text-lg leading-8 font-bold">{data.summary}</p>}
+      {/* 핵심 사건 정보 그리드 — 리드 바로 아래 */}
       <dl className="rounded-xl border border-line bg-surface overflow-hidden text-sm">
         <div className="grid grid-cols-2 divide-x divide-y divide-line">
           <FactRow label="발생 일자" value={formatCaseDate(data.occurredAt, data.occurredAtPrecision)} />
@@ -273,6 +265,10 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
           {data.location && <FactRow label="발생 장소" value={data.location} wide />}
         </div>
       </dl>
+      {/* 개요 본문 */}
+      {data.overview && (
+        <p className="leading-8 whitespace-pre-line text-muted">{data.overview}</p>
+      )}
       <CaseChanges items={data.changes ?? []} />
       <RecentNews data={data} />
     </div>
@@ -353,6 +349,14 @@ function SuspectDisclosure({ suspect }: { suspect: Suspect }) {
   );
 }
 
+/** 익명 번호형 피해자 판별: "부상 피해자 1", "사망한 어린이 2" 등 일반명사+숫자 패턴 */
+const ANON_VICTIM_RE = /(피해자|어린이|아동|희생자|학생|승객|시민|주민|사망자|부상자)\s*\d+$/;
+function isAnonNumbered(v: { name: string | null; alias: string | null }) {
+  const text = (v.name ?? v.alias ?? "").trim();
+  if (!text) return true;
+  return ANON_VICTIM_RE.test(text);
+}
+
 /** 피해자 · 가해자 · 의심 정황(또는 형량) 통합 패널 */
 function PeopleFactsPanel({ data }: { data: CaseDetail }) {
   const hasVictims = data.victims.length > 0 || !!data.victimCountNote;
@@ -360,6 +364,22 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
   const hasCircumstances = data.suspiciousCircumstances.length > 0;
   const isSolved = data.status === "SOLVED";
   const sentenced = sentencedSuspects(data);
+
+  // 익명 번호형 피해자 ↔ 실명/역할 피해자 분류
+  const anonVictims = data.victims.filter(isAnonNumbered);
+  const namedVictims = data.victims.filter((v) => !isAnonNumbered(v));
+
+  // 익명 피해자 상태별 집계
+  const anonCounts: Partial<Record<string, number>> = {};
+  for (const v of anonVictims) {
+    anonCounts[v.status] = (anonCounts[v.status] ?? 0) + 1;
+  }
+  const STATUS_SHORT: Record<string, string> = {
+    DECEASED: "사망", INJURED: "부상", MISSING: "실종", FOUND_ALIVE: "생존", UNKNOWN: "미상",
+  };
+  const anonSummary = Object.entries(anonCounts)
+    .map(([st, n]) => `${STATUS_SHORT[st] ?? st} ${n}명`)
+    .join(" · ");
 
   return (
     <div className="space-y-8">
@@ -377,22 +397,31 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
                 피해자 수: {data.victimCountNote}
               </p>
             )}
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {data.victims.map((v) => (
-                <li key={v.id} className="rounded-xl border border-line bg-surface p-4">
-                  <p className="font-semibold">
-                    {v.name ?? v.alias ?? "이름 비공개"}
-                    {v.age !== null && (
-                      <span className="ml-1.5 text-sm font-normal text-subtle">당시 {v.age}세</span>
+            {/* 익명 번호형 피해자 — 집계 칩으로 표시 */}
+            {anonSummary && (
+              <p className="mb-3 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold">
+                {anonSummary}
+              </p>
+            )}
+            {/* 실명/역할 있는 피해자 — 컴팩트 행 */}
+            {namedVictims.length > 0 && (
+              <ul className="divide-y divide-line rounded-xl border border-line bg-surface overflow-hidden">
+                {namedVictims.map((v) => (
+                  <li key={v.id} className="px-4 py-3">
+                    <p className="font-semibold text-sm">
+                      {v.name ?? v.alias ?? "이름 비공개"}
+                      {v.age !== null && (
+                        <span className="ml-1.5 font-normal text-subtle">당시 {v.age}세</span>
+                      )}
+                      <span className="ml-2 text-xs font-normal text-subtle">{VICTIM_STATUS_LABEL[v.status]}</span>
+                    </p>
+                    {v.description && (
+                      <p className="mt-1 text-xs leading-5 text-muted">{v.description}</p>
                     )}
-                  </p>
-                  <p className="mt-1 text-xs text-subtle">{VICTIM_STATUS_LABEL[v.status]}</p>
-                  {v.description && (
-                    <p className="mt-2 text-sm leading-6 text-muted">{v.description}</p>
-                  )}
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ul>
+            )}
           </>
         )}
       </section>

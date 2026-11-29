@@ -12,6 +12,12 @@
   --muted: #6b655d;
   --subtle: #9a9389;
   --dots: rgb(47 44 40 / 0.07);
+  /* 캐비닛 전용 */
+  --cabinet-body: #e6ddcf;
+  --cabinet-drawer: #f4eee4;
+  --cabinet-slot: #d4c9b4;
+  --cabinet-handle: #b9ab95;
+  --cabinet-handle-shadow: rgb(0 0 0 / 0.25);
   /* 강조색 토큰: 라이트 값은 기존 직접 색과 같고, 글자색(-ink·-fg)만 다크에서 밝게 바뀜 */
   --brand-fg: #c46a4b;
   --jade-ink: #2f7469;
@@ -36,6 +42,12 @@
   --muted: #b3aa9c;
   --subtle: #8b8378;
   --dots: rgb(235 229 218 / 0.05);
+  /* 캐비닛 전용 */
+  --cabinet-body: #1a1612;
+  --cabinet-drawer: #2f2822;
+  --cabinet-slot: #161310;
+  --cabinet-handle: #2c2c26;
+  --cabinet-handle-shadow: rgb(0 0 0 / 0.65);
   --brand-fg: #e8906f;
   --jade-ink: #82d2bf;
   --jade-ink-soft: #74c7b9;
@@ -146,6 +158,135 @@ input.admin-input::-webkit-datetime-edit {
   input:disabled,
   select:disabled {
     cursor: not-allowed;
+  }
+}
+
+/* 사건방 패널: 모바일은 페이지 스크롤만, 데스크톱도 내부 스크롤 없음 (이중 스크롤 방지) */
+.cases-panel-content {
+  /* 내부 스크롤 없음 — 페이지가 스크롤됨 */
+}
+
+/* 사건방 하단 네비 */
+.cases-tab-nav {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  margin-inline: -24px;
+  padding-inline: 24px;
+  padding-bottom: 1rem;
+  margin-bottom: -1.875rem;
+  border-top: 1px solid var(--line) !important;
+  z-index: 10;
+}
+
+/* 사건 파일 뷰 — 모바일/데스크톱 반응형 레이아웃 */
+.case-topbar-title {
+  flex: 1;
+  margin-left: 0.75rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+  /* 데스크톱: 제목은 카드 안 헤더에서 보임 → 상단 바에서 숨김 */
+  .case-topbar-title { display: none; }
+
+  /* 데스크톱: 페이지 스크롤 없음 */
+  .case-file-screen { overflow: hidden !important; }
+
+  /* 데스크톱: 카드 래퍼에 패딩 + flex */
+  .case-file-card-wrapper {
+    max-width: 760px;
+    padding: 1.5rem 1rem 0;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 데스크톱: 카드 고정 높이 — flex: 0 0 으로 grow 차단, height는 fallback */
+  .case-file-card {
+    flex: 0 0 min(88dvh, 860px);
+    height: min(88dvh, 860px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* 데스크톱: 카드 본문 flex */
+  .case-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* 데스크톱: article flex */
+  .case-detail-article {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* 데스크톱: 탭 컨테이너 flex */
+  .cases-tab-wrap {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* 데스크톱: 탭 콘텐츠 스크롤 */
+  .cases-tab-track-outer {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+  }
+
+  /* 데스크톱: sticky 대신 flex 하단 고정 */
+  .cases-tab-nav {
+    position: static;
+    margin-bottom: 0;
+    bottom: auto;
+    z-index: auto;
+  }
+}
+
+/* 사건 파일 도장 — 라이트: 짙은 빨강, 다크: 밝은 빨강 */
+.case-stamp-mark {
+  color: #9c2c22;
+  border-color: #9c2c22;
+}
+:root[data-theme="dark"] .case-stamp-mark {
+  color: #f4a08a;
+  border-color: #f4a08a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .case-stamp-mark {
+    color: #f4a08a;
+    border-color: #f4a08a;
+  }
+}
+
+/* 모바일: 카드 콘텐츠 패딩 축소 */
+@media (max-width: 639px) {
+  .case-card-content {
+    padding: 20px 14px 20px !important;
+  }
+  .cases-panel-content > .space-y-8 > section {
+    gap: 0.5rem;
+  }
+  .cases-tab-nav {
+    margin-top: 1.5rem !important;
   }
 }
 

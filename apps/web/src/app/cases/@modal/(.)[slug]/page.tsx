@@ -4,6 +4,7 @@ import {
   CaseDetailSkeleton,
   CaseDetailView,
 } from "@/components/cases/CaseDetailView";
+import { EscNavigator } from "@/components/cases/EscNavigator";
 
 /**
  * Next 16.4.6 개발 서버에서 가로채기 경로의 params에 "(.)" 표시가 붙어 오는 문제가 있음
@@ -27,63 +28,71 @@ function stripInterceptionMarker(slug: string) {
 export default function CaseSheetPage({ params }: PageProps<"/cases/[slug]">) {
   return (
     <div
-      className="flex-1"
+      className="flex-1 case-modal-outer case-file-screen"
       style={{
-        background: "#1a1612",
+        background: "var(--background)",
         height: "100dvh",
         overflowY: "auto",
         display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "center",
-        padding: "2rem 1rem 4rem",
+        flexDirection: "column",
+        alignItems: "center",
+        padding: "0 0 4rem",
       }}
     >
-      <div style={{ width: "100%", maxWidth: "760px", display: "flex", flexDirection: "column" }}>
-        {/* 뒤로가기 버튼 — 카드 바깥(어두운 배경 위) */}
+      {/* Esc 키 → 캐비닛 복귀 */}
+      <EscNavigator closeHref="/cases" />
+
+      {/* 상단 바 — 뒤로가기 */}
+      <div
+        style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 20,
+          width: "100%",
+          background: "var(--background)",
+          borderBottom: "1px solid var(--line)",
+          padding: "0.75rem 1rem",
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
         <Link
           href="/cases"
           aria-label="캐비닛으로 돌아가기"
           style={{
+            flexShrink: 0,
             display: "inline-flex",
             alignItems: "center",
             gap: "6px",
             fontSize: "13px",
-            color: "#e4d9c6",
-            background: "#2a241f",
-            border: "1px solid #574c40",
+            color: "var(--foreground)",
+            background: "var(--surface)",
+            border: "1px solid var(--line)",
             borderRadius: "999px",
-            padding: "8px 18px",
+            padding: "6px 16px",
             textDecoration: "none",
-            alignSelf: "flex-start",
-            marginBottom: "1.25rem",
           }}
         >
           ‹ 캐비닛으로
         </Link>
+      </div>
 
+      <div className="case-file-card-wrapper" style={{ width: "100%" }}>
         <div
-          data-theme="light"
+          className="case-file-card"
           style={{
             width: "100%",
-            background: "#efe9df",
+            background: "var(--surface)",
             color: "var(--foreground)",
             borderRadius: "10px",
-            boxShadow: "0 8px 48px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.3)",
+            border: "1px solid var(--line)",
+            boxShadow: "0 4px 24px rgb(0 0 0 / 0.12)",
             position: "relative",
-            overflow: "hidden",
-            /* CSS 변수 라이트 모드 값으로 강제 (다크 모드에서도 카드 내부는 항상 라이트) */
-            ["--background" as string]: "#efe9df",
-            ["--foreground" as string]: "#2f2c28",
-            ["--surface" as string]: "#fbf7ef",
-            ["--line" as string]: "#e0d7c8",
-            ["--muted" as string]: "#6b655d",
-            ["--subtle" as string]: "#9a9389",
-            ["--brand-fg" as string]: "#c46a4b",
           }}
         >
-          <span aria-hidden style={{ position: "absolute", top: "14px", left: "24px", width: "52px", height: "18px", background: "rgba(200,180,130,0.55)", borderRadius: "2px", transform: "rotate(-3deg)", display: "block", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", zIndex: 1 }} />
-          <span aria-hidden style={{ position: "absolute", top: "12px", right: "72px", width: "48px", height: "18px", background: "rgba(200,180,130,0.55)", borderRadius: "2px", transform: "rotate(2.5deg)", display: "block", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", zIndex: 1 }} />
-          <div style={{ padding: "36px 40px 30px" }}>
+          <span aria-hidden style={{ position: "absolute", top: "14px", left: "24px", width: "52px", height: "18px", background: "var(--ink-faint)", opacity: 0.4, borderRadius: "2px", transform: "rotate(-3deg)", display: "block", zIndex: 1 }} />
+          <span aria-hidden style={{ position: "absolute", top: "12px", right: "72px", width: "48px", height: "18px", background: "var(--ink-faint)", opacity: 0.4, borderRadius: "2px", transform: "rotate(2.5deg)", display: "block", zIndex: 1 }} />
+          <div className="case-card-content" style={{ padding: "36px 24px 30px" }}>
             <Suspense fallback={<CaseDetailSkeleton />}>
               {params.then(({ slug }) => (
                 <CaseDetailView slug={stripInterceptionMarker(slug)} />

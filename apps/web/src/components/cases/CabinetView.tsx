@@ -49,19 +49,19 @@ export function CabinetView({ items }: { items: CaseListItem[] }) {
         style={{
           borderRadius: "0.875rem",
           overflow: "hidden",
-          border: "2px solid #0e100c",
+          border: "1px solid var(--line)",
           boxShadow:
-            "0 12px 48px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.04)",
+            "0 8px 32px rgb(0 0 0 / 0.15), inset 0 1px 0 rgb(255 255 255 / 0.04)",
         }}
       >
-        <div style={{ background: "#1e2018" }}>
+        <div style={{ background: "var(--cabinet-body)" }}>
           {groups.map(([country, cases], idx) => {
             const meta = DRAWER_META[country] ?? { flag: "🌐", name: country };
 
             return (
               <div
                 key={country}
-                style={idx > 0 ? { borderTop: "2px solid #0e100c" } : undefined}
+                style={idx > 0 ? { borderTop: "1px solid var(--line)" } : undefined}
               >
                 {/* 국가 레이블 헤더 — 항상 표시, 클릭 없음 */}
                 <div
@@ -70,9 +70,8 @@ export function CabinetView({ items }: { items: CaseListItem[] }) {
                     alignItems: "center",
                     gap: "0.75rem",
                     padding: "0.5rem 1.25rem",
-                    background: "linear-gradient(to bottom, #c8bc98 0%, #a89870 100%)",
-                    boxShadow:
-                      "inset 0 1px 0 rgb(255 255 255 / 0.22), 0 2px 0 #0e100c",
+                    background: "var(--cabinet-drawer)",
+                    borderBottom: "1px solid var(--line)",
                   }}
                 >
                   {/* 당김 손잡이 */}
@@ -84,11 +83,10 @@ export function CabinetView({ items }: { items: CaseListItem[] }) {
                       width: "2.5rem",
                       height: "0.875rem",
                       borderRadius: "3px",
-                      background:
-                        "linear-gradient(to bottom, #2c2c26 0%, #1a1a16 100%)",
-                      border: "1px solid #0a0a08",
+                      background: "var(--cabinet-handle)",
+                      border: "1px solid var(--line)",
                       boxShadow:
-                        "0 2px 6px rgb(0 0 0 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.07)",
+                        "0 2px 6px var(--cabinet-handle-shadow), inset 0 1px 0 rgb(255 255 255 / 0.07)",
                     }}
                   />
                   <span style={{ fontSize: "1.0em" }}>{meta.flag}</span>
@@ -97,8 +95,7 @@ export function CabinetView({ items }: { items: CaseListItem[] }) {
                       fontWeight: 700,
                       fontSize: "0.8125rem",
                       letterSpacing: "0.06em",
-                      color: "#1a1c0e",
-                      textShadow: "0 1px 0 rgb(255 255 255 / 0.1)",
+                      color: "var(--foreground)",
                     }}
                   >
                     {meta.name}
@@ -109,7 +106,7 @@ export function CabinetView({ items }: { items: CaseListItem[] }) {
                       fontFamily: "monospace",
                       fontSize: "0.6rem",
                       letterSpacing: "0.08em",
-                      color: "rgb(26 28 14 / 0.5)",
+                      color: "var(--subtle)",
                     }}
                   >
                     · {cases.length} FILES
@@ -119,9 +116,9 @@ export function CabinetView({ items }: { items: CaseListItem[] }) {
                 {/* 파일 탭 — 항상 펼쳐진 상태 */}
                 <div
                   style={{
-                    background: "#1c1713",
+                    background: "var(--cabinet-slot)",
                     paddingBottom: "0.875rem",
-                    boxShadow: "inset 0 8px 20px rgb(0 0 0 / 0.55)",
+                    boxShadow: "inset 0 3px 8px rgb(0 0 0 / 0.10)",
                   }}
                 >
                   <div
@@ -192,7 +189,9 @@ function FileTab({
 
   // 괄호 부제목 분리: "제목 (부제)" → mainTitle + subTitle
   const titleMatch = item.title.match(/^(.*?)\s*\((.+)\)\s*$/);
-  const mainTitle = titleMatch ? titleMatch[1].trim() : item.title;
+  const rawTitle = titleMatch ? titleMatch[1].trim() : item.title;
+  // 최대 2열(≈16자) 초과 시 클린 절삭 — overflow:hidden이 렌더 클리핑 담당
+  const mainTitle = rawTitle.length > 16 ? rawTitle.slice(0, 16) : rawTitle;
   const subTitle = titleMatch ? titleMatch[2] : null;
 
   return (
@@ -228,7 +227,7 @@ function FileTab({
         outline: "none",
       }}
     >
-      {/* 상단 노치 — 반원 컷아웃 */}
+      {/* 상단 노치 — 반원 컷아웃 (슬롯 색으로 뚫린 구멍처럼 보이게) */}
       <span
         aria-hidden
         style={{
@@ -239,9 +238,9 @@ function FileTab({
           width: "16px",
           height: "8px",
           borderRadius: "0 0 8px 8px",
-          background: "#1c1713",
+          background: "var(--cabinet-slot)",
           display: "block",
-          boxShadow: "inset 0 2px 3px rgba(0,0,0,0.5)",
+          boxShadow: "inset 0 1px 2px rgba(0,0,0,0.07)",
         }}
       />
 
@@ -264,7 +263,7 @@ function FileTab({
         </div>
       )}
 
-      {/* 제목 — 세로쓰기 (괄호 부제 제외) */}
+      {/* 제목 — 세로쓰기 (괄호 부제 제외, 최대 2열) */}
       <div
         style={{
           position: "absolute",
@@ -273,7 +272,7 @@ function FileTab({
           left: 0,
           right: 0,
           display: "flex",
-          alignItems: "center",
+          alignItems: "flex-start",
           justifyContent: "center",
           overflow: "hidden",
         }}
@@ -282,11 +281,16 @@ function FileTab({
           style={{
             writingMode: "vertical-rl",
             textOrientation: "upright",
-            fontWeight: 800,
-            fontSize: "12px",
+            fontWeight: 700,
+            fontSize: "13px",
             color: "#2a2117",
-            letterSpacing: "0.02em",
-            lineHeight: 1.1,
+            letterSpacing: "-0.04em",
+            lineHeight: 1.2,
+            wordBreak: "keep-all",
+            wordSpacing: "-0.35em",
+            textAlign: "start",
+            maxWidth: "32px",
+            overflow: "hidden",
           }}
         >
           {mainTitle}
@@ -321,12 +325,12 @@ function FileTab({
           left: "50%",
           transform: "translateX(-50%) rotate(-6deg)",
           fontFamily: "monospace",
-          fontSize: "7px",
+          fontSize: "11px",
           fontWeight: 700,
           color: stamp.color,
           whiteSpace: "nowrap",
           padding: "1px 4px",
-          border: `1px solid ${stamp.color}66`,
+          border: `1.5px solid ${stamp.color}99`,
           borderRadius: "2px",
         }}
       >

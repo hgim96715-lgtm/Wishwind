@@ -29,3 +29,4 @@ apps/web/public/models/characters/character-knight.glb
 # 새벽 자동 수집 사건 파일 (처리 결과는 DB에 들어가므로 커밋하지 않음)
 apps/api/prisma/imports/inbox/*
 !apps/api/prisma/imports/inbox/.gitkeep
+.verify/

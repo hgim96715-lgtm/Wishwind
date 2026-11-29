@@ -13,7 +13,8 @@ export interface CaseTab {
 
 /**
  * 가로 슬라이드 스텝 방식의 탭.
- * 상단 클릭 가능한 탭바 없음 — 각 패널 내 섹션 헤더 + 하단 도트/다음 버튼으로만 이동.
+ * - 모바일(<640px): 페이지 스크롤, 하단 nav sticky, 좌우 스와이프로 이동
+ * - 데스크톱(≥640px): 카드 내부 스크롤(.cases-tab-track-outer), 하단 nav 고정
  */
 export function CaseTabs({
   tabs,
@@ -27,10 +28,19 @@ export function CaseTabs({
   const [activeIndex, setActiveIndex] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const roRef = useRef<ResizeObserver | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useLayoutEffect(() => {
+    const isDesktop = window.matchMedia("(min-width: 640px)").matches;
+    if (isDesktop) {
+      roRef.current?.disconnect();
+      if (trackRef.current) trackRef.current.style.height = "";
+      return;
+    }
+
     roRef.current?.disconnect();
     const panel = panelRefs.current[activeIndex];
     const track = trackRef.current;
@@ -50,74 +60,97 @@ export function CaseTabs({
   const goTo = (index: number) => {
     const next = Math.max(0, Math.min(index, tabs.length - 1));
     setActiveIndex(next);
+    // 모바일: 페이지 맨 위로
     topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    // 데스크톱: 콘텐츠 div 맨 위로
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
     onTabVisit?.(tabs[next].id);
   };
 
   return (
-    <div ref={topRef}>
-      {/* 슬라이드 트랙 */}
+    <div ref={topRef} className="cases-tab-wrap">
+      {/* 슬라이드 트랙 외부(데스크톱에서 overflow-y:auto) */}
       <div
-        ref={trackRef}
-        style={{
-          // overflow:clip = 스크롤 없이 양방향 클리핑. ResizeObserver가 프레임마다 height를 직접 갱신
-        overflow: "clip" as unknown as "hidden",
-          width: "100%",
+        ref={scrollRef}
+        className="cases-tab-track-outer"
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          touchStartRef.current = { x: t.clientX, y: t.clientY };
+        }}
+        onTouchEnd={(e) => {
+          if (!touchStartRef.current) return;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - touchStartRef.current.x;
+          const dy = t.clientY - touchStartRef.current.y;
+          touchStartRef.current = null;
+          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) goTo(activeIndex + 1);
+            else goTo(activeIndex - 1);
+          }
         }}
       >
+        {/* 슬라이드 트랙 내부(모바일: ResizeObserver가 height 직접 제어) */}
         <div
+          ref={trackRef}
           style={{
-            display: "flex",
-            alignItems: "flex-start",
-            transform: `translateX(-${activeIndex * 100}%)`,
-            transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+            overflow: "clip" as unknown as "hidden",
+            width: "100%",
           }}
         >
-          {tabs.map((tab, tabIdx) => (
-            <div
-              key={tab.id}
-              ref={(el) => { panelRefs.current[tabIdx] = el; }}
-              role="tabpanel"
-              aria-label={tab.label}
-              style={{ flex: "0 0 100%", minWidth: 0 }}
-            >
-              {/* 섹션 헤더 — 클릭 불가 */}
-              <p
-                style={{
-                  fontFamily: "monospace",
-                  fontSize: "10px",
-                  fontWeight: 700,
-                  letterSpacing: "0.1em",
-                  color: "var(--brand-fg)",
-                  textTransform: "uppercase",
-                  marginTop: "1.25rem",
-                  marginBottom: "0.875rem",
-                  userSelect: "none",
-                }}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              transform: `translateX(-${activeIndex * 100}%)`,
+              transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+            }}
+          >
+            {tabs.map((tab, tabIdx) => (
+              <div
+                key={tab.id}
+                ref={(el) => { panelRefs.current[tabIdx] = el; }}
+                role="tabpanel"
+                aria-label={tab.label}
+                style={{ flex: "0 0 100%", minWidth: 0 }}
               >
-                {tab.label}
-                {tab.count !== undefined && (
-                  <span style={{ marginLeft: "0.4em", opacity: 0.55 }}>{tab.count}</span>
-                )}
-              </p>
-              {/* 패널 내용 — max-height 제한으로 카드가 과하게 길어지지 않게 */}
-              <div style={{ maxHeight: "440px", overflowY: "auto", overscrollBehavior: "contain" }}>
-                {tab.panel}
+                {/* 섹션 헤더 */}
+                <p
+                  style={{
+                    fontFamily: "monospace",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    letterSpacing: "0.1em",
+                    color: "var(--brand-fg)",
+                    textTransform: "uppercase",
+                    marginTop: "1.25rem",
+                    marginBottom: "0.875rem",
+                    userSelect: "none",
+                  }}
+                >
+                  {tab.label}
+                  {tab.count !== undefined && (
+                    <span style={{ marginLeft: "0.4em", opacity: 0.55 }}>{tab.count}</span>
+                  )}
+                </p>
+                <div className="cases-panel-content">
+                  {tab.panel}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 
       {/* 하단 네비게이션 */}
       <div
+        className="cases-tab-nav"
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           marginTop: "2.5rem",
           paddingTop: "1.25rem",
-          borderTop: "1px solid rgba(0,0,0,0.1)",
+          borderTop: "1px solid var(--line)",
         }}
       >
         {/* 이전 버튼 */}
@@ -129,9 +162,9 @@ export function CaseTabs({
             visibility: activeIndex === 0 ? "hidden" : "visible",
             padding: "7px 16px",
             borderRadius: "999px",
-            background: "#fff",
-            border: "1px solid #d9c6a0",
-            color: "#4a3f30",
+            background: "var(--surface)",
+            border: "1px solid var(--line)",
+            color: "var(--foreground)",
             fontSize: "13px",
             fontWeight: 600,
             cursor: "pointer",
@@ -140,7 +173,7 @@ export function CaseTabs({
           ‹ 이전
         </button>
 
-        {/* 도트 */}
+        {/* 도트 + X/N 카운터 */}
         <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
           {tabs.map((tab, i) => (
             <button
@@ -152,7 +185,7 @@ export function CaseTabs({
                 width: "8px",
                 height: "8px",
                 borderRadius: "50%",
-                background: i === activeIndex ? "#4a3f30" : "#d9c6a0",
+                background: i === activeIndex ? "var(--foreground)" : "var(--line)",
                 border: "none",
                 padding: 0,
                 cursor: "pointer",
@@ -162,6 +195,18 @@ export function CaseTabs({
               }}
             />
           ))}
+          <span
+            style={{
+              marginLeft: "2px",
+              fontFamily: "monospace",
+              fontSize: "11px",
+              color: "var(--muted)",
+              lineHeight: 1,
+              userSelect: "none",
+            }}
+          >
+            {activeIndex + 1} / {tabs.length}
+          </span>
         </div>
 
         {/* 다음 버튼 */}
@@ -169,19 +214,19 @@ export function CaseTabs({
           <button
             type="button"
             onClick={() => goTo(activeIndex + 1)}
-            aria-label="다음 섹션"
+            aria-label={`다음: ${tabs[activeIndex + 1].label}`}
             style={{
               padding: "7px 16px",
               borderRadius: "999px",
-              background: "#8a5a2e",
-              border: "1px solid #8a5a2e",
+              background: "var(--brand-fg)",
+              border: "1px solid var(--brand-fg)",
               color: "#fff",
               fontSize: "13px",
               fontWeight: 700,
               cursor: "pointer",
             }}
           >
-            다음 ›
+            다음: {tabs[activeIndex + 1].label} →
           </button>
         ) : (
           <button
@@ -191,9 +236,9 @@ export function CaseTabs({
             style={{
               padding: "7px 16px",
               borderRadius: "999px",
-              background: "#fff",
-              border: "1px solid #d9c6a0",
-              color: "#4a3f30",
+              background: "var(--surface)",
+              border: "1px solid var(--line)",
+              color: "var(--foreground)",
               fontSize: "13px",
               fontWeight: 600,
               cursor: "pointer",

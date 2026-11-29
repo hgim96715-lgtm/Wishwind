@@ -31,7 +31,7 @@ const DIRECTIONS = [
 ] as const;
 
 /** 형량 찬반 투표. 쿠키에 묶인 내 투표와 집계는 요청 시점 데이터라 브라우저에서 불러옴 */
-export function SentenceVote({ sentenceId }: { sentenceId: string }) {
+export function SentenceVote({ sentenceId, compact }: { sentenceId: string; compact?: boolean }) {
   const [vote, setVote] = useState<SentenceVoteState | null>(null);
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -80,6 +80,74 @@ export function SentenceVote({ sentenceId }: { sentenceId: string }) {
   const lenientPercent = directionTotal
     ? Math.round((results!.tooLenient / directionTotal) * 100)
     : 0;
+
+  if (compact) {
+    return (
+      <div className="mt-4 border-t border-line pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm font-semibold">이 형량, 적절한가요?</p>
+          <div className="flex gap-2">
+            {OPTIONS.map(({ choice, label, Icon, selected, idle }) => {
+              const isMine = vote?.choice === choice;
+              return (
+                <button
+                  key={choice}
+                  type="button"
+                  aria-pressed={isMine}
+                  disabled={pending || !vote}
+                  onClick={() => cast(choice)}
+                  className={`flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand/25 disabled:cursor-wait ${
+                    isMine ? selected + " border-transparent" : `border-line bg-background text-muted ${idle}`
+                  }`}
+                >
+                  <Icon aria-hidden className="size-3.5" />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        {vote?.choice === "DISAGREE" && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {DIRECTIONS.map(({ direction, label }) => {
+              const isMine = vote.direction === direction;
+              return (
+                <button
+                  key={direction}
+                  type="button"
+                  aria-pressed={isMine}
+                  disabled={pending}
+                  onClick={() => cast("DISAGREE", direction)}
+                  className={`h-7 rounded-full border px-3 text-xs font-semibold transition-colors outline-none disabled:cursor-wait ${
+                    isMine
+                      ? "border-brand bg-brand text-white"
+                      : "border-line bg-background text-muted hover:border-brand/60 hover:text-brand-fg"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        <div aria-live="polite" className="mt-3 text-xs">
+          {failed && <p role="alert" className="text-brand-fg">투표를 처리하지 못했습니다.</p>}
+          {results && !failed && (
+            <div>
+              <div className="flex justify-between font-semibold mb-1">
+                <span className="text-jade-ink-soft">괜찮다 {agreePercent}%</span>
+                <span className="text-brand-fg">아니다 {100 - agreePercent}%</span>
+              </div>
+              <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-brand">
+                <div className="h-full bg-jade transition-[width] duration-300" style={{ width: `${agreePercent}%` }} />
+              </div>
+              <p className="mt-1 text-center text-subtle">{results.total.toLocaleString("ko-KR")}명 참여</p>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mt-6 border-t border-line pt-5">
