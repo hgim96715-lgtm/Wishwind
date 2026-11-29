@@ -313,9 +313,14 @@ input.admin-input::-webkit-datetime-edit {
   }
 }
 
-/* 모바일: 카드 콘텐츠 패딩 축소 + 고정 하단 nav 가림 방지 */
+/* 모바일: 카드 콘텐츠 패딩 축소 + nav sticky (콘텐츠 길이에 따라 위치 자연스럽게) */
 @media (max-width: 639px) {
-  /* 모바일: 사건 파일 카드 테두리·그림자·배경 제거 → 화면과 자연스럽게 이어지도록 */
+  /* 외부 스크린: overflow-y visible → 페이지 스크롤 컨텍스트를 window로 설정 */
+  .case-file-screen {
+    overflow-y: visible !important;
+    padding: 0 !important;
+  }
+  /* 카드: 테두리·그림자·배경 제거 */
   .case-file-card {
     border: none !important;
     border-radius: 0 !important;
@@ -325,29 +330,29 @@ input.admin-input::-webkit-datetime-edit {
   .case-file-card-wrapper {
     padding: 0 !important;
   }
-  /* 모바일: 상단 sticky 바 하단 선 제거 */
+  /* 상단 sticky 바 하단 선 제거 */
   .case-file-topbar {
     border-bottom: none !important;
   }
+  /* 카드 본문 패딩 — 하단은 nav 높이 + safe area만 */
   .case-card-content {
-    /* 하단: 고정 nav 높이(~80px) + safe area + 여유 */
-    padding: 20px 14px calc(140px + env(safe-area-inset-bottom)) !important;
+    padding: 20px 14px 0 !important;
   }
   .cases-panel-content > .space-y-8 > section {
     gap: 0.5rem;
   }
-  /* 모바일: sticky 대신 fixed, 상단 선 제거 */
+  /* 하단 nav: sticky → 콘텐츠 짧으면 콘텐츠 바로 아래, 길면 뷰포트 하단에 고정 */
   .cases-tab-nav {
-    border-top: none !important;
-    position: fixed !important;
+    border-top: 1px solid var(--line) !important;
+    position: sticky !important;
     bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
+    left: auto !important;
+    right: auto !important;
     margin: 0 !important;
-    padding-left: 20px !important;
-    padding-right: 20px !important;
-    padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
-    z-index: 100;
+    margin-inline: -14px !important;
+    padding: 1rem 20px max(1rem, env(safe-area-inset-bottom)) !important;
+    background: var(--background) !important;
+    z-index: 10 !important;
   }
 }
 
