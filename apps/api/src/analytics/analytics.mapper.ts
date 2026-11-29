@@ -101,6 +101,10 @@ const UTM_LABEL: Record<string, string> = {
   threads: '스레드 (링크)',
   kakao: '카카오톡 (링크)',
   youtube: '유튜브 (링크)',
+  yt: '유튜브 (링크)',
+  youtube_shorts: '유튜브 쇼츠 (태그된 링크)',
+  'youtube-shorts': '유튜브 쇼츠 (태그된 링크)',
+  yt_shorts: '유튜브 쇼츠 (태그된 링크)',
 };
 
 /** 자주 나오는 이전 사이트 주소 → 화면 이름 */
@@ -112,6 +116,7 @@ const HOST_LABEL: [RegExp, string][] = [
   [/(^|\.)naver\.com$/i, '네이버'],
   [/(^|\.)daum\.net$/i, '다음'],
   [/(^|\.)youtube\.com$/i, '유튜브'],
+  [/^youtu\.be$/i, '유튜브'],
 ];
 
 /** 저장된 들어온 곳 값(도메인, app:이름, utm:이름)을 화면에 쓸 이름으로 */
@@ -125,11 +130,31 @@ export function referrerLabel(host: string | null) {
   return HOST_LABEL.find(([rx]) => rx.test(host))?.[1] ?? host;
 }
 
+/** 유튜브 전체와 쇼츠 전용 태그를 구분함. 일반 유튜브 도메인만으로는 쇼츠인지 알 수 없음 */
+export type SocialChannel = 'instagram' | 'youtube' | 'youtubeShorts';
+export function socialChannelOf(host: string | null): SocialChannel | null {
+  if (!host) return null;
+  const value = host.toLowerCase();
+  if (value.startsWith('utm:')) {
+    const source = value.slice(4);
+    if (['ig', 'instagram'].includes(source)) return 'instagram';
+    if (['youtube_shorts', 'youtube-shorts', 'yt_shorts'].includes(source)) return 'youtubeShorts';
+    if (['youtube', 'yt'].includes(source)) return 'youtube';
+    return null;
+  }
+  if (value === 'app:instagram' || /(^|\.)instagram\.com$/.test(value)) return 'instagram';
+  if (/(^|\.)youtube\.com$/.test(value) || value === 'youtu.be') return 'youtube';
+  return null;
+}
+
 export type TrafficSource = 'search' | 'sns' | 'direct' | 'other';
 
 /** 들어온 곳 분류: 검색(구글·네이버 등), SNS(인스타 등), 직접(주소 입력·북마크·앱 안 링크), 그 밖의 사이트 */
 export function sourceOf(host: string | null): TrafficSource {
   if (!host) return 'direct';
+  if (socialChannelOf(host)) return 'sns';
+  if (host === 'app:naver' || host === 'app:daum') return 'search';
+  if (host.startsWith('app:')) return 'sns';
   if (host.startsWith('utm:')) return /^(instagram|facebook|threads|x|twitter|kakao|youtube|tiktok|band|reddit)/i.test(host.slice(4)) ? 'sns' : 'other';
   if (/(^|\.)(google|naver|daum|bing|yahoo|duckduckgo|zum|nate|yandex|baidu)\./i.test(host)) return 'search';
   if (/(^|\.)(instagram|facebook|threads|x|twitter|t|kakao|youtube|tiktok|band|reddit|l\.instagram)\./i.test(host) || host === 't.co') {

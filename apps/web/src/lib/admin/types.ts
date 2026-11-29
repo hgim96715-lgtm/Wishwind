@@ -165,6 +165,8 @@ export interface Analytics {
   rooms: { room: string; views: number }[];
   /** 방문자(하루 단위)가 처음 들어온 곳 */
   sources: { search: number; sns: number; direct: number; other: number };
+  /** 하루 단위 첫 방문에서 확인된 채널. 쇼츠는 전용 태그가 있는 경우만 별도 집계 */
+  socialChannels?: { instagram: number; youtube: number; youtubeShorts: number };
   /** 처음 연 페이지 */
   landing: { path: string; label: string; visitors: number }[];
   /** 한국 시간 시각별 조회수 (0~23시) */

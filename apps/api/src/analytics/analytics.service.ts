@@ -4,7 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { processSalt } from '../admin/auth/admin-auth.js';
 import type { Env } from '../config/env.js';
 import type { PageViewInput } from './dto/analytics.dto.js';
-import { caseSlugOf, fillDays, growthTips, kstDay, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, type TrafficSource } from './analytics.mapper.js';
+import { caseSlugOf, fillDays, growthTips, kstDay, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, socialChannelOf, type TrafficSource, type SocialChannel } from './analytics.mapper.js';
 import { AnalyticsRepository } from './analytics.repository.js';
 
 const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|monitor|curl|wget|python|axios|node-fetch/i;
@@ -89,9 +89,12 @@ export class AnalyticsService {
     ]);
     // 들어온 곳(검색·SNS·직접·다른 사이트)과 처음 연 페이지
     const sources: Record<TrafficSource, number> = { search: 0, sns: 0, direct: 0, other: 0 };
+    const socialChannels: Record<SocialChannel, number> = { instagram: 0, youtube: 0, youtubeShorts: 0 };
     const landingCount = new Map<string, number>();
     for (const v of firstVisits) {
       sources[sourceOf(v.host)]++;
+      const channel = socialChannelOf(v.host);
+      if (channel) socialChannels[channel]++;
       landingCount.set(v.path, (landingCount.get(v.path) ?? 0) + 1);
     }
     const landing = await this.labelPaths(
@@ -106,6 +109,7 @@ export class AnalyticsService {
       topPaths: await this.labelPaths(topPaths),
       topCases: labeledCases,
       sources,
+      socialChannels,
       landing,
       hourly,
       singlePageVisitors,

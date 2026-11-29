@@ -1,4 +1,4 @@
-import { appFromUserAgent, fillDays, growthTips, pathLabel, referrerLabel, sourceOf } from './analytics.mapper.js';
+import { appFromUserAgent, fillDays, growthTips, pathLabel, referrerLabel, sourceOf, socialChannelOf } from './analytics.mapper.js';
 
 describe('fillDays', () => {
   it('빈 날을 0으로 채우고 날짜 순서를 유지함', () => {
@@ -57,5 +57,26 @@ describe('앱 안 브라우저와 링크 표시', () => {
 
   it('이름이 정해진 페이지는 주소 대신 이름으로 보임', () => {
     expect(pathLabel('/changes', new Map())).toBe('사건이 바꾼 것들');
+  });
+});
+
+
+describe('유튜브·쇼츠 유입 구분', () => {
+  it('쇼츠로 태그된 링크와 일반 유튜브 유입을 구분한다', () => {
+    expect(socialChannelOf('utm:youtube_shorts')).toBe('youtubeShorts');
+    expect(socialChannelOf('utm:youtube-shorts')).toBe('youtubeShorts');
+    expect(socialChannelOf('utm:yt_shorts')).toBe('youtubeShorts');
+    expect(socialChannelOf('utm:youtube')).toBe('youtube');
+    expect(socialChannelOf('m.youtube.com')).toBe('youtube');
+    expect(socialChannelOf('youtu.be')).toBe('youtube');
+    expect(socialChannelOf(null)).toBeNull();
+    expect(socialChannelOf('example.com')).toBeNull();
+  });
+  it('인스타와 유튜브 경로가 SNS로 분류된다', () => {
+    for (const value of ['utm:ig', 'app:instagram', 'l.instagram.com', 'utm:youtube_shorts', 'utm:youtube', 'youtu.be']) {
+      expect(sourceOf(value)).toBe('sns');
+    }
+    expect(referrerLabel('utm:youtube_shorts')).toBe('유튜브 쇼츠 (태그된 링크)');
+    expect(referrerLabel('youtu.be')).toBe('유튜브');
   });
 });
