@@ -329,8 +329,8 @@ input.admin-input::-webkit-datetime-edit {
     border-bottom: none !important;
   }
   .case-card-content {
-    /* 하단 90px: 고정 nav가 콘텐츠를 가리지 않도록 */
-    padding: 20px 14px 90px !important;
+    /* 하단: 고정 nav 높이(~80px) + safe area + 여유 */
+    padding: 20px 14px calc(100px + env(safe-area-inset-bottom)) !important;
   }
   .cases-panel-content > .space-y-8 > section {
     gap: 0.5rem;
