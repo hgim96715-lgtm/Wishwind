@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
+import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 
 export interface CaseTab {
   id: string;
@@ -149,6 +150,7 @@ export function CaseTabs({
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: "4px",
           marginTop: "2.5rem",
           paddingTop: "1.25rem",
           borderTop: "1px solid var(--line)",
@@ -159,9 +161,10 @@ export function CaseTabs({
           type="button"
           onClick={() => goTo(activeIndex - 1)}
           aria-label="이전 섹션"
+          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap"
           style={{
             visibility: activeIndex === 0 ? "hidden" : "visible",
-            padding: "7px 16px",
+            padding: "7px 12px",
             borderRadius: "999px",
             background: "var(--surface)",
             border: "1px solid var(--line)",
@@ -171,16 +174,18 @@ export function CaseTabs({
             cursor: "pointer",
           }}
         >
-          ‹ 이전
+          <LuArrowLeft aria-hidden className="size-3.5 shrink-0" />
+          이전
         </button>
 
-        {/* 도트 + X/N 카운터 */}
-        <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
+        {/* 도트로 진행 위치 표시 */}
+        <div style={{ display: "flex", alignItems: "center", gap: "4px", flexShrink: 0 }}>
           {tabs.map((tab, i) => (
             <button
               key={tab.id}
               type="button"
               aria-label={tab.label}
+              aria-current={i === activeIndex ? "step" : undefined}
               onClick={() => goTo(i)}
               style={{
                 width: "8px",
@@ -196,18 +201,7 @@ export function CaseTabs({
               }}
             />
           ))}
-          <span
-            style={{
-              marginLeft: "2px",
-              fontFamily: "monospace",
-              fontSize: "11px",
-              color: "var(--muted)",
-              lineHeight: 1,
-              userSelect: "none",
-            }}
-          >
-            {activeIndex + 1} / {tabs.length}
-          </span>
+          <span className="sr-only" aria-live="polite">{tabs.length}개 중 {activeIndex + 1}번째</span>
         </div>
 
         {/* 다음 버튼 */}
@@ -216,8 +210,9 @@ export function CaseTabs({
             type="button"
             onClick={() => goTo(activeIndex + 1)}
             aria-label={`다음: ${tabs[activeIndex + 1].label}`}
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap"
             style={{
-              padding: "7px 16px",
+              padding: "7px 12px",
               borderRadius: "999px",
               background: "var(--brand-fg)",
               border: "1px solid var(--brand-fg)",
@@ -227,7 +222,8 @@ export function CaseTabs({
               cursor: "pointer",
             }}
           >
-            다음: {tabs[activeIndex + 1].label} →
+            다음: {tabs[activeIndex + 1].label}
+            <LuArrowRight aria-hidden className="size-3.5 shrink-0" />
           </button>
         ) : (
           <button

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LuArrowLeft } from "react-icons/lu";
 import { Suspense } from "react";
 import {
   CaseDetailSkeleton,
@@ -73,7 +74,8 @@ export default function CaseSheetPage({ params }: PageProps<"/cases/[slug]">) {
             textDecoration: "none",
           }}
         >
-          ‹ 캐비닛으로
+          <LuArrowLeft aria-hidden="true" className="size-3.5 shrink-0" />
+          캐비닛으로
         </Link>
       </div>
 

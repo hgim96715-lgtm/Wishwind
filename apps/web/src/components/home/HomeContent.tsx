@@ -134,7 +134,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           {/* 도움 */}
           <div className="mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-3 py-3 dark:border-line dark:bg-surface">
             <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-foreground">
-              <LuHeartHandshake aria-hidden className="size-3.5 text-jade-ink" />
+              <LuHeartHandshake aria-hidden className="size-3 shrink-0 text-jade-ink max-[350px]:hidden sm:size-3.5" />
               {lang === "ko" ? "도움이 필요할 때" : "Need help?"}
             </p>
             <div className="flex flex-col gap-1.5 text-xs">
@@ -165,9 +165,9 @@ export function HomeMobileHeader({ accountLink }: { accountLink?: React.ReactNod
   return (
     <>
       {/* 모바일 헤더 (md 미만) */}
-      <div className="mb-6 flex items-center justify-between md:hidden">
-        <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-logo.png" alt="Wishwind" width={120} height={40} priority className="brand-logo h-8 w-auto" /></Link>
-        <div className="flex items-center gap-2">
+      <div className="mb-6 flex items-center justify-between gap-4 md:hidden">
+        <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-logo.png" alt="Wishwind" width={120} height={40} priority className="brand-logo h-[2.375rem] w-auto" /></Link>
+        <div className="flex shrink-0 items-center gap-2">
           {/* 바람개비 토글 (레이블 숨김) */}
           <ThemeToggle labelsHidden />
           {/* 햄버거 */}
@@ -206,8 +206,8 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
 
       {/* 시안: 소개 문구 다음에 방 카드를 배치 */}
       <section className="mb-7 md:mb-9">
-        <Image src="/wishwind-logo.png" alt="Wishwind" width={720} height={240} priority className="brand-logo mb-4 hidden h-12 w-auto md:block md:h-14" />
-        <h1 className="text-[clamp(1.8rem,7vw,2.75rem)] font-bold leading-[1.18] tracking-tight md:text-4xl md:leading-tight">
+        <Image src="/wishwind-logo.png" alt="Wishwind" width={720} height={240} priority className="brand-logo mb-4 hidden h-12 w-auto md:block md:h-[4.125rem]" />
+        <h1 className="text-[clamp(1.5rem,6vw,1.875rem)] font-bold leading-[1.25] tracking-tight md:text-4xl md:leading-tight">
           {t.headline}
         </h1>
         <p className="mt-3 max-w-xl text-sm leading-7 text-muted md:mt-4">{t.body}</p>
@@ -218,14 +218,14 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
       {children}
 
       {/* Help banner — 한 줄 레이아웃 */}
-      <div className="relative mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-4 py-3 dark:border-line dark:bg-surface">
+      <div className="relative mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-2.5 py-3 sm:px-4 dark:border-line dark:bg-surface">
         <Link href="/help" aria-label={t.helpTitle} className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade-ink" />
-        <div className="pointer-events-none relative flex flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-foreground">
-            <LuHeartHandshake aria-hidden className="size-3.5 text-jade-ink" />
+        <div className="pointer-events-none relative flex min-w-0 flex-nowrap items-center gap-1 sm:gap-2">
+          <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[clamp(10px,3vw,14px)] font-semibold text-foreground sm:gap-1.5">
+            <LuHeartHandshake aria-hidden className="size-3 shrink-0 text-jade-ink max-[350px]:hidden sm:size-3.5" />
             {t.helpTitle}
           </span>
-          <span className="flex-1" aria-hidden />
+          <span className="min-w-0 flex-1" aria-hidden />
           {[
             { label: t.emergencyLabel, n: "112", color: "home-help-emergency" },
             { label: t.missingLabel, n: "182", color: "home-help-missing" },
@@ -235,7 +235,7 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
               key={c.n}
               href={`tel:${c.n}`}
               aria-label={`${c.label} ${c.n}`}
-              className={`pointer-events-auto shrink-0 rounded-full border px-2 py-0.5 text-xs font-medium ${c.color}`}
+              className={`pointer-events-auto shrink-0 whitespace-nowrap rounded-full border px-1.5 py-1 text-[clamp(10px,2.6vw,12px)] font-medium sm:px-2 ${c.color}`}
             >
               {c.label} <span className="font-semibold tabular-nums">{c.n}</span>
             </a>

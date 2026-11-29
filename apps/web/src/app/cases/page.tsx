@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LuArrowLeft } from "react-icons/lu";
 import { Suspense } from "react";
 import { CaseDetailView, CaseDetailSkeleton } from "@/components/cases/CaseDetailView";
 import { EscNavigator } from "@/components/cases/EscNavigator";
@@ -79,7 +80,8 @@ async function CaseFileScreen({ slug, closeHref }: { slug: string; closeHref: st
             textDecoration: "none",
           }}
         >
-          ‹ 캐비닛으로
+          <LuArrowLeft aria-hidden="true" className="size-3.5 shrink-0" />
+          캐비닛으로
         </Link>
         {title && <p className="case-topbar-title">{title}</p>}
       </div>
