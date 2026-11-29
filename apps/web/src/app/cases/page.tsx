@@ -46,6 +46,7 @@ async function CaseFileScreen({ slug, closeHref }: { slug: string; closeHref: st
 
       {/* 상단 sticky 바 — 버튼 + 모바일에서 제목 표시 */}
       <div
+        className="case-file-topbar"
         style={{
           position: "sticky",
           top: 0,

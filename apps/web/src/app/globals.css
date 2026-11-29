@@ -315,6 +315,19 @@ input.admin-input::-webkit-datetime-edit {
 
 /* 모바일: 카드 콘텐츠 패딩 축소 + 고정 하단 nav 가림 방지 */
 @media (max-width: 639px) {
+  /* 모바일: 사건 파일 카드 테두리·그림자 제거 → 화면과 자연스럽게 이어지도록 */
+  .case-file-card {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .case-file-card-wrapper {
+    padding: 0 !important;
+  }
+  /* 모바일: 상단 sticky 바 하단 선 제거 */
+  .case-file-topbar {
+    border-bottom: none !important;
+  }
   .case-card-content {
     /* 하단 90px: 고정 nav가 콘텐츠를 가리지 않도록 */
     padding: 20px 14px 90px !important;
@@ -322,8 +335,9 @@ input.admin-input::-webkit-datetime-edit {
   .cases-panel-content > .space-y-8 > section {
     gap: 0.5rem;
   }
-  /* 모바일: sticky 대신 fixed — 콘텐츠 길이와 무관하게 항상 하단 고정 */
+  /* 모바일: sticky 대신 fixed, 상단 선 제거 */
   .cases-tab-nav {
+    border-top: none !important;
     position: fixed !important;
     bottom: 0 !important;
     left: 0 !important;
