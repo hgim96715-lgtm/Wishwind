@@ -1,0 +1,14 @@
+import { API_URL } from "@/lib/cases/api";
+
+/** 브라우저에서 API 주소를 노출하지 않고 공개 이미지 전달 */
+export async function GET(_request: Request, { params }: RouteContext<"/api/reel-images/[id]">) {
+  const { id } = await params;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return new Response(null, { status: 404 });
+  try {
+    const response = await fetch(`${API_URL}/cases/reels/${id}/image`, { cache: "no-store" });
+    if (!response.ok || !response.body) return new Response(null, { status: response.status });
+    return new Response(response.body, { headers: { "Content-Type": "image/webp", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+  } catch {
+    return new Response(null, { status: 503 });
+  }
+}

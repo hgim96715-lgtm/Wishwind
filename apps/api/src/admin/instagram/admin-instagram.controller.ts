@@ -39,14 +39,19 @@ export class AdminInstagramController {
   @Get('posts')
   async list() {
     const [posts, featured] = await Promise.all([
-      this.prisma.instagramPost.findMany({ orderBy: { postedOn: 'desc' }, take: 200 }),
+      this.prisma.instagramPost.findMany({ orderBy: { postedOn: 'desc' }, take: 200, omit: { thumbnailData: true } }),
       this.prisma.case.findMany({
         where: { isHomeFeatured: true },
         select: { slug: true, title: true },
       }),
     ]);
+    const images = await this.prisma.instagramPost.findMany({
+      where: { id: { in: posts.map((p) => p.id) }, thumbnailData: { not: null } },
+      select: { id: true },
+    });
+    const imageIds = new Set(images.map((p) => p.id));
     return {
-      items: posts.map((p) => ({ ...p, postedOn: p.postedOn.toISOString().slice(0, 10) })),
+      items: posts.map((p) => ({ ...p, hasThumbnail: imageIds.has(p.id), postedOn: p.postedOn.toISOString().slice(0, 10) })),
       featured,
     };
   }

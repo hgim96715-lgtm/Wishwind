@@ -6,7 +6,15 @@ const pct = z.coerce.number().min(0).max(100);
 const optional = <T extends z.ZodType>(schema: T) =>
   z.union([schema, z.null(), z.literal('')]).optional().transform((v) => (v === '' || v === undefined ? null : v));
 
+// 업로드 이미지는 브라우저에서 WebP로 축소한다. 문자열 길이와 포맷을 서버에서도 확인한다.
+const thumbnail = z.string().max(350_000).refine((value) => {
+  if (!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)) return false;
+  const bytes = Buffer.from(value.slice("data:image/webp;base64,".length), "base64");
+  return bytes.length <= 256_000 && bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
+}, "이미지를 저장할 수 없습니다. 다른 이미지를 선택해 주세요.");
+
 export const instagramPostSchema = z.object({
+  thumbnailData: z.union([thumbnail, z.null()]).optional(),
   postedOn: z.iso.date(),
   kind: z.enum(['STORY', 'FEED', 'REEL']),
   title: z.string().trim().min(1).max(200),
