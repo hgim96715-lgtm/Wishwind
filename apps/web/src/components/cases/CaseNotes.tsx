@@ -309,9 +309,9 @@ export function CaseNotes({
     }
   };
 
-  if (questions.length === 0 && !notes?.canAsk) {
+  if (questions.length === 0) {
     return (
-      <p className="py-10 text-center text-sm text-subtle">
+      <p className="py-6 text-center text-sm text-subtle">
         {solved ? "정리된 생각해볼 점이 아직 없습니다." : "남은 질문이 없습니다."}
       </p>
     );
