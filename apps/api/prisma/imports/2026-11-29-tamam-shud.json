@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "tamam-shud-somerton-man",
+      "content": {
+        "title": "타맘 슈드 사건 (서머튼 맨)",
+        "summary": "1948년 호주 애들레이드 서머튼파크 해변에서 신원 미상의 남성이 숨진 채 발견됐고, 그의 주머니에서 나온 \"끝났다\"는 뜻의 쪽지 한 장이 전 세계적인 수수께끼가 된 사건입니다",
+        "overview": "1948년 12월 1일 아침, 호주 남호주주 애들레이드 서머튼파크 해변에서 정장을 입은 신원불명 남성의 시신이 발견됐습니다. 소지품에 붙은 라벨은 모두 제거돼 있었고 부검으로도 명확한 사인을 밝히지 못했습니다(독살 추정). 이후 바지의 숨겨진 작은 주머니에서 페르시아 시집 『루바이야트(Rubaiyat of Omar Khayyam)』에서 찢어낸 종이 조각이 발견됐는데, 그 위에는 \"Tamám Shud\"(페르시아어로 \"끝났다\"는 뜻)라고 인쇄돼 있었습니다. 훗날 한 시민이 근처 차에서 그 시집의 원본을 발견했는데, 뒷면에는 전화번호와 아직까지 해독되지 않은 암호문 같은 글자들이 적혀 있었습니다. 전화번호의 주인은 애들레이드의 간호사 조 톰슨(Jo Thomson, 본명 Jessica Ellen Thomson)으로 확인됐지만 그녀는 이 남성과의 관계를 끝까지 부인했습니다. 2022년, 애들레이드 대학 데릭 애봇(Derek Abbott) 교수팀이 DNA와 계보 대조(IGG, Investigative Genetic Genealogy) 기법을 활용해 이 남성을 1905년 멜버른 출생의 전기기술자 칼 찰스 웹(Carl \"Charles\" Webb)으로 특정했다고 발표했습니다. 신원은 74년 만에 밝혀졌지만, 그가 왜 그곳에서 죽었는지, 암호문이 무엇을 의미하는지는 여전히 풀리지 않았습니다.",
+        "country": "OTHER",
+        "category": "MURDER",
+        "status": "UNSOLVED",
+        "location": "호주 남호주주 애들레이드 서머튼파크 해변",
+        "occurredAt": "1948-12-01",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1948-12-01",
+            "occurredAtPrecision": "DAY",
+            "title": "서머튼파크 해변에서 시신 발견",
+            "description": "정장을 입은 신원불명의 남성이 해변 계단 근처에서 사망한 채 발견됐습니다. 소지품의 라벨이 모두 제거돼 신원 확인이 불가능했습니다."
+          },
+          {
+            "occurredAt": "1948-12-01",
+            "occurredAtPrecision": "DAY",
+            "title": "부검 결과: 사인 불명",
+            "description": "부검에서 명확한 사인을 찾지 못했습니다. 독살 가능성이 거론됐지만 확인되지 않았습니다."
+          },
+          {
+            "occurredAt": "1949-01-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "숨겨진 주머니에서 \"Tamám Shud\" 쪽지 발견",
+            "description": "바지 속 작은 숨겨진 주머니에서 페르시아 시집 『루바이야트』의 마지막 페이지에서 찢어낸 종이 조각이 나왔습니다. \"Tamám Shud\"는 페르시아어로 \"끝났다\" 혹은 \"완성됐다\"를 뜻합니다."
+          },
+          {
+            "occurredAt": "1949-07-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "루바이야트 원본과 암호문 발견",
+            "description": "한 시민이 발견일 이전 근처 차에 두고 간 책이라며 경찰에 제출했습니다. 뒷면에 해독되지 않은 암호문과 여성의 전화번호가 적혀 있었습니다. 전화번호는 간호사 조 톰슨의 것으로 밝혀졌습니다."
+          },
+          {
+            "occurredAt": "2022-07-26",
+            "occurredAtPrecision": "DAY",
+            "title": "DNA·계보 분석으로 칼 웹으로 신원 확인",
+            "description": "애들레이드 대학 데릭 애봇 교수팀이 DNA와 계보 대조(IGG) 기법으로 이 남성이 1905년 멜버른 출생의 전기기술자 칼 찰스 웹(Carl Charles Webb)이라고 발표했습니다. 단, 사망 경위와 암호문은 여전히 미해결입니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "칼 찰스 웹 (Carl Charles Webb)",
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "1905년 호주 멜버른 출생의 전기기술자로, 2022년 DNA 분석으로 신원이 밝혀지기 전까지는 \"서머튼 맨\"이라고만 불렸습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "암호문이 가득 적힌 시집 쪽지와 \"끝났다\"는 말을 남긴 사람은 무엇을 전하려 했을까요?"
+          },
+          {
+            "question": "신원이 밝혀져도 \"왜 죽었는지\"가 풀리지 않는다면, 사건이 해결됐다고 말할 수 있을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://www.abc.net.au/news/2022-07-26/somerton-man-tamam-shud-identity-carl-webb/101260082",
+          "title": "Somerton Man identified as Carl Webb after 73-year mystery",
+          "publisher": "ABC News Australia",
+          "type": "NEWS",
+          "publishedAt": "2022-07-26",
+          "accessedAt": "2026-11-29"
+        },
+        {
+          "url": "https://www.theguardian.com/australia-news/2022/jul/26/somerton-man-identity-revealed-carl-webb-tamam-shud-mystery-solved",
+          "title": "Somerton Man mystery solved? Researchers identify body as Carl Webb",
+          "publisher": "The Guardian",
+          "type": "NEWS",
+          "publishedAt": "2022-07-26",
+          "accessedAt": "2026-11-29"
+        },
+        {
+          "url": "https://www.nationalgeographic.com/history/article/somerton-man-tamam-shud-mystery",
+          "title": "The strange, unsolved mystery of the Somerton Man",
+          "publisher": "National Geographic",
+          "type": "NEWS",
+          "accessedAt": "2026-11-29"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}
