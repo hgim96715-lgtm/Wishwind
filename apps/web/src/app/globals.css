@@ -491,3 +491,40 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
 :root[data-theme="dark"] :not(:where(.garden-theme-scope, .garden-theme-scope *)).text-\[\#b4483a\] {
   color: #ee9580;
 }
+
+/* data-theme을 기준으로 전환해 기기의 다크 모드 설정과 충돌하지 않도록 함 */
+.home-help-emergency {
+  color: #922e24;
+  background-color: #fbeae5;
+  border-color: #d29d93;
+}
+
+.home-help-missing {
+  color: #155d53;
+  background-color: #e0f2ed;
+  border-color: #91bcb2;
+}
+
+.home-help-mental {
+  color: #244d80;
+  background-color: #e6edf8;
+  border-color: #a0b6d3;
+}
+
+:root[data-theme="dark"] .home-help-emergency {
+  color: #ffc4b3;
+  background-color: #542c27;
+  border-color: #9d5a50;
+}
+
+:root[data-theme="dark"] .home-help-missing {
+  color: #a4eadb;
+  background-color: #20433d;
+  border-color: #46847a;
+}
+
+:root[data-theme="dark"] .home-help-mental {
+  color: #b7d4fa;
+  background-color: #283a54;
+  border-color: #59779e;
+}

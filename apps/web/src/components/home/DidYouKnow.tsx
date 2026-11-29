@@ -8,33 +8,36 @@ export async function DidYouKnow() {
   const picked = await getTodayChange();
   if (!picked) return null;
   const { item, isToday } = picked;
+
   return (
-    <section
-      aria-label="오늘의 기억"
-      className="mb-6 rounded-xl border border-jade/30 bg-jade/10 px-4 py-3 sm:px-5"
-    >
-      <p className="text-xs font-semibold text-jade-ink">
-        {isToday ? "오늘은" : "알고 계셨나요?"}
-      </p>
-      <p className="mt-1 text-sm font-semibold leading-snug">{item.name}</p>
-      <p className="mt-0.5 line-clamp-2 text-sm leading-6 text-muted">
-        {item.year ? `${item.year}년, ` : ""}
-        &lsquo;{item.case.title}&rsquo; 뒤에 생긴 {CHANGE_KIND_LABEL[item.kind]}입니다.{" "}
-        {item.description}
-      </p>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <Link
-          href={`/cases/${item.case.slug}`}
-          className="inline-flex items-center gap-1 rounded-md bg-jade-deep px-3 py-1 text-xs font-semibold text-white transition-opacity hover:opacity-80"
-        >
-          사건 보기 →
+    <section aria-label="알고 계셨나요?" className="mb-6">
+      {/* 섹션 헤더 */}
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="flex items-center gap-1.5 text-sm font-semibold sm:text-base">
+          <span className="inline-block h-2 w-2 rounded-full bg-jade-ink-soft" aria-hidden />
+          {isToday ? "오늘은" : "알고 계셨나요?"} · 사건이 바꾼 것들
+        </h2>
+        <Link href="/changes" className="text-xs text-muted transition-colors hover:text-foreground">
+          모두 보기 →
         </Link>
-        <Link
-          href="/changes"
-          className="text-xs text-muted transition-colors hover:text-foreground"
-        >
-          사건이 바꾼 것들 모두 보기
-        </Link>
+      </div>
+
+      {/* 다크 틸 카드 */}
+      <div className="rounded-xl border border-jade/30 bg-jade/10 px-4 py-4 sm:px-5 sm:py-5">
+        <p className="text-sm font-bold leading-snug">{item.name}</p>
+        <p className="mt-1.5 text-sm leading-6 text-muted">
+          {item.year ? `${item.year}년, ` : ""}
+          &lsquo;{item.case.title}&rsquo; 뒤에 생긴 {CHANGE_KIND_LABEL[item.kind]}입니다.{" "}
+          {item.description}
+        </p>
+        <div className="mt-3">
+          <Link
+            href={`/cases/${item.case.slug}`}
+            className="inline-flex items-center gap-1 rounded-md bg-jade-deep px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-80"
+          >
+            사건 보기 →
+          </Link>
+        </div>
       </div>
     </section>
   );

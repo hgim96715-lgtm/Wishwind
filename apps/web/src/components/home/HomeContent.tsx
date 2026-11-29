@@ -227,15 +227,15 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
           </span>
           <span className="flex-1" aria-hidden />
           {[
-            { label: t.emergencyLabel, n: "112", color: "text-[#c0392b] border-[#c0392b]/30 bg-[#c0392b]/8 dark:bg-[#c0392b]/15 dark:border-[#c0392b]/25" },
-            { label: t.missingLabel, n: "182", color: "text-teal-600 border-teal-500/30 bg-teal-50 dark:text-teal-300 dark:bg-teal-900/20 dark:border-teal-400/25" },
-            { label: t.mentalLabel, n: "109", color: "text-blue-600 border-blue-400/30 bg-blue-50 dark:text-blue-300 dark:bg-blue-900/20 dark:border-blue-400/25" },
+            { label: t.emergencyLabel, n: "112", color: "home-help-emergency" },
+            { label: t.missingLabel, n: "182", color: "home-help-missing" },
+            { label: t.mentalLabel, n: "109", color: "home-help-mental" },
           ].map((c) => (
             <a
               key={c.n}
               href={`tel:${c.n}`}
               aria-label={`${c.label} ${c.n}`}
-              className={`pointer-events-auto shrink-0 rounded-full border px-2 py-0.5 text-[11px] ${c.color}`}
+              className={`pointer-events-auto shrink-0 rounded-full border px-2 py-0.5 text-xs font-medium ${c.color}`}
             >
               {c.label} <span className="font-semibold tabular-nums">{c.n}</span>
             </a>
