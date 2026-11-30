@@ -4,6 +4,7 @@ const PAGES = [
   { key: "analytics", href: "/admin/analytics", label: "방문자 분석" },
   { key: "instagram", href: "/admin/instagram", label: "인스타 성과" },
   { key: "reels", href: "/admin/instagram/reels", label: "릴스 분석" },
+  { key: "youtube", href: "/admin/youtube", label: "유튜브 성과" },
   { key: "growth", href: "/admin/growth", label: "성장 계획" },
 ] as const;
 

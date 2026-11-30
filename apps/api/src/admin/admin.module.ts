@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { YoutubeController, YoutubeService } from './youtube/youtube.js';
 import { AdminAuthController } from './auth/admin-auth.controller.js';
 import { AdminInstagramController } from './instagram/admin-instagram.controller.js';
 import { InstagramSyncService } from './instagram/instagram-sync.service.js';
@@ -17,9 +18,10 @@ import { AdminOverviewService } from './overview/admin-overview.service.js';
  * 브리핑·문의·분석·뉴스의 관리자 API는 각 모듈에 있고 AdminGuard만 가져다 씀
  */
 @Module({
-  controllers: [AdminAuthController, AdminOverviewController, AdminCasesController, AdminModerationController, AdminInstagramController],
+  controllers: [AdminAuthController, AdminOverviewController, AdminCasesController, AdminModerationController, AdminInstagramController, YoutubeController],
   providers: [
     InstagramSyncService,
+    YoutubeService,
     AdminOverviewRepository,
     AdminOverviewService,
     AdminCasesRepository,

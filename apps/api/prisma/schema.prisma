@@ -895,3 +895,13 @@ model QuestionVote {
   @@index([questionId, choice])
   @@map("question_votes")
 }
+
+model YoutubeConnection {
+  id                    Int       @id @default(1)
+  refreshTokenEncrypted String    @map("refresh_token_encrypted") @db.Text
+  channelId             String    @map("channel_id") @db.Text
+  snapshot              Json?
+  syncedAt              DateTime? @map("synced_at") @db.Timestamptz(3)
+
+  @@map("youtube_connection")
+}
