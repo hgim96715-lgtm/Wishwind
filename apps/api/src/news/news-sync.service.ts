@@ -70,7 +70,10 @@ export class NewsSyncService implements OnApplicationBootstrap, OnApplicationShu
   onApplicationBootstrap() {
     if (!this.config.get('NEWS_SYNC_ENABLED', { infer: true })) return;
     const run = () => void this.sync().catch((e: unknown) => this.logger.warn(`뉴스 수집 실패: ${String(e)}`));
-    this.timers.push(setTimeout(run, FIRST_RUN_DELAY_MS));
+    // 재배포·재시작 직후 보정: 다음 예정 시각이 1시간 이상 남았으면 즉시 한 번 수집
+    if (msUntilNextSync(new Date()) > 60 * 60_000) {
+      this.timers.push(setTimeout(run, FIRST_RUN_DELAY_MS));
+    }
     const schedule = () => {
       const timer = setTimeout(() => {
         run();
