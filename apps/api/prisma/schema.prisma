@@ -905,3 +905,11 @@ model YoutubeConnection {
 
   @@map("youtube_connection")
 }
+
+model PrivacyPolicy {
+  id        Int      @id @default(1)
+  content   String   @db.Text
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  @@map("privacy_policy")
+}

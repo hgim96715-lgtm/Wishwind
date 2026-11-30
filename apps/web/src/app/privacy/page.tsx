@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { API_URL } from "@/lib/cases/api";
 import { HomeLogo } from "@/components/common/HomeLogo";
 
 export const metadata: Metadata = {
@@ -8,8 +10,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-/** 출시 전 법률 검토 필요 (docs/notice.md). 시행일은 공개 전에 확정 */
 export default function PrivacyPage() {
+  return <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16"><p>개인정보 처리방침을 불러오는 중입니다.</p></main>}><CurrentPrivacyPolicy /></Suspense>;
+}
+
+async function CurrentPrivacyPolicy() {
+  let response: Response;
+  try { response = await fetch(`${API_URL}/privacy-policy`, { cache: "no-store" }); }
+  catch { return <PrivacyUnavailable />; }
+  if (response.status === 404) return <DefaultPrivacyPolicy />;
+  if (!response.ok) return <PrivacyUnavailable />;
+  const policy = await response.json() as { content: string | null };
+  if (policy.content === null) return <DefaultPrivacyPolicy />;
+  return <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 leading-7"><HomeLogo /><h1 className="mt-10 text-3xl font-semibold tracking-tight">개인정보 처리방침</h1><div className="mt-6 break-words">{policy.content.split(/\n{2,}/).map((paragraph, i) => /^\d+\. [^\n]+$/.test(paragraph.trim()) ? <h2 key={i} className="mt-8 text-lg font-semibold">{paragraph}</h2> : <p key={i} className="mt-3 whitespace-pre-wrap text-muted">{paragraph.split(/(https?:\/\/[^\s)]+)/g).map((part, j) => /^https?:\/\//.test(part) ? <a key={j} href={part} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">{part}</a> : part)}</p>)}</div></main>;
+}
+function PrivacyUnavailable() {
+  return <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16"><HomeLogo /><h1 className="mt-10 text-3xl font-semibold">개인정보 처리방침</h1><p className="mt-4 text-muted">일시적으로 내용을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.</p></main>;
+}
+
+/** 저장된 수정 내용이 없을 때 기존 공개 내용을 유지함. */
+function DefaultPrivacyPolicy() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 leading-7">
       <HomeLogo />

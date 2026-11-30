@@ -68,7 +68,7 @@ export async function adminFetch<T>(path: string, init: RequestInit = {}): Promi
 
 export const adminGet = <T>(path: string) => adminFetch<T>(path);
 
-export function adminSend<T>(path: string, method: "POST" | "PATCH" | "DELETE", body?: unknown) {
+export function adminSend<T>(path: string, method: "POST" | "PUT" | "PATCH" | "DELETE", body?: unknown) {
   return adminFetch<T>(path, {
     method,
     body: body === undefined ? undefined : JSON.stringify(body),
