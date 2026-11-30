@@ -126,7 +126,7 @@ function RelatedFields({ item }: { item?: RelatedContent }) {
         <input name="url" type="url" required maxLength={1000} defaultValue={item?.url} placeholder="https://" className={inputClass} />
       </Field>
       <div className="grid gap-3 sm:grid-cols-3">
-        <Field label="만든 사람" hint="비워도 됩니다.">
+        <Field label="만든 사람" hint="직접 만든 유튜브 영상은 Wishwind로 입력하면 별도 표시됩니다.">
           <input name="creator" maxLength={200} defaultValue={item?.creator ?? ""} className={inputClass} />
         </Field>
         <Field label="공개 연도">

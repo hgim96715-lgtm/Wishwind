@@ -10,3 +10,6 @@ export const SITE_DESCRIPTION =
 export const SITE_KEYWORDS = ["미제사건", "사건 기록", "실종자", "실종자 찾기", "사건 파일", "Wishwind", "위시윈드"];
 /** 공식 인스타그램 (홈 아래 링크, 검색엔진 sameAs) */
 export const INSTAGRAM_URL = "https://www.instagram.com/wishwind.official/";
+
+/** 위시윈드 공식 유튜브 채널 */
+export const YOUTUBE_URL = "https://www.youtube.com/channel/UCKQV-Y0KekWMjfVbgWLasvA";

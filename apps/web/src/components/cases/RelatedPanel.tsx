@@ -11,6 +11,7 @@ import { formatCaseDate } from "@/lib/cases/labels";
 import type { CaseDetail, RelatedContent, RelatedKind, SourceType } from "@/lib/cases/types";
 
 const KIND: Partial<Record<RelatedKind, { label: string; icon: IconType }>> = {
+  YOUTUBE: { label: "유튜브", icon: LuMonitorPlay },
   DOCUMENTARY: { label: "다큐멘터리", icon: LuClapperboard },
   MOVIE: { label: "영화", icon: LuFilm },
   SERIES: { label: "시리즈", icon: LuMonitorPlay },
@@ -50,12 +51,13 @@ function safeHost(url: string) {
  */
 export function RelatedPanel({ data }: { data: CaseDetail }) {
   const related = data.relatedContents ?? [];
+  const wishwindVideos = related.filter((r) => r.kind === "YOUTUBE" && r.creator?.trim().toLowerCase() === "wishwind");
   const sources = data.sources ?? [];
   const official = sources.filter((s) => OFFICIAL.includes(s.type));
 
   const hasMedia = GROUPS.some(({ kinds }) => related.some((r) => kinds.includes(r.kind)));
 
-  if (!hasMedia && official.length === 0) {
+  if (!hasMedia && wishwindVideos.length === 0 && official.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-subtle">
         아직 모아 둔 콘텐츠가 없습니다.
@@ -65,6 +67,13 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
 
   return (
     <div className="space-y-8">
+      {wishwindVideos.length > 0 && (
+        <Section title="위시윈드가 만든 영상">
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {wishwindVideos.map((item) => <li key={item.id}><ContentCard item={item} /></li>)}
+          </ul>
+        </Section>
+      )}
       {GROUPS.map(({ title, kinds }) => {
         const items = related.filter((r) => kinds.includes(r.kind));
         if (items.length === 0) return null;

@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { LuHeartHandshake, LuX, LuMenu, LuPhone, LuMail } from "react-icons/lu";
-import { FaInstagram } from "react-icons/fa";
+import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { RoomGrid } from "@/components/home/RoomGrid";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
-import { INSTAGRAM_URL } from "@/lib/site";
+import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
 
 const KO = {
   headline: (
@@ -251,7 +251,10 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
       <footer className="mt-8 flex items-center justify-center gap-1.5 whitespace-nowrap border-t border-line pt-3 text-[clamp(9px,2.7vw,12px)] max-[299px]:gap-1 text-muted sm:gap-4 sm:text-sm">
         <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" aria-label={t.instagram} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
           <FaInstagram aria-hidden="true" className="size-4" />
-          <span className="max-[279px]:hidden">@wishwind.official</span>
+          <span className="max-[359px]:hidden">@wishwind.official</span>
+        </a>
+        <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" aria-label={lang === "ko" ? "위시윈드 유튜브" : "Wishwind YouTube"} className="inline-flex items-center justify-center transition-colors hover:text-foreground">
+          <FaYoutube aria-hidden="true" className="size-4" />
         </a>
         <a href="mailto:hgim96715@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
           <LuMail aria-hidden="true" className="size-4" />
