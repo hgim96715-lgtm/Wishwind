@@ -74,7 +74,7 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
         </h2>
         <Link
           href="/reels"
-          className="text-xs text-muted transition-colors hover:text-foreground"
+          className="shrink-0 whitespace-nowrap text-xs text-muted transition-colors hover:text-foreground"
         >
           {lang === "en" ? "See all →" : "전체 보기 →"}
         </Link>
