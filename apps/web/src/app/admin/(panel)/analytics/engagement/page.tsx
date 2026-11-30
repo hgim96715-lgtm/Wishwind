@@ -20,12 +20,12 @@ export default function EngagementAnalyticsPage({ searchParams }: { searchParams
       <AnalyticsTabs current="engagement" />
       <Suspense fallback={<Skeleton />}>
         {searchParams.then((sp) => {
-          const days = ["7", "90"].includes(String(sp.days)) ? Number(sp.days) : 30;
+          const days = ["1", "7", "90"].includes(String(sp.days)) ? Number(sp.days) : 30;
           return (
             <>
               <FilterTabs
                 current={String(days)}
-                items={[7, 30, 90].map((d) => ({ key: String(d), label: `${d}일`, href: `/admin/analytics/engagement?days=${d}` }))}
+                items={[1, 7, 30, 90].map((d) => ({ key: String(d), label: d === 1 ? "오늘" : `${d}일`, href: `/admin/analytics/engagement?days=${d}` }))}
               />
               <Suspense key={days} fallback={<Skeleton />}>
                 <EngagementReport days={days} />

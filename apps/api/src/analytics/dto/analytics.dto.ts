@@ -9,6 +9,6 @@ export const pageViewSchema = z.object({
 export type PageViewInput = z.infer<typeof pageViewSchema>;
 
 export const statsQuerySchema = z.object({
-  days: z.coerce.number().int().refine((d) => [7, 30, 90].includes(d)).default(30),
+  days: z.coerce.number().int().refine((d) => [1, 7, 30, 90].includes(d)).default(30),
 });
 export type StatsQuery = z.infer<typeof statsQuerySchema>;

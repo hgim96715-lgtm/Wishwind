@@ -33,12 +33,12 @@ export default function AnalyticsPage({ searchParams }: { searchParams: Promise<
       <AnalyticsTabs current="traffic" />
       <Suspense fallback={<Skeleton />}>
         {searchParams.then((sp) => {
-          const days = ["7", "90"].includes(String(sp.days)) ? Number(sp.days) : 30;
+          const days = ["1", "7", "90"].includes(String(sp.days)) ? Number(sp.days) : 30;
           return (
             <>
               <FilterTabs
                 current={String(days)}
-                items={[7, 30, 90].map((d) => ({ key: String(d), label: `${d}일`, href: `/admin/analytics?days=${d}` }))}
+                items={[1, 7, 30, 90].map((d) => ({ key: String(d), label: d === 1 ? "오늘" : `${d}일`, href: `/admin/analytics?days=${d}` }))}
               />
               <Suspense key={days} fallback={<Skeleton />}>
                 <Report days={days} />
@@ -301,14 +301,15 @@ async function Report({ days }: { days: number }) {
   const trend = previousViews > 0 ? Math.round(((recentViews - previousViews) / previousViews) * 100) : null;
   const discoveryVisitors = a.sources.search + a.sources.sns + a.sources.other;
   const directShare = sourceTotal > 0 ? Math.round((a.sources.direct / sourceTotal) * 100) : 0;
+  const periodLabel = days === 1 ? "오늘" : `최근 ${days}일`;
   const participationTotal = p.answers + p.questions + p.votes + p.clouds + p.remembers + p.inquiries + p.feedback;
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Number_ label="오늘 방문자 (명)" value={a.today.visitors} hint={`오늘 페이지를 연 횟수 ${a.today.views}번`} />
-        <Number_ label={`${days}일 페이지 조회 (번)`} value={a.totals.views} hint="페이지를 연 횟수 합계" />
-        <Number_ label={`${days}일 방문자 (명)`} value={a.totals.visitorDays} hint="기기·접속 환경 기준 추정치 · 다른 날에는 다시 셈" />
+        <Number_ label={`${periodLabel} 페이지 조회 (번)`} value={a.totals.views} hint="페이지를 연 횟수 합계" />
+        <Number_ label={`${periodLabel} 방문자 (명)`} value={a.totals.visitorDays} hint="기기·접속 환경 기준 추정치 · 다른 날에는 다시 셈" />
         <Number_
           label="하루 평균 방문자 (명)"
           value={(a.totals.visitorDays / Math.max(1, days)).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}
@@ -316,13 +317,33 @@ async function Report({ days }: { days: number }) {
         />
       </div>
       <Card>
+        <h2 className="text-base font-semibold">{periodLabel}, 방문자가 살펴본 흐름</h2>
+        <p className="mt-1 text-xs leading-5 text-muted">방문은 하루 단위 기기·접속 환경의 추정치입니다. 같은 사람이 다른 기기나 환경을 쓰면 다르게 셀 수 있습니다.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-lg border border-line/80 bg-background/50 p-4">
+            <p className="text-xs text-muted">어디에서 왔나</p>
+            <p className="mt-2 text-sm leading-6">{a.bounceBySource?.length ? a.bounceBySource.slice(0, 3).map((row) => `${row.host} ${row.visitors}명`).join(" · ") : "확인된 방문이 없습니다."}</p>
+          </div>
+          <div className="rounded-lg border border-line/80 bg-background/50 p-4">
+            <p className="text-xs text-muted">처음 열린 페이지</p>
+            <p className="mt-2 text-sm leading-6">{a.landing.length ? a.landing.slice(0, 3).map((row) => `${row.label} ${row.visitors}명`).join(" · ") : "확인된 방문이 없습니다."}</p>
+          </div>
+          <div className="rounded-lg border border-line/80 bg-background/50 p-4">
+            <p className="text-xs text-muted">사건 상세 조회</p>
+            <p className="mt-2 text-sm leading-6">{a.topCases.length ? a.topCases.slice(0, 3).map((row) => `${row.label.replace(/^사건방 · /, "")} ${row.views}회`).join(" · ") : "기록된 사건 상세 조회가 없습니다."}</p>
+          </div>
+        </div>
+        <p className="mt-4 text-xs leading-5 text-muted">출처가 전달되지 않으면 유입 경로를 알 수 없으며, 기록이 없다고 실제 열람이 없었다고 단정할 수 없습니다. 이전 파일 형태 열람은 누락됐을 수 있습니다.</p>
+        {a.totals.visitorDays < 30 && <p className="mt-2 text-xs leading-5 text-muted">방문 기록이 적어 비율이나 순위가 한두 번의 방문에도 크게 바뀔 수 있습니다. 여러 날의 흐름을 함께 살펴보세요.</p>}
+      </Card>
+      <Card>
         <div className="mb-4">
           <h2 className="text-sm font-semibold">분석 요약</h2>
           <p className="mt-1 text-xs text-subtle">단순 합계보다 지금 바뀌고 있는 부분을 먼저 보여 줍니다.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-lg border border-line/80 bg-background/50 p-4">
-            <p className="text-xs text-subtle">최근 7일 조회 흐름</p>
+            <p className="text-xs text-subtle">{days === 1 ? "오늘 조회 흐름" : "최근 7일 조회 흐름"}</p>
             <p className="mt-1 text-xl font-semibold tabular-nums">
               {days >= 14
                 ? trend === null
@@ -352,7 +373,7 @@ async function Report({ days }: { days: number }) {
       </Card>
       <Card>
         <h2 className="text-base font-semibold">인스타그램·유튜브 유입</h2>
-        <p className="mt-1 text-xs leading-5 text-muted">선택한 {days}일 동안 하루 단위로 처음 확인된 유입 경로입니다. 같은 사람이 다른 날 방문하면 다시 집계되며, 출처가 전달되지 않은 방문은 구분할 수 없습니다.</p>
+        <p className="mt-1 text-xs leading-5 text-muted">{periodLabel} 하루 단위로 처음 확인된 유입 경로입니다. 같은 사람이 다른 날 방문하면 다시 집계되며, 출처가 전달되지 않은 방문은 구분할 수 없습니다.</p>
         <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
           <Number_ label="인스타그램" value={a.socialChannels ? `${a.socialChannels.instagram.toLocaleString("ko-KR")}명` : "확인 중"} />
           <Number_ label="유튜브 쇼츠" value={a.socialChannels ? `${a.socialChannels.youtubeShorts.toLocaleString("ko-KR")}명` : "확인 중"} hint="쇼츠 전용 링크" />
@@ -366,7 +387,7 @@ async function Report({ days }: { days: number }) {
       </Card>
       <Card>
         <h2 className="mb-1 text-base font-semibold">방문 흐름</h2>
-        <p className="mb-4 text-xs text-muted">선택 기간 {days}일 · 날짜별 방문자와 페이지 조회</p>
+        <p className="mb-4 text-xs text-muted">{periodLabel} · 날짜별 방문자와 페이지 조회</p>
         <DailyChart daily={a.daily} />
       </Card>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -442,7 +463,7 @@ async function Report({ days }: { days: number }) {
         </Card>
         <Card>
           <h2 className="mb-1 text-sm font-semibold">처음 연 페이지</h2>
-          <p className="mb-4 text-xs text-subtle">사람들이 가장 먼저 만나는 곳입니다. 여기서 다른 방으로 이어지게 하면 더 오래 머뭅니다.</p>
+          <p className="mb-4 text-xs text-subtle">사람들이 가장 먼저 만나는 곳입니다. 첫 화면에서 다른 페이지로 이동하기 쉬운지 살펴볼 수 있습니다.</p>
           {a.landing.length ? (
             <Bars unit="명" rows={a.landing.map((r) => ({ label: r.label, value: r.visitors, title: safeDecode(r.path) }))} />
           ) : (
@@ -451,7 +472,7 @@ async function Report({ days }: { days: number }) {
         </Card>
         <Card>
           <h2 className="mb-1 text-sm font-semibold">시간대별 방문</h2>
-          <p className="mb-4 text-xs text-subtle">한국 시간 기준 페이지 조회입니다. 인스타그램 게시는 많이 오는 시간 조금 전에 올려 보세요.</p>
+          <p className="mb-4 text-xs text-subtle">한국 시간 기준 페이지 조회입니다. 표본이 적을 때는 게시 시간의 효과를 판단하기 어렵습니다.</p>
           <HourlyChart hourly={a.hourly} />
         </Card>
         <Card>
