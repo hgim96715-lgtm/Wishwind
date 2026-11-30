@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 const STATIC_PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "", priority: 1, changeFrequency: "daily" },
   { path: "/cases", priority: 0.9, changeFrequency: "daily" },
+  { path: "/reels", priority: 0.7, changeFrequency: "daily" },
   { path: "/briefing", priority: 0.8, changeFrequency: "hourly" },
   { path: "/missing", priority: 0.8, changeFrequency: "daily" },
   { path: "/help", priority: 0.6, changeFrequency: "monthly" },
