@@ -307,30 +307,30 @@ async function Report({ days }: { days: number }) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Number_ label="오늘 방문자 (명)" value={a.today.visitors} hint={`오늘 페이지를 연 횟수 ${a.today.views}번`} />
+        <Number_ label="오늘 방문자 (명)" value={a.today.visitors} hint="기기·접속 환경 기준 추정치" />
         <Number_ label={`${periodLabel} 페이지 조회 (번)`} value={a.totals.views} hint="페이지를 연 횟수 합계" />
-        <Number_ label={`${periodLabel} 방문자 (명)`} value={a.totals.visitorDays} hint="기기·접속 환경 기준 추정치 · 다른 날에는 다시 셈" />
-        <Number_
+        {days !== 1 && <Number_ label={`${periodLabel} 방문자 (명)`} value={a.totals.visitorDays} hint="기기·접속 환경 기준 추정치 · 다른 날에는 다시 셈" />}
+        {days !== 1 && <Number_
           label="하루 평균 방문자 (명)"
           value={(a.totals.visitorDays / Math.max(1, days)).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}
           hint="선택한 기간의 일평균"
-        />
+        />}
       </div>
       <Card>
         <h2 className="text-base font-semibold">{periodLabel}, 방문자가 살펴본 흐름</h2>
         <p className="mt-1 text-xs leading-5 text-muted">방문은 하루 단위 기기·접속 환경의 추정치입니다. 같은 사람이 다른 기기나 환경을 쓰면 다르게 셀 수 있습니다.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-lg border border-line/80 bg-background/50 p-4">
+        <div className="mt-4 grid min-w-0 gap-3 lg:grid-cols-3">
+          <div className="min-w-0 rounded-lg border border-line/80 bg-background/50 p-4">
             <p className="text-xs text-muted">어디에서 왔나</p>
-            <p className="mt-2 text-sm leading-6">{a.bounceBySource?.length ? a.bounceBySource.slice(0, 3).map((row) => `${row.host} ${row.visitors}명`).join(" · ") : "확인된 방문이 없습니다."}</p>
+            <p className="mt-2 break-words text-sm leading-6 [overflow-wrap:anywhere]">{a.bounceBySource?.length ? a.bounceBySource.slice(0, 3).map((row) => `${row.host} ${row.visitors}명`).join(" · ") : "확인된 방문이 없습니다."}</p>
           </div>
-          <div className="rounded-lg border border-line/80 bg-background/50 p-4">
+          <div className="min-w-0 rounded-lg border border-line/80 bg-background/50 p-4">
             <p className="text-xs text-muted">처음 열린 페이지</p>
-            <p className="mt-2 text-sm leading-6">{a.landing.length ? a.landing.slice(0, 3).map((row) => `${row.label} ${row.visitors}명`).join(" · ") : "확인된 방문이 없습니다."}</p>
+            <p className="mt-2 break-words text-sm leading-6 [overflow-wrap:anywhere]">{a.landing.length ? a.landing.slice(0, 3).map((row) => `${row.label} ${row.visitors}명`).join(" · ") : "확인된 방문이 없습니다."}</p>
           </div>
-          <div className="rounded-lg border border-line/80 bg-background/50 p-4">
+          <div className="min-w-0 rounded-lg border border-line/80 bg-background/50 p-4">
             <p className="text-xs text-muted">사건 상세 조회</p>
-            <p className="mt-2 text-sm leading-6">{a.topCases.length ? a.topCases.slice(0, 3).map((row) => `${row.label.replace(/^사건방 · /, "")} ${row.views}회`).join(" · ") : "기록된 사건 상세 조회가 없습니다."}</p>
+            <p className="mt-2 break-words text-sm leading-6 [overflow-wrap:anywhere]">{a.topCases.length ? a.topCases.slice(0, 3).map((row) => `${row.label.replace(/^사건방 · /, "")} ${row.views}회`).join(" · ") : "기록된 사건 상세 조회가 없습니다."}</p>
           </div>
         </div>
         <p className="mt-4 text-xs leading-5 text-muted">출처가 전달되지 않으면 유입 경로를 알 수 없으며, 기록이 없다고 실제 열람이 없었다고 단정할 수 없습니다. 이전 파일 형태 열람은 누락됐을 수 있습니다.</p>
