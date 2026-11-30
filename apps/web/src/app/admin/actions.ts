@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { API_URL } from "@/lib/cases/api";
@@ -28,6 +28,14 @@ async function run(task: () => Promise<unknown>, ok: string): Promise<ActionStat
   }
   refresh();
   return { ok };
+}
+
+/** 사건 관련 변경 — run + 사건 캐시 무효화 */
+async function runCase(task: () => Promise<unknown>, ok: string, slug?: string): Promise<ActionState> {
+  const result = await run(task, ok);
+  updateTag("cases");
+  if (slug) updateTag(`case-${slug}`);
+  return result;
 }
 
 // ---- 로그인 ----
@@ -80,7 +88,7 @@ export async function logout() {
 
 export async function updateCase(id: string, _: ActionState, form: FormData) {
   const nullable = (key: string) => text(form, key) || null;
-  return run(
+  return runCase(
     () =>
       adminSend(`/cases/${id}`, "PATCH", {
         title: text(form, "title"),
@@ -100,7 +108,7 @@ export async function updateCase(id: string, _: ActionState, form: FormData) {
 }
 
 export async function reviewCase(id: string, _: ActionState, form: FormData) {
-  return run(
+  return runCase(
     () =>
       adminSend(`/cases/${id}/review`, "POST", {
         status: text(form, "status"),
@@ -110,15 +118,16 @@ export async function reviewCase(id: string, _: ActionState, form: FormData) {
   );
 }
 
-export async function publishCase(id: string, published: boolean) {
-  return run(
+export async function publishCase(id: string, published: boolean, slug?: string) {
+  return runCase(
     () => adminSend(`/cases/${id}/publish`, "POST", { published }),
     published ? "공개했습니다. 브리핑룸 초안에 ‘새 사건 파일’ 글이 생겼습니다." : "비공개로 바꿨습니다.",
+    slug,
   );
 }
 
 export async function addCaseSource(id: string, _: ActionState, form: FormData) {
-  return run(
+  return runCase(
     () =>
       adminSend(`/cases/${id}/sources`, "POST", {
         url: text(form, "url"),
@@ -132,7 +141,7 @@ export async function addCaseSource(id: string, _: ActionState, form: FormData) 
 }
 
 export async function removeCaseSource(id: string, sourceId: string) {
-  return run(() => adminSend(`/cases/${id}/sources/${sourceId}`, "DELETE"), "출처를 지웠습니다.");
+  return runCase(() => adminSend(`/cases/${id}/sources/${sourceId}`, "DELETE"), "출처를 지웠습니다.");
 }
 
 /** 관련 콘텐츠(방송·다큐·유튜브 등) 폼 값 → API 형식 */
@@ -151,11 +160,11 @@ function relatedBody(form: FormData) {
 }
 
 export async function addCaseRelated(id: string, _: ActionState, form: FormData) {
-  return run(() => adminSend(`/cases/${id}/related`, "POST", relatedBody(form)), "관련 콘텐츠를 추가했습니다.");
+  return runCase(() => adminSend(`/cases/${id}/related`, "POST", relatedBody(form)), "관련 콘텐츠를 추가했습니다.");
 }
 
 export async function updateCaseRelated(id: string, relatedId: string, _: ActionState, form: FormData) {
-  return run(() => adminSend(`/cases/${id}/related/${relatedId}`, "PATCH", relatedBody(form)), "관련 콘텐츠를 고쳤습니다.");
+  return runCase(() => adminSend(`/cases/${id}/related/${relatedId}`, "PATCH", relatedBody(form)), "관련 콘텐츠를 고쳤습니다.");
 }
 
 /** 사건이 바꾼 것(법·기념일·제도) 폼 값 → API 형식 */
@@ -173,15 +182,15 @@ function changeBody(form: FormData) {
 }
 
 export async function addCaseChange(id: string, _: ActionState, form: FormData) {
-  return run(() => adminSend(`/cases/${id}/changes`, "POST", changeBody(form)), "‘바뀐 것’을 추가했습니다.");
+  return runCase(() => adminSend(`/cases/${id}/changes`, "POST", changeBody(form)), "’바뀐 것’을 추가했습니다.");
 }
 
 export async function updateCaseChange(id: string, changeId: string, _: ActionState, form: FormData) {
-  return run(() => adminSend(`/cases/${id}/changes/${changeId}`, "PATCH", changeBody(form)), "‘바뀐 것’을 고쳤습니다.");
+  return runCase(() => adminSend(`/cases/${id}/changes/${changeId}`, "PATCH", changeBody(form)), "’바뀐 것’을 고쳤습니다.");
 }
 
 export async function removeCaseChange(id: string, changeId: string) {
-  return run(() => adminSend(`/cases/${id}/changes/${changeId}`, "DELETE"), "‘바뀐 것’을 지웠습니다.");
+  return runCase(() => adminSend(`/cases/${id}/changes/${changeId}`, "DELETE"), "’바뀐 것’을 지웠습니다.");
 }
 
 /** 타임라인 폼 값 → API 형식 */
@@ -195,19 +204,19 @@ function timelineBody(form: FormData) {
 }
 
 export async function addCaseTimeline(id: string, _: ActionState, form: FormData) {
-  return run(() => adminSend(`/cases/${id}/timeline`, "POST", timelineBody(form)), "타임라인을 추가했습니다.");
+  return runCase(() => adminSend(`/cases/${id}/timeline`, "POST", timelineBody(form)), "타임라인을 추가했습니다.");
 }
 
 export async function updateCaseTimeline(id: string, eventId: string, _: ActionState, form: FormData) {
-  return run(() => adminSend(`/cases/${id}/timeline/${eventId}`, "PATCH", timelineBody(form)), "타임라인을 고쳤습니다.");
+  return runCase(() => adminSend(`/cases/${id}/timeline/${eventId}`, "PATCH", timelineBody(form)), "타임라인을 고쳤습니다.");
 }
 
 export async function removeCaseTimeline(id: string, eventId: string) {
-  return run(() => adminSend(`/cases/${id}/timeline/${eventId}`, "DELETE"), "타임라인을 지웠습니다.");
+  return runCase(() => adminSend(`/cases/${id}/timeline/${eventId}`, "DELETE"), "타임라인을 지웠습니다.");
 }
 
 export async function removeCaseRelated(id: string, relatedId: string) {
-  return run(() => adminSend(`/cases/${id}/related/${relatedId}`, "DELETE"), "관련 콘텐츠를 지웠습니다.");
+  return runCase(() => adminSend(`/cases/${id}/related/${relatedId}`, "DELETE"), "관련 콘텐츠를 지웠습니다.");
 }
 
 /** 사건방에 넣을 필요가 없는 초안을 지움. 공개 중이면 API가 막음 */

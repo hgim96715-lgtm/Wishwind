@@ -291,11 +291,11 @@ async function CaseEditor({ id }: { id: string }) {
             </ActionForm>
             <div className="mt-4 border-t border-line pt-4">
               {c.isPublished ? (
-                <ActionForm action={publishCase.bind(null, c.id, false)} confirmMessage="이 사건을 비공개로 바꿀까요?">
+                <ActionForm action={publishCase.bind(null, c.id, false, c.slug)} confirmMessage="이 사건을 비공개로 바꿀까요?">
                   <Button tone="danger">비공개로 바꾸기</Button>
                 </ActionForm>
               ) : (
-                <ActionForm action={publishCase.bind(null, c.id, true)}>
+                <ActionForm action={publishCase.bind(null, c.id, true, c.slug)}>
                   <Button tone="ok">공개하기</Button>
                   <p className="text-xs text-subtle">검증 완료 상태여야 공개할 수 있습니다.</p>
                 </ActionForm>

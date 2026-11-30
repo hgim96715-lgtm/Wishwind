@@ -1,3 +1,4 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { toQueryString, type CaseFilters } from "./filters";
 import type { CaseDetail, CaseListResponse, MediaCaseItem } from "./types";
 
@@ -60,6 +61,9 @@ export async function getHomeFeatured(): Promise<CaseListResponse["items"]> {
   return (await request<{ items: CaseListResponse["items"] }>("/cases/featured"))?.items ?? [];
 }
 
-export function getCase(slug: string): Promise<CaseDetail | null> {
+export async function getCase(slug: string): Promise<CaseDetail | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("cases", `case-${slug}`);
   return request<CaseDetail>(`/cases/${encodeURIComponent(slug)}`);
 }
