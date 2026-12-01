@@ -8,7 +8,13 @@ export function appleClientSecret(clientId: string, teamId: string, keyId: strin
   const header = encode({ alg: 'ES256', kid: keyId, typ: 'JWT' });
   const claims = encode({ iss: teamId, iat: now, exp: now + 300, aud: ISSUER, sub: clientId });
   const data = `${header}.${claims}`;
-  const key = createPrivateKey(pem.replace(/\\n/g, '\n'));
+  const normalized = pem.trim().replace(/^([\"'])([\s\S]*)\1$/, '$2').replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n');
+  let key;
+  try {
+    key = createPrivateKey(normalized);
+  } catch {
+    throw new Error('Apple 로그인 개인 키 형식이 올바르지 않습니다. 서버의 APPLE_PRIVATE_KEY 설정을 확인해 주세요.');
+  }
   const signature = sign('sha256', Buffer.from(data), { key, dsaEncoding: 'ieee-p1363' });
   return `${data}.${signature.toString('base64url')}`;
 }

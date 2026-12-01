@@ -22,7 +22,10 @@ describe('Apple 로그인 토큰', () => {
 
   it('클라이언트 비밀값을 ES256 서명으로 생성함', () => {
     const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
-    const jwt = appleClientSecret('web-id', 'team', 'key', privateKey.export({ format: 'pem', type: 'pkcs8' }).toString(), 1000);
+    const pem = privateKey.export({ format: 'pem', type: 'pkcs8' }).toString();
+    const jwt = appleClientSecret('web-id', 'team', 'key', pem, 1000);
+    expect(() => appleClientSecret('web-id', 'team', 'key', `"${pem.replace(/\n/g, '\\n')}"`, 1000)).not.toThrow();
+    expect(() => appleClientSecret('web-id', 'team', 'key', '잘못된 키', 1000)).toThrow('APPLE_PRIVATE_KEY');
     const [header, body, signature] = jwt.split('.');
     expect(JSON.parse(Buffer.from(body, 'base64url').toString())).toMatchObject({ iss: 'team', sub: 'web-id', aud: 'https://appleid.apple.com', exp: 1300 });
     expect(verify('sha256', Buffer.from(`${header}.${body}`), { key: publicKey, dsaEncoding: 'ieee-p1363' }, Buffer.from(signature, 'base64url'))).toBe(true);
