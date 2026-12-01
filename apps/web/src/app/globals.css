@@ -313,11 +313,25 @@ input.admin-input::-webkit-datetime-edit {
   }
 }
 
-/* 모바일: 카드 콘텐츠 패딩 축소 + nav sticky (콘텐츠 길이에 따라 위치 자연스럽게) */
+/* 모바일: 중첩 스크롤 없이 페이지 스크롤로 통합 + nav fixed 고정 */
 @media (max-width: 639px) {
-  /* 외부 스크린: overflow-y visible → 페이지 스크롤 컨텍스트를 window로 설정 */
+  /* 외부 스크린: 고정 높이 해제 → 콘텐츠가 페이지를 늘려 window가 스크롤 */
   .case-file-screen {
+    height: auto !important;
     overflow-y: visible !important;
+    overflow-x: hidden !important;
+    padding: 0 !important;
+  }
+  /* case-direct-screen도 같은 방식으로 */
+  .case-direct-screen {
+    height: auto !important;
+    overflow: visible !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  /* 카드 래퍼: flex 높이 제약 해제 */
+  .case-file-card-wrapper {
+    flex: none !important;
     padding: 0 !important;
   }
   /* 카드: 테두리·그림자·배경 제거 */
@@ -326,32 +340,47 @@ input.admin-input::-webkit-datetime-edit {
     border-radius: 0 !important;
     box-shadow: none !important;
     background: transparent !important;
-  }
-  .case-file-card-wrapper {
-    padding: 0 !important;
+    flex: none !important;
+    height: auto !important;
   }
   /* 상단 sticky 바 하단 선 제거 */
   .case-file-topbar {
     border-bottom: none !important;
   }
-  /* 카드 본문 패딩 — 하단은 nav와의 최소 여백 */
+  /* 카드 본문 패딩 + overflow 해제 */
   .case-card-content {
     padding: 20px 14px 6px !important;
+    overflow: visible !important;
+    flex: none !important;
+    height: auto !important;
+  }
+  /* 아티클·탭 래퍼: overflow hidden + flex 제약 해제 → 콘텐츠 높이대로 흘러내림 */
+  .case-detail-article,
+  .cases-tab-wrap,
+  .cases-tab-track-outer {
+    overflow: visible !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0;
+  }
+  /* 마지막 콘텐츠가 fixed nav 뒤에 가리지 않도록 스크롤 여백 */
+  .cases-tab-track-outer {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important;
   }
   .cases-panel-content > .space-y-8 > section {
     gap: 0.5rem;
   }
-  /* 하단 nav: sticky → 콘텐츠 짧으면 콘텐츠 바로 아래, 길면 뷰포트 하단에 고정 */
+  /* 하단 nav: fixed → 뷰포트에 완전 고정, 브라우저 주소창 변화에도 흔들리지 않음 */
   .cases-tab-nav {
     border-top: 1px solid var(--line) !important;
-    position: sticky !important;
+    position: fixed !important;
     bottom: 0 !important;
-    left: auto !important;
-    right: auto !important;
-    margin-top: 1.5rem !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin-top: 0 !important;
     margin-bottom: 0 !important;
-    margin-inline: -14px !important;
-    padding: 1rem 20px max(1rem, env(safe-area-inset-bottom)) !important;
+    margin-inline: 0 !important;
+    padding: 0.75rem 24px max(0.875rem, env(safe-area-inset-bottom)) !important;
     background: var(--background) !important;
     z-index: 10 !important;
   }
@@ -611,4 +640,36 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   flex: none;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
+}
+
+/* 모바일: case-file-screen/case-direct-screen의 static 오버라이드를 fixed로 재오버라이드.
+   같은 특이성(0,2,0)이지만 소스 순서가 나중이라 우선 적용됨. */
+@media (max-width: 639px) {
+  .case-file-screen .cases-tab-nav,
+  .case-direct-screen .cases-tab-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    flex: none;
+    margin-inline: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0.75rem 24px max(0.875rem, env(safe-area-inset-bottom)) !important;
+    background: var(--background) !important;
+    border-top: 1px solid var(--line) !important;
+    z-index: 10 !important;
+  }
+  /* 중첩 overflow: hidden 오버라이드 (non-mobile 규칙의 특이성 0,2,0 → 소스 순서로 덮어씀) */
+  .case-file-screen .case-card-content,
+  .case-file-screen .case-detail-article,
+  .case-file-screen .cases-tab-wrap,
+  .case-file-screen .cases-tab-track-outer,
+  .case-direct-screen .case-detail-article,
+  .case-direct-screen .cases-tab-wrap,
+  .case-direct-screen .cases-tab-track-outer {
+    overflow: visible !important;
+    flex: none !important;
+    height: auto !important;
+  }
 }
