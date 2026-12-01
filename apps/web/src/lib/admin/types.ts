@@ -186,6 +186,8 @@ export interface Analytics {
     feedback: number;
     blockedAnswers: number;
   };
+  sentenceVotes?: { sentenceId: string; caseSlug: string; caseTitle: string; penalty: string | null; agree: number; disagree: number; lenient: number; harsh: number; unspecified: number; total: number }[];
+  rememberedCases?: { caseSlug: string; caseTitle: string | null; total: number }[];
   /** 선택 기간에 공개 답변이 많이 모인 수사 노트 질문 */
   topAnsweredQuestions: {
     questionId: string;

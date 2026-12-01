@@ -153,6 +153,36 @@ export class AnalyticsRepository {
     }));
   }
 
+  /** 현재 남아 있는 투표를 최초 참여일 기준으로 집계. 변경 이력은 저장하지 않음. */
+  sentenceVoteBreakdown(since: Date) {
+    return this.prisma.$queryRaw<{ sentenceId: string; caseSlug: string; caseTitle: string; penalty: string | null; agree: number; disagree: number; lenient: number; harsh: number; unspecified: number; total: number }[]>`
+      SELECT s.id AS "sentenceId", c.slug AS "caseSlug", c.title AS "caseTitle", s.penalty,
+        count(*) FILTER (WHERE v.choice = 'AGREE')::int AS agree,
+        count(*) FILTER (WHERE v.choice = 'DISAGREE')::int AS disagree,
+        count(*) FILTER (WHERE v.choice = 'DISAGREE' AND v.direction = 'TOO_LENIENT')::int AS lenient,
+        count(*) FILTER (WHERE v.choice = 'DISAGREE' AND v.direction = 'TOO_HARSH')::int AS harsh,
+        count(*) FILTER (WHERE v.choice = 'DISAGREE' AND v.direction IS NULL)::int AS unspecified,
+        count(*)::int AS total
+      FROM sentence_votes v
+      JOIN sentences s ON s.id = v.sentence_id
+      JOIN suspects p ON p.id = s.suspect_id
+      JOIN cases c ON c.id = p.case_id
+      WHERE v.created_at >= ${since}
+      GROUP BY s.id, c.slug, c.title, s.penalty
+      ORDER BY total DESC, c.title, s.id
+      LIMIT 30`;
+  }
+
+  rememberBreakdown(since: Date) {
+    return this.prisma.$queryRaw<{ caseSlug: string; caseTitle: string | null; total: number }[]>`
+      SELECT r.case_slug AS "caseSlug", c.title AS "caseTitle", count(*)::int AS total
+      FROM case_remembers r LEFT JOIN cases c ON c.slug = r.case_slug
+      WHERE r.created_at >= ${since}
+      GROUP BY r.case_slug, c.title
+      ORDER BY total DESC, r.case_slug
+      LIMIT 30`;
+  }
+
   async topAnsweredQuestions(since: Date) {
     const grouped = await this.prisma.userAnswer.groupBy({
       by: ['questionId'],

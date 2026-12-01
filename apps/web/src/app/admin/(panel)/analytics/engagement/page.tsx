@@ -68,8 +68,22 @@ async function EngagementReport({ days }: { days: number }) {
         <Metric label="형량 의견" value={p.votes} hint="확정 형량에 대한 투표" />
         <Metric label="사용자 질문" value={p.questions} hint="사건에서 더 궁금한 점" />
         <Metric label="실종자들의 정원 응원" value={p.clouds} hint="실종자에게 보낸 마음" />
-        <Metric label="함께 기억하기" value={p.remembers} hint="사건 상세에서 누른 사람" />
+        <Metric label="함께 기억하기" value={p.remembers} hint="기간 내 남아 있는 기록" />
       </div>
+
+      <Card>
+        <h2 className="text-base font-semibold">형량 의견: 어떤 선택을 했을까?</h2>
+        <p className="mt-2 text-sm leading-6 text-muted">선택한 기간에 처음 참여한 투표의 현재 선택입니다. 의견을 나중에 바꾸면 현재 선택으로 표시되며, 변경 이력은 저장하지 않습니다. 사건별로 의견이 갈리는지 살펴볼 수 있습니다.</p>
+        {analytics.sentenceVotes === undefined ? <p className="mt-4 text-sm text-muted">상세 집계를 불러올 수 없습니다. API 배포 상태를 확인해 주세요.</p> : analytics.sentenceVotes.length === 0 ? <p className="mt-4 text-sm text-muted">선택한 기간에 기록된 형량 의견이 없습니다.</p> : <ul className="mt-4 divide-y divide-line rounded-lg border border-line">{analytics.sentenceVotes.map((v) => <li key={v.sentenceId} className="space-y-2 p-4"><Link className="font-semibold hover:underline" href={`/cases/${v.caseSlug}`}>{v.caseTitle}</Link><p className="text-xs text-muted">{v.penalty || "형량 정보 없음"} · {v.total}건</p><p className="text-sm">괜찮다 {v.agree} · 아니다 {v.disagree}</p><p className="text-xs text-muted">아니다 중: 너무 가볍다 {v.lenient} · 너무 무겁다 {v.harsh} · 이유 미선택 {v.unspecified}</p></li>)}</ul>}
+        <p className="mt-3 text-xs text-subtle">최대 30개 형량 표시 · DB: SentenceVote (sentence_votes), choice와 direction</p>
+      </Card>
+
+      <Card>
+        <h2 className="text-base font-semibold">함께 기억하기: 어떤 사건을 기억했을까?</h2>
+        <p className="mt-2 text-sm leading-6 text-muted">선택한 기간에 남아 있는 기억 기록을 사건별로 모았습니다. 하루마다 바뀌는 방문자 기준이므로 실제 사람 수나 누적 클릭 횟수와 다를 수 있고, 취소한 기록은 포함되지 않습니다.</p>
+        {analytics.rememberedCases === undefined ? <p className="mt-4 text-sm text-muted">상세 집계를 불러올 수 없습니다. API 배포 상태를 확인해 주세요.</p> : analytics.rememberedCases.length === 0 ? <p className="mt-4 text-sm text-muted">선택한 기간에 남아 있는 기억 기록이 없습니다.</p> : <ul className="mt-4 divide-y divide-line rounded-lg border border-line">{analytics.rememberedCases.map((item) => <li key={item.caseSlug} className="flex items-center justify-between gap-3 p-4"><Link className="min-w-0 break-words font-medium hover:underline" href={`/cases/${item.caseSlug}`}>{item.caseTitle ?? item.caseSlug}</Link><span className="shrink-0 text-sm tabular-nums">{item.total}건</span></li>)}</ul>}
+        <p className="mt-3 text-xs text-subtle">최대 30개 사건 표시 · DB: CaseRemember (case_remembers), case_slug</p>
+      </Card>
 
       <Card>
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
@@ -117,6 +131,21 @@ async function EngagementReport({ days }: { days: number }) {
             선택한 기간에 공개된 수사 노트 답변이 아직 없습니다.
           </p>
         )}
+      </Card>
+
+      <Card>
+        <details>
+          <summary className="cursor-pointer text-sm font-semibold">지표와 데이터베이스 확인 방법</summary>
+          <p className="mt-3 text-sm leading-6 text-muted">위 숫자는 선택 기간에 생성되어 현재 남아 있는 기록입니다. 수사 노트·질문·응원 합계에는 보류나 숨김 글도 포함될 수 있으며, 질문별 목록은 공개 답변만 보여 줍니다.</p>
+          <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
+            <li><strong className="text-foreground">수사 노트:</strong> UserAnswer / user_answers의 status, question_id, empathy_count. 공개 여부와 공감을 확인합니다.</li>
+            <li><strong className="text-foreground">형량 의견:</strong> SentenceVote / sentence_votes의 sentence_id, choice, direction. 형량별 선택과 세부 이유를 확인합니다.</li>
+            <li><strong className="text-foreground">사용자 질문:</strong> UserQuestion / user_questions의 case_id, status, curious_count. 사건과 공개 상태, 궁금해요 수를 확인합니다.</li>
+            <li><strong className="text-foreground">정원 응원:</strong> CloudMessage / cloud_messages의 status, category. 공개 상태와 응원 분류를 확인합니다.</li>
+            <li><strong className="text-foreground">함께 기억하기:</strong> CaseRemember / case_remembers의 case_slug, created_at. 어느 사건에 기록이 남았는지 확인합니다.</li>
+          </ul>
+          <p className="mt-3 text-xs text-subtle">모델 이름은 Prisma 기준이며, 슬래시 뒤는 실제 DB 테이블 이름입니다.</p>
+        </details>
       </Card>
 
       <Card>

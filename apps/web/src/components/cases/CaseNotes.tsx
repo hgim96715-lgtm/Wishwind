@@ -396,6 +396,7 @@ export function CaseNotes({
                   )}
                   {others.length > 0 && (
                     <ul className="mt-3 space-y-2">
+                      <li className="text-xs leading-5 text-muted">아래 글은 이용자가 남긴 의견이며 위시윈드의 입장이나 확인된 사실을 뜻하지 않습니다.</li>
                       {others.map((a) => (
                         <OtherNote
                           key={a.id}

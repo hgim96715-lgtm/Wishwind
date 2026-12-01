@@ -72,7 +72,7 @@ export class AnalyticsService {
   async stats(days: number) {
     const since = kstPeriodStart(days);
     const todayStart = new Date(`${kstDay()}T00:00:00+09:00`);
-    const [daily, topPaths, topCases, referrers, rooms, today, participation, topAnsweredQuestions, firstVisits, singlePageVisitors, hourlyRows, bounceRows] = await Promise.all([
+    const [daily, topPaths, topCases, referrers, rooms, today, participation, topAnsweredQuestions, firstVisits, singlePageVisitors, hourlyRows, bounceRows, sentenceVotes, rememberedCases] = await Promise.all([
       this.repo.daily(since),
       this.repo.topPaths(since),
       this.repo.topCases(since),
@@ -85,6 +85,8 @@ export class AnalyticsService {
       this.repo.singlePageVisitors(since),
       this.repo.hourly(since),
       this.repo.sourceBounce(since),
+      this.repo.sentenceVoteBreakdown(since),
+      this.repo.rememberBreakdown(since),
     ]);
     // 들어온 곳(검색·SNS·직접·다른 사이트)과 처음 연 페이지
     const sources: Record<TrafficSource, number> = { search: 0, sns: 0, direct: 0, other: 0 };
@@ -133,6 +135,8 @@ export class AnalyticsService {
       rooms,
       participation,
       topAnsweredQuestions,
+      sentenceVotes,
+      rememberedCases,
     };
   }
 
