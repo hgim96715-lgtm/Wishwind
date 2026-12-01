@@ -562,84 +562,81 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   border-color: #59779e;
 }
 
-/* 사건 파일 화면은 화면 높이를 유지하고, 선택한 내용만 내부에서 스크롤함. */
-.case-file-screen {
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden !important;
-  padding-bottom: 0 !important;
-}
-.case-file-screen .case-file-card-wrapper {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.case-file-screen .case-file-card,
-.case-file-screen .case-card-content,
-.case-file-screen .case-detail-article,
-.case-file-screen .cases-tab-wrap {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.case-file-screen .cases-tab-track-outer {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-}
-.case-file-screen .cases-tab-nav {
-  position: static !important;
-  flex: none;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
-
+/* 데스크톱: 사건 파일 화면은 화면 높이를 유지하고, 선택한 내용만 내부에서 스크롤함.
+   모바일은 아래 @media (max-width: 639px) 블록에서 별도 처리함. */
 @media (min-width: 640px) {
-  /* 큰 화면에서도 카드 내부가 지나치게 비지 않도록 최대 높이를 제한함. */
+  .case-file-screen {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden !important;
+    padding-bottom: 0 !important;
+  }
   .case-file-screen .case-file-card-wrapper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     max-height: 800px;
   }
-}
+  .case-file-screen .case-file-card,
+  .case-file-screen .case-card-content,
+  .case-file-screen .case-detail-article,
+  .case-file-screen .cases-tab-wrap {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .case-file-screen .cases-tab-track-outer {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+  .case-file-screen .cases-tab-nav {
+    position: static !important;
+    flex: none;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
 
-/* 검색·공유 등으로 직접 연 사건 페이지도 같은 고정 높이와 스크롤을 사용함. */
-.case-direct-screen {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  height: min(860px, calc(100dvh - 40px));
-  min-height: 0;
-  overflow: hidden;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-}
-.case-direct-screen > a {
-  flex: none;
-}
-.case-direct-screen .case-detail-article,
-.case-direct-screen .cases-tab-wrap {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
-}
-.case-direct-screen .cases-tab-track-outer {
-  flex: 1;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.case-direct-screen .cases-tab-nav {
-  position: static !important;
-  flex: none;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+  /* 검색·공유 등으로 직접 연 사건 페이지도 같은 고정 높이와 스크롤을 사용함. */
+  .case-direct-screen {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    height: min(860px, calc(100dvh - 40px));
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .case-direct-screen > a {
+    flex: none;
+  }
+  .case-direct-screen .case-detail-article,
+  .case-direct-screen .cases-tab-wrap {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .case-direct-screen .cases-tab-track-outer {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .case-direct-screen .cases-tab-nav {
+    position: static !important;
+    flex: none;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
 }
 
 /* 모바일: case-file-screen/case-direct-screen의 static 오버라이드를 fixed로 재오버라이드.
