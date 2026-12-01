@@ -611,6 +611,7 @@ model MissingPerson {
   thumbUrl      String?   @map("thumb_url") @db.VarChar(500)
   sourceUrl     String    @map("source_url") @db.VarChar(500)
 
+  briefingExcluded Boolean @default(false) @map("briefing_excluded")
   status         MissingStatus @default(ACTIVE)
   sourceModified DateTime?     @map("source_modified") @db.Timestamptz(3)
   lastSyncedAt   DateTime      @map("last_synced_at") @db.Timestamptz(3)

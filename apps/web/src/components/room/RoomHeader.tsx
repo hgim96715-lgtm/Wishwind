@@ -1,4 +1,5 @@
 import { HomeLogo } from "@/components/common/HomeLogo";
+import { RoomEmblem } from "@/components/home/RoomEmblem";
 import { getRoom, type RoomSlug } from "@/lib/rooms";
 
 interface RoomHeaderProps {
@@ -7,14 +8,13 @@ interface RoomHeaderProps {
 
 export function RoomHeader({ slug }: RoomHeaderProps) {
   const room = getRoom(slug);
-  const Icon = room.icon;
 
   return (
     <header className="border-b border-line pb-8">
       <div className={["cases", "briefing"].includes(slug) ? "hidden md:block" : ""}><HomeLogo large /></div>
 
       <div className={`flex items-center gap-4 ${["cases", "briefing"].includes(slug) ? "mt-2 md:mt-10" : "mt-10"}`}>
-        <Icon aria-hidden className="size-8" style={{ color: room.accent }} />
+        <span className="block size-16 shrink-0 sm:size-20"><RoomEmblem slug={slug} /></span>
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
             {room.subtitle}

@@ -45,7 +45,7 @@ export const ROOMS: readonly Room[] = [
     href: "/briefing",
     title: "브리핑룸",
     subtitle: "Briefing Room",
-    description: "오늘의 새 소식과 새로 들어온 사건, 범죄·재범 통계를 한곳에서 보는 곳",
+    description: "새로운 사건 소식과 통계를 살펴보고, 실종된 한 사람을 함께 기억하는 곳",
     shortDesc: "새 소식·통계",
     icon: LuClipboardList,
     accent: "#4f78a8",

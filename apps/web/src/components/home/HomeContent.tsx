@@ -22,7 +22,7 @@ const KO = {
   tagline: "Wishwind는 바람(wind)과 바람(wish)을 함께 담은 이름입니다.",
   helpTitle: "도움이 필요할 때",
   helpSub: "신고·상담 번호를 상황별로 모았습니다",
-  helpCTA: "도움받는 곳",
+  helpCTA: "도움이 필요할 때",
   emergencyLabel: "긴급",
   missingLabel: "실종",
   mentalLabel: "마음",
@@ -172,7 +172,7 @@ export function HomeMobileHeader({ accountLink }: { accountLink?: React.ReactNod
         <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={120} height={40} priority className="brand-logo home-brand-logo h-[2.375rem] w-auto max-[319px]:h-7 max-[239px]:h-5" /></Link>
         <div className="flex shrink-0 items-center gap-2 max-[319px]:gap-1">
           {/* 바람개비 토글 (레이블 숨김) */}
-          <ThemeToggle labelsHidden />
+          <ThemeToggle />
           {/* 햄버거 */}
           <button
             type="button"

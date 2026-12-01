@@ -4,7 +4,6 @@ import {
   BriefingKind,
   BriefingStatus,
   CaseStatus,
-  MissingStatus,
   NewsStatus,
   UserContentStatus,
 } from '../generated/prisma/enums.js';
@@ -161,22 +160,14 @@ export class BriefingRepository {
     });
   }
 
+  /** 공개 중인 분 가운데 브리핑 노출 제외 설정을 적용해 무작위로 고름. */
   recentMissing(take: number) {
-    return this.prisma.missingPerson.findMany({
-      where: { status: MissingStatus.ACTIVE },
-      orderBy: { createdAt: 'desc' },
-      take,
-      select: {
-        id: true,
-        name: true,
-        region: true,
-        missingDate: true,
-        ageAtMissing: true,
-        thumbUrl: true,
-        source: true,
-        createdAt: true,
-      },
-    });
+    return this.prisma.$queryRaw<{ id: string; name: string; region: string; missingDate: Date | null; ageAtMissing: number | null; thumbUrl: string | null; source: string; createdAt: Date }[]>`
+      SELECT id, name, region, missing_date AS "missingDate", age_at_missing AS "ageAtMissing",
+             thumb_url AS "thumbUrl", source, created_at AS "createdAt"
+      FROM missing_persons
+      WHERE status = 'ACTIVE' AND briefing_excluded = false
+      ORDER BY random() LIMIT ${take}`;
   }
 
   caseCounts() {

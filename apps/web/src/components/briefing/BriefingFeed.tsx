@@ -11,6 +11,7 @@ import { getBriefing, type Briefing, type BriefingKind, type BriefingPost } from
 import { ApiUnavailableError } from "@/lib/cases/api";
 import { CATEGORY_COLOR, CATEGORY_LABEL, COUNTRY_LABEL, caseRoomCountry, caseStamp, stampOfKey } from "@/lib/cases/labels";
 import type { Country } from "@/lib/cases/types";
+import { NewMissingCard } from "@/components/briefing/NewMissingCard";
 
 const KIND: Record<BriefingKind, { label: string; color: string; tab: string }> = {
   NOTICE: { label: "공지", color: "#4f78a8", tab: "NOTICE" },
@@ -91,15 +92,21 @@ export async function BriefingFeed() {
   return (
     <div className="mt-10 space-y-10">
       {data.notices.length > 0 && <Notices notices={data.notices} />}
-      <div className="grid gap-10 lg:grid-cols-[1fr_300px]">
-        <section aria-labelledby="feed-title" className="min-w-0">
-          <h2 id="feed-title" className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-subtle">
-            Today&apos;s Briefing
-          </h2>
-          <HeadlineBoard
-            items={boardItems(data)}
-            footer={data.news.length > 0 ? <NewsList news={data.news} /> : undefined}
-          />
+      <div>
+        <div className="grid items-stretch gap-5 md:grid-cols-[minmax(0,1fr)_minmax(250px,300px)]">
+          <div className="grid min-w-0 grid-rows-[auto_1fr]">
+            <h2 id="feed-title" className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-subtle md:min-h-[3rem]">Today&apos;s Briefing</h2>
+            <HeadlineBoard items={boardItems(data)} footer={data.news.length > 0 ? <NewsList news={data.news} /> : undefined} />
+          </div>
+          {data.missing.length > 0 && <div className="grid min-w-0 grid-rows-[auto_1fr]">
+            <div className="mb-3 md:min-h-[3rem]">
+              <h2 id="missing-today-title" className="text-sm font-semibold">오늘 기억해 주세요</h2>
+              <p className="mt-1 text-xs text-muted">FBI·경찰청 공개 정보를 바탕으로 합니다.</p>
+            </div>
+            <NewMissing missing={data.missing} />
+          </div>}
+        </div>
+        <section aria-labelledby="feed-title" className="mt-6 min-w-0">
           {data.posts.length === 0 ? (
             data.news.length === 0 && (
               <p className="rounded-xl border border-dashed border-line px-4 py-12 text-center text-sm text-muted">
@@ -130,9 +137,6 @@ export async function BriefingFeed() {
           )}
           <ParticipationBanner participation={data.participation} caseCount={data.stats.total} />
         </section>
-        <aside className="space-y-8 lg:mt-8">
-          <NewMissing missing={data.missing} />
-        </aside>
       </div>
       <RecentCases cases={data.recentCases} />
       <CrimeStats ourCases={<CaseStats stats={data.stats} embedded />} police={police} />
@@ -344,26 +348,5 @@ function CaseStats({ stats, embedded = false }: { stats: Briefing["stats"]; embe
 }
 
 function NewMissing({ missing }: { missing: Briefing["missing"] }) {
-  if (missing.length === 0) return null;
-  return (
-    <section aria-labelledby="missing-title" className="rounded-xl border border-line bg-surface p-5">
-      <h2 id="missing-title" className="font-semibold">새로 등록된 실종자</h2>
-      <p className="mt-1 text-sm text-muted">모두가 돌아올 수 있기를 바랍니다.</p>
-      <p className="mt-0.5 text-[11px] text-subtle">FBI·경찰청 공개 정보를 바탕으로 합니다.</p>
-      <ul className="mt-4 space-y-3 text-sm">
-        {missing.map((m) => (
-          <li key={m.id} className="flex items-baseline justify-between gap-3">
-            <span className="font-medium">{m.name}</span>
-            <span className="shrink-0 text-xs text-muted">
-              {m.region}
-              {m.missingDate && ` · ${formatDate(m.missingDate)}`}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <Link href="/missing" className="mt-4 inline-block text-sm text-jade-ink-soft transition-opacity hover:opacity-70">
-        실종자들의 정원에서 자세히 보기
-      </Link>
-    </section>
-  );
+  return <NewMissingCard missing={missing} />;
 }

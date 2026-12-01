@@ -114,7 +114,7 @@ export function HeadlineBoard({ items, footer }: { items: BoardItem[]; footer?: 
   return (
     <section
       aria-label="헤드라인"
-      className="mb-6 overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_0_rgb(47_44_40/0.04)]"
+      className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_0_rgb(47_44_40/0.04)]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { HomeLogo } from "@/components/common/HomeLogo";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { LuHeartHandshake, LuPhone } from "react-icons/lu";
@@ -14,7 +15,7 @@ import {
 
 export const metadata: Metadata = {
   alternates: { canonical: "/help" },
-  title: "도움받는 곳",
+  title: "도움이 필요할 때",
   description: "신고·상담 번호를 상황별로 모았습니다. 몰라서 도움을 못 받는 일이 없도록.",
 };
 
@@ -45,8 +46,13 @@ export default function HelpPage() {
       <MobileSiteHeader />
       <div className="hidden md:block"><HomeLogo /></div>
 
-      <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-subtle md:mt-8">Help</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">도움받는 곳</h1>
+      <div className="mt-2 flex items-center gap-4 md:mt-10">
+        <Image src="/images/rooms/help-character.webp" alt="" width={256} height={256} loading="eager" unoptimized className="size-16 shrink-0 object-contain sm:size-20" />
+        <div className="min-w-0">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Help</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">도움이 필요할 때</h1>
+        </div>
+      </div>
       <p className="mt-3 leading-7 text-muted">
         어디에 연락해야 할지 몰라서 도움을 받지 못하는 일이 없도록, 신고·상담 번호를 상황별로 모았습니다. 휴대폰에서는 번호를 누르면
         바로 전화가 걸립니다.
