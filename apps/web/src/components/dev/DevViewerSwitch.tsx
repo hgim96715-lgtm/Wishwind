@@ -56,7 +56,7 @@ export function DevViewerSwitch() {
     // 실종자들의 정원에서는 오른쪽 아래 '바람개비 꽂기' 버튼을 가리지 않게 위 가운데에 둠
     <div
       className={`fixed z-[60] flex flex-col gap-1.5 ${
-        inGarden ? "top-3 left-1/2 -translate-x-1/2 items-center" : "right-3 bottom-3 items-end"
+        inGarden ? "top-3 left-1/2 -translate-x-1/2 items-center" : "right-3 bottom-20 items-end"
       }`}
     >
     {inGarden && (

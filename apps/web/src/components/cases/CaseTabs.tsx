@@ -177,6 +177,7 @@ export function CaseTabs({
             fontSize: "13px",
             fontWeight: 600,
             cursor: "pointer",
+            touchAction: "manipulation",
           }}
         >
           <LuArrowLeft aria-hidden className="size-3.5 shrink-0" />
@@ -225,6 +226,7 @@ export function CaseTabs({
               fontSize: "13px",
               fontWeight: 700,
               cursor: "pointer",
+              touchAction: "manipulation",
             }}
           >
             다음: {tabs[activeIndex + 1].label}
@@ -244,6 +246,7 @@ export function CaseTabs({
               fontSize: "13px",
               fontWeight: 600,
               cursor: "pointer",
+              touchAction: "manipulation",
             }}
           >
             처음으로

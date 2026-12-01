@@ -87,48 +87,6 @@ export async function CaseDetailView({ slug }: { slug: string }) {
 
   return (
     <article className="case-detail-article">
-      {/* 도장 행 — CONFIDENTIAL + TOP SECRET */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.25rem", marginTop: "0.5rem" }}>
-        <span
-          aria-hidden
-          className="case-stamp-mark"
-          style={{
-            display: "inline-block",
-            border: "2px solid",
-            borderRadius: "4px",
-            fontFamily: "monospace",
-            fontWeight: 800,
-            fontSize: "9px",
-            letterSpacing: "0.1em",
-            padding: "2px 8px",
-            transform: "rotate(-3deg)",
-            opacity: 0.8,
-            userSelect: "none",
-          }}
-        >
-          CONFIDENTIAL
-        </span>
-        <span
-          aria-hidden
-          className="case-stamp-mark"
-          style={{
-            display: "inline-block",
-            border: "2px solid",
-            borderRadius: "50px",
-            fontFamily: "monospace",
-            fontWeight: 800,
-            fontSize: "8px",
-            letterSpacing: "0.08em",
-            padding: "3px 10px",
-            transform: "rotate(2deg)",
-            opacity: 0.8,
-            userSelect: "none",
-          }}
-        >
-          TOP SECRET
-        </span>
-      </div>
-
       <header style={{ paddingBottom: "1.25rem", borderBottom: "1px solid rgba(0,0,0,0.12)" }}>
         {/* CASE FILE 레이블 */}
         <p style={{ fontFamily: "monospace", fontSize: "11px", letterSpacing: "0.08em", color: "var(--subtle)", marginBottom: "0.5rem" }}>

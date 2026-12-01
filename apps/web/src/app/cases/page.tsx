@@ -13,6 +13,7 @@ import { HomeLangProvider } from "@/components/home/HomeLangContext";
 import { AccountLink } from "@/components/home/AccountLink";
 import { AccountLinkSkeleton } from "@/components/home/HomeSkeletons";
 import { RoomEntrance } from "@/components/room/RoomEntrance";
+import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { hasActiveFilters, parseCaseFilters } from "@/lib/cases/filters";
 import { getCase } from "@/lib/cases/api";
 
@@ -49,7 +50,12 @@ async function CaseFileScreen({ slug, closeHref }: { slug: string; closeHref: st
       {/* Esc 키 → 캐비닛 복귀 */}
       <EscNavigator closeHref={closeHref} />
 
-      {/* 상단 sticky 바 — 버튼 + 모바일에서 제목 표시 */}
+      {/* 모바일 로고 헤더 (md 이상에서 숨김, HelpBar가 대신 뜸) */}
+      <div className="w-full px-6 pt-6 md:hidden">
+        <MobileSiteHeader />
+      </div>
+
+      {/* 상단 sticky 바 — 뒤로가기 버튼 */}
       <div
         className="case-file-topbar"
         style={{
@@ -71,19 +77,26 @@ async function CaseFileScreen({ slug, closeHref }: { slug: string; closeHref: st
             display: "inline-flex",
             alignItems: "center",
             gap: "6px",
-            fontSize: "13px",
-            color: "var(--foreground)",
-            background: "var(--surface)",
-            border: "1px solid var(--line)",
-            borderRadius: "999px",
-            padding: "6px 16px",
+            fontFamily: "monospace",
+            fontSize: "10px",
+            fontWeight: 800,
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+            color: "var(--brand-fg)",
+            border: "1.5px solid var(--brand-fg)",
+            borderRadius: "3px",
+            padding: "4px 10px",
             textDecoration: "none",
+            transform: "rotate(-2.5deg)",
+            outline: "1px solid var(--brand-fg)",
+            outlineOffset: "2px",
+            opacity: 0.8,
+            userSelect: "none",
           }}
         >
-          <LuArrowLeft aria-hidden="true" className="size-3.5 shrink-0" />
+          <LuArrowLeft aria-hidden="true" style={{ width: "11px", height: "11px", flexShrink: 0 }} />
           캐비닛으로
         </Link>
-        {title && <p className="case-topbar-title">{title}</p>}
       </div>
 
       {/* 카드 래퍼 — 모바일: 꽉 채움, 데스크톱: maxWidth + 패딩 */}
@@ -101,9 +114,6 @@ async function CaseFileScreen({ slug, closeHref }: { slug: string; closeHref: st
             position: "relative",
           }}
         >
-          {/* 테이프 장식 */}
-          <span aria-hidden style={{ position: "absolute", top: "14px", left: "24px", width: "52px", height: "18px", background: "var(--ink-faint)", opacity: 0.4, borderRadius: "2px", transform: "rotate(-3deg)", display: "block", zIndex: 1 }} />
-          <span aria-hidden style={{ position: "absolute", top: "12px", right: "72px", width: "48px", height: "18px", background: "var(--ink-faint)", opacity: 0.4, borderRadius: "2px", transform: "rotate(2.5deg)", display: "block", zIndex: 1 }} />
 
           <div className="case-card-content" style={{ padding: "36px 24px 30px" }}>
             <Suspense fallback={<CaseDetailSkeleton />}>
