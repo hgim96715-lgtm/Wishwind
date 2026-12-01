@@ -817,7 +817,7 @@ function Clouds({ phase, still }: { phase: GardenPhase; still: boolean }) {
 function Airplane({ phase, still }: { phase: GardenPhase; still: boolean }) {
   const group = useRef<THREE.Group>(null);
   const strobe = useRef<THREE.Mesh>(null);
-  const flight = useRef({ next: 20, active: false, t: 0, y: 90, dir: 1, z: -260 });
+  const flight = useRef({ next: 0, active: true, t: 14, y: 100, dir: 1, z: -220 });
   useFrame((_, delta) => {
     if (still || !group.current) return;
     const f = flight.current;
@@ -842,13 +842,13 @@ function Airplane({ phase, still }: { phase: GardenPhase; still: boolean }) {
     if (strobe.current) (strobe.current.material as THREE.MeshBasicMaterial).opacity = Math.sin(f.t * 4) > 0.55 ? 1 : 0.08;
     if (Math.abs(x) > 200) {
       f.active = false;
-      f.next = 150 + Math.random() * 300;
+      f.next = 45 + Math.random() * 45;
     }
   });
   const night = phase === "night";
   const tex = useMemo(() => storyTexture(planeSvg()), []);
   return (
-    <group ref={group} visible={false}>
+    <group ref={group} position={[-36, 105.6, -220]}>
       {/* 동화책 그림 비행기: 카메라 쪽을 보는 판 */}
       <mesh raycast={() => null}>
         <planeGeometry args={[26, 13]} />
