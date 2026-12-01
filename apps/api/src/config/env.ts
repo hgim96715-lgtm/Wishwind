@@ -55,6 +55,11 @@ export const envSchema = z
     NAVER_CLIENT_SECRET: optional(z.string().min(1)),
     GOOGLE_CLIENT_ID: optional(z.string().min(1)),
     GOOGLE_CLIENT_SECRET: optional(z.string().min(1)),
+    /** Apple 웹 로그인용 서비스 및 서명 키 설정 */
+    APPLE_CLIENT_ID: optional(z.string().min(1)),
+    APPLE_TEAM_ID: optional(z.string().min(1)),
+    APPLE_KEY_ID: optional(z.string().min(1)),
+    APPLE_PRIVATE_KEY: optional(z.string().min(1)),
     /** 로그인 콜백을 허용할 웹 주소 (쉼표로 여러 개). 기본 http://localhost:3001 */
     WEB_ORIGINS: optional(z.string()),
   })

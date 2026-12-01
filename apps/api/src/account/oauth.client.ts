@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { z } from 'zod';
+import { z } from 'zod';
+import { appleClientSecret, verifyAppleToken } from './apple-oauth.js';
 import type { Env } from '../config/env.js';
 import type { ProviderName } from './dto/account.dto.js';
 import { googleTokenSchema, googleUserInfoSchema, naverProfileSchema, naverTokenSchema } from './schemas/oauth.schema.js';
@@ -17,10 +18,16 @@ export class OAuthClient {
   constructor(private readonly config: ConfigService<Env, true>) {}
 
   available(): Record<ProviderName, boolean> {
-    return { naver: !!this.credentials('naver'), google: !!this.credentials('google') };
+    return { naver: !!this.credentials('naver'), google: !!this.credentials('google'), apple: !!this.appleCredentials() };
   }
 
   authorizeUrl(provider: ProviderName, redirectUri: string, state: string) {
+    if (provider === 'apple') {
+      const apple = this.appleCredentials();
+      if (!apple) throw new ServiceUnavailableException('Apple 로그인이 아직 설정되지 않았습니다.');
+      const q = new URLSearchParams({ response_type: 'code', response_mode: 'query', client_id: apple.id, redirect_uri: redirectUri, state });
+      return `https://appleid.apple.com/auth/authorize?${q}`;
+    }
     const { id } = this.require(provider);
     if (provider === 'naver') {
       const q = new URLSearchParams({ response_type: 'code', client_id: id, redirect_uri: redirectUri, state });
@@ -39,6 +46,17 @@ export class OAuthClient {
 
   /** code → 공급자 계정 고유 ID */
   async userId(provider: ProviderName, code: string, state: string, redirectUri: string): Promise<string> {
+    if (provider === 'apple') {
+      const apple = this.appleCredentials();
+      if (!apple) throw new ServiceUnavailableException('Apple 로그인이 아직 설정되지 않았습니다.');
+      const secret = appleClientSecret(apple.id, apple.teamId, apple.keyId, apple.privateKey);
+      const token = await this.json('https://appleid.apple.com/auth/token', {
+        method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ grant_type: 'authorization_code', client_id: apple.id, client_secret: secret, code, redirect_uri: redirectUri }),
+      }, z.object({ id_token: z.string().min(1) }));
+      const keys = await this.json('https://appleid.apple.com/auth/keys', {}, z.object({ keys: z.array(z.record(z.string(), z.unknown())) }));
+      return verifyAppleToken(token.id_token, apple.id, keys);
+    }
     const { id, secret } = this.require(provider);
     if (provider === 'naver') {
       const q = new URLSearchParams({ grant_type: 'authorization_code', client_id: id, client_secret: secret, code, state });
@@ -69,13 +87,21 @@ export class OAuthClient {
     return me.sub;
   }
 
-  private credentials(provider: ProviderName) {
+  private appleCredentials() {
+    const id = this.config.get('APPLE_CLIENT_ID', { infer: true });
+    const teamId = this.config.get('APPLE_TEAM_ID', { infer: true });
+    const keyId = this.config.get('APPLE_KEY_ID', { infer: true });
+    const privateKey = this.config.get('APPLE_PRIVATE_KEY', { infer: true });
+    return id && teamId && keyId && privateKey ? { id, teamId, keyId, privateKey } : null;
+  }
+
+  private credentials(provider: Exclude<ProviderName, 'apple'>) {
     const id = this.config.get(provider === 'naver' ? 'NAVER_CLIENT_ID' : 'GOOGLE_CLIENT_ID', { infer: true });
     const secret = this.config.get(provider === 'naver' ? 'NAVER_CLIENT_SECRET' : 'GOOGLE_CLIENT_SECRET', { infer: true });
     return id && secret ? { id, secret } : null;
   }
 
-  private require(provider: ProviderName) {
+  private require(provider: Exclude<ProviderName, 'apple'>) {
     const c = this.credentials(provider);
     if (!c) throw new ServiceUnavailableException(`${provider === 'naver' ? '네이버' : '구글'} 로그인이 아직 설정되지 않았습니다.`);
     return c;

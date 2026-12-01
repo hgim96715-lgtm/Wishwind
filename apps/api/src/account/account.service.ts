@@ -17,7 +17,7 @@ import type { AuthorizeQuery, LoginInput, ProviderName } from './dto/account.dto
 import { OAuthClient } from './oauth.client.js';
 import { issueUserToken, verifyUserToken } from './user-session.js';
 
-const PROVIDER: Record<ProviderName, AuthProvider> = { naver: AuthProvider.NAVER, google: AuthProvider.GOOGLE };
+const PROVIDER: Record<ProviderName, AuthProvider> = { naver: AuthProvider.NAVER, google: AuthProvider.GOOGLE, apple: AuthProvider.APPLE };
 const RELOGIN = '다시 로그인해 주세요.';
 
 /** '더 불러오기' 한 번에 가져오는 수 */
@@ -43,7 +43,7 @@ export class AccountService {
   providers() {
     const ready = !!this.config.get('USER_SESSION_SECRET', { infer: true });
     const p = this.oauth.available();
-    return { naver: ready && p.naver, google: ready && p.google };
+    return { naver: ready && p.naver, google: ready && p.google, apple: ready && p.apple };
   }
 
   authorizeUrl({ provider, redirectUri, state }: AuthorizeQuery) {

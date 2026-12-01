@@ -1,6 +1,7 @@
 export interface Providers {
   naver: boolean;
   google: boolean;
+  apple: boolean;
 }
 
 type ContentStatus = "PUBLISHED" | "HELD" | "BLOCKED" | "HIDDEN";
@@ -12,7 +13,7 @@ interface CaseRef {
 export interface Me {
   /** 사이트 닉네임 (정하지 않았으면 "바람 N") */
   nickname: string;
-  providers: ("NAVER" | "GOOGLE")[];
+  providers: ("NAVER" | "GOOGLE" | "APPLE")[];
   joinedAt: string;
   counts: { answers: number; questions: number; votes: number; clouds: number; curious: number; inquiries: number };
   answers: { id: string; body: string; status: ContentStatus; createdAt: string; question: string; case: CaseRef }[];

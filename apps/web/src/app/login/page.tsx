@@ -1,3 +1,4 @@
+import { FaApple } from "react-icons/fa";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeLogo } from "@/components/common/HomeLogo";
@@ -19,6 +20,7 @@ const ERRORS: Record<string, string> = {
   login: "로그인하지 못했습니다. 다시 시도해 주세요.",
   unavailable: "지금은 로그인할 수 없습니다. 잠시 후 다시 시도해 주세요.",
   provider: "지원하지 않는 로그인 방법입니다.",
+  apple_https: "Apple 로그인은 HTTPS 주소에서만 이용할 수 있습니다. 로컬 화면에서는 로그인할 수 없습니다.",
 };
 
 // 쿠키·검색어·API를 읽는 부분만 Suspense 안에서 요청마다 그림 (cacheComponents: 바깥은 정적 셸)
@@ -59,7 +61,7 @@ async function LoginOptions({ searchParams }: { searchParams: PageProps<"/login"
   const error = typeof sp.error === "string" ? ERRORS[sp.error] : undefined;
   const next = typeof sp.next === "string" ? `?next=${encodeURIComponent(sp.next)}` : "";
   const providers = await fetchProviders();
-  const none = !providers.naver && !providers.google;
+  const none = !providers.naver && !providers.google && !providers.apple;
 
   return (
     <>
@@ -82,6 +84,11 @@ async function LoginOptions({ searchParams }: { searchParams: PageProps<"/login"
           >
             <GoogleLogo />
             Google로 계속하기
+          </a>
+        )}
+        {providers.apple && (
+          <a href={`/api/auth/apple${next}`} className="relative flex h-12 items-center justify-center rounded-xl bg-black text-[15px] font-semibold text-white transition-colors hover:bg-neutral-800">
+            <FaApple aria-hidden className={LOGO_SLOT} />Apple로 계속하기
           </a>
         )}
         {none && (

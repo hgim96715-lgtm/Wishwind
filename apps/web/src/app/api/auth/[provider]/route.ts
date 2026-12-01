@@ -10,6 +10,10 @@ export async function GET(request: Request, ctx: RouteContext<"/api/auth/[provid
   const { provider } = await ctx.params;
   const origin = new URL(request.url).origin;
   if (!isProvider(provider)) return Response.redirect(`${origin}/login?error=provider`, 303);
+  // Apple은 localhost 및 HTTP 복귀 주소를 허용하지 않는다.
+  if (provider === "apple" && (new URL(request.url).protocol !== "https:" || new URL(request.url).hostname === "localhost")) {
+    return Response.redirect(`${origin}/login?error=apple_https`, 303);
+  }
 
   const next = safeNext(new URL(request.url).searchParams.get("next"));
   const state = crypto.randomUUID().replaceAll("-", "") + crypto.randomUUID().replaceAll("-", "");

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const providerSchema = z.enum(['naver', 'google']);
+export const providerSchema = z.enum(['naver', 'google', 'apple']);
 export type ProviderName = z.output<typeof providerSchema>;
 
 /** 로그인 화면으로 보낼 주소 만들기 (state는 Next 서버가 만들어 쿠키에 보관) */

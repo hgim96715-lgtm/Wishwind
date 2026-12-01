@@ -13,7 +13,7 @@ import type { Me } from "@/lib/account/types";
 
 export const metadata: Metadata = { title: "나의 기록", robots: { index: false, follow: false } };
 
-const PROVIDER = { NAVER: "네이버", GOOGLE: "구글" } as const;
+const PROVIDER = { NAVER: "네이버", GOOGLE: "구글", APPLE: "Apple" } as const;
 
 const day = (iso: string) =>
   new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeZone: "Asia/Seoul" }).format(new Date(iso));

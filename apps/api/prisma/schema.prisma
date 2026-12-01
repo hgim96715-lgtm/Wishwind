@@ -816,6 +816,7 @@ model NewsItem {
 enum AuthProvider {
   NAVER
   GOOGLE
+  APPLE
 }
 
 model User {

@@ -9,7 +9,7 @@ export const SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 /** 로그인 화면에 다녀오는 동안만 쓰는 state 쿠키 (CSRF 방지) */
 export const STATE_COOKIE = "cold_cases_oauth_state";
 
-export const PROVIDERS = ["naver", "google"] as const;
+export const PROVIDERS = ["naver", "google", "apple"] as const;
 export type ProviderName = (typeof PROVIDERS)[number];
 export const isProvider = (v: string): v is ProviderName => (PROVIDERS as readonly string[]).includes(v);
 
@@ -49,7 +49,7 @@ export async function fetchProviders(): Promise<Providers> {
   } catch {
     // API가 꺼져 있으면 버튼을 끔
   }
-  return { naver: false, google: false };
+  return { naver: false, google: false, apple: false };
 }
 
 /** 내 기록. 로그인 안 했거나 세션이 만료되면 null */
