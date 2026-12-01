@@ -8,6 +8,7 @@ import {
   LuMonitorPlay,
 } from "react-icons/lu";
 import { formatCaseDate } from "@/lib/cases/labels";
+import { RelatedDescription } from "./RelatedDescription";
 import type { CaseDetail, RelatedContent, RelatedKind, SourceType } from "@/lib/cases/types";
 
 const KIND: Partial<Record<RelatedKind, { label: string; icon: IconType }>> = {
@@ -134,9 +135,8 @@ function ContentCard({ item }: { item: RelatedContent }) {
   const year = item.releaseYear;
   const platform = item.platform?.trim();
   const showPlatform = platform && platform.toLocaleLowerCase() !== label.toLocaleLowerCase();
-  const longNote = (item.note?.length ?? 0) > 100;
   return (
-    <article className="group relative flex h-full min-w-0 gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand/50 hover:bg-background/60 [&:has(details[open])_.note-preview]:hidden sm:gap-4 sm:p-5">
+    <article className="group relative flex h-full min-w-0 gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand/50 hover:bg-background/60 sm:gap-4 sm:p-5">
       <span aria-hidden className="absolute inset-y-4 left-0 w-0.5 rounded-r-full bg-brand/60" />
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand/10 text-brand-fg sm:size-11">
         <Icon aria-hidden className="size-5" />
@@ -151,11 +151,7 @@ function ContentCard({ item }: { item: RelatedContent }) {
         </div>
         <h4 className="mt-1 break-words text-base font-semibold leading-6 text-foreground [overflow-wrap:anywhere]">{item.title}</h4>
         {item.creator && <p className="mt-1 text-xs text-muted">{item.creator}</p>}
-        {item.note && <p className={`note-preview mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-muted [overflow-wrap:anywhere] ${longNote ? "line-clamp-3" : ""}`}>{item.note}</p>}
-        {longNote && <details className="relative z-10 mt-1 text-sm">
-          <summary className="cursor-pointer py-1 text-xs font-medium text-brand-fg hover:underline">설명 더 보기</summary>
-          <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-muted [overflow-wrap:anywhere]">{item.note}</p>
-        </details>}
+        {item.note && <RelatedDescription text={item.note} />}
         <a href={item.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-fg after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{isInfoOnly(item.url) ? "정보 페이지 보기" : "콘텐츠 보기"}<LuExternalLink aria-hidden className="size-3.5" /></a>
       </div>
     </article>
