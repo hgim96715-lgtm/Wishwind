@@ -37,8 +37,8 @@ export async function getCases(filters: CaseFilters = {}): Promise<CaseListRespo
   const seenCursors = new Set<string>();
   let cursor: string | null = null;
   do {
-    const cursorQuery = cursor ? `&cursor=${encodeURIComponent(cursor)}` : "";
-    const page = await request<CaseListResponse>(`/cases?take=100${qs ? `&${qs}` : ""}${cursorQuery}`);
+    const cursorQuery: string = cursor ? `&cursor=${encodeURIComponent(cursor)}` : "";
+    const page: CaseListResponse | null = await request<CaseListResponse>(`/cases?take=100${qs ? `&${qs}` : ""}${cursorQuery}`);
     if (!page) break;
     items.push(...page.items);
     cursor = page.nextCursor;

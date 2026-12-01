@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeLogo } from "@/components/common/HomeLogo";
+import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -19,8 +20,9 @@ const day = (iso: string) =>
 
 export default function MePage({ searchParams }: PageProps<"/me">) {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
-      <HomeLogo />
+    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
+      <MobileSiteHeader />
+      <div className="hidden md:block"><HomeLogo /></div>
       <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Case Log</p>
       {/* 세션 쿠키로 요청마다 불러오는 부분 (제목의 닉네임 포함) */}
       <Suspense

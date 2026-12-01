@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeLogo } from "@/components/common/HomeLogo";
+import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -23,8 +24,10 @@ const ERRORS: Record<string, string> = {
 // 쿠키·검색어·API를 읽는 부분만 Suspense 안에서 요청마다 그림 (cacheComponents: 바깥은 정적 셸)
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
-    <main className="mx-auto w-full max-w-md flex-1 px-6 py-16">
-      <HomeLogo />
+    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
+      <MobileSiteHeader />
+      <div className="hidden md:block"><HomeLogo /></div>
+      <div className="mx-auto max-w-xl">
       <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Detective ID</p>
       <h1 className="text-3xl font-semibold tracking-tight">로그인</h1>
       <p className="mt-4 leading-7 text-muted">
@@ -43,6 +46,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         </Link>
         에서 볼 수 있습니다.
       </p>
+      </div>
     </main>
   );
 }
