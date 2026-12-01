@@ -2070,15 +2070,16 @@ function FixedPinwheels({ still }: { still: boolean }) {
     ["#9cb5a3", "#f1d4ae", "#bb9db1", "#e7b69c"],
     ["#a5bbc9", "#f0d695", "#d59a86", "#c4c9aa"],
   ];
-  return <>{Array.from({ length: 240 }, (_, i) => {
+  return <>{Array.from({ length: 352 }, (_, i) => {
     const colors = palettes[(i * 7 + Math.floor(i / 5)) % palettes.length];
     const side = i % 2 === 0 ? -1 : 1;
     const row = Math.floor(i / 2);
     // 트리와 맞닿는 가까운 자리만 비우고 언덕 안쪽은 바람개비를 남김.
     if (i < 20 && side < 0 && row < 4) return null;
     const farRow = row - 10;
-    const z = i < 20 ? 52 - row * 3.3 : -3 - (farRow % 18) * 3.5;
-    const x = i < 20 ? pathX(z) + side * (side < 0 ? 5.5 + (row % 2) * 1.5 : 7.5 + (row % 3) * 2.4) : side * (15 + Math.floor(farRow / 18) * 7 + (farRow % 2) * 2);
+    const fill = i - 240;
+    const z = i >= 320 ? 34 - ((i - 320) % 8) * 4 : i >= 240 ? -10 - (Math.floor(fill / 2) % 8) * 5 : i < 20 ? 52 - row * 3.3 : -3 - (farRow % 18) * 3.5;
+    const x = i >= 320 ? -5 - Math.floor((i - 320) / 8) * 2 : i >= 240 ? side * (4 + Math.floor(fill / 16) * 2) : i < 20 ? pathX(z) + side * (side < 0 ? 5.5 + (row % 2) * 1.5 : 7.5 + (row % 3) * 2.4) : side * (15 + Math.floor(farRow / 18) * 7 + (farRow % 2) * 2);
     return <group key={i} position={[x, height(x, z), z]}>
       <mesh position={[0, 1, 0]}><cylinderGeometry args={[0.045, 0.055, 2, 6]} /><meshBasicMaterial color="#ae8b68" /></mesh>
       <group position={[0, 2, 0.06]} ref={node => { rotors.current[i] = node; }}>

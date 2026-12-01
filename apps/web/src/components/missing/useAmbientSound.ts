@@ -35,7 +35,7 @@ export function useAmbientSound() {
           if (winter) winterMelody(c, masterRef.current);
           else chime(c, masterRef.current);
         }
-        chimeTimer.current = window.setTimeout(loop, winter ? 18000 : 4000 + Math.random() * 5000);
+        chimeTimer.current = window.setTimeout(loop, winter ? 12000 : 4000 + Math.random() * 5000);
       };
       chimeTimer.current = window.setTimeout(loop, 1200);
     } else if (ctx && masterRef.current) {
@@ -79,22 +79,23 @@ function noiseBuffer(ctx: AudioContext, seconds: number) {
 /** 부드러운 겨울 멜로디. 원곡을 재생하지 않고 사인파로 직접 만듦. */
 function winterMelody(ctx: AudioContext, out: AudioNode) {
   const notes: [number, number][] = [
-    [392, 0], [440, 1.2], [523.25, 2.4], [493.88, 4.2],
-    [440, 6], [392, 7.6], [349.23, 9.2], [392, 11], [329.63, 13.2],
+    [392, 0], [493.88, 0.65], [587.33, 1.3], [523.25, 1.95],
+    [440, 2.6], [493.88, 3.25], [523.25, 3.9], [392, 5.2],
+    [440, 5.85], [523.25, 6.5], [493.88, 7.15], [392, 7.8], [440, 9.1],
   ];
   for (const [frequency, offset] of notes) {
     const start = ctx.currentTime + offset;
     const voice = ctx.createGain();
     voice.gain.setValueAtTime(0, start);
-    voice.gain.linearRampToValueAtTime(0.032, start + 0.09);
-    voice.gain.exponentialRampToValueAtTime(0.0001, start + 3.4);
+    voice.gain.linearRampToValueAtTime(0.026, start + 0.04);
+    voice.gain.exponentialRampToValueAtTime(0.0001, start + 2.1);
     voice.connect(out);
     const oscillator = ctx.createOscillator();
-    oscillator.type = "sine";
+    oscillator.type = "triangle";
     oscillator.frequency.value = frequency;
     oscillator.connect(voice);
     oscillator.start(start);
-    oscillator.stop(start + 3.5);
+    oscillator.stop(start + 2.2);
   }
 }
 
