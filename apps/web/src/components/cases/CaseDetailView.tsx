@@ -207,13 +207,20 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
     data.victims.length === 0 && data.victimCountNote
       ? data.victimCountNote
       : `${data.victims.length}명`;
+  const paragraphs = data.overview?.split(/\n\s*\n/).flatMap((paragraph) => {
+    const sentences = paragraph.trim().match(/[^.!?。！？]+[.!?。！？]+(?:[”’"\']+)?(?=\s|$)|[\s\S]+$/g) ?? [];
+    if (sentences.length < 4) return [paragraph.trim()];
+    const groups: string[] = [];
+    for (let i = 0; i < sentences.length; i += 3) {
+      groups.push(sentences.slice(i, i + 3).join(" ").trim());
+    }
+    return groups;
+  }).filter(Boolean);
   return (
-    <div className="space-y-5">
-      {/* 리드 문장 — 굵게 */}
-      {data.summary && <p className="text-lg leading-8 font-bold">{data.summary}</p>}
-      {/* 핵심 사건 정보 그리드 — 리드 바로 아래 */}
-      <dl className="rounded-xl border border-line bg-surface overflow-hidden text-sm">
-        <div className="grid grid-cols-2 divide-x divide-y divide-line">
+    <div className="space-y-6">
+      {data.summary && <p className="text-base font-medium leading-7 text-foreground sm:text-lg sm:leading-8">{data.summary}</p>}
+      <dl className="rounded-xl border border-line bg-surface/60 px-4 py-4 text-sm sm:px-5">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4">
           <FactRow label="발생 일자" value={formatCaseDate(data.occurredAt, data.occurredAtPrecision)} />
           <FactRow label="발생 국가" value={COUNTRY_LABEL[caseRoomCountry(data.country)]} />
           <FactRow label="사건 유형" value={CATEGORY_LABEL[data.category]} />
@@ -221,9 +228,10 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
           {data.location && <FactRow label="발생 장소" value={data.location} wide />}
         </div>
       </dl>
-      {/* 개요 본문 */}
-      {data.overview && (
-        <p className="leading-8 whitespace-pre-line text-muted">{data.overview}</p>
+      {paragraphs && paragraphs.length > 0 && (
+        <div className="max-w-3xl space-y-4 text-[15px] leading-8 text-muted sm:text-base sm:leading-8">
+          {paragraphs.map((paragraph, index) => <p key={index} className="whitespace-pre-line break-words">{paragraph}</p>)}
+        </div>
       )}
       <CaseChanges items={data.changes ?? []} />
       <RecentNews data={data} />
@@ -241,9 +249,9 @@ function FactRow({
   wide?: boolean;
 }) {
   return (
-    <div className={`flex flex-col gap-0.5 p-3 ${wide ? "col-span-2" : ""}`}>
+    <div className={`flex min-w-0 flex-col gap-1 ${wide ? "col-span-full" : ""}`}>
       <dt className="text-xs text-subtle">{label}</dt>
-      <dd className="font-semibold">{value}</dd>
+      <dd className="break-words font-medium leading-6">{value}</dd>
     </div>
   );
 }

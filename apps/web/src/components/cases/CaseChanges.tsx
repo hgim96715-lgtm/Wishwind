@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { CHANGE_KIND_LABEL, observedLabel } from "@/lib/cases/changes";
+import { CHANGE_KIND_LABEL } from "@/lib/cases/changes";
 import type { CaseChange } from "@/lib/cases/types";
 
 /** 사건 개요 아래 '이 사건 뒤에 바뀐 것': 사건을 계기로 생긴 법·기념일·제도 */
@@ -14,18 +13,11 @@ export function CaseChanges({ items }: { items: CaseChange[] }) {
             <div className="flex flex-wrap items-baseline gap-x-2">
               <span className="rounded-full bg-jade/15 px-2 py-0.5 text-xs font-medium text-jade-ink">{CHANGE_KIND_LABEL[c.kind]}</span>
               <span className="font-semibold">{c.name}</span>
-              <span className="text-xs text-subtle">{[c.year ? `${c.year}년` : null, observedLabel(c.observedOn)].filter(Boolean).join(" · ")}</span>
+              {c.year && <span className="text-xs text-subtle">{c.year}년</span>}
             </div>
-            <p className="mt-1 text-muted">{c.description}</p>
-            <a href={c.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-0.5 inline-block text-xs text-subtle transition-colors hover:text-foreground">
-              출처: {c.sourceTitle}
-            </a>
           </li>
         ))}
       </ul>
-      <Link href="/changes" className="mt-3 inline-block text-xs font-medium text-jade-ink transition-opacity hover:opacity-70">
-        사건이 바꾼 것들 모두 보기
-      </Link>
     </section>
   );
 }
