@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LuChevronDown, LuFootprints } from "react-icons/lu";
+import { LuChevronDown } from "react-icons/lu";
 import type { MissingSummary } from "@/lib/missing/types";
 import type { Weather } from "@/lib/weather/types";
 import { currentHour } from "./time-of-day";
@@ -14,7 +14,7 @@ const Scene = dynamic(() => import("./garden/ExhibitionScene"), { ssr: false });
  * 카드 화면 맨 위의 정원 입구: 3D 정원을 보기만 하는 장면으로 깔고(걷기·누르기 없음),
  * 화면 밖으로 내려가면 3D 그리기를 멈춰 카드 목록을 볼 때 폰이 뜨거워지지 않게 함.
  */
-export function GardenHero({ grouped, onWalk, covered = false, weather = null }: { grouped: MissingSummary[][]; onWalk: () => void; covered?: boolean; weather?: Weather | null }) {
+export function GardenHero({ grouped, covered = false, weather = null }: { grouped: MissingSummary[][]; covered?: boolean; weather?: Weather | null }) {
   const box = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<GardenPhase>("day");
   const [visible, setVisible] = useState(true);
@@ -46,7 +46,6 @@ export function GardenHero({ grouped, onWalk, covered = false, weather = null }:
         <h1 className="sr-only">실종자들의 정원</h1>
       </section>
       <div className="garden-gate-actions">
-        <button type="button" className="garden-gate-walk" onClick={onWalk}><LuFootprints aria-hidden="true" /> 정원 걸어 보기</button>
         <a className="garden-gate-down" href="#garden-list"><LuChevronDown aria-hidden="true" /> 기다리는 분들 보기</a>
       </div>
     </div>

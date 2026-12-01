@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { LuArrowRight, LuSearch } from "react-icons/lu";
 import { GARDEN_PATHS, gardenPathMeta, gardenPathOf } from "@/lib/missing/garden-paths";
-import dynamic from "next/dynamic";
 import { GardenHero } from "./GardenHero";
 import { RegionPicker } from "./RegionPicker";
 import { GardenCorner } from "./GardenCorner";
@@ -14,8 +14,6 @@ import { currentHour } from "./time-of-day";
 import { useNightBrowserTint } from "./useNightBrowserTint";
 import { phaseAt, type GardenPhase } from "./garden/expo-environment";
 
-/** 걷는 정원은 누를 때만 불러옴 */
-const ExhibitionView = dynamic(() => import("./ExhibitionView").then(m => m.ExhibitionView), { ssr: false });
 import { formatMissingDate, groupByRegion, regionLabel } from "@/lib/missing/regions";
 import type { MissingSummary } from "@/lib/missing/types";
 import { MissingCard } from "./MissingCard";
@@ -31,7 +29,7 @@ function Portrait({person,featured,remembered,onRemember,onSelect}:{person:Missi
   const path=gardenPathMeta(gardenPathOf(person));
   return <article className={featured?"wall-card wall-feature":"wall-card"} style={{"--tape":path.signTone} as React.CSSProperties}>
     <span className="wall-tape" aria-hidden="true"/>
-    <div className="wall-photo">{person.thumbUrl && !failed ? <img src={person.thumbUrl} alt={person.name+" 공개 사진"} loading={featured?"eager":"lazy"} referrerPolicy="no-referrer" onError={()=>setFailed(true)}/> : <span>{failed?"사진을 불러오지 못함":"공개된 사진 없음"}</span>}</div>
+    <div className="wall-photo">{person.thumbUrl && !failed ? <Image src={person.thumbUrl} alt={person.name+" 공개 사진"} width={400} height={400} unoptimized loading={featured?"eager":"lazy"} referrerPolicy="no-referrer" onError={()=>setFailed(true)}/> : <span>{failed?"사진을 불러오지 못함":"공개된 사진 없음"}</span>}</div>
     <div className="wall-caption">{featured ? <p className="wall-today"><span className="wall-today-pin"><Pinwheel/></span>오늘 다시 기억할 분</p> : <p className="wall-path">{path.name}</p>}
       <h2>{person.name}</h2><p className="wall-when">{formatMissingDate(person.missingDate)}<span className="wall-region"> · {regionLabel(person.region)}</span></p>
       {person.lastSeenPlace && <p className="wall-place">{person.lastSeenPlace}</p>}
@@ -46,20 +44,13 @@ const MEMORY_KEY="wishwind-wall-memories-v1";
 const PAGE=6;
 export function MissingPictureBook() {
   const lights=useGardenLanterns(false);
-  // 정원 걸어 보기: 같은 화면 위에 걷는 정원을 띄움. 뒤로 가기나 "목록"을 누르면 카드 목록으로 돌아옴
-  const [walking,setWalking]=useState(false);
   const sound=useAmbientSound();
   const weather=useWeather();
-  // 카드 위 정원 입구도 걷는 정원과 같은 DEV 날씨 선택을 보게 함
+  // 정원 입구에 DEV 날씨 선택을 반영함
   const heroWeather=useOverriddenWeather(weather.weather);
-  useEffect(()=>{const pop=()=>setWalking(location.hash==="#garden-walk");addEventListener("popstate",pop);return()=>removeEventListener("popstate",pop);},[]);
   // 정원 입구 지나서 스크롤해 내려가면 시계·날씨·소리는 통째로 숨김 (사진첩 카드 위에 떠 있을 이유가 없음)
   const [scrolled,setScrolled]=useState(false);
   useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>24);onScroll();addEventListener("scroll",onScroll,{passive:true});return()=>removeEventListener("scroll",onScroll);},[]);
-  useEffect(()=>{if(!walking)return;const prev=document.documentElement.style.overflow;document.documentElement.style.overflow="hidden";return()=>{document.documentElement.style.overflow=prev;};},[walking]);
-  const startWalk=()=>{history.pushState(null,"","#garden-walk");setWalking(true);};
-  // 화면 잠금(overflow)이 풀린 다음에 카드 목록으로 내려감
-  const toList=()=>{if(location.hash==="#garden-walk")history.replaceState(null,"","#garden-list");setWalking(false);setTimeout(()=>document.getElementById("garden-list")?.scrollIntoView({behavior:"smooth",block:"start"}),60);};
   const [region,setRegion]=useState("");
   const [query,setQuery]=useState("");
   const [limits,setLimits]=useState([PAGE,PAGE,PAGE,PAGE]);
@@ -69,9 +60,12 @@ export function MissingPictureBook() {
   useNightBrowserTint(phase === "night");
   const [season,setSeason]=useState(0);
   useEffect(()=>{
-    try {const ids:unknown=JSON.parse(localStorage.getItem(MEMORY_KEY)??"[]");if(Array.isArray(ids))setMemory(ids.filter((x):x is string=>typeof x==="string"));} catch {}
+    const initial=requestAnimationFrame(()=>{
+      try {const ids:unknown=JSON.parse(localStorage.getItem(MEMORY_KEY)??"[]");if(Array.isArray(ids))setMemory(ids.filter((x):x is string=>typeof x==="string"));} catch {}
+      update();
+    });
     const update=()=>{setPhase(phaseAt(currentHour()));setSeason(Math.floor(((new Date().getMonth()+1)%12)/3));};
-    update();const timer=setInterval(update,60000);return()=>clearInterval(timer);
+    const timer=setInterval(update,60000);return()=>{cancelAnimationFrame(initial);clearInterval(timer);};
   },[]);
   const choices=useMemo(()=>groupByRegion(lights.people),[lights.people]);
   // 오늘의 세 분: 네 길의 맨 앞 분들 중에서 날마다 시작 길을 바꿔 세 분을 고름
@@ -85,10 +79,9 @@ export function MissingPictureBook() {
   const card=(p:MissingSummary)=><Portrait key={p.id} person={p} featured={false} remembered={memory.includes(p.id)} onRemember={()=>remember(p.id)} onSelect={()=>lights.select(p.id)}/>;
   const total=sections.reduce((n,s)=>n+s.length,0);
   return <div className="garden-wall" data-phase={phase} data-season={season}>
-    <div inert={!!lights.selected||walking}><GardenHero grouped={lights.grouped} onWalk={startWalk} covered={walking} weather={heroWeather}/></div>
-    {walking&&<div className="garden-walk-layer"><ExhibitionView onList={toList} sound={sound} weather={weather}/></div>}
-    <GardenCorner sound={sound} weather={weather} className={walking?"garden-corner-fixed garden-corner-walking":scrolled?"garden-corner-fixed garden-corner-hidden":"garden-corner-fixed"}/>
-    <section id="garden-list" className="wall-inner" inert={!!lights.selected||walking}>
+    <div inert={!!lights.selected}><GardenHero grouped={lights.grouped} covered={!!lights.selected} weather={heroWeather}/></div>
+    <GardenCorner sound={sound} weather={weather} className={scrolled?"garden-corner-fixed garden-corner-hidden":"garden-corner-fixed"}/>
+    <section id="garden-list" className="wall-inner" inert={!!lights.selected}>
       <div className="wall-filters"><RegionPicker value={region} choices={choices} onChange={r=>{setRegion(r);setLimits([PAGE,PAGE,PAGE,PAGE]);}}/>
       <label><LuSearch/><input aria-label="이름 또는 장소 찾기" placeholder="이름 또는 장소" type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimits([PAGE,PAGE,PAGE,PAGE]);}}/></label></div>
       {total>0 ? GARDEN_PATHS.map((path,i)=>{const rows=sections[i]??[];if(!rows.length)return null;return <section key={path.key} className="wall-path-section" style={{"--tape":path.signTone} as React.CSSProperties}>

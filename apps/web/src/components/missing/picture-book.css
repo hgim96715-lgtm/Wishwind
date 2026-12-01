@@ -1,7 +1,7 @@
 .garden-wall{--sky:#cee1df;--leaves:#afc29b;min-height:100svh;color:#403f33;padding:5rem 4vw 4rem;background-color:#eee4cf;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 270'%3E%3Cg fill='%23fffae9' opacity='.78'%3E%3Cpath d='M40 80q-12-23 17-28 14-35 48-13 32-7 41 21 26 18-4 21Z M850 64q-12-18 15-23 15-28 40-10 28-4 32 18 20 14-4 15Z'/%3E%3C/g%3E%3Cpath d='M0 226Q140 103 326 202T690 210 970 192t230-31v109H0' fill='%239bb8a1'/%3E%3Cpath d='M0 208q145-54 314 26t390-22 496 19v39H0' fill='%23c5d1a7'/%3E%3C/svg%3E"),linear-gradient(var(--sky),#f5e9ce 255px,var(--leaves) 256px,#ece3cf 315px);background-size:auto 270px,100% 340px;background-repeat:repeat-x,no-repeat}
 .garden-wall[data-light=gold]{--sky:#efd6bb}.garden-wall[data-light=night]{--sky:#a6b5c8}.garden-wall[data-season="0"]{--leaves:#c5d1c9}.garden-wall[data-season="3"]{--leaves:#d5b791}
 .wall-inner{max-width:1020px;margin:auto;position:relative;z-index:2}.wall-inner>h1,.wall-caption h2{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:700}.wall-inner>h1{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1rem}.wall-filters,.wall-filters label,.wall-actions,.wall-actions button{display:flex;align-items:center;gap:.5rem}.wall-filters{flex-wrap:wrap;margin-bottom:1.2rem}.wall-filters label{background:#fffaee;border:1px solid #c9bc9e;border-radius:2rem;padding:.5rem .85rem}.wall-filters input,.wall-filters select{max-width:11rem;min-width:0;font-size:.9rem}
-.wall-card{position:relative;background:#fff8e9;padding:13px;border:1px solid #cdbc9c;border-radius:4px 8px 6px 5px;box-shadow:1px 4px 0 #c7b69c55,1px 7px 16px #80644318;min-width:0}.wall-photo{background:#eee7d8;height:155px;display:grid;place-items:center;color:#796c56;font-size:.8rem}.wall-photo img{width:100%;height:100%;min-height:0;object-fit:contain}.wall-caption{padding:.8rem .25rem .1rem}.wall-caption h2{font-size:1.25rem;overflow-wrap:anywhere;line-height:1.25}.wall-caption p{font-size:.84rem;margin:.4rem 0;color:#625b4c}.wall-feature{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:clamp(.6rem,3vw,2rem);padding:clamp(.8rem,2vw,1.5rem);align-items:center}.wall-feature .wall-photo{height:clamp(165px,24vw,245px)}.wall-feature h2{font-size:clamp(1.35rem,3vw,2.3rem)}.wall-caption .wall-today{color:#426853;font-weight:700}.wall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1.35rem;margin-top:1.65rem}.wall-actions{flex-wrap:wrap;margin-top:.8rem;justify-content:space-between}.wall-actions button,.wall-more{min-height:44px;font-size:.83rem;font-weight:650;color:#365c4b}.wall-memory{position:relative}.wall-memory[aria-pressed=true] .wall-rotor{transform-origin:20px 19px;animation:wall-spin 1s ease-out}.wall-memory i{width:9px;height:19px;background:#dba08b;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}@keyframes wall-spin{to{transform:rotate(720deg)}}.wall-more{display:block;margin:2rem auto;padding:.5rem 2rem;border-radius:2rem;background:#fff8e9;border:1px solid #b8aa90}.wall-traits{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wall-card{position:relative;background:#fff8e9;padding:13px;border:1px solid #cdbc9c;border-radius:4px 8px 6px 5px;box-shadow:1px 4px 0 #c7b69c55,1px 7px 16px #80644318;min-width:0}.wall-photo{background:#eee7d8;height:155px;display:grid;place-items:center;color:#796c56;font-size:.8rem}.wall-photo img{width:100%;height:100%;min-height:0;object-fit:contain}.wall-caption{padding:.8rem .25rem .1rem}.wall-caption h2{color:#493b2a;font-size:1.25rem;overflow-wrap:anywhere;line-height:1.25}.wall-caption p{font-size:.84rem;margin:.4rem 0;color:#625b4c}.wall-feature{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:clamp(.6rem,3vw,2rem);padding:clamp(.8rem,2vw,1.5rem);align-items:center}.wall-feature .wall-photo{height:clamp(165px,24vw,245px)}.wall-feature h2{font-size:clamp(1.35rem,3vw,2.3rem)}.wall-caption .wall-today{color:#426853;font-weight:700}.wall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1.35rem;margin-top:1.65rem}.wall-actions{flex-wrap:wrap;margin-top:.8rem;justify-content:space-between}.wall-actions button,.wall-more{min-height:44px;font-size:.83rem;font-weight:650;color:#365c4b}.wall-memory{position:relative}.wall-memory[aria-pressed=true] .wall-rotor{transform-origin:20px 19px;animation:wall-spin 1s ease-out}.wall-memory i{width:9px;height:19px;background:#dba08b;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}@keyframes wall-spin{to{transform:rotate(720deg)}}.wall-more{display:block;margin:2rem auto;padding:.5rem 2rem;border-radius:2rem;background:#fff8e9;border:1px solid #b8aa90}.wall-traits{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:600px){.wall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.wall-card{padding:.6rem}.wall-feature{gap:.7rem}.wall-grid .wall-photo{height:125px}.wall-actions{gap:.15rem}.wall-caption h2{font-size:1.06rem}.wall-feature h2{font-size:1.3rem}.wall-filters label{max-width:52%}.wall-filters input,.wall-filters select{width:100%}.wall-filters{flex-wrap:nowrap}.wall-photo span{text-align:center}}
 @media(prefers-reduced-motion:reduce){.wall-memory[aria-pressed=true] .wall-rotor{animation:none}}
 
@@ -69,8 +69,7 @@
 .gate-paper.is-night .gate-photo img{filter:sepia(.4) saturate(.8) brightness(.8) contrast(.9)}
 .gate-paper.is-night .gate-name,.gate-paper.is-night .gate-meta{opacity:.82}
 .garden-gate-actions{position:absolute;z-index:2;left:0;right:0;bottom:2.4rem;display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;padding:0 12px}
-.garden-gate-walk,.garden-gate-down{display:flex;align-items:center;gap:.35rem;padding:.55rem 1rem;border-radius:2rem;font-size:.86rem;font-weight:600;text-decoration:none;white-space:nowrap;color:#fff8e8;background:#b88658;border:2px solid #8f6240;box-shadow:0 3px 0 #8f6240,0 8px 18px -8px #3b2a1688}
-.garden-gate-walk{background:#7f9a6e;border-color:#5f7a50;box-shadow:0 3px 0 #5f7a50,0 8px 18px -8px #3b2a1688}
+.garden-gate-down{display:flex;align-items:center;gap:.35rem;padding:.55rem 1rem;border-radius:2rem;font-size:.86rem;font-weight:600;text-decoration:none;white-space:nowrap;color:#fff8e8;background:#b88658;border:2px solid #8f6240;box-shadow:0 3px 0 #8f6240,0 8px 18px -8px #3b2a1688}
 .garden-gate-down svg{animation:gate-hint 2.4s ease-in-out infinite}
 @keyframes gate-hint{50%{translate:0 4px}}
 
@@ -92,7 +91,6 @@
 @media(prefers-reduced-motion:reduce){.garden-gate-down svg{animation:none}}
 
 /* 카드 화면 위에 띄운 걷는 정원 (로고 머리줄은 그 위에 남음) */
-.garden-walk-layer{position:fixed;inset:0;z-index:15;background:#d5e5cf}
 .wall-notice{position:fixed;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);max-width:88vw;width:max-content;margin:0;padding:.6rem 1.1rem;border-radius:2rem;background:#5b4630e6;color:#fff8e8;font-size:.9rem;font-weight:600;box-shadow:0 10px 26px -10px #2d1f1088;animation:wall-notice 2.8s ease both;pointer-events:none}
 @keyframes wall-notice{0%{opacity:0;translate:0 10px}10%,85%{opacity:1;translate:0 0}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.wall-notice{animation:none}}
@@ -133,7 +131,7 @@
 .wall-grid .wall-memory svg{width:20px;height:23px}
 .wall-grid .wall-detail{background:#7f9a6e;color:#fffdf4!important;border:1px solid #5f7a50}
 .garden-gate-actions{flex-wrap:nowrap;gap:.5rem}
-.garden-gate-walk,.garden-gate-down{flex:1 1 0;max-width:11rem;justify-content:center;padding:.55rem .6rem;font-size:.8rem}
+.garden-gate-down{flex:1 1 0;max-width:11rem;justify-content:center;padding:.55rem .6rem;font-size:.8rem}
 }
 
 
@@ -163,8 +161,3 @@
   color: #152d2a;
 }
 .garden-wall[data-phase="night"] .region-chip[aria-pressed="true"] small { color: #243f37; }
-
-/* 고정된 걷기 화면의 가장자리도 정원 하늘과 같은 색으로 채운다. */
-.garden-wall[data-phase="night"] .garden-walk-layer {
-  background: #0f172a;
-}
