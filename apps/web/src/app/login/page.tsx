@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { FaApple } from "react-icons/fa";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { HomeLogo } from "@/components/common/HomeLogo";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { redirect } from "next/navigation";
@@ -31,8 +32,13 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       <MobileSiteHeader />
       <div className="hidden md:block"><HomeLogo /></div>
       <div className="mx-auto max-w-xl">
-      <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Detective ID</p>
-      <h1 className="text-3xl font-semibold tracking-tight">로그인</h1>
+      <div className="mt-2 flex items-center gap-4 md:mt-10">
+        <Image src="/images/rooms/login-character.webp" alt="" width={256} height={256} priority unoptimized className="size-16 shrink-0 object-contain sm:size-20" />
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Detective ID</p>
+          <h1 className="text-3xl font-semibold tracking-tight">로그인</h1>
+        </div>
+      </div>
       <p className="mt-4 leading-7 text-muted">
         로그인하지 않아도 모든 사건을 둘러보고 수사 노트를 남길 수 있습니다. 로그인하면 지금까지 이 기기에서 남긴 기록이 계정으로
         옮겨지고, 다른 기기에서도 내 기록을 모아 볼 수 있습니다.
