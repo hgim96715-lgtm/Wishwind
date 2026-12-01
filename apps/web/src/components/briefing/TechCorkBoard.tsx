@@ -1,5 +1,7 @@
 "use client";
 
+import { LinkArrow } from "@/components/common/LinkArrow";
+
 import Link from "next/link";
 import { useState } from "react";
 import { LuBrush, LuDatabase, LuDna, LuFileSearch, LuHourglass, LuSmile, LuX } from "react-icons/lu";
@@ -163,8 +165,6 @@ export function TechCorkBoard({
                     {tech.badge}
                   </span>
                 </div>
-
-                {/* Title */}
                 <p
                   style={{
                     fontWeight: 700,
@@ -332,7 +332,7 @@ export function TechCorkBoard({
                       href={modal.link.href}
                       style={{ display: "inline-block", marginTop: "0.75rem", fontSize: "0.8rem", fontWeight: 600, color }}
                     >
-                      {modal.link.label} →
+                      {modal.link.label} <LinkArrow />
                     </Link>
                   )}
                 </>

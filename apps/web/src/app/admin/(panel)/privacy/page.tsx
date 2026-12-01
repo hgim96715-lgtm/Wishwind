@@ -1,3 +1,6 @@
+
+import { LinkArrow } from "@/components/common/LinkArrow";
+
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ActionForm, Button } from "@/components/admin/ActionForm";
@@ -22,7 +25,7 @@ async function Editor() {
     <ActionForm action={savePrivacyPolicy}>
       <label htmlFor="privacy-content" className="block text-sm font-semibold">처리방침 내용</label>
       <textarea id="privacy-content" name="content" required maxLength={30000} rows={28} defaultValue={policy.content ?? DEFAULT_PRIVACY_POLICY} className="admin-input w-full rounded-md border border-line bg-white/60 px-3 py-2 text-sm leading-7 text-foreground" />
-      <div className="flex flex-wrap items-center gap-3"><Button tone="primary">변경 내용 저장</Button><a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-sm text-muted underline underline-offset-2">공개 페이지 보기 ↗</a></div>
+      <div className="flex flex-wrap items-center gap-3"><Button tone="primary">변경 내용 저장</Button><a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-sm text-muted underline underline-offset-2">공개 페이지 보기 <LinkArrow direction="external" /></a></div>
     </ActionForm>
   </Card>;
 }

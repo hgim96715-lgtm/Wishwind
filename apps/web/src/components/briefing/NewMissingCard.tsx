@@ -44,7 +44,6 @@ export function NewMissingCard({ missing }: { missing: MissingItem[] }) {
     >
       <span aria-hidden="true" className="absolute inset-x-5 top-0 h-px bg-jade/40" />
       <div aria-live="polite" className="flex w-full max-w-xs items-center justify-center gap-4 text-left">
-        {/* 사진 */}
         <div className="shrink-0">
           {person.thumbUrl && failedImage !== person.id ? (
             <div
@@ -70,8 +69,6 @@ export function NewMissingCard({ missing }: { missing: MissingItem[] }) {
             </div>
           )}
         </div>
-
-        {/* 정보 */}
         <div className="flex min-w-0 flex-col justify-center gap-1">
           <p className="break-words text-lg font-semibold leading-snug text-foreground [overflow-wrap:anywhere]">{person.name}</p>
           {person.ageAtMissing != null && (

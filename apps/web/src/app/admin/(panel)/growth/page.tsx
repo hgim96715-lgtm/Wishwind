@@ -1,5 +1,8 @@
+
+import { LinkArrow } from "@/components/common/LinkArrow";
 import type { Metadata } from "next";
 import Link from "next/link";
+
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { AnalysisNav } from "@/components/admin/AnalysisNav";
@@ -56,7 +59,7 @@ export default function GrowthPage() {
           <Card className="mt-3">
             <h3 className="font-semibold">인스타그램 자체 수익 기능</h3>
             <p className="mt-2 text-sm leading-6 text-muted">기능과 자격은 계정 상태에 따라 달라집니다. 인스타그램의 프로페셔널 대시보드와 계정 상태에서 현재 이용 가능 여부를 확인합니다.</p>
-            <a href="https://www.facebook.com/business/learn/lessons/understand-monetization-eligibility-status" target="_blank" rel="noreferrer noopener" className="mt-2 inline-block text-xs font-semibold text-jade-ink underline">Meta 수익 자격 안내 ↗</a>
+            <a href="https://www.facebook.com/business/learn/lessons/understand-monetization-eligibility-status" target="_blank" rel="noreferrer noopener" className="mt-2 inline-block text-xs font-semibold text-jade-ink underline">Meta 수익 자격 안내 <LinkArrow direction="external" /></a>
           </Card>
         </section>
       </div>
@@ -65,7 +68,7 @@ export default function GrowthPage() {
 }
 
 function Step({ number, title, text, href, link }: { number: string; title: string; text: string; href: string; link: string }) {
-  return <Card><p className="text-xs font-semibold text-jade-ink">{number}</p><h3 className="mt-2 font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{text}</p><Link href={href} className="mt-3 inline-block text-xs font-semibold text-jade-ink underline">{link} →</Link></Card>;
+  return <Card><p className="text-xs font-semibold text-jade-ink">{number}</p><h3 className="mt-2 font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{text}</p><Link href={href} className="mt-3 inline-block text-xs font-semibold text-jade-ink underline">{link} <LinkArrow /></Link></Card>;
 }
 
 async function ReelStatus() {

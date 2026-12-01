@@ -1,5 +1,11 @@
 import { Module } from '@nestjs/common';
 import { AdminUsersController } from './users.controller.js';
+import { AdminUsersRepository } from './users.repository.js';
+import { AdminUsersService } from './users.service.js';
+import { AdminMissingRepository } from './missing/admin-missing.repository.js';
+import { AdminMissingService } from './missing/admin-missing.service.js';
+import { AdminInstagramRepository } from './instagram/admin-instagram.repository.js';
+import { AdminInstagramService } from './instagram/admin-instagram.service.js';
 import { AdminMissingController } from './missing/admin-missing.controller.js';
 import { AdminPrivacyPolicyController, PrivacyPolicyController, PrivacyPolicyService } from './privacy/privacy.controller.js';
 import { YoutubeController, YoutubeService } from './youtube/youtube.js';
@@ -23,6 +29,12 @@ import { AdminOverviewService } from './overview/admin-overview.service.js';
 @Module({
   controllers: [AdminUsersController, AdminMissingController, AdminAuthController, AdminOverviewController, AdminCasesController, AdminModerationController, AdminInstagramController, YoutubeController, PrivacyPolicyController, AdminPrivacyPolicyController],
   providers: [
+    AdminUsersRepository,
+    AdminUsersService,
+    AdminMissingRepository,
+    AdminMissingService,
+    AdminInstagramRepository,
+    AdminInstagramService,
     PrivacyPolicyService,
     InstagramSyncService,
     YoutubeService,

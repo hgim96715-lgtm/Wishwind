@@ -347,7 +347,6 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
 
   return (
     <div className="space-y-8">
-      {/* 피해자 */}
       <section aria-labelledby="section-victims">
         <h3 id="section-victims" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
           피해자
@@ -361,13 +360,11 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
                 피해자 수: {data.victimCountNote}
               </p>
             )}
-            {/* 익명 번호형 피해자 — 집계 칩으로 표시 */}
             {anonSummary && (
               <p className="mb-3 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold">
                 {anonSummary}
               </p>
             )}
-            {/* 실명/역할 있는 피해자 — 컴팩트 행 */}
             {namedVictims.length > 0 && (
               <ul className="divide-y divide-line rounded-xl border border-line bg-surface overflow-hidden">
                 {namedVictims.map((v) => (
@@ -389,8 +386,6 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
           </>
         )}
       </section>
-
-      {/* 가해자 · 용의자 */}
       <section aria-labelledby="section-suspects">
         <h3 id="section-suspects" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
           가해자 · 용의자
@@ -436,8 +431,6 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
           </ul>
         )}
       </section>
-
-      {/* 형량 (해결된 사건) */}
       {isSolved && sentenced.length > 0 && (
         <section aria-labelledby="section-sentence">
           <h3 id="section-sentence" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
@@ -455,8 +448,6 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
           </div>
         </section>
       )}
-
-      {/* 의심 정황 (미해결 사건) */}
       {!isSolved && (
         <section aria-labelledby="section-circumstances">
           <h3 id="section-circumstances" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">

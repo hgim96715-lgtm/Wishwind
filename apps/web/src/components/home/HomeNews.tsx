@@ -95,7 +95,6 @@ export function HomeNewsLive({ news }: { news: NewsItem[] }) {
         className="block rounded-b-xl px-4 py-4 transition-opacity hover:opacity-80"
         style={{ background: "#111111" }}
       >
-        {/* 메타 */}
         <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] text-white/50">
           <span className="font-semibold text-white/70">새 소식</span>
           <span>·</span>
@@ -119,8 +118,6 @@ export function HomeNewsLive({ news }: { news: NewsItem[] }) {
         >
           {headline}
         </p>
-
-        {/* 도트 인디케이터 */}
         {news.length > 1 && (
           <div className="mt-3 flex gap-1.5">
             {news.map((_, i) => (

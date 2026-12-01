@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { LuHeartHandshake, LuX, LuMenu, LuPhone, LuMail } from "react-icons/lu";
+import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail } from "react-icons/lu";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { RoomGrid } from "@/components/home/RoomGrid";
@@ -64,7 +64,6 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
 
   return (
     <>
-      {/* 오버레이 */}
       {open && (
         <div
           className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
@@ -72,7 +71,6 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           aria-hidden
         />
       )}
-      {/* 드로어 */}
       {open && <div
         role="dialog"
         aria-modal
@@ -80,7 +78,6 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         className="fixed inset-y-0 right-0 z-50 flex w-72 flex-col bg-background shadow-2xl transition-transform duration-300"
         style={{ transform: open ? "translateX(0)" : "translateX(100%)" }}
       >
-        {/* 닫기 */}
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <span className="text-sm font-semibold">메뉴</span>
           <button
@@ -94,7 +91,6 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         </div>
 
         <nav className="flex-1 overflow-y-auto px-5 py-4">
-          {/* 언어 전환 */}
           <button
             type="button"
             onClick={() => { toggle(); onClose(); }}
@@ -102,11 +98,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           >
             {lang === "ko" ? "🌐 Switch to English" : "🌐 한국어로 보기"}
           </button>
-
-          {/* 로그인 */}
           <div className="mb-4">{accountLink}</div>
-
-          {/* 주요 페이지 */}
           <ul className="space-y-1">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
@@ -123,7 +115,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           <div className="mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-3 py-3 dark:border-line dark:bg-surface">
             <Link href="/help" onClick={onClose} className="mb-2 flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-black/5 dark:hover:bg-white/5">
               <LuHeartHandshake aria-hidden className="size-4 shrink-0 text-jade-ink" />
-              {lang === "ko" ? "도움이 필요할 때" : "Need help?"}<span aria-hidden className="ml-auto">→</span>
+              {lang === "ko" ? "도움이 필요할 때" : "Need help?"}<LuArrowRight aria-hidden="true" className="ml-auto size-4 shrink-0" />
             </Link>
             <div className="flex flex-col gap-1.5 text-xs">
               {[
@@ -239,9 +231,6 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
         <a href="mailto:hgim96715@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
           <LuMail aria-hidden="true" className="size-4" />
           <span>{t.contact}</span>
-        </a>
-        <a href="tel:01047371692" aria-label={lang === "ko" ? "전화 문의" : "Call us"} className="inline-flex min-h-10 min-w-8 items-center justify-center max-[299px]:min-w-6 transition-colors hover:text-foreground">
-          <LuPhone aria-hidden="true" className="size-4" />
         </a>
         <Link href="/privacy" className="transition-colors hover:text-foreground">{lang === "ko" ? "개인정보처리방침" : "Privacy"}</Link>
         <p className="text-subtle">© Wishwind</p>

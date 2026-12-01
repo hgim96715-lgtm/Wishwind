@@ -1,5 +1,7 @@
 "use client";
 
+import { LinkArrow } from "@/components/common/LinkArrow";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { LuArrowRight, LuChevronDown, LuSearch } from "react-icons/lu";
@@ -67,7 +69,7 @@ function ChangeCard({ item }: { item: CaseChangeWithCase }) {
         <RelatedDescription text={item.description} />
         <details className="group mt-2 text-sm">
           <summary className="inline-flex min-h-9 cursor-pointer items-center gap-1 font-medium text-jade-ink hover:underline"><span className="group-open:hidden">출처 보기</span><span className="hidden group-open:inline">출처 접기</span> <LuChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" /></summary>
-          <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-1 block break-words text-xs leading-5 text-muted underline underline-offset-2 hover:text-foreground">{item.sourceTitle} ↗</a>
+          <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-1 block break-words text-xs leading-5 text-muted underline underline-offset-2 hover:text-foreground">{item.sourceTitle} <LinkArrow direction="external" /></a>
         </details>
         <Link href={`/cases/${item.case.slug}`} className="mt-auto inline-flex min-h-10 items-center gap-1.5 pt-3 text-sm font-semibold text-jade-ink hover:underline">사건 보기 <LuArrowRight aria-hidden className="size-4" /></Link>
       </article>

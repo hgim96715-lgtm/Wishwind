@@ -1,5 +1,7 @@
 "use client";
 
+import { LinkArrow } from "@/components/common/LinkArrow";
+
 import Link from "next/link";
 import { useState } from "react";
 import { LuPlay } from "react-icons/lu";
@@ -22,9 +24,7 @@ function ArchivePlaceholder({ category }: { category: CaseCategory }) {
   const color = CATEGORY_COLOR[category] ?? "#888";
   return (
     <svg viewBox="0 0 112 84" xmlns="http://www.w3.org/2000/svg" className="h-full w-full">
-      {/* 배경 */}
       <rect width="112" height="84" fill={`${color}18`} />
-      {/* 그리드 패턴 */}
       {[14, 28, 42, 56, 70, 84, 98].map((x) => (
         <line key={`v${x}`} x1={x} y1="0" x2={x} y2="84" stroke={`${color}22`} strokeWidth="0.5" />
       ))}
@@ -66,7 +66,6 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
 
   return (
     <section aria-labelledby="reel-cases-title" className="mb-8">
-      {/* 헤더 */}
       <div className="mb-3 flex items-center justify-between">
         <h2 id="reel-cases-title" className="flex items-center gap-1.5 text-sm font-semibold">
           <LuPlay aria-hidden className="size-3.5 fill-brand-fg text-brand-fg" />
@@ -76,7 +75,7 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
           href="/reels"
           className="shrink-0 whitespace-nowrap text-xs text-muted transition-colors hover:text-foreground"
         >
-          {lang === "en" ? "See all →" : "전체 보기 →"}
+          {lang === "en" ? "See all" : "전체 보기"} <LinkArrow />
         </Link>
       </div>
 

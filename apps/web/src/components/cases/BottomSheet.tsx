@@ -96,8 +96,6 @@ export function BottomSheet({
             transition={{ duration: 0.25 }}
             className="fixed inset-0 bg-[#0a0806]/72 backdrop-blur-[2px]"
           />
-
-          {/* 패널 wrapper */}
           <motion.div
             style={{ width: "min(720px, 92vw)", transformOrigin: "top center", position: "relative", zIndex: 1 }}
             initial={{ opacity: takeover ? 1 : 0, y: takeover ? 0 : 26, scale: takeover ? 1 : 0.88 }}
@@ -161,8 +159,6 @@ export function BottomSheet({
               >
                 CONFIDENTIAL
               </span>
-
-              {/* 닫기 버튼 */}
               <button
                 type="button"
                 onClick={close}
@@ -188,8 +184,6 @@ export function BottomSheet({
               >
                 ×
               </button>
-
-              {/* 콘텐츠 스크롤 영역 */}
               <div
                 ref={scrollRef}
                 tabIndex={0}

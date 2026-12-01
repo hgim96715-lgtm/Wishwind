@@ -120,7 +120,6 @@ export function CaseTabs({
                 inert={tabIdx !== activeIndex}
                 style={{ flex: "0 0 100%", minWidth: 0, height: tabIdx === activeIndex ? "auto" : 0, overflow: tabIdx === activeIndex ? "visible" : "hidden" }}
               >
-                {/* 섹션 헤더 */}
                 <p
                   style={{
                     fontFamily: "monospace",
@@ -147,8 +146,6 @@ export function CaseTabs({
           </div>
         </div>
       </div>
-
-      {/* 하단 네비게이션 */}
       <div
         className="cases-tab-nav"
         style={{
@@ -161,7 +158,6 @@ export function CaseTabs({
           borderTop: "1px solid var(--line)",
         }}
       >
-        {/* 이전 버튼 */}
         <button
           type="button"
           onClick={() => goTo(activeIndex - 1)}
@@ -209,8 +205,6 @@ export function CaseTabs({
           ))}
           <span className="sr-only" aria-live="polite">{tabs.length}개 중 {activeIndex + 1}번째</span>
         </div>
-
-        {/* 다음 버튼 */}
         {activeIndex < tabs.length - 1 ? (
           <button
             type="button"

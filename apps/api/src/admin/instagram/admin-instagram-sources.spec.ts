@@ -1,12 +1,15 @@
 import { instagramPostSchema } from './admin-instagram.dto.js';
 import { AdminInstagramController } from './admin-instagram.controller.js';
+import { AdminInstagramRepository } from './admin-instagram.repository.js';
+import { AdminInstagramService } from './admin-instagram.service.js';
 
 const base = { postedOn: '2026-12-01', kind: 'REEL', title: '릴스', srcStory: 12.5, srcSearch: 3 };
 
 describe('릴스 조회 출처', () => {
   it('스토리와 검색 비율을 저장하고 숨긴 기존 항목은 덮어쓰지 않음', async () => {
     const update = vi.fn().mockResolvedValue({});
-    const controller = new AdminInstagramController({ instagramPost: { update } } as never, {} as never);
+    const repo = new AdminInstagramRepository({ instagramPost: { update } } as never);
+    const controller = new AdminInstagramController(new AdminInstagramService(repo), {} as never);
     await controller.update('id', instagramPostSchema.parse(base));
     const data = update.mock.calls[0][0].data;
     expect(data.srcStory).toBe(12.5);

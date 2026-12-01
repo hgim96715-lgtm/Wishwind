@@ -55,7 +55,6 @@ function TimelineItem({
         }}
         aria-expanded={hasDescription ? expanded : undefined}
       >
-        {/* 날짜 */}
         <p
           style={{
             fontFamily: "monospace",
@@ -68,8 +67,6 @@ function TimelineItem({
         >
           {formatCaseDate(event.occurredAt, event.occurredAtPrecision, "Asia/Seoul")}
         </p>
-
-        {/* 제목 + 확장 화살표 */}
         <p
           style={{
             fontWeight: 700,
@@ -101,8 +98,6 @@ function TimelineItem({
           )}
         </p>
       </button>
-
-      {/* 확장되는 설명 */}
       {hasDescription && (
         <div
           style={{
@@ -139,7 +134,6 @@ export function TimelineView({ items }: { items: TimelineEvent[] }) {
       }}
     >
       <ol style={{ position: "relative", paddingLeft: "1.75rem" }}>
-        {/* 세로 선 */}
         <div
           aria-hidden
           style={{

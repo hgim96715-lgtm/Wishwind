@@ -1,19 +1,8 @@
+
+import { LinkArrow } from "@/components/common/LinkArrow";
 import Link from "next/link";
-import {
-  LuChartColumn,
-  LuClapperboard,
-  LuClipboardList,
-  LuFolderSearch,
-  LuInbox,
-  LuLayoutDashboard,
-  LuLogOut,
-  LuMessageSquareHeart,
-  LuNewspaper,
-  LuShieldAlert,
-  LuShieldCheck,
-  LuUserRoundSearch,
-  LuUsers,
-} from "react-icons/lu";
+
+import { LuChartColumn, LuClapperboard, LuClipboardList, LuFolderSearch, LuInbox, LuLayoutDashboard, LuLogOut, LuMessageSquareHeart, LuNewspaper, LuShieldAlert, LuShieldCheck, LuUserRoundSearch, LuUsers,  } from "react-icons/lu";
 import { logout } from "@/app/admin/actions";
 
 const LINKS = [
@@ -40,7 +29,7 @@ export function AdminNav() {
           <p className="text-lg font-semibold">관리실</p>
         </Link>
         <Link href="/" className="text-xs text-subtle hover:text-foreground md:mt-1 md:inline-block">
-          사이트 보기 ↗
+          사이트 보기 <LinkArrow direction="external" />
         </Link>
       </div>
       <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:overflow-visible">

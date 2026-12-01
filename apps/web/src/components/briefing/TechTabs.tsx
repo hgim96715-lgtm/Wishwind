@@ -1,5 +1,7 @@
 "use client";
 
+import { LinkArrow } from "@/components/common/LinkArrow";
+
 import Link from "next/link";
 import { useState } from "react";
 import { LuBrush, LuDatabase, LuDna, LuFileSearch, LuHourglass, LuSmile } from "react-icons/lu";
@@ -97,7 +99,7 @@ export function TechTabs({
         )}
         {tech.link && (
           <Link href={tech.link.href} className="mt-3 inline-block text-xs font-medium hover:opacity-70" style={{ color }}>
-            {tech.link.label} →
+            {tech.link.label} <LinkArrow />
           </Link>
         )}
       </article>

@@ -117,7 +117,6 @@ export function CaseActions({
   return (
     <div className="mb-5 flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
-        {/* 함께 기억하기 */}
         <button
           type="button"
           onClick={pressRemember}
@@ -142,8 +141,6 @@ export function CaseActions({
             </span>
           )}
         </button>
-
-        {/* 링크 공유 */}
         <button
           type="button"
           onClick={shareLink}
@@ -152,8 +149,6 @@ export function CaseActions({
           <LuShare2 aria-hidden className="size-4" />
           링크 공유
         </button>
-
-        {/* 전단지 저장 */}
         {flyer && (
           <button
             type="button"

@@ -1,5 +1,8 @@
+
+import { LinkArrow } from "@/components/common/LinkArrow";
 import type { Metadata } from "next";
 import Link from "next/link";
+
 import { Suspense } from "react";
 import { Card, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
 import { adminGet, AdminApiError } from "@/lib/admin/session";
@@ -19,6 +22,6 @@ async function Users({ page }: { page: number }) {
   return <div className="space-y-4"><p className="text-sm text-muted">총 {data.total.toLocaleString("ko-KR")}명 · 로그인 인증 시각 기준이며 현재 접속 중이라는 뜻은 아닙니다.</p>
     <ul className="space-y-3">{data.items.map(user => <li key={user.id}><Card><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-semibold">{user.nickname || "닉네임 미설정"}</p><p className="mt-1 break-all text-xs text-subtle">사용자 ID · {user.id}</p><p className="mt-2 text-sm text-muted">연결된 로그인 · {user.accounts.map(account => names[account.provider]).join(" · ") || "없음"}</p></div><div className="text-sm text-muted"><p>최근 로그인 · {date(user.lastLoginAt)}</p><p className="mt-1 text-xs">가입 · {date(user.createdAt)}</p></div></div></Card></li>)}</ul>
     {!data.items.length && <p className="text-sm text-muted">표시할 사용자가 없습니다.</p>}
-    <nav aria-label="페이지 이동" className="flex gap-4 text-sm">{page > 1 && <Link href={`/admin/users?page=${page - 1}`}>← 이전</Link>}{page * 30 < data.total && <Link href={`/admin/users?page=${page + 1}`}>다음 →</Link>}</nav>
+    <nav aria-label="페이지 이동" className="flex gap-4 text-sm">{page > 1 && <Link href={`/admin/users?page=${page - 1}`}><LinkArrow direction="left" /> 이전</Link>}{page * 30 < data.total && <Link href={`/admin/users?page=${page + 1}`}>다음 <LinkArrow /></Link>}</nav>
   </div>;
 }

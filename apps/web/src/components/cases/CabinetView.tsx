@@ -74,7 +74,6 @@ export function CabinetView({ items }: { items: CaseListItem[] }) {
                     borderBottom: "1px solid var(--line)",
                   }}
                 >
-                  {/* 당김 손잡이 */}
                   <span
                     aria-hidden
                     style={{
@@ -316,8 +315,6 @@ function FileTab({
           {subTitle}
         </div>
       )}
-
-      {/* 상태 도장 */}
       <span
         style={{
           position: "absolute",

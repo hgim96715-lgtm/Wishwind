@@ -1,5 +1,8 @@
+
+import { LinkArrow } from "@/components/common/LinkArrow";
 import type { Metadata } from "next";
 import { Suspense } from "react";
+
 import { ActionForm, Button } from "@/components/admin/ActionForm";
 import { Empty, ErrorBox, FilterTabs, PageTitle, Skeleton, inputClass } from "@/components/admin/ui";
 import { createCaseFromNews, dismissAllNews, setNewsStatus, syncNews, translateNews } from "@/app/admin/actions";
@@ -122,7 +125,7 @@ async function NewsList({ status, scope }: { status: NewsStatus; scope: "kr" | "
                 )}
               </div>
               <a href={n.url} target="_blank" rel="noreferrer noopener" className="mt-1 block font-medium transition-opacity hover:opacity-70">
-                {n.titleKo ?? n.title} ↗
+                {n.titleKo ?? n.title} <LinkArrow direction="external" />
               </a>
               {n.titleKo && <p className="text-xs text-subtle">원문: {n.title}</p>}
               {n.autoReason && !n.reviewedAt && <p className="mt-1 text-xs text-subtle">Claude 판단: {n.autoReason}</p>}
