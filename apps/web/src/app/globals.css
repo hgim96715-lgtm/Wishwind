@@ -532,3 +532,47 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   background-color: #283a54;
   border-color: #59779e;
 }
+
+/* 사건 파일 화면은 화면 높이를 유지하고, 선택한 내용만 내부에서 스크롤함. */
+.case-file-screen {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden !important;
+  padding-bottom: 0 !important;
+}
+.case-file-screen .case-file-card-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.case-file-screen .case-file-card,
+.case-file-screen .case-card-content,
+.case-file-screen .case-detail-article,
+.case-file-screen .cases-tab-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.case-file-screen .cases-tab-track-outer {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.case-file-screen .cases-tab-nav {
+  position: static !important;
+  flex: none;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+@media (min-width: 640px) {
+  /* 큰 화면에서도 카드 내부가 지나치게 비지 않도록 최대 높이를 제한함. */
+  .case-file-screen .case-file-card-wrapper {
+    max-height: 800px;
+  }
+}

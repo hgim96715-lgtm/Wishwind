@@ -36,7 +36,8 @@ export function CaseTabs({
 
   useLayoutEffect(() => {
     const isDesktop = window.matchMedia("(min-width: 640px)").matches;
-    if (isDesktop) {
+    const isCaseFileScreen = Boolean(topRef.current?.closest(".case-file-screen"));
+    if (isDesktop || isCaseFileScreen) {
       roRef.current?.disconnect();
       if (trackRef.current) trackRef.current.style.height = "";
       return;
@@ -62,7 +63,9 @@ export function CaseTabs({
     const next = Math.max(0, Math.min(index, tabs.length - 1));
     setActiveIndex(next);
     // 모바일: 페이지 맨 위로
-    topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (!topRef.current?.closest(".case-file-screen")) {
+      topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
     // 데스크톱: 콘텐츠 div 맨 위로
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
     onTabVisit?.(tabs[next].id);
@@ -113,6 +116,8 @@ export function CaseTabs({
                 ref={(el) => { panelRefs.current[tabIdx] = el; }}
                 role="tabpanel"
                 aria-label={tab.label}
+                aria-hidden={tabIdx !== activeIndex}
+                inert={tabIdx !== activeIndex}
                 style={{ flex: "0 0 100%", minWidth: 0 }}
               >
                 {/* 섹션 헤더 */}
