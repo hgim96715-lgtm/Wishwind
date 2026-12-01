@@ -78,7 +78,7 @@ async function CaseJsonLd({ slug }: { slug: string }) {
 // generateStaticParams 없이 쓰므로 params는 요청 시점 데이터임 → Suspense 안에서만 꺼냄
 export default function CasePage({ params }: PageProps<"/cases/[slug]">) {
   return (
-    <main className="case-direct-screen mx-auto w-full max-w-3xl px-6 pt-6 md:px-10 md:pt-0">
+    <main className="case-direct-screen mx-auto w-full max-w-3xl px-6 pt-2 md:px-10 md:pt-0">
       <MobileSiteHeader />
       <Link
         href="/cases"
@@ -96,12 +96,13 @@ export default function CasePage({ params }: PageProps<"/cases/[slug]">) {
           borderRadius: "3px",
           padding: "4px 10px",
           textDecoration: "none",
-          transform: "rotate(-2.5deg)",
+          transform: "rotate(-2.5deg) translateZ(0)",
           outline: "1px solid var(--brand-fg)",
           outlineOffset: "2px",
           opacity: 0.8,
           userSelect: "none",
           marginBottom: "1rem",
+          width: "fit-content",
         }}
       >
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>

@@ -25,7 +25,7 @@ export function HelpLink({ className = "" }: { className?: string }) {
 export function HelpBar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const hasMobileHeader = pathname === "/cases" || pathname.startsWith("/cases/") || ["/help", "/changes", "/briefing"].includes(pathname);
+  const hasMobileHeader = pathname === "/cases" || pathname.startsWith("/cases/") || ["/help", "/changes", "/briefing", "/reels"].includes(pathname);
   if (pathname === "/" || pathname.startsWith("/missing") || pathname.startsWith("/admin")) return null;
   return (
     <div className={`mx-auto w-full max-w-5xl items-center justify-end gap-2 px-6 pt-3 ${hasMobileHeader ? "hidden md:flex" : "flex"}`}>

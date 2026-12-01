@@ -98,7 +98,6 @@ export async function CaseDetailView({ slug }: { slug: string }) {
         </h1>
 
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
-          {data.reviewPending && <ReviewStamp />}
           <StatusStamp status={data.status} closure={data.closure} className="text-sm" />
           <p style={{ fontSize: "0.8125rem", color: "var(--subtle)" }}>
             {COUNTRY_LABEL[caseRoomCountry(data.country)]} · {CATEGORY_LABEL[data.category]}

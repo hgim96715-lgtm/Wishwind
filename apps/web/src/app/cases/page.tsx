@@ -51,7 +51,7 @@ async function CaseFileScreen({ slug, closeHref }: { slug: string; closeHref: st
       <EscNavigator closeHref={closeHref} />
 
       {/* 모바일 로고 헤더 (md 이상에서 숨김, HelpBar가 대신 뜸) */}
-      <div className="w-full px-6 pt-6 md:hidden">
+      <div className="w-full px-6 pt-2 md:hidden">
         <MobileSiteHeader />
       </div>
 
@@ -87,7 +87,7 @@ async function CaseFileScreen({ slug, closeHref }: { slug: string; closeHref: st
             borderRadius: "3px",
             padding: "4px 10px",
             textDecoration: "none",
-            transform: "rotate(-2.5deg)",
+            transform: "rotate(-2.5deg) translateZ(0)",
             outline: "1px solid var(--brand-fg)",
             outlineOffset: "2px",
             opacity: 0.8,
