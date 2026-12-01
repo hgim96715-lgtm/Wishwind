@@ -1484,12 +1484,12 @@ function Hotspots({ view, onView }: { view: number; onView: (i: number) => void 
 
 /** 전시 공간 전체: 입구, 길, 구역 조형물과 팻말, 광장, 벤치, 가로등 */
 /** 동화책 그림 소품: 나무, 꽃무더기, 꽃덤불, 공룡, 지구본을 그림 판으로 세움 */
-function StoryProps({ phase, snow, still, avoid }: { phase: GardenPhase; snow: boolean; still: boolean; avoid: { x: number; z: number }[] }) {
+function StoryProps({ phase, snow, winter, still, avoid }: { phase: GardenPhase; snow: boolean; winter: boolean; still: boolean; avoid: { x: number; z: number }[] }) {
   const tint = snow ? "#eef3fb" : phase === "night" ? "#6c7ea3" : phase === "sunset" ? "#ffd2b0" : phase === "morning" ? "#fff0e4" : "#ffffff";
   const items = useMemo(() => {
     const out: BillboardItem[] = [];
     const r = rng(2024);
-    TREE_SPOTS.forEach(([x, z], i) => {
+    if (!winter) TREE_SPOTS.forEach(([x, z], i) => {
       const tree = { svg: orchardArt(i % 3), aspect: 1.2, h: 7.5 + r() * 3 };
       out.push({ ...tree, x, z, y: height(x, z), flip: i % 3 === 0, sway: 0.008 });
     });
@@ -1548,7 +1548,7 @@ function StoryProps({ phase, snow, still, avoid }: { phase: GardenPhase; snow: b
     const G = ZONES[3].l;
     out.push({ svg: boatArt, x: G.x, z: G.z, y: height(G.x, G.z), h: 6.2, aspect: 1.2 });
     return out;
-  }, [snow, avoid]);
+  }, [snow, winter, avoid]);
   return <Billboards items={items} tint={tint} still={still} />;
 }
 
@@ -1569,7 +1569,7 @@ function HillBalloon({ still }: { still: boolean }) {
   </group>;
 }
 
-function Scenery({ phase, still, view, onView, counts, snow }: { phase: GardenPhase; still: boolean; view: number; onView: (i: number) => void; counts: number[]; snow: boolean }) {
+function Scenery({ phase, still, view, onView, counts, snow, winter }: { phase: GardenPhase; still: boolean; view: number; onView: (i: number) => void; counts: number[]; snow: boolean; winter: boolean }) {
   const dot = useSoftDot();
   useEffect(() => () => dot.dispose(), [dot]);
   const night = phase === "night" || phase === "sunset";
@@ -1581,7 +1581,7 @@ function Scenery({ phase, still, view, onView, counts, snow }: { phase: GardenPh
   return (
     <group>
       <HillBalloon still={still} />
-      <Gate night={night} still={still} dot={dot} />
+      {!winter && <Gate night={night} still={still} dot={dot} />}
       {/* 샛길 */}
       {TRAILS.map((t, i) => <Trail key={i} t={t} snow={snow} />)}
       {/* 구역 조형물 */}
@@ -1889,7 +1889,7 @@ function Content({ phase, weather, reducedMotion, paused, december, people, boos
   const player = useRef({ x: 0, z: 8 });
   const [walk, setWalk] = useState<{ x: number; z: number; n: number; view: number; reset: number; keepYaw: boolean; cruise?: boolean; lift?: number } | null>(null);
   const walked = walk !== null && walk.view === view && walk.reset === resetKey;
-  const snowy = weather?.kind === "snow";
+  const snowy = december || weather?.kind === "snow";
   const wet = snowy || weather?.kind === "rain";
   const pinSpots = useRef<{ x: number; z: number }[]>([]);
   const onWalk = useCallback((x: number, z: number, keepYaw = false) => {
@@ -2047,16 +2047,75 @@ function Content({ phase, weather, reducedMotion, paused, december, people, boos
       <ShadowPass phase={phase} />
       <Field phase={phase} still={still} snow={snowy} onWalk={onWalk} />
       <Path snow={snowy} />
-      <StoryProps phase={phase} snow={snowy} still={reducedMotion || paused ? true : false} avoid={spotList} />
-      <Scenery phase={phase} still={still} view={walked ? -1 : view} onView={onView} counts={counts} snow={snowy} />
+      <StoryProps phase={phase} snow={snowy} winter={december} still={reducedMotion || paused ? true : false} avoid={spotList} />
+      <Scenery winter={december} phase={phase} still={still} view={walked ? -1 : view} onView={onView} counts={counts} snow={snowy} />
       <group userData={{ noShadow: true }}><Pinwheels people={people} boost={boost} still={reducedMotion} phase={phase} onSpots={onSpots} /></group>
       {!night && <WindStreaks still={still} />}
       <Clouds phase={phase} still={still} />
       <Airplane phase={phase} still={still} />
       <ExpoWeather weather={weather} player={player} paused={still} />
-      {(december || snowy) && <ChristmasTree still={still} />}
+      {!december && snowy && <ChristmasTree still={still} />}
     </>
   );
+}
+
+function FixedPinwheels({ still }: { still: boolean }) {
+  const rotors = useRef<(THREE.Group | null)[]>([]);
+  useFrame((_, delta) => {
+    if (!still) rotors.current.forEach((rotor, i) => { if (rotor) rotor.rotation.z -= Math.min(delta, 0.05) * (0.7 + (i % 3) * 0.15); });
+  });
+  const palettes = [
+    ["#d88773", "#efd49a", "#94b7a6", "#b4a5c4"],
+    ["#e3a39b", "#f3d8a1", "#9cbfc4", "#eee1cc"],
+    ["#9cb5a3", "#f1d4ae", "#bb9db1", "#e7b69c"],
+    ["#a5bbc9", "#f0d695", "#d59a86", "#c4c9aa"],
+  ];
+  return <>{Array.from({ length: 240 }, (_, i) => {
+    const colors = palettes[(i * 7 + Math.floor(i / 5)) % palettes.length];
+    const side = i % 2 === 0 ? -1 : 1;
+    const row = Math.floor(i / 2);
+    // 트리와 맞닿는 가까운 자리만 비우고 언덕 안쪽은 바람개비를 남김.
+    if (i < 20 && side < 0 && row < 4) return null;
+    const farRow = row - 10;
+    const z = i < 20 ? 52 - row * 3.3 : -3 - (farRow % 18) * 3.5;
+    const x = i < 20 ? pathX(z) + side * (side < 0 ? 5.5 + (row % 2) * 1.5 : 7.5 + (row % 3) * 2.4) : side * (15 + Math.floor(farRow / 18) * 7 + (farRow % 2) * 2);
+    return <group key={i} position={[x, height(x, z), z]}>
+      <mesh position={[0, 1, 0]}><cylinderGeometry args={[0.045, 0.055, 2, 6]} /><meshBasicMaterial color="#ae8b68" /></mesh>
+      <group position={[0, 2, 0.06]} ref={node => { rotors.current[i] = node; }}>
+        {colors.map((color, k) => <mesh key={color} rotation={[0, 0, k * Math.PI / 2]} geometry={getBlade()}><meshBasicMaterial color={color} side={THREE.DoubleSide} /></mesh>)}
+        <mesh position={[0, 0, 0.08]}><circleGeometry args={[0.1, 10]} /><meshBasicMaterial color="#fff0bd" /></mesh>
+      </group>
+    </group>;
+  })}</>;
+}
+
+/** 목록 위에 보여 주는 고정 정원: 이동·구역별 장식은 만들지 않음. */
+function FixedGarden({ phase, weather, reducedMotion, paused, december }: LookSceneProps) {
+  const player = useRef({ x: VIEWS[0].x, z: VIEWS[0].z });
+  const snowy = december || weather?.kind === "snow";
+  const still = reducedMotion || paused;
+  const windmill = useMemo(() => ({ ...ZONES[1].l, x: ZONES[1].l.x + 8 }), []);
+  const lighthouse = ZONES[2].l;
+  const landmarks = useMemo<BillboardItem[]>(() => [
+    { svg: windmillSvg(), x: windmill.x, z: windmill.z, y: height(windmill.x, windmill.z) - 0.3, h: 17, aspect: 400 / 560 },
+    { svg: lighthouseSvg(), x: lighthouse.x, z: lighthouse.z, y: height(lighthouse.x, lighthouse.z) - 0.3, h: 26, aspect: 300 / 800 },
+  ], [windmill, lighthouse]);
+  return <>
+    <ResponsiveFov />
+    <Atmosphere phase={phase} overview={false} weather={weather?.kind} exponential />
+    <ShadowPass phase={phase} />
+    <Field phase={phase} still={still} snow={snowy} onWalk={() => {}} />
+    <Path snow={snowy} />
+    <FixedPinwheels still={still} />
+    <HillBalloon still={still} />
+    <Billboards items={landmarks} tint={phase === "night" ? "#a7b6d0" : "#ffffff"} still={still} />
+    <group position={[windmill.x, height(windmill.x, windmill.z) - 0.3, windmill.z]}><Windmill still={still} /></group>
+    <group position={[lighthouse.x, height(lighthouse.x, lighthouse.z) - 0.3, lighthouse.z]}><Lighthouse phase={phase} still={still} /></group>
+    {phase !== "night" && <WindStreaks still={still} />}
+    <Clouds phase={phase} still={still} />
+    <Airplane phase={phase} still={still} />
+    <ExpoWeather weather={weather} player={player} paused={still} />
+  </>;
 }
 
 function LookScene(props: LookSceneProps) {
@@ -2065,11 +2124,11 @@ function LookScene(props: LookSceneProps) {
       dpr={[1, 1.5]}
       frameloop={props.idle ? "never" : "always"}
       shadows
-      camera={{ position: [VIEWS[0].x, height(VIEWS[0].x, VIEWS[0].z) + EYE, VIEWS[0].z], fov: 52, near: 0.5, far: 1200 }}
+      camera={{ position: [VIEWS[0].x, height(VIEWS[0].x, VIEWS[0].z) + EYE, VIEWS[0].z], fov: 52, near: 0.5, far: 1200, rotation: [BASE_PITCH, VIEWS[0].yaw, 0] }}
       gl={{ antialias: true, powerPreference: "high-performance", toneMapping: THREE.ACESFilmicToneMapping }}
       style={{ touchAction: props.lockLook ? "pan-y" : "none" }}
     >
-      <Content {...props} />
+      {props.lockLook ? <FixedGarden {...props} /> : <Content {...props} />}
     </Canvas>
   );
 }

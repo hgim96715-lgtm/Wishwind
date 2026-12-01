@@ -161,3 +161,20 @@
   color: #152d2a;
 }
 .garden-wall[data-phase="night"] .region-chip[aria-pressed="true"] small { color: #243f37; }
+
+/* 12월 입구 장식은 목록과 조작을 가리지 않는 그림 레이어 */
+.garden-winter-decor{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.garden-winter-decor img{position:absolute;object-fit:contain;height:auto;filter:drop-shadow(0 5px 5px #1d283b33)}
+.garden-winter-piece{position:absolute}.garden-winter-piece img{position:relative;z-index:1;display:block;width:100%;height:auto}.garden-winter-piece::before{content:"";position:absolute;z-index:0;left:50%;bottom:2%;width:60%;height:5%;transform:translateX(-50%);border-radius:50%;background:rgba(45,58,84,.2);filter:blur(5px)}.garden-winter-sign::before{width:28%;height:3%}.garden-winter-sign{width:clamp(140px,20vw,240px);left:75%;top:30%;transform:translateX(-50%)}
+.garden-winter-tree{width:clamp(145px,24vw,280px);left:50%;bottom:30%;transform:translateX(-50%)}
+.garden-winter-gifts{position:absolute;left:50%;bottom:29%;width:clamp(54px,10vw,115px);transform:translateX(-50%);filter:drop-shadow(0 3px 3px #1d283b33)}.garden-winter-gifts svg{display:block;width:100%;height:auto}
+.garden-winter-tree-far{width:clamp(55px,10vw,120px);left:15%;bottom:39%;opacity:.94}
+.garden-winter-sleigh{width:clamp(90px,16vw,185px);left:12%;bottom:15%}
+.garden-winter-deer{width:clamp(70px,11vw,130px);left:20%;bottom:27%}
+.garden-winter-snowman{width:clamp(80px,13vw,150px);right:22%;bottom:24%}
+.garden-winter-baramong{width:clamp(90px,16vw,180px);left:50%;bottom:10%;transform:translateX(-50%)}
+@media(max-width:600px){.garden-winter-sign{width:28%;left:79%;top:31%}.garden-winter-tree{width:30%;left:50%;bottom:34%}.garden-winter-gifts{left:50%;bottom:33%;width:14%}.garden-winter-tree-far{width:13%;left:5%;bottom:42%}.garden-winter-sleigh{width:20%;left:7%;bottom:17%}.garden-winter-deer{width:15%;left:20%;bottom:30%}.garden-winter-snowman{width:19%;right:5%;bottom:29%}.garden-winter-baramong{width:20%;left:50%;bottom:15%}}
+.garden-winter-mailbox{position:absolute;width:clamp(42px,7vw,72px);right:5%;bottom:16%;filter:drop-shadow(0 4px 4px #25304433)}.garden-winter-mailbox svg{display:block;width:100%;height:auto}.garden-winter-campfire{position:absolute;width:clamp(58px,10vw,105px);left:65%;bottom:15%;filter:drop-shadow(0 0 9px #e9ad6a66)}.garden-winter-campfire svg{display:block;width:100%;height:auto}.garden-winter-flame{transform-origin:50% 80%;animation:winter-flame 2.6s ease-in-out infinite alternate}@keyframes winter-flame{from{transform:scale(.95,1)}to{transform:scale(1.04,.94)}}@media(max-width:600px){.garden-winter-campfire{width:14%;left:64%;bottom:16%}.garden-winter-mailbox{width:10%;right:4%;bottom:17%}}@media(prefers-reduced-motion:reduce){.garden-winter-flame{animation:none}}
+
+/* 겨울에는 물결의 윗부분에 얇게 쌓인 눈을 표현함 */
+.garden-gate[data-winter]::before{content:"";position:absolute;left:0;right:0;bottom:4px;height:30px;z-index:1;pointer-events:none;background:#f2f6fa;opacity:.92;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C14 6 22 18 36 11 S62 4 74 13 S98 20 112 10 S140 3 152 12 S178 19 192 9 S222 5 240 13 V30 H0Z'/%3E%3C/svg%3E") 0 100%/240px 30px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C14 6 22 18 36 11 S62 4 74 13 S98 20 112 10 S140 3 152 12 S178 19 192 9 S222 5 240 13 V30 H0Z'/%3E%3C/svg%3E") 0 100%/240px 30px repeat-x}

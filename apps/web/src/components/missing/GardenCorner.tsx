@@ -45,7 +45,7 @@ export function GardenCorner({ sound, weather, className = "" }: { sound: { on: 
             <LuCloudSun aria-hidden="true" />
           </button>
         )}
-        <button type="button" className="garden-sound" aria-label="정원의 파도와 바람종 소리" aria-pressed={sound.on} title={sound.on ? "소리 끄기" : "소리 켜기"} onClick={sound.toggle}>
+        <button type="button" className="garden-sound" aria-label="정원 배경 소리" aria-pressed={sound.on} title={sound.on ? "소리 끄기" : "소리 켜기"} onClick={sound.toggle}>
           {sound.on ? <LuMusic2 aria-hidden="true" /> : <LuVolumeX aria-hidden="true" />}
         </button>
       </div>

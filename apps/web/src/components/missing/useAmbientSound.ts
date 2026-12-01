@@ -28,13 +28,16 @@ export function useAmbientSound() {
       }
       void ctx.resume();
       masterRef.current?.gain.setTargetAtTime(0.55, ctx.currentTime, 0.8);
-      // 풍경 소리: 4~9초에 한 번, 가끔 두세 음이 이어서
       const c = ctx;
+      const winter = new Date().getMonth() === 11;
       const loop = () => {
-        if (masterRef.current) chime(c, masterRef.current);
-        chimeTimer.current = window.setTimeout(loop, 4000 + Math.random() * 5000);
+        if (masterRef.current) {
+          if (winter) winterMelody(c, masterRef.current);
+          else chime(c, masterRef.current);
+        }
+        chimeTimer.current = window.setTimeout(loop, winter ? 18000 : 4000 + Math.random() * 5000);
       };
-      chimeTimer.current = window.setTimeout(loop, 1500);
+      chimeTimer.current = window.setTimeout(loop, 1200);
     } else if (ctx && masterRef.current) {
       if (chimeTimer.current) window.clearTimeout(chimeTimer.current);
       // 바로 끊지 않고 1초쯤에 걸쳐 줄인 뒤 멈춤
@@ -71,6 +74,28 @@ function noiseBuffer(ctx: AudioContext, seconds: number) {
     data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.11;
   }
   return buf;
+}
+
+/** 부드러운 겨울 멜로디. 원곡을 재생하지 않고 사인파로 직접 만듦. */
+function winterMelody(ctx: AudioContext, out: AudioNode) {
+  const notes: [number, number][] = [
+    [392, 0], [440, 1.2], [523.25, 2.4], [493.88, 4.2],
+    [440, 6], [392, 7.6], [349.23, 9.2], [392, 11], [329.63, 13.2],
+  ];
+  for (const [frequency, offset] of notes) {
+    const start = ctx.currentTime + offset;
+    const voice = ctx.createGain();
+    voice.gain.setValueAtTime(0, start);
+    voice.gain.linearRampToValueAtTime(0.032, start + 0.09);
+    voice.gain.exponentialRampToValueAtTime(0.0001, start + 3.4);
+    voice.connect(out);
+    const oscillator = ctx.createOscillator();
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    oscillator.connect(voice);
+    oscillator.start(start);
+    oscillator.stop(start + 3.5);
+  }
 }
 
 /** 풍경(바람종) 한 번: 밝은 5음 음계 중 하나를 맑게 울리고 천천히 사라짐. 가끔 두세 음이 이어짐 */
@@ -123,6 +148,7 @@ function build(ctx: AudioContext) {
   master.gain.value = 0;
   master.connect(ctx.destination);
   const buffer = noiseBuffer(ctx, 6);
+  const winter = new Date().getMonth() === 11;
 
   // 파도: 웅웅거리는 아주 낮은 소리는 걸러 내고(따뜻하게), 10초쯤 간격으로 잔잔히 밀려왔다 빠짐
   const sea = loopNoise(ctx, buffer);
@@ -133,7 +159,7 @@ function build(ctx: AudioContext) {
   seaFilter.type = "lowpass";
   seaFilter.frequency.value = 1300;
   const seaGain = ctx.createGain();
-  swell(ctx, seaGain.gain, 0.22, 0.16, 0.1);
+  swell(ctx, seaGain.gain, winter ? 0.045 : 0.22, winter ? 0.03 : 0.16, 0.1);
   swell(ctx, seaFilter.frequency, 1300, 500, 0.1);
   sea.connect(seaLow).connect(seaFilter).connect(seaGain).connect(master);
 
@@ -144,7 +170,7 @@ function build(ctx: AudioContext) {
   windFilter.frequency.value = 1100;
   windFilter.Q.value = 0.7;
   const windGain = ctx.createGain();
-  swell(ctx, windGain.gain, 0.04, 0.03, 0.047);
+  swell(ctx, windGain.gain, winter ? 0.008 : 0.04, winter ? 0.006 : 0.03, 0.047);
   swell(ctx, windFilter.frequency, 1100, 300, 0.031);
   wind.connect(windFilter).connect(windGain).connect(master);
 
