@@ -11,7 +11,7 @@ export function RoomHeader({ slug }: RoomHeaderProps) {
 
   return (
     <header className="border-b border-line pb-8">
-      <div className={["cases", "briefing"].includes(slug) ? "hidden md:block" : ""}><HomeLogo large /></div>
+      <div className={["cases", "briefing"].includes(slug) ? "hidden md:block" : ""}><HomeLogo /></div>
 
       <div className={`flex items-center gap-4 ${["cases", "briefing"].includes(slug) ? "mt-2 md:mt-10" : "mt-10"}`}>
         <span className="block size-16 shrink-0 sm:size-20"><RoomEmblem slug={slug} /></span>

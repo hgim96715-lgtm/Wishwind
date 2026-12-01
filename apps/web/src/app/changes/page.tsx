@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ChangesPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 pb-12 pt-6 md:py-16">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-12 pt-6 md:py-16">
       <MobileSiteHeader />
       <div className="hidden md:block"><HomeLogo /></div>
       <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-subtle md:mt-8">What changed</p>

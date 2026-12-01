@@ -670,3 +670,8 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
     height: auto !important;
   }
 }
+
+/* 태블릿에서도 사건 상세의 모바일 헤더는 다른 페이지와 같은 위쪽 여백을 사용함 */
+@media (min-width: 640px) and (max-width: 767px) {
+  .case-direct-screen { padding-top: 1.5rem; }
+}

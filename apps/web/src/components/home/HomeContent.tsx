@@ -55,21 +55,8 @@ const NAV_LINKS = [
   { href: "/missing", label: "실종자들의 정원" },
   { href: "/briefing", label: "브리핑룸" },
   { href: "/changes", label: "사건이 바꾼 것들" },
+  { href: "/help", label: "도움이 필요할 때" },
 ];
-
-function LangToggleButton() {
-  const { lang, toggle } = useLang();
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={lang === "ko" ? "Switch to English" : "한국어로 보기"}
-      className="inline-flex items-center rounded-full border border-line bg-transparent px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
-    >
-      {lang === "ko" ? "EN" : "한국어"}
-    </button>
-  );
-}
 
 /** 모바일 슬라이드 드로어 */
 function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: () => void; accountLink?: React.ReactNode }) {
@@ -86,7 +73,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         />
       )}
       {/* 드로어 */}
-      <div
+      {open && <div
         role="dialog"
         aria-modal
         aria-label="메뉴"
@@ -158,13 +145,24 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
             </div>
           </div>
         </nav>
-      </div>
+      </div>}
+    </>
+  );
+}
+
+export function SiteMenu({ accountLink }: { accountLink?: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} aria-label="메뉴 열기" aria-expanded={open} className="rounded-full p-1.5 text-muted transition-colors hover:bg-surface hover:text-foreground">
+        <LuMenu className="size-5" />
+      </button>
+      <MobileDrawer open={open} onClose={() => setOpen(false)} accountLink={accountLink} />
     </>
   );
 }
 
 export function HomeMobileHeader({ accountLink }: { accountLink?: React.ReactNode }) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
   return (
     <>
       {/* 모바일 헤더 (md 미만) */}
@@ -173,20 +171,10 @@ export function HomeMobileHeader({ accountLink }: { accountLink?: React.ReactNod
         <div className="flex shrink-0 items-center gap-2 max-[319px]:gap-1">
           {/* 바람개비 토글 (레이블 숨김) */}
           <ThemeToggle />
-          {/* 햄버거 */}
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="메뉴 열기"
-            className="rounded-full p-1.5 text-muted transition-colors hover:bg-surface hover:text-foreground"
-          >
-            <LuMenu className="size-5" />
-          </button>
+          <SiteMenu accountLink={accountLink} />
         </div>
       </div>
 
-      {/* 모바일 드로어 */}
-      <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} accountLink={accountLink} />
 
     </>
   );
@@ -200,9 +188,8 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
     <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-16 pt-6 md:pt-24">
       {/* PC 헤더 (md 이상) */}
       <div className="absolute top-6 right-6 hidden items-center gap-2 md:flex">
-        <LangToggleButton />
         <ThemeToggle />
-        {accountLink}
+        <SiteMenu accountLink={accountLink} />
       </div>
 
       <HomeMobileHeader accountLink={accountLink} />

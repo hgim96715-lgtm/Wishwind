@@ -42,7 +42,7 @@ const ABROAD: HelpCountry[] = ["US", "GB", "JP"];
 
 export default function HelpPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 pb-12 pt-6 md:py-16">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-12 pt-6 md:py-16">
       <MobileSiteHeader />
       <div className="hidden md:block"><HomeLogo /></div>
 

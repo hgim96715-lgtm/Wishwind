@@ -5,6 +5,7 @@ import { PageViewTracker } from "@/components/PageViewTracker";
 import "./globals.css";
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/site";
 import { HelpBar } from "@/components/help/HelpBar";
+import { AccountLink } from "@/components/home/AccountLink";
 import { DevViewerSwitch } from "@/components/dev/DevViewerSwitch";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
@@ -108,7 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         <Suspense fallback={null}>
-          <HelpBar />
+          <HelpBar accountLink={<Suspense fallback={null}><AccountLink /></Suspense>} />
         </Suspense>
         {children}
         <Suspense fallback={null}>

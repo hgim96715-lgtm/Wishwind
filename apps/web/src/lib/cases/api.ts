@@ -33,12 +33,19 @@ async function request<T>(path: string): Promise<T | null> {
 
 export async function getCases(filters: CaseFilters = {}): Promise<CaseListResponse> {
   const qs = toQueryString(filters);
-  return (
-    (await request<CaseListResponse>(`/cases?take=100${qs ? `&${qs}` : ""}`)) ?? {
-      items: [],
-      nextCursor: null,
-    }
-  );
+  const items: CaseListResponse["items"] = [];
+  const seenCursors = new Set<string>();
+  let cursor: string | null = null;
+  do {
+    const cursorQuery = cursor ? `&cursor=${encodeURIComponent(cursor)}` : "";
+    const page = await request<CaseListResponse>(`/cases?take=100${qs ? `&${qs}` : ""}${cursorQuery}`);
+    if (!page) break;
+    items.push(...page.items);
+    cursor = page.nextCursor;
+    if (cursor && seenCursors.has(cursor)) throw new Error("사건 목록의 다음 페이지를 불러올 수 없습니다.");
+    if (cursor) seenCursors.add(cursor);
+  } while (cursor);
+  return { items, nextCursor: null };
 }
 
 /** 관리실에서 '오늘의 사건 파일'로 고정한 사건 (없으면 빈 목록) */
