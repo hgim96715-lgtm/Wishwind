@@ -10,7 +10,7 @@ import { getReelCases } from "@/lib/cases/api";
 
 export const metadata: Metadata = {
   title: "영상으로 다룬 사건",
-  description: "위시윈드 릴스에서 다룬 사건을 최근 게시 순서로 모았습니다.",
+  description: "위시윈드 영상에서 다룬 사건들을 최근 게시한 순서로 모았습니다.",
   alternates: { canonical: "/reels" },
 };
 
@@ -23,7 +23,7 @@ export default function ReelCasesPage() {
         <Image src="/images/rooms/video-character.webp" alt="" width={256} height={256} priority className="size-16 shrink-0 object-contain sm:size-20" />
         <h1 className="text-3xl font-semibold tracking-tight">영상으로 다룬 사건</h1>
       </div>
-      <p className="mt-3 text-sm leading-6 text-muted">위시윈드 릴스에서 만난 사건들을 최근 게시한 순서로 모았습니다.</p>
+      <p className="mt-3 text-sm leading-6 text-muted">위시윈드 영상에서 다룬 사건들을 최근 게시한 순서로 모았습니다.</p>
       <Suspense fallback={<p className="mt-8 text-sm text-muted">사건을 불러오는 중입니다…</p>}>
         <ReelCaseList />
       </Suspense>
