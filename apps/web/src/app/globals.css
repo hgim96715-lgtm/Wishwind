@@ -326,7 +326,7 @@ input.admin-input::-webkit-datetime-edit {
   .case-direct-screen {
     height: auto !important;
     overflow: visible !important;
-    padding-top: 0 !important;
+    padding-top: 1.5rem !important;
     padding-bottom: 0 !important;
   }
   /* 카드 래퍼: flex 높이 제약 해제 */

@@ -8,6 +8,7 @@ import {
   CaseDetailSkeleton,
   CaseDetailView,
 } from "@/components/cases/CaseDetailView";
+import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 
 /** 사건마다 제목·요약을 검색 결과와 공유 미리보기에 씀 */
 export async function generateMetadata({ params }: PageProps<"/cases/[slug]">): Promise<Metadata> {
@@ -78,6 +79,7 @@ async function CaseJsonLd({ slug }: { slug: string }) {
 export default function CasePage({ params }: PageProps<"/cases/[slug]">) {
   return (
     <main className="case-direct-screen mx-auto w-full max-w-3xl px-6 pt-6 md:px-10 md:pt-0">
+      <MobileSiteHeader />
       <Link
         href="/cases"
         style={{
@@ -106,7 +108,7 @@ export default function CasePage({ params }: PageProps<"/cases/[slug]">) {
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
           <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
         </svg>
-        사건방으로
+        캐비닛으로
       </Link>
       <Suspense fallback={null}>{params.then(({ slug }) => <CaseJsonLd slug={slug} />)}</Suspense>
       <Suspense fallback={<CaseDetailSkeleton />}>
