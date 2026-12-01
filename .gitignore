@@ -4,6 +4,7 @@ docs/
 # IDE 설정
 .idea/
 node_modules/
+.pnpm-store/
 
 # 환경변수
 .env
