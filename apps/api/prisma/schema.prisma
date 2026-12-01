@@ -873,6 +873,8 @@ model InstagramPost {
   srcReels    Float? @map("src_reels") // 조회 출처 %: 릴스 탭
   srcExplore  Float? @map("src_explore") // 탐색 탭
   srcProfile  Float? @map("src_profile") // 프로필
+  srcStory    Float? @map("src_story") // 스토리
+  srcSearch   Float? @map("src_search") // 검색
   srcFollow   Float? @map("src_follow") // 팔로워(피드·홈 등)
   retention   Json? // 시청 유지 곡선 [{t: 초, p: %}] (그래프에서 읽은 근사값)
 

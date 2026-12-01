@@ -40,8 +40,10 @@ export const instagramPostSchema = z.object({
   srcReels: optional(pct),
   srcExplore: optional(pct),
   srcProfile: optional(pct),
-  srcFollow: optional(pct),
-  retention: optional(z.array(z.object({ t: z.number().min(0).max(3600), p: pct })).max(60)),
+  srcStory: optional(pct),
+  srcSearch: optional(pct),
+  srcFollow: pct.nullable().optional(),
+  retention: z.array(z.object({ t: z.number().min(0).max(3600), p: pct })).max(60).nullable().optional(),
 });
 export type InstagramPostInput = z.infer<typeof instagramPostSchema>;
 

@@ -12,10 +12,11 @@ import {
 } from './admin-instagram.dto.js';
 
 function toData(body: InstagramPostInput) {
+  const { retention, ...fields } = body;
   return {
-    ...body,
+    ...fields,
     postedOn: new Date(`${body.postedOn}T00:00:00Z`),
-    retention: body.retention ?? Prisma.JsonNull,
+    ...(retention !== undefined ? { retention: retention ?? Prisma.JsonNull } : {}),
   };
 }
 

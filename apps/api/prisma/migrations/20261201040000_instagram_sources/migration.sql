@@ -1,0 +1,1 @@
+ALTER TABLE "instagram_posts" ADD COLUMN "src_story" DOUBLE PRECISION, ADD COLUMN "src_search" DOUBLE PRECISION;

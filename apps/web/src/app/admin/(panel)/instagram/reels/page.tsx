@@ -50,7 +50,7 @@ async function Charts() {
   const withAverageWatch = reels.filter((r) => r.avgWatchSec !== null);
   const maxAverageWatch = Math.max(1, ...withAverageWatch.map((r) => r.avgWatchSec ?? 0));
   const withWatch = reels.filter((r) => r.avgWatchSec !== null && r.durationSec);
-  const withSrc = reels.filter((r) => r.srcReels !== null || r.srcExplore !== null || r.srcProfile !== null || r.srcFollow !== null);
+  const withSrc = reels.filter((r) => r.srcReels !== null || r.srcExplore !== null || r.srcProfile !== null || r.srcStory != null || r.srcSearch != null);
   const maxViews = Math.max(1, ...reels.map((r) => r.views ?? 0));
 
   const avgSkip = withSkip.length > 0 ? withSkip.reduce((n, r) => n + (r.skipRate ?? 0), 0) / withSkip.length : null;
@@ -105,7 +105,7 @@ async function Charts() {
         )}
       </ChartCard>
 
-      <ChartCard title="조회 출처" note="기록된 릴스 탭·탐색 탭·프로필·팔로워 등 출처 비율입니다.">
+      <ChartCard title="조회 출처" note="기록된 릴스 탭·탐색 탭·프로필·스토리·검색 출처 비율입니다.">
         {withSrc.length === 0 ? (
           <Empty>조회 출처 기록이 없습니다.</Empty>
         ) : (
@@ -115,7 +115,8 @@ async function Charts() {
                 ["릴스 탭", r.srcReels, COLORS[0]],
                 ["탐색 탭", r.srcExplore, COLORS[2]],
                 ["프로필", r.srcProfile, COLORS[3]],
-                ["팔로워 등", r.srcFollow, COLORS[4]],
+                ["스토리", r.srcStory, COLORS[4]],
+                ["검색", r.srcSearch, COLORS[1]],
               ] as const;
               return (
                 <div key={r.id} className="text-sm">
@@ -127,7 +128,7 @@ async function Charts() {
               );
             })}
             <p className="flex flex-wrap gap-3 pt-1 text-xs text-muted">
-              {[["릴스 탭", COLORS[0]], ["탐색 탭", COLORS[2]], ["프로필", COLORS[3]], ["팔로워 등", COLORS[4]]].map(([n, c]) => (
+              {[["릴스 탭", COLORS[0]], ["탐색 탭", COLORS[2]], ["프로필", COLORS[3]], ["스토리", COLORS[4]], ["검색", COLORS[1]]].map(([n, c]) => (
                 <span key={n} className="inline-flex items-center gap-1">
                   <span className="size-2 rounded-full" style={{ background: c }} />
                   {n}

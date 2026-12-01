@@ -23,12 +23,12 @@ const REEL_FIELDS = [
   ["srcReels", "출처: 릴스 탭(%)"],
   ["srcExplore", "출처: 탐색 탭(%)"],
   ["srcProfile", "출처: 프로필(%)"],
-  ["srcFollow", "출처: 팔로워 등(%)"],
+  ["srcStory", "출처: 스토리(%)"],
+  ["srcSearch", "출처: 검색(%)"],
 ] as const;
 
 /** 기록 추가와 기록 수정이 같은 입력칸을 씀. post가 있으면 그 값이 처음에 채워짐 */
 export function InstagramPostFields({ post, today, cases = [] }: { post?: InstagramPostRow; today?: string; cases?: CaseOption[] }) {
-  const retention = post?.retention?.map((r) => `${r.t}:${r.p}`).join(", ") ?? "";
   return (
     <>
       <div className="grid gap-3 sm:grid-cols-3">
@@ -65,11 +65,6 @@ export function InstagramPostFields({ post, today, cases = [] }: { post?: Instag
               <input type="number" name={name} min={0} step="any" defaultValue={post?.[name] ?? ""} className={inputClass} />
             </Field>
           ))}
-        </div>
-        <div className="mt-3">
-          <Field label="시청 유지 곡선 (선택)" hint="그래프를 보고 '초:남은 %'를 쉼표로. 예: 0:100, 2:30, 5:12, 26:3">
-            <input name="retention" maxLength={400} defaultValue={retention} className={inputClass} />
-          </Field>
         </div>
       </details>
       <Field label="메모 (선택)">

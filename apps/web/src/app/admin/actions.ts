@@ -418,16 +418,6 @@ const optNum = (form: FormData, key: string) => {
   return raw === "" || Number.isNaN(Number(raw)) ? null : Number(raw);
 };
 
-/** "0:100, 2:30, 5:12" → [{t:0,p:100},...]  (초:남은 시청 %) */
-function parseRetention(raw: string) {
-  const points = raw
-    .split(/[,\n]/)
-    .map((part) => part.trim().split(":").map(Number))
-    .filter(([t, p]) => Number.isFinite(t) && Number.isFinite(p))
-    .map(([t, p]) => ({ t, p }));
-  return points.length > 0 ? points : null;
-}
-
 function instagramBody(form: FormData) {
   return {
     postedOn: text(form, "postedOn"),
@@ -450,8 +440,8 @@ function instagramBody(form: FormData) {
     srcReels: optNum(form, "srcReels"),
     srcExplore: optNum(form, "srcExplore"),
     srcProfile: optNum(form, "srcProfile"),
-    srcFollow: optNum(form, "srcFollow"),
-    retention: parseRetention(text(form, "retention")),
+    srcStory: optNum(form, "srcStory"),
+    srcSearch: optNum(form, "srcSearch"),
   };
 }
 

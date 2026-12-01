@@ -246,6 +246,8 @@ export interface InstagramPostRow {
   srcReels: number | null;
   srcExplore: number | null;
   srcProfile: number | null;
+  srcStory: number | null;
+  srcSearch: number | null;
   srcFollow: number | null;
   retention: { t: number; p: number }[] | null;
 }
