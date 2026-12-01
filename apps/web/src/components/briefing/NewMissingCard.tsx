@@ -55,7 +55,7 @@ export function NewMissingCard({ missing }: { missing: MissingItem[] }) {
                 alt={`${person.name}님 사진`}
                 fill
                 sizes="84px"
-                className="object-contain"
+                className="object-cover object-center"
                 unoptimized
                 onError={() => setFailedImage(person.id)}
               />

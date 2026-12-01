@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { LuMegaphone, LuSend } from "react-icons/lu";
-import { BriefingAutoRefresh } from "@/components/briefing/BriefingAutoRefresh";
 import { BriefingFeed, BriefingSkeleton } from "@/components/briefing/BriefingFeed";
 import { RoomHeader } from "@/components/room/RoomHeader";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
@@ -20,7 +19,6 @@ export default function BriefingPage() {
       <MobileSiteHeader />
       <RoomEntrance>
       <RoomHeader slug="briefing" />
-      <BriefingAutoRefresh />
       <Suspense fallback={<BriefingSkeleton />}>
         <BriefingFeed />
       </Suspense>

@@ -10,6 +10,7 @@ import { getBriefing, type Briefing, type BriefingKind, type BriefingPost } from
 import { ApiUnavailableError } from "@/lib/cases/api";
 import { CATEGORY_COLOR, CATEGORY_LABEL, COUNTRY_LABEL, caseRoomCountry, caseStamp, stampOfKey } from "@/lib/cases/labels";
 import type { Country } from "@/lib/cases/types";
+import { BriefingLayout } from "@/components/briefing/BriefingLayout";
 import { NewMissingCard } from "@/components/briefing/NewMissingCard";
 
 const KIND: Record<BriefingKind, { label: string; color: string; tab: string }> = {
@@ -92,19 +93,19 @@ export async function BriefingFeed() {
     <div className="mt-10 space-y-10">
       {data.notices.length > 0 && <Notices notices={data.notices} />}
       <div>
-        <div className="grid items-stretch gap-5 md:grid-cols-[minmax(0,1fr)_minmax(250px,300px)]">
+        <BriefingLayout>
           <div className="grid min-w-0 grid-rows-[auto_1fr]">
             <h2 id="feed-title" className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-subtle md:min-h-[3rem]">Today&apos;s Briefing</h2>
             <HeadlineBoard items={boardItems(data)} footer={data.news.length > 0 ? <NewsList news={data.news} /> : undefined} />
           </div>
-          {data.missing.length > 0 && <div className="grid min-w-0 grid-rows-[auto_1fr]">
+          {data.missing.length > 0 && <div data-missing-column className="grid min-w-0 grid-rows-[auto_1fr]">
             <div className="mb-3 md:min-h-[3rem]">
               <h2 id="missing-today-title" className="text-sm font-semibold">오늘 기억해 주세요</h2>
               <p className="mt-1 text-xs text-muted">FBI·경찰청 공개 정보를 바탕으로 합니다.</p>
             </div>
             <NewMissing missing={data.missing} />
           </div>}
-        </div>
+        </BriefingLayout>
         <section aria-labelledby="feed-title" className="mt-6 min-w-0">
           {data.posts.length === 0 ? (
             data.news.length === 0 && (
