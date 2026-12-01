@@ -66,10 +66,11 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
+      <p className="max-w-2xl text-sm leading-6 text-muted">이 사건을 더 깊이 살펴볼 수 있는 영상과 자료를 모았습니다.</p>
       {wishwindVideos.length > 0 && (
         <Section title="위시윈드가 만든 영상">
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-3">
             {wishwindVideos.map((item) => <li key={item.id}><ContentCard item={item} /></li>)}
           </ul>
         </Section>
@@ -79,7 +80,7 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
         if (items.length === 0) return null;
         return (
           <Section key={title} title={title}>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid gap-3">
               {items.map((item) => (
                 <li key={item.id} className="flex flex-col gap-1.5">
                   <ContentCard item={item} />
@@ -107,8 +108,8 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
         </Section>
       )}
 
-      <p className="text-xs leading-5 text-subtle">
-        바깥 사이트로 연결됩니다. 영화·시리즈 중 각색 작품은 실제 사건과 다른 내용이 들어 있을 수 있습니다.
+      <p className="rounded-lg border border-line bg-background/50 px-4 py-3 text-xs leading-5 text-muted">
+        외부 사이트로 연결됩니다. 영화·시리즈의 각색 내용은 실제 사건과 다를 수 있습니다.
       </p>
     </div>
   );
@@ -117,7 +118,11 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section aria-label={title}>
-      <h3 className="mb-3 text-sm font-semibold text-muted">{title}</h3>
+      <div className="mb-3 flex items-center gap-2.5">
+        <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        <span aria-hidden className="h-px flex-1 bg-line" />
+      </div>
       {children}
     </section>
   );
@@ -127,39 +132,33 @@ function ContentCard({ item }: { item: RelatedContent }) {
   const kindMeta = KIND[item.kind] ?? { label: item.kind, icon: LuClapperboard };
   const { label, icon: Icon } = kindMeta;
   const year = item.releaseYear;
+  const platform = item.platform?.trim();
+  const showPlatform = platform && platform.toLocaleLowerCase() !== label.toLocaleLowerCase();
+  const longNote = (item.note?.length ?? 0) > 100;
   return (
-    <a
-      href={item.url}
-      target="_blank"
-      rel="noreferrer noopener"
-      className="group flex h-full gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand/40"
-      style={{ textDecoration: "none" }}
-    >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand-fg">
+    <article className="group relative flex h-full min-w-0 gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand/50 hover:bg-background/60 [&:has(details[open])_.note-preview]:hidden sm:gap-4 sm:p-5">
+      <span aria-hidden className="absolute inset-y-4 left-0 w-0.5 rounded-r-full bg-brand/60" />
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand/10 text-brand-fg sm:size-11">
         <Icon aria-hidden className="size-5" />
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-1.5 text-xs text-subtle">
-          <span>{label}</span>
-          <span aria-hidden>·</span>
-          <span>{item.platform}</span>
-          {year && (
-            <>
-              <span aria-hidden>·</span>
-              <span>{year}</span>
-            </>
-          )}
-          {isInfoOnly(item.url) && <span className="rounded border border-line px-1.5 py-px text-[11px]">정보 페이지</span>}
-          {item.isDramatized && (
-            <span className="rounded border border-line px-1.5 py-px text-[11px]">각색</span>
-          )}
-        </span>
-        <span className="mt-1 block font-semibold leading-snug transition-colors group-hover:text-brand-fg" style={{ textDecoration: "none" }}>{item.title}</span>
-        {item.creator && <span className="mt-0.5 block text-xs text-subtle">{item.creator}</span>}
-        {item.note && <span className="mt-1.5 block text-sm leading-6 text-muted">{item.note}</span>}
-      </span>
-      <LuExternalLink aria-hidden className="mt-1 size-4 shrink-0 text-subtle" />
-    </a>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-5 text-muted">
+          <span className="font-semibold text-brand-fg">{label}</span>
+          {showPlatform && <><span aria-hidden>·</span><span>{platform}</span></>}
+          {year && <><span aria-hidden>·</span><span>{year}</span></>}
+          {isInfoOnly(item.url) && <span className="rounded-md border border-line px-1.5 text-[11px]">정보 페이지</span>}
+          {item.isDramatized && <span className="rounded-md border border-line px-1.5 text-[11px]">각색</span>}
+        </div>
+        <h4 className="mt-1 break-words text-base font-semibold leading-6 text-foreground [overflow-wrap:anywhere]">{item.title}</h4>
+        {item.creator && <p className="mt-1 text-xs text-muted">{item.creator}</p>}
+        {item.note && <p className={`note-preview mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-muted [overflow-wrap:anywhere] ${longNote ? "line-clamp-3" : ""}`}>{item.note}</p>}
+        {longNote && <details className="relative z-10 mt-1 text-sm">
+          <summary className="cursor-pointer py-1 text-xs font-medium text-brand-fg hover:underline">설명 더 보기</summary>
+          <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-muted [overflow-wrap:anywhere]">{item.note}</p>
+        </details>}
+        <a href={item.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-fg after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{isInfoOnly(item.url) ? "정보 페이지 보기" : "콘텐츠 보기"}<LuExternalLink aria-hidden className="size-3.5" /></a>
+      </div>
+    </article>
   );
 }
 
