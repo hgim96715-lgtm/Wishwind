@@ -5,7 +5,7 @@ import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { fetchMe } from "@/lib/account/session";
+import { fetchMe, fetchProviders } from "@/lib/account/session";
 import { MyRecords } from "./MyRecords";
 import { NicknameForm } from "./NicknameForm";
 import { WithdrawButton } from "./WithdrawButton";
@@ -45,6 +45,7 @@ async function MyLog({ searchParams }: { searchParams: PageProps<"/me">["searchP
   const me = await fetchMe();
   if (!me) redirect("/login?next=/me");
   const sp = await searchParams;
+  const providers = await fetchProviders();
 
   return (
     <>
@@ -57,6 +58,16 @@ async function MyLog({ searchParams }: { searchParams: PageProps<"/me">["searchP
         <p className="mt-4 rounded-lg bg-clay-wash px-4 py-3 text-sm text-clay-ink-deep">탈퇴하지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
       )}
 
+      <section className="mt-8 rounded-xl border border-line bg-surface p-5" aria-labelledby="linked-logins">
+        <h2 id="linked-logins" className="font-semibold">로그인 수단 연결</h2>
+        <p className="mt-2 text-sm leading-6 text-muted">다른 로그인 수단도 본인 인증 후 연결하면 같은 기록을 볼 수 있습니다. 이미 다른 계정에 연결된 수단은 연결할 수 없습니다.</p>
+        {typeof sp.link === "string" && <p role="status" className="mt-3 text-sm text-brand-fg">{({ success: "로그인 수단을 연결했습니다.", conflict: "이미 다른 위시윈드 계정에 연결된 로그인 수단입니다.", failed: "연결하지 못했습니다. 잠시 후 다시 시도해 주세요.", expired: "로그인 상태가 바뀌어 연결을 취소했습니다.", cancelled: "연결을 취소했습니다.", apple_https: "Apple 로그인 연결은 HTTPS 사이트에서 이용할 수 있습니다." } as Record<string, string>)[sp.link] ?? ""}</p>}
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {([['NAVER', 'naver'], ['GOOGLE', 'google'], ['APPLE', 'apple']] as const).filter(([provider, key]) => providers[key] || me.providers.includes(provider)).map(([provider, key]) => (
+            <li key={key}>{me.providers.includes(provider) ? <span className="inline-flex rounded-full border border-line px-4 py-2 text-sm text-muted">{PROVIDER[provider]} 연결됨</span> : <a href={`/api/auth/${key}?link=1`} className="inline-flex rounded-full border border-line px-4 py-2 text-sm hover:bg-background">{PROVIDER[provider]} 연결하기</a>}</li>
+          ))}
+        </ul>
+      </section>
       <Counts counts={me.counts} />
 
       <MyRecords

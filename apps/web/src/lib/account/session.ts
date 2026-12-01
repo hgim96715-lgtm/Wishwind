@@ -8,6 +8,7 @@ export const SESSION_COOKIE = "cold_cases_session";
 export const SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 /** 로그인 화면에 다녀오는 동안만 쓰는 state 쿠키 (CSRF 방지) */
 export const STATE_COOKIE = "cold_cases_oauth_state";
+export const LAST_PROVIDER_COOKIE = "cold_cases_last_provider";
 
 export const PROVIDERS = ["naver", "google", "apple"] as const;
 export type ProviderName = (typeof PROVIDERS)[number];

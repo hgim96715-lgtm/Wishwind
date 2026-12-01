@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { FaApple } from "react-icons/fa";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { fetchProviders, isLoggedIn } from "@/lib/account/session";
+import { fetchProviders, isLoggedIn, LAST_PROVIDER_COOKIE } from "@/lib/account/session";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -61,6 +62,7 @@ async function LoginOptions({ searchParams }: { searchParams: PageProps<"/login"
   const error = typeof sp.error === "string" ? ERRORS[sp.error] : undefined;
   const next = typeof sp.next === "string" ? `?next=${encodeURIComponent(sp.next)}` : "";
   const providers = await fetchProviders();
+  const lastProvider = (await cookies()).get(LAST_PROVIDER_COOKIE)?.value;
   const none = !providers.naver && !providers.google && !providers.apple;
 
   return (
@@ -75,6 +77,7 @@ async function LoginOptions({ searchParams }: { searchParams: PageProps<"/login"
           >
             <NaverLogo />
             네이버로 계속하기
+            {lastProvider === "naver" && <span className="absolute right-3 rounded-full bg-black/15 px-2 py-0.5 text-[11px]">최근 로그인</span>}
           </a>
         )}
         {providers.google && (
@@ -84,11 +87,13 @@ async function LoginOptions({ searchParams }: { searchParams: PageProps<"/login"
           >
             <GoogleLogo />
             Google로 계속하기
+            {lastProvider === "google" && <span className="absolute right-3 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px]">최근 로그인</span>}
           </a>
         )}
         {providers.apple && (
           <a href={`/api/auth/apple${next}`} className="relative flex h-12 items-center justify-center rounded-xl bg-black text-[15px] font-semibold text-white transition-colors hover:bg-neutral-800">
             <FaApple aria-hidden className={LOGO_SLOT} />Apple로 계속하기
+            {lastProvider === "apple" && <span className="absolute right-3 rounded-full bg-white/20 px-2 py-0.5 text-[11px]">최근 로그인</span>}
           </a>
         )}
         {none && (

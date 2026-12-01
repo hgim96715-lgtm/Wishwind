@@ -12,11 +12,13 @@ import {
   LuShieldAlert,
   LuShieldCheck,
   LuUserRoundSearch,
+  LuUsers,
 } from "react-icons/lu";
 import { logout } from "@/app/admin/actions";
 
 const LINKS = [
   { href: "/admin", label: "한눈에 보기", icon: LuLayoutDashboard },
+  { href: "/admin/users", label: "사용자 관리", icon: LuUsers },
   { href: "/admin/missing", label: "실종자분들의 관리", icon: LuUserRoundSearch },
   { href: "/admin/cases", label: "사건 검토·수정", icon: LuFolderSearch },
   { href: "/admin/news", label: "새 뉴스 확인", icon: LuNewspaper },

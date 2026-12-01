@@ -79,6 +79,25 @@ export class AccountService {
     return { ...issueUserToken(user.id, secret), voterId: user.voterId };
   }
 
+  async link(input: LoginInput, token: string | undefined) {
+    const user = await this.userFrom(token);
+    this.assertRedirect(input.redirectUri, input.provider);
+    const provider = PROVIDER[input.provider];
+    const providerUserId = await this.oauth.userId(input.provider, input.code, input.state, input.redirectUri);
+    const existing = await this.repo.findAccount(provider, providerUserId);
+    if (existing) {
+      if (existing.user.id !== user.id) throw new ConflictException('이미 다른 계정에 연결된 로그인 수단입니다.');
+      return { ok: true };
+    }
+    try {
+      await this.repo.prisma.userAccount.create({ data: { userId: user.id, provider, providerUserId } });
+    } catch (error) {
+      if ((error as { code?: string }).code === 'P2002') throw new ConflictException('이미 다른 계정에 연결된 로그인 수단입니다.');
+      throw error;
+    }
+    return { ok: true };
+  }
+
   async me(token: string | undefined) {
     const user = await this.userFrom(token);
     return toMe(user, await this.repo.activity(user.voterId));

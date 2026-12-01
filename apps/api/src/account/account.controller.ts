@@ -34,6 +34,12 @@ export class AccountController {
     return this.account.login(input, voterId);
   }
 
+  @Post('link')
+  @HttpCode(200)
+  link(@Body(new ZodPipe(loginSchema)) input: LoginInput, @Headers('x-user-session') token?: string) {
+    return this.account.link(input, token);
+  }
+
   @Get('me')
   me(@Headers('x-user-session') token?: string) {
     return this.account.me(token);

@@ -827,6 +827,7 @@ model User {
   createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   lastLoginAt DateTime  @default(now()) @map("last_login_at") @db.Timestamptz(3)
 
+  /** 연결한 로그인 수단은 user_accounts의 provider에서 확인함. 한 사용자에 여러 수단 연결 가능 */
   accounts UserAccount[]
 
   @@map("users")
