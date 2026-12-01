@@ -5,7 +5,6 @@ import type { BoardItem } from "@/components/briefing/DepartureBoard";
 // 안내판형(DepartureBoard)도 남겨 둠. 같은 items로 바꿔 끼울 수 있음
 import { HeadlineBoard } from "@/components/briefing/HeadlineBoard";
 import { CrimeStats } from "@/components/stats/CrimeStats";
-import { ParticipationBanner } from "@/components/briefing/ParticipationBanner";
 import { getPoliceCounts } from "@/lib/stats/api";
 import { getBriefing, type Briefing, type BriefingKind, type BriefingPost } from "@/lib/briefing/api";
 import { ApiUnavailableError } from "@/lib/cases/api";
@@ -135,7 +134,6 @@ export async function BriefingFeed() {
               )}
             </>
           )}
-          <ParticipationBanner participation={data.participation} caseCount={data.stats.total} />
         </section>
       </div>
       <RecentCases cases={data.recentCases} />
@@ -207,7 +205,7 @@ function RecentCases({ cases }: { cases: Briefing["recentCases"] }) {
         </Link>
       </div>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {cases.map((c) => (
+        {cases.slice(0, 3).map((c) => (
           <li key={c.slug}>
             <Link
               href={`/cases/${c.slug}`}

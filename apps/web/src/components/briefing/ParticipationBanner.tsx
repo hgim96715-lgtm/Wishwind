@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Briefing } from "@/lib/briefing/api";
 
 /** 참여가 0건이어도 비어 보이지 않게, 공개된 사건 수로 초대하는 문구를 보여 줌 */
@@ -25,9 +24,6 @@ export function ParticipationBanner({
           </>
         )}
       </p>
-      <Link href="/cases" className="rounded-md bg-foreground px-4 py-2 text-sm font-medium text-surface">
-        사건방 가기
-      </Link>
     </section>
   );
 }
