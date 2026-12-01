@@ -55,7 +55,6 @@ const NAV_LINKS = [
   { href: "/missing", label: "실종자들의 정원" },
   { href: "/briefing", label: "브리핑룸" },
   { href: "/changes", label: "사건이 바꾼 것들" },
-  { href: "/help", label: "도움이 필요할 때" },
   { href: "/contact", label: "문의하기" },
 ];
 
@@ -121,30 +120,23 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
               </li>
             ))}
           </ul>
-
-          {/* 도움 */}
           <div className="mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-3 py-3 dark:border-line dark:bg-surface">
-            <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-foreground">
-              <LuHeartHandshake aria-hidden className="size-3 shrink-0 text-jade-ink max-[350px]:hidden sm:size-3.5" />
-              {lang === "ko" ? "도움이 필요할 때" : "Need help?"}
-            </p>
+            <Link href="/help" onClick={onClose} className="mb-2 flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-black/5 dark:hover:bg-white/5">
+              <LuHeartHandshake aria-hidden className="size-4 shrink-0 text-jade-ink" />
+              {lang === "ko" ? "도움이 필요할 때" : "Need help?"}<span aria-hidden className="ml-auto">→</span>
+            </Link>
             <div className="flex flex-col gap-1.5 text-xs">
               {[
                 { label: lang === "ko" ? "긴급" : "Emergency", n: "112", color: "text-[#c0392b]" },
                 { label: lang === "ko" ? "실종" : "Missing", n: "182", color: "text-teal-600 dark:text-teal-300" },
                 { label: lang === "ko" ? "마음" : "Crisis", n: "109", color: "text-blue-600 dark:text-blue-300" },
-              ].map((c) => (
-                <a
-                  key={c.n}
-                  href={`tel:${c.n}`}
-                  className={`flex items-center justify-between rounded-lg px-2.5 py-2 hover:bg-black/5 dark:hover:bg-white/5 ${c.color}`}
-                >
-                  <span className="font-medium">{c.label}</span>
-                  <span className="font-semibold tabular-nums">{c.n}</span>
-                </a>
-              ))}
+              ].map((c) => <a key={c.n} href={`tel:${c.n}`} aria-label={`${c.label} ${c.n} 전화 걸기`} className={`flex items-center justify-between rounded-lg px-2.5 py-2 hover:bg-black/5 dark:hover:bg-white/5 ${c.color}`}><span className="font-medium">{c.label}</span><span className="font-semibold tabular-nums">{c.n}</span></a>)}
             </div>
           </div>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={onClose} aria-label="위시윈드 인스타그램 (새 창)" className="mt-5 inline-flex items-center gap-2 px-3 py-2 text-xs text-muted transition-colors hover:text-foreground">
+            <FaInstagram aria-hidden="true" className="size-4" />
+            <span>@wishwind.official</span>
+          </a>
         </nav>
       </div>}
     </>
@@ -236,7 +228,7 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
       </div>
 
       {/* Footer */}
-      <footer className="mt-8 flex items-center justify-center gap-1.5 whitespace-nowrap border-t border-line pt-3 text-[clamp(9px,2.7vw,12px)] max-[299px]:gap-1 text-muted sm:gap-4 sm:text-sm">
+      <footer className="mt-8 flex flex-wrap items-center justify-center gap-1.5 whitespace-nowrap border-t border-line pt-3 text-[clamp(9px,2.7vw,12px)] max-[299px]:gap-1 text-muted sm:gap-4 sm:text-sm">
         <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" aria-label={t.instagram} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
           <FaInstagram aria-hidden="true" className="size-4" />
           <span className="max-[359px]:hidden">@wishwind.official</span>
@@ -251,6 +243,7 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
         <a href="tel:01047371692" aria-label={lang === "ko" ? "전화 문의" : "Call us"} className="inline-flex min-h-10 min-w-8 items-center justify-center max-[299px]:min-w-6 transition-colors hover:text-foreground">
           <LuPhone aria-hidden="true" className="size-4" />
         </a>
+        <Link href="/privacy" className="transition-colors hover:text-foreground">{lang === "ko" ? "개인정보처리방침" : "Privacy"}</Link>
         <p className="text-subtle">© Wishwind</p>
       </footer>
     </main>
