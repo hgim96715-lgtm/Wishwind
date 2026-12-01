@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { z } from 'zod';
 import { appleClientSecret, verifyAppleToken } from './apple-oauth.js';
@@ -15,6 +15,8 @@ const LOGIN_FAILED = '로그인하지 못했습니다. 다시 시도해 주세�
  */
 @Injectable()
 export class OAuthClient {
+  private readonly logger = new Logger(OAuthClient.name);
+
   constructor(private readonly config: ConfigService<Env, true>) {}
 
   available(): Record<ProviderName, boolean> {
@@ -53,9 +55,14 @@ export class OAuthClient {
       const token = await this.json('https://appleid.apple.com/auth/token', {
         method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ grant_type: 'authorization_code', client_id: apple.id, client_secret: secret, code, redirect_uri: redirectUri }),
-      }, z.object({ id_token: z.string().min(1) }));
-      const keys = await this.json('https://appleid.apple.com/auth/keys', {}, z.object({ keys: z.array(z.record(z.string(), z.unknown())) }));
-      return verifyAppleToken(token.id_token, apple.id, keys);
+      }, z.object({ id_token: z.string().min(1) }), 'apple_token');
+      const keys = await this.json('https://appleid.apple.com/auth/keys', {}, z.object({ keys: z.array(z.record(z.string(), z.unknown())) }), 'apple_keys');
+      try {
+        return verifyAppleToken(token.id_token, apple.id, keys);
+      } catch {
+        this.logger.warn('Apple 로그인 실패: identity_token_verification');
+        throw new BadRequestException(LOGIN_FAILED);
+      }
     }
     const { id, secret } = this.require(provider);
     if (provider === 'naver') {
@@ -108,15 +115,23 @@ export class OAuthClient {
   }
 
   /** 외부 응답은 zod로 검사. 실패 내용(토큰 등)은 로그·응답에 남기지 않음 */
-  private async json<T extends z.ZodType>(url: string, init: RequestInit, schema: T): Promise<z.output<T>> {
+  private async json<T extends z.ZodType>(url: string, init: RequestInit, schema: T, stage?: 'apple_token' | 'apple_keys'): Promise<z.output<T>> {
     let res: Response;
     try {
       res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
     } catch {
+      if (stage) this.logger.warn(`Apple 로그인 실패: ${stage} 네트워크 오류`);
       throw new ServiceUnavailableException('로그인 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
     }
-    const parsed = schema.safeParse(await res.json().catch(() => null));
-    if (!res.ok || !parsed.success) throw new BadRequestException(LOGIN_FAILED);
+    const body: unknown = await res.json().catch(() => null);
+    const parsed = schema.safeParse(body);
+    if (!res.ok || !parsed.success) {
+      if (stage) {
+        const error = z.object({ error: z.enum(['invalid_client', 'invalid_grant', 'invalid_request', 'unauthorized_client', 'unsupported_grant_type']) }).safeParse(body);
+        this.logger.warn(`Apple 로그인 실패: ${stage}, HTTP ${res.status}, ${error.success ? error.data.error : 'unexpected_response'}`);
+      }
+      throw new BadRequestException(LOGIN_FAILED);
+    }
     return parsed.data;
   }
 }

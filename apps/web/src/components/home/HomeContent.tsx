@@ -56,6 +56,7 @@ const NAV_LINKS = [
   { href: "/briefing", label: "브리핑룸" },
   { href: "/changes", label: "사건이 바꾼 것들" },
   { href: "/help", label: "도움이 필요할 때" },
+  { href: "/contact", label: "문의하기" },
 ];
 
 /** 모바일 슬라이드 드로어 */
