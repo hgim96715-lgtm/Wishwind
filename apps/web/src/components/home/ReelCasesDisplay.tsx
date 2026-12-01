@@ -70,7 +70,7 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
       <div className="mb-3 flex items-center justify-between">
         <h2 id="reel-cases-title" className="flex items-center gap-1.5 text-sm font-semibold">
           <LuPlay aria-hidden className="size-3.5 fill-brand-fg text-brand-fg" />
-          {lang === "en" ? "Recent Cases" : "최근 다룬 사건"}
+          {lang === "en" ? "Cases in Videos" : "영상으로 다룬 사건"}
         </h2>
         <Link
           href="/reels"

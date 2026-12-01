@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { LuArrowRight, LuPlay } from "react-icons/lu";
+import { LuArrowRight } from "react-icons/lu";
 import { HomeLogo } from "@/components/common/HomeLogo";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { ReelCaseCard } from "@/components/home/ReelCasesDisplay";
 import { getReelCases } from "@/lib/cases/api";
 
 export const metadata: Metadata = {
-  title: "릴스에서 다룬 사건",
+  title: "영상으로 다룬 사건",
   description: "위시윈드 릴스에서 다룬 사건을 최근 게시 순서로 모았습니다.",
   alternates: { canonical: "/reels" },
 };
@@ -18,11 +19,11 @@ export default function ReelCasesPage() {
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
       <MobileSiteHeader />
       <div className="hidden md:block"><HomeLogo /></div>
-      <div className="mt-2 md:mt-8">
-        <p className="flex items-center gap-2 text-sm font-medium text-brand-fg"><LuPlay aria-hidden className="size-4 fill-current" /> Wishwind Reels</p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">릴스에서 다룬 사건</h1>
-        <p className="mt-3 text-sm leading-6 text-muted">위시윈드 릴스에서 만난 사건들을 최근 게시한 순서로 모았습니다.</p>
+      <div className="mt-2 flex items-center gap-4 md:mt-10">
+        <Image src="/images/rooms/video-character.webp" alt="" width={256} height={256} priority className="size-16 shrink-0 object-contain sm:size-20" />
+        <h1 className="text-3xl font-semibold tracking-tight">영상으로 다룬 사건</h1>
       </div>
+      <p className="mt-3 text-sm leading-6 text-muted">위시윈드 릴스에서 만난 사건들을 최근 게시한 순서로 모았습니다.</p>
       <Suspense fallback={<p className="mt-8 text-sm text-muted">사건을 불러오는 중입니다…</p>}>
         <ReelCaseList />
       </Suspense>

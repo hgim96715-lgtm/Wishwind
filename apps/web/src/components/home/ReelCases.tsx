@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import { getReelCases } from "@/lib/cases/api";
 import { ReelCasesDisplay } from "@/components/home/ReelCasesDisplay";
 
@@ -10,6 +11,9 @@ export async function ReelCases() {
     return null;
   }
   if (items.length === 0) return null;
+
+  // 첫 카드의 이미지는 목록이 스트리밍되는 즉시 브라우저에 알려 요청을 앞당긴다.
+  if (items[0].thumbnailUrl) preload(items[0].thumbnailUrl, { as: "image", fetchPriority: "high" });
 
   return <ReelCasesDisplay items={items} />;
 }

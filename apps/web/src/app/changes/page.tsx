@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { HomeLogo } from "@/components/common/HomeLogo";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
@@ -16,8 +17,13 @@ export default function ChangesPage() {
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-12 pt-6 md:py-16">
       <MobileSiteHeader />
       <div className="hidden md:block"><HomeLogo /></div>
-      <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-subtle md:mt-8">What changed</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">사건이 바꾼 것들</h1>
+      <div className="mt-2 flex items-center gap-4 md:mt-10">
+        <Image src="/images/rooms/changes-character.webp" alt="" width={256} height={256} priority className="size-16 shrink-0 object-contain sm:size-20" />
+        <div className="min-w-0">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">What changed</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">사건이 바꾼 것들</h1>
+        </div>
+      </div>
       <p className="mt-3 leading-7 text-muted">
         사건을 기억하는 마음이 법과 제도, 추모의 날로 이어졌습니다. 어떤 이야기가 변화를 만들었는지 함께 살펴봅니다.
       </p>

@@ -7,7 +7,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/reel
   try {
     const response = await fetch(`${API_URL}/cases/reels/${id}/image`, { cache: "no-store" });
     if (!response.ok || !response.body) return new Response(null, { status: response.status });
-    return new Response(response.body, { headers: { "Content-Type": "image/webp", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+    return new Response(response.body, { headers: { "Content-Type": "image/webp", "Cache-Control": "private, max-age=30, must-revalidate", "X-Content-Type-Options": "nosniff" } });
   } catch {
     return new Response(null, { status: 503 });
   }
