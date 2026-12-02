@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AdminNav } from "@/components/admin/AdminNav";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function AdminPanelLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <AdminNav />
+      <Suspense fallback={<aside aria-label="관리실 메뉴 불러오는 중" className="border-b border-line bg-surface/70 md:min-h-screen md:w-56 md:shrink-0 md:border-r md:border-b-0" />}><AdminNav /></Suspense>
       <main className="min-w-0 flex-1 px-4 py-8 md:px-10">{children}</main>
     </div>
   );
