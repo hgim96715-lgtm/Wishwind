@@ -85,7 +85,7 @@ export function MissingPictureBook() {
       <div className="wall-filters"><RegionPicker value={region} choices={choices} onChange={r=>{setRegion(r);setLimits([PAGE,PAGE,PAGE,PAGE]);}}/>
       <label><LuSearch/><input aria-label="이름 또는 장소 찾기" placeholder="이름 또는 장소" type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimits([PAGE,PAGE,PAGE,PAGE]);}}/></label></div>
       {total>0 ? GARDEN_PATHS.map((path,i)=>{const rows=sections[i]??[];if(!rows.length)return null;return <section key={path.key} className="wall-path-section" style={{"--tape":path.signTone} as React.CSSProperties}>
-        <header className="wall-path-head"><h2>{path.name}</h2><p>{path.mood}</p><span>{rows.length}분</span></header>
+        <header className="wall-path-head"><h2>{path.name}</h2><p>{season === 0 && path.key === "children" ? "눈 덮인 정원과 작은 바람개비" : path.mood}</p><span>{rows.length}분</span></header>
         <div className="wall-grid">{rows.slice(0,limits[i]).map(p=>card(p))}</div>
         {rows.length>limits[i] && <button className="wall-more" onClick={()=>setLimits(l=>l.map((n,k)=>k===i?n+PAGE:n))}>{path.name} 더 보기</button>}
       </section>;}) :

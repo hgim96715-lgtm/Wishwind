@@ -178,3 +178,7 @@
 
 /* 겨울에는 물결의 윗부분에 얇게 쌓인 눈을 표현함 */
 .garden-gate[data-winter]::before{content:"";position:absolute;left:0;right:0;bottom:4px;height:30px;z-index:1;pointer-events:none;background:#f2f6fa;opacity:.92;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C14 6 22 18 36 11 S62 4 74 13 S98 20 112 10 S140 3 152 12 S178 19 192 9 S222 5 240 13 V30 H0Z'/%3E%3C/svg%3E") 0 100%/240px 30px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C14 6 22 18 36 11 S62 4 74 13 S98 20 112 10 S140 3 152 12 S178 19 192 9 S222 5 240 13 V30 H0Z'/%3E%3C/svg%3E") 0 100%/240px 30px repeat-x}
+
+/* 겨울 정원의 하늘과 눈밭을 부드럽게 조정한다. */
+.garden-gate[data-winter] .garden-gate-scene{filter:saturate(.78) brightness(.94)}
+.garden-gate[data-winter] .garden-gate-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(100,119,139,.08),transparent 42%,rgba(161,176,186,.1) 68%,transparent)}
