@@ -203,6 +203,9 @@ function SentencePanel({ data }: { data: CaseDetail }) {
 }
 
 function OverviewPanel({ data }: { data: CaseDetail }) {
+  const memorialSource = data.sources?.find((source) =>
+    source.url === "https://paulaslater.com/sculpture/steven-stayner-missing-childrens-memorial/"
+  );
   const victimValue =
     data.victims.length === 0 && data.victimCountNote
       ? data.victimCountNote
@@ -241,6 +244,11 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
         <div className="max-w-3xl space-y-4 text-[15px] leading-8 text-muted sm:text-base sm:leading-8">
           {paragraphs.map((paragraph, index) => <p key={index} className="whitespace-pre-line break-words">{paragraph}</p>)}
         </div>
+      )}
+      {memorialSource && (
+        <a href={memorialSource.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface/60">
+          실제 추모 동상 보기 <span aria-hidden="true" className="ml-1">↗</span>
+        </a>
       )}
       <CaseChanges items={data.changes ?? []} />
       <RecentNews data={data} />
