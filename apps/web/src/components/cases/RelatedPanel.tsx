@@ -1,4 +1,5 @@
 import type { IconType } from "react-icons";
+import { FaInstagram } from "react-icons/fa";
 import {
   LuBookOpen,
   LuClapperboard,
@@ -13,7 +14,7 @@ import type { CaseDetail, RelatedContent, RelatedKind, SourceType } from "@/lib/
 
 const KIND: Partial<Record<RelatedKind, { label: string; icon: IconType }>> = {
   YOUTUBE: { label: "유튜브", icon: LuMonitorPlay },
-  INSTAGRAM_REEL: { label: "인스타그램 릴스", icon: LuClapperboard },
+  INSTAGRAM_REEL: { label: "인스타그램 릴스", icon: FaInstagram },
   DOCUMENTARY: { label: "다큐멘터리", icon: LuClapperboard },
   MOVIE: { label: "영화", icon: LuFilm },
   SERIES: { label: "시리즈", icon: LuMonitorPlay },
