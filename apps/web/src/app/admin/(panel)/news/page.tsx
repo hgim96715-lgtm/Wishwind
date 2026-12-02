@@ -92,8 +92,8 @@ async function NewsList({ status, scope }: { status: NewsStatus; scope: "kr" | "
         current={status}
         items={TABS.map((t) => ({ ...t, href: `/admin/news?scope=${scope}&status=${t.key}`, count: data.counts[t.key] ?? 0 }))}
       />
-      <section className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4" aria-label="수사 중인 사건의 후속 기사 검토">
-        <h2 className="font-semibold">수사 중인 사건 · 후속 기사 검토 {data.followups.length}건</h2>
+      <section className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4" aria-label="사건 후속 기사 검토">
+        <h2 className="font-semibold">수사·재판 중 또는 미제 사건 · 후속 기사 검토 {data.followups.length}건</h2>
         <p className="mt-1 text-xs leading-5 text-muted">최근 확인하지 않은 기사 500건 안에서 제목이 비슷한 후보입니다. 다른 사건일 수 있으므로 원문과 사건을 확인한 뒤 연결해 주세요. 상태는 자동으로 바뀌지 않습니다.</p>
         {data.followups.length === 0 ? <p className="mt-3 text-sm text-muted">현재 표시할 후보가 없습니다.</p> : (
           <ul className="mt-3 space-y-3">

@@ -58,6 +58,7 @@ export const CATEGORY_COLOR: Record<CaseCategory, string> = {
 export const CASE_STAMP: Record<CaseStampKey, { label: string; color: string }> = {
   UNSOLVED: { label: "미제", color: "#c46a4b" },
   IN_PROGRESS: { label: "수사 중", color: "#b0832f" },
+  ON_TRIAL: { label: "재판 중", color: "#967041" },
   VERDICT: { label: "판결 확정", color: "#3f8f84" },
   CLOSED: { label: "수사 종결", color: "#5f7d8a" },
 };
@@ -85,6 +86,7 @@ export function stampOfKey(key: string) {
 export const STATUS_STAMP: Record<CaseStatus, { label: string; color: string }> = {
   UNSOLVED: CASE_STAMP.UNSOLVED,
   IN_PROGRESS: CASE_STAMP.IN_PROGRESS,
+  ON_TRIAL: CASE_STAMP.ON_TRIAL,
   SOLVED: { label: "종결 (판결 확정·수사 종결 자동)", color: CASE_STAMP.VERDICT.color },
 };
 

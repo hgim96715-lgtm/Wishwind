@@ -4,7 +4,8 @@ import { withClosure } from '../../cases/closure.js';
 
 export const STATUS_LABEL: Record<CaseStatus, string> = {
   UNSOLVED: '미제',
-  IN_PROGRESS: '수사·재판 진행 중',
+  IN_PROGRESS: '수사 중',
+  ON_TRIAL: '재판 중',
   SOLVED: '종결',
 };
 

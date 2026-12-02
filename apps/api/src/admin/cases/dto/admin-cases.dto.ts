@@ -50,6 +50,7 @@ export const caseListSchema = z.object({
   q: z.string().trim().max(100).optional(),
   review: z.enum(CaseReviewStatus).optional(),
   published: z.enum(['true', 'false']).optional(),
+  status: z.union([z.enum(CaseStatus), z.enum(['VERDICT', 'CLOSED'])]).optional(),
 });
 export type CaseListQuery = z.infer<typeof caseListSchema>;
 

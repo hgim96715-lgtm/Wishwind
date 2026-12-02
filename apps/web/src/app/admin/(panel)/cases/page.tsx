@@ -19,22 +19,23 @@ export default function AdminCasesPage({ searchParams }: PageProps<"/admin/cases
     <>
       <PageTitle
         title="사건 검토·수정"
-        description="검토 상태를 바꾸고 사건 내용을 고칩니다. 공개하려면 서로 다른 출처 2곳 이상이 필요합니다."
+        description="검토 상태를 바꾸고 사건 내용을 고칩니다. 공개하려면 서로 다른 출처 2곳 이상이 필요합니다. 수사 중·재판 중 사건은 공개 설정과 관계없이 사건방에서 숨겨집니다."
       />
       <Suspense fallback={<Skeleton />}>
         {searchParams.then((sp) => (
-          <CaseTable q={one(sp.q)} review={one(sp.review)} published={one(sp.published)} />
+          <CaseTable q={one(sp.q)} review={one(sp.review)} published={one(sp.published)} status={one(sp.status)} />
         ))}
       </Suspense>
     </>
   );
 }
 
-async function CaseTable({ q, review, published }: { q: string; review: string; published: string }) {
+async function CaseTable({ q, review, published, status }: { q: string; review: string; published: string; status: string }) {
   const qs = new URLSearchParams();
   if (q) qs.set("q", q);
   if (review) qs.set("review", review);
   if (published) qs.set("published", published);
+  if (status) qs.set("status", status);
   let data: AdminCaseList;
   try {
     data = await adminGet<AdminCaseList>(`/cases?${qs}`);
@@ -44,7 +45,7 @@ async function CaseTable({ q, review, published }: { q: string; review: string; 
   }
   const count = (r: ReviewStatus) => data.counts.filter((c) => c.reviewStatus === r).reduce((n, c) => n + c.count, 0);
   const total = data.counts.reduce((n, c) => n + c.count, 0);
-  const link = (r: string) => `/admin/cases?${new URLSearchParams({ ...(r && { review: r }), ...(q && { q }) })}`;
+  const link = (r: string) => `/admin/cases?${new URLSearchParams({ ...(r && { review: r }), ...(q && { q }), ...(published && { published }), ...(status && { status }) })}`;
 
   return (
     <>
@@ -63,6 +64,9 @@ async function CaseTable({ q, review, published }: { q: string; review: string; 
           <option value="">공개 여부 전체</option>
           <option value="true">공개 중</option>
           <option value="false">비공개</option>
+        </select>
+        <select name="status" defaultValue={status} aria-label="사건 상태" className={`${inputClass} w-auto`}>
+          <option value="">사건 상태 전체</option><option value="IN_PROGRESS">수사 중</option><option value="ON_TRIAL">재판 중</option><option value="UNSOLVED">미제</option><option value="VERDICT">판결 확정</option><option value="CLOSED">수사 종결</option>
         </select>
         <button className="rounded-md border border-line bg-surface px-3 text-sm">찾기</button>
       </form>
@@ -121,14 +125,14 @@ async function CaseTable({ q, review, published }: { q: string; review: string; 
 }
 
 function PublicationToggle({ item }: { item: AdminCaseRow }) {
-  const hiddenByStatus = item.isPublished && item.status === "IN_PROGRESS";
+  const hiddenByStatus = item.isPublished && (item.status === "IN_PROGRESS" || item.status === "ON_TRIAL");
   return (
     <ActionForm action={publishCase.bind(null, item.id, !item.isPublished, item.slug)} inline>
       <button type="submit" role="switch" aria-checked={item.isPublished} aria-label={`${item.title} 공개 설정`} className="inline-flex min-h-10 items-center gap-2 rounded-md text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade">
         <span aria-hidden className={`relative h-5 w-9 rounded-full transition-colors ${item.isPublished ? "bg-jade-deep" : "bg-line"}`}><span className={`absolute left-0.5 top-0.5 size-4 rounded-full bg-white transition-transform ${item.isPublished ? "translate-x-4" : "translate-x-0"}`} /></span>
         <span>{item.isPublished ? "공개 설정" : "비공개"}</span>
       </button>
-      {hiddenByStatus && <p className="text-xs text-muted">수사 중 · 공개 화면에서 숨김</p>}
+      {hiddenByStatus && <p className="text-xs text-muted">수사·재판 중 · 공개 화면에서 숨김</p>}
     </ActionForm>
   );
 }

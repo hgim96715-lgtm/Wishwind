@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ActionForm, Button } from "@/components/admin/ActionForm";
 import { CaseImageField } from "@/components/admin/CaseImageField";
 import { Badge, Card, ErrorBox, Field, Skeleton, inputClass } from "@/components/admin/ui";
-import { addCaseChange, addCaseRelated, addCaseSource, addCaseTimeline, deleteCase, publishCase, removeCaseChange, removeCaseRelated, removeCaseSource, removeCaseTimeline, reviewCase, updateCase, updateCaseChange, updateCaseRelated, updateCaseTimeline } from "@/app/admin/actions";
+import { addCaseChange, addCaseRelated, addCaseSource, addCaseTimeline, deleteCase, publishCase, removeCaseChange, removeCaseRelated, removeCaseSource, removeCaseTimeline, reviewCase, setNewsStatus, updateCase, updateCaseChange, updateCaseRelated, updateCaseTimeline } from "@/app/admin/actions";
 import {
   BRIEFING_KIND_LABEL,
   BRIEFING_STATUS_LABEL,
@@ -12,7 +12,7 @@ import {
   formatDateTime,
 } from "@/lib/admin/labels";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
-import type { AdminCaseDetail, ReviewStatus } from "@/lib/admin/types";
+import type { AdminCaseDetail, NewsItem, ReviewStatus } from "@/lib/admin/types";
 import type { CaseChange, RelatedContent, TimelineEvent } from "@/lib/cases/types";
 import { CATEGORY_LABEL, COUNTRY_LABEL, COUNTRY_ORDER, STATUS_STAMP, caseRoomCountry } from "@/lib/cases/labels";
 
@@ -182,6 +182,9 @@ async function CaseEditor({ id }: { id: string }) {
     throw error;
   }
   const publishers = new Set(c.sources.map((s) => s.publisher)).size;
+  const results = await Promise.allSettled(["kr", "foreign"].map((scope) => adminGet<{ followups: NewsItem[] }>(`/news?status=NEW&scope=${scope}`)));
+  const followupsUnavailable = results.some((result) => result.status === "rejected");
+  const followups = results.flatMap((result) => result.status === "fulfilled" ? result.value.followups : []).filter((item) => item.suggestions.some((candidate) => candidate.id === id));
 
   return (
     <div className="space-y-6">
@@ -192,11 +195,11 @@ async function CaseEditor({ id }: { id: string }) {
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-semibold tracking-tight">{c.title}</h1>
           <Badge color={REVIEW_COLOR[c.reviewStatus]}>{REVIEW_LABEL[c.reviewStatus]}</Badge>
-          <Badge color={c.isPublished ? "#3f8f84" : "#9a9389"}>{c.isPublished ? "공개 중" : "비공개"}</Badge>
+          <Badge color={c.isPublished ? "#3f8f84" : "#9a9389"}>{c.isPublished ? (c.status === "IN_PROGRESS" || c.status === "ON_TRIAL" ? "공개 설정 · 사건방 숨김" : "공개 중") : "비공개"}</Badge>
         </div>
         <p className="mt-1 text-xs text-subtle">
           {c.slug} · 마지막 확인 {formatDateTime(c.lastVerifiedAt)} · 수정 {formatDateTime(c.updatedAt)}
-          {c.isPublished && (
+          {c.isPublished && c.status !== "IN_PROGRESS" && c.status !== "ON_TRIAL" && (
             <>
               {" · "}
               <Link href={`/cases/${c.slug}`} className="underline">
@@ -206,6 +209,23 @@ async function CaseEditor({ id }: { id: string }) {
           )}
         </p>
       </header>
+
+      <Card>
+        <h2 className="text-sm font-semibold">후속 기사와 함께 수정하기 {followups.length}건</h2>
+        <p className="mt-2 text-xs leading-5 text-muted">수집된 뉴스에서 제목이 비슷한 기사 후보입니다. 원문을 확인하고 연결하면 출처·타임라인에 추가됩니다. 아래 기본 정보는 직접 수정해 주세요.</p>
+        <a href={`https://news.google.com/search?q=${encodeURIComponent(c.title)}`} target="_blank" rel="noreferrer noopener" className="mt-2 inline-block text-sm text-jade underline">외부 뉴스에서 추가로 찾아보기 ↗</a>
+        {followupsUnavailable && <p className="mt-2 text-sm text-clay-ink">일부 후속 기사 후보를 불러오지 못했습니다. 새 뉴스 확인에서 다시 확인해 주세요.</p>}
+        {followups.length === 0 && !followupsUnavailable && <p className="mt-2 text-sm text-muted">현재 확인할 후보가 없습니다.</p>}
+        <ul className="mt-3 space-y-3">{followups.map((item) => <li key={item.id} className="rounded-lg border border-line p-3">
+          <a href={item.url} target="_blank" rel="noreferrer noopener" className="font-medium underline">{item.titleKo ?? item.title} ↗</a>
+          <p className="mt-1 text-xs text-muted">{item.publisher} · {formatDateTime(item.publishedAt)}</p>
+          <ActionForm action={setNewsStatus.bind(null, item.id, item.status === "PUBLISHED" ? "PUBLISHED" : "NEW")} className="mt-2">
+            <input type="hidden" name="caseId" value={id} />
+            <input name="timelineTitle" maxLength={200} placeholder="타임라인 제목 (선택)" className={inputClass} />
+            <Button>확인 후 사건에 연결</Button>
+          </ActionForm>
+        </li>)}</ul>
+      </Card>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <Card>

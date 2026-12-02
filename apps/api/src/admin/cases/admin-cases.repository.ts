@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { BriefingKind, BriefingStatus, CaseReviewStatus } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
-import { closureSelect } from '../../cases/closure.js';
+import { closureSelect, closureWhere } from '../../cases/closure.js';
 import type { CaseEdit, CaseListQuery, ChangeAdd, RelatedAdd, SourceAdd, TimelineAdd } from './dto/admin-cases.dto.js';
 
 export const adminCaseRowSelect = {
@@ -93,6 +93,7 @@ export class AdminCasesRepository {
   list(query: CaseListQuery) {
     const where: Prisma.CaseWhereInput = {
       ...(query.review && { reviewStatus: query.review }),
+      ...(query.status === 'VERDICT' || query.status === 'CLOSED' ? closureWhere(query.status) : query.status ? { status: query.status } : {}),
       ...(query.published && { isPublished: query.published === 'true' }),
       ...(query.q && {
         OR: [

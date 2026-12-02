@@ -225,8 +225,8 @@ export type CaseDetailRow = NonNullable<
 /** 미리보기에서도 반려된 사건은 보여주지 않음 */
 function visibilityWhere(preview: boolean): Prisma.CaseWhereInput {
   return preview
-    ? { reviewStatus: { not: CaseReviewStatus.REJECTED }, AND: [{ status: { not: CaseStatus.IN_PROGRESS } }] }
-    : { isPublished: true, AND: [{ status: { not: CaseStatus.IN_PROGRESS } }] };
+    ? { reviewStatus: { not: CaseReviewStatus.REJECTED }, AND: [{ status: { notIn: [CaseStatus.IN_PROGRESS, CaseStatus.ON_TRIAL] } }] }
+    : { isPublished: true, AND: [{ status: { notIn: [CaseStatus.IN_PROGRESS, CaseStatus.ON_TRIAL] } }] };
 }
 
 /**

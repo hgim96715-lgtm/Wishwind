@@ -3,7 +3,7 @@ import { LinkArrow } from "@/components/common/LinkArrow";
 import { Suspense } from "react";
 import { Card, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
-import type { Analytics, InstagramPosts, Overview } from "@/lib/admin/types";
+import type { Analytics, InstagramPosts, Overview, NewsItem } from "@/lib/admin/types";
 
 export default function AdminHome() {
   return (
@@ -11,11 +11,19 @@ export default function AdminHome() {
       <PageTitle title="한눈에 보기" description="방문자 현황과 오늘 확인할 일을 살펴봅니다." />
       <div className="space-y-6">
         <Suspense fallback={<Skeleton />}><VisitorCards /></Suspense>
+        <Suspense fallback={<Skeleton />}><FollowupAlert /></Suspense>
         <Suspense fallback={<Skeleton />}><TodayReel /></Suspense>
         <Suspense fallback={<Skeleton />}><OverviewCards /></Suspense>
       </div>
     </>
   );
+}
+
+async function FollowupAlert() {
+  const responses = await Promise.allSettled(["kr", "foreign"].map((scope) => adminGet<{ followups: NewsItem[] }>(`/news?status=NEW&scope=${scope}`)));
+  const items = responses.flatMap((response) => response.status === "fulfilled" ? response.value.followups : []);
+  if (responses.some((response) => response.status === "rejected")) return <p className="rounded-xl border border-line p-4 text-sm text-muted">후속 기사 알림을 모두 불러오지 못했습니다. 새 뉴스 확인에서 다시 확인해 주세요.</p>;
+  return <Link href="/admin/news" className="block rounded-xl border border-jade/40 bg-jade/10 p-4 hover:border-jade"><p className="font-semibold">사건 후속 기사 검토 {items.length}건</p><p className="mt-1 text-sm text-muted">수사·재판 중 또는 미제 사건과 제목이 비슷한 기사입니다. 원문을 확인해 주세요.</p></Link>;
 }
 
 /** 2026-11-22T16:52:00Z → '11월 23일 오전 1시 52분' (한국 시간) */

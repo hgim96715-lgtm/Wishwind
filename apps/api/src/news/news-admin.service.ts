@@ -39,7 +39,7 @@ export class NewsAdminService {
       counts: Object.fromEntries(counts.map((c) => [c.status, c._count])),
       followups: recent.map((item) => ({
         ...item,
-        suggestions: suggestCases(item.titleKo ?? item.title, candidates.filter((c) => c.isPublished && c.status === CaseStatus.IN_PROGRESS)),
+        suggestions: suggestCases(item.titleKo ?? item.title, candidates.filter((c) => c.status === CaseStatus.IN_PROGRESS || c.status === CaseStatus.ON_TRIAL || c.status === CaseStatus.UNSOLVED)),
       })).filter((item) => item.suggestions.length > 0),
       papago: this.papago.isConfigured(),
     };

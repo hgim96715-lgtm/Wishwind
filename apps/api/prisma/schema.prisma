@@ -33,6 +33,7 @@ enum CaseCategory {
 enum CaseStatus {
   UNSOLVED
   IN_PROGRESS
+  ON_TRIAL
   SOLVED
 }
 

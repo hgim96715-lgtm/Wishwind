@@ -27,7 +27,15 @@ describe('case search visibility and parameter binding', () => {
     const { db, repo } = setup();
     await repo.findPage({ status: 'IN_PROGRESS', take: 20 }, false);
     expect(db.case.findMany.mock.calls[0][0].where).toMatchObject({
-      isPublished: true, status: 'IN_PROGRESS', AND: [{ status: { not: 'IN_PROGRESS' } }],
+      isPublished: true, status: 'IN_PROGRESS', AND: [{ status: { notIn: ['IN_PROGRESS', 'ON_TRIAL'] } }],
+    });
+  });
+
+  it('excludes cases still on trial from public results', async () => {
+    const { db, repo } = setup();
+    await repo.findPage({ status: 'ON_TRIAL', take: 20 }, false);
+    expect(db.case.findMany.mock.calls[0][0].where).toMatchObject({
+      status: 'ON_TRIAL', AND: [{ status: { notIn: ['IN_PROGRESS', 'ON_TRIAL'] } }],
     });
   });
 
