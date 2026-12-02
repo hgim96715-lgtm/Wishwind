@@ -157,6 +157,10 @@ model Case {
   overview String? @db.Text
 
   victimCountNote String? @map("victim_count_note") @db.VarChar(100)
+  imageData      String? @map("image_data") @db.Text
+  imageAlt       String? @map("image_alt") @db.VarChar(300)
+  imageSourceUrl String? @map("image_source_url") @db.VarChar(1000)
+  imageCredit    String? @map("image_credit") @db.VarChar(300)
 
   country  Country
   category CaseCategory

@@ -55,3 +55,21 @@ describe('AdminCasesService.addSource', () => {
     expect(repo.addSource).not.toHaveBeenCalled();
   });
 });
+
+describe('AdminCasesService.update 이미지 관리', () => {
+  function make() {
+    const original = { id: 'id-1', slug: 'case-1', title: '사건', status: 'SOLVED', isPublished: false, imageData: null, imageAlt: null, imageSourceUrl: null, imageCredit: null };
+    const repo = { findSummary: vi.fn().mockResolvedValue(original), update: vi.fn().mockResolvedValue(original), findDetail: vi.fn().mockResolvedValue(original) };
+    return { repo, service: new AdminCasesService(repo as unknown as AdminCasesRepository) };
+  }
+  it('출처와 대체 설명이 없는 이미지는 저장하지 않음', async () => {
+    const { service, repo } = make();
+    await expect(service.update('id-1', { imageData: 'image' })).rejects.toBeInstanceOf(BadRequestException);
+    expect(repo.update).not.toHaveBeenCalled();
+  });
+  it('이미지 삭제 시 설명과 출처도 함께 삭제함', async () => {
+    const { service, repo } = make();
+    await service.update('id-1', { imageData: null });
+    expect(repo.update).toHaveBeenCalledWith('id-1', { imageData: null, imageAlt: null, imageSourceUrl: null, imageCredit: null });
+  });
+});

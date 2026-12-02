@@ -219,20 +219,13 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
   return (
     <div className="space-y-6">
       {data.summary && <p className="text-base font-medium leading-7 text-foreground sm:text-lg sm:leading-8">{data.summary}</p>}
-      {data.slug === "bloch-bauer-klimt-art-restitution" && (
+      {data.imageData && data.imageAlt && (
         <figure className="max-w-sm overflow-hidden rounded-xl border border-line bg-surface p-3 sm:p-4">
-          <Image
-            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Gustav_Klimt_-_Portr%C3%A4t_der_Adele_Bloch-Bauer_I_%281907%29.jpg/500px-Gustav_Klimt_-_Portr%C3%A4t_der_Adele_Bloch-Bauer_I_%281907%29.jpg"
-            alt="구스타프 클림트가 그린 아델레 블로흐-바우어의 초상 I"
-            width={500}
-            height={500}
-            unoptimized
-            className="h-auto w-full rounded-lg object-contain"
-          />
-          <figcaption className="mt-3 text-xs leading-5 text-muted">
-            구스타프 클림트, 〈아델레 블로흐-바우어의 초상 I〉, 1907 ·{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Portr%C3%A4t_der_Adele_Bloch-Bauer_I_(1907).jpg" target="_blank" rel="noreferrer noopener" className="underline underline-offset-2">이미지 출처</a>
-          </figcaption>
+          <Image src={data.imageData} alt={data.imageAlt} width={900} height={900} unoptimized className="h-auto w-full rounded-lg object-contain" />
+          {(data.imageCredit || data.imageSourceUrl) && <figcaption className="mt-3 text-xs leading-5 text-muted">
+            {data.imageCredit}{data.imageCredit && data.imageSourceUrl && " · "}
+            {data.imageSourceUrl && <a href={data.imageSourceUrl} target="_blank" rel="noreferrer noopener" className="underline underline-offset-2">이미지 출처</a>}
+          </figcaption>}
         </figure>
       )}
       <dl className="rounded-xl border border-line bg-surface/60 px-4 py-4 text-sm sm:px-5">

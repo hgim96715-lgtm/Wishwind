@@ -120,7 +120,7 @@ export class AdminCasesRepository {
   findSummary(id: string) {
     return this.prisma.case.findUnique({
       where: { id },
-      select: { id: true, slug: true, title: true, status: true, isPublished: true },
+      select: { id: true, slug: true, title: true, status: true, isPublished: true, imageData: true, imageAlt: true, imageSourceUrl: true, imageCredit: true },
     });
   }
 

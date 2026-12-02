@@ -151,6 +151,10 @@ export interface SuspiciousCircumstance {
 
 export interface CaseDetail extends CaseListItem {
   overview: string | null;
+  imageData: string | null;
+  imageAlt: string | null;
+  imageSourceUrl: string | null;
+  imageCredit: string | null;
   victimCountNote: string | null;
   solvedAt: string | null;
   timeline: TimelineEvent[];

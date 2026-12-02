@@ -88,9 +88,15 @@ export async function logout() {
 
 export async function updateCase(id: string, _: ActionState, form: FormData) {
   const nullable = (key: string) => text(form, key) || null;
+  if (text(form, "caseImageState") !== "idle") return { error: "이미지 처리가 끝난 뒤 다시 저장해 주세요." };
+  const image = text(form, "caseImageData");
   return runCase(
     () =>
       adminSend(`/cases/${id}`, "PATCH", {
+        ...(image === "remove" ? { imageData: null, imageAlt: null, imageSourceUrl: null, imageCredit: null } : {
+          ...(image ? { imageData: image } : {}),
+          ...(form.has("caseImageAlt") ? { imageAlt: nullable("caseImageAlt"), imageSourceUrl: nullable("caseImageSourceUrl"), imageCredit: nullable("caseImageCredit") } : {}),
+        }),
         title: text(form, "title"),
         summary: text(form, "summary"),
         overview: nullable("overview"),

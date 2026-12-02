@@ -51,6 +51,10 @@ export interface AdminCaseDetail {
   title: string;
   summary: string;
   overview: string | null;
+  imageData: string | null;
+  imageAlt: string | null;
+  imageSourceUrl: string | null;
+  imageCredit: string | null;
   victimCountNote: string | null;
   country: Country;
   category: CaseCategory;

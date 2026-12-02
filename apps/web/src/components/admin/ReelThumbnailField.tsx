@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 
 /** 원본을 작은 WebP로 바꿔 저장한다. 원본 파일은 서버로 전송하지 않는다. */
-async function makeThumbnail(file: File): Promise<string> {
+export async function makeThumbnail(file: File): Promise<string> {
   if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) throw new Error("10MB 이하의 이미지 파일을 선택해 주세요.");
   const url = URL.createObjectURL(file);
   try {

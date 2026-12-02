@@ -17,8 +17,18 @@ const textOrNull = (max: number) =>
   z.union([z.string().trim().max(max), z.null()]).transform((v) => (v ? v : null));
 
 /** 관리실에서 고칠 수 있는 기본 필드. 타임라인·가해자 등은 JSON import로 고침 */
+const caseImageData = z.string().max(350_000).refine((value) => {
+  if (!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)) return false;
+  const bytes = Buffer.from(value.slice('data:image/webp;base64,'.length), 'base64');
+  return bytes.length <= 256_000 && bytes.subarray(0, 4).toString('ascii') === 'RIFF' && bytes.subarray(8, 12).toString('ascii') === 'WEBP';
+}, '이미지를 저장할 수 없습니다.');
+
 export const caseEditSchema = z
   .object({
+    imageData: z.union([caseImageData, z.null()]).optional(),
+    imageAlt: textOrNull(300),
+    imageSourceUrl: z.union([z.url({ protocol: /^https?$/ }).max(1000), z.null()]).optional(),
+    imageCredit: textOrNull(300),
     title: z.string().trim().min(1).max(200),
     summary: z.string().trim().min(1).max(500),
     overview: textOrNull(20_000),

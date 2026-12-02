@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ActionForm, Button } from "@/components/admin/ActionForm";
+import { CaseImageField } from "@/components/admin/CaseImageField";
 import { Badge, Card, ErrorBox, Field, Skeleton, inputClass } from "@/components/admin/ui";
 import { addCaseChange, addCaseRelated, addCaseSource, addCaseTimeline, deleteCase, publishCase, removeCaseChange, removeCaseRelated, removeCaseSource, removeCaseTimeline, reviewCase, updateCase, updateCaseChange, updateCaseRelated, updateCaseTimeline } from "@/app/admin/actions";
 import {
@@ -218,6 +219,7 @@ async function CaseEditor({ id }: { id: string }) {
             <Field label="개요">
               <textarea name="overview" defaultValue={c.overview ?? ""} rows={10} className={inputClass} />
             </Field>
+            <CaseImageField image={{ data: c.imageData, alt: c.imageAlt, sourceUrl: c.imageSourceUrl, credit: c.imageCredit }} />
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label="나라">
                 {/* 사건방처럼 중국은 기타로 묶음. 예전 중국(CN) 사건은 기타로 보이고, 저장하면 기타로 바뀜 */}
