@@ -98,6 +98,7 @@ const RELATED_KIND_LABEL: Record<string, string> = {
   DOCUMENTARY: "다큐멘터리",
   TV_PROGRAM: "방송",
   YOUTUBE: "유튜브",
+  INSTAGRAM_REEL: "인스타그램 릴스",
   PODCAST: "팟캐스트",
   MOVIE: "영화",
   SERIES: "시리즈",
@@ -117,17 +118,17 @@ function RelatedFields({ item }: { item?: RelatedContent }) {
           </select>
         </Field>
         <Field label="방송사·채널·플랫폼">
-          <input name="platform" required maxLength={100} defaultValue={item?.platform} placeholder="예: 웨이브, 티빙, 넷플릭스, 디즈니+, 유튜브, 교보문고" className={inputClass} />
+          <input name="platform" required maxLength={100} defaultValue={item?.platform} placeholder="예: 인스타그램, 유튜브, 넷플릭스, 디즈니+" className={inputClass} />
         </Field>
       </div>
       <Field label="제목" hint="예: 그것이 알고 싶다 1234회 ‘…’">
         <input name="title" required maxLength={300} defaultValue={item?.title} className={inputClass} />
       </Field>
-      <Field label="주소(URL)" hint="https 주소만 됩니다. 위키는 넣지 않습니다.">
+      <Field label="주소(URL)" hint="https 주소만 됩니다. 릴스는 인스타그램의 릴스 주소를 입력합니다. 위키는 넣지 않습니다.">
         <input name="url" type="url" required maxLength={1000} defaultValue={item?.url} placeholder="https://" className={inputClass} />
       </Field>
       <div className="grid gap-3 sm:grid-cols-3">
-        <Field label="만든 사람" hint="직접 만든 유튜브 영상은 Wishwind로 입력하면 별도 표시됩니다.">
+        <Field label="만든 사람" hint="직접 만든 유튜브 영상·인스타그램 릴스는 Wishwind로 입력하면 별도 표시됩니다.">
           <input name="creator" maxLength={200} defaultValue={item?.creator ?? ""} className={inputClass} />
         </Field>
         <Field label="공개 연도">

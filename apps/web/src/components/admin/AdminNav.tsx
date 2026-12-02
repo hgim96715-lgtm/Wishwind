@@ -3,8 +3,9 @@
 import { LinkArrow } from "@/components/common/LinkArrow";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
-import { LuChartColumn, LuClapperboard, LuClipboardList, LuFolderSearch, LuInbox, LuLayoutDashboard, LuLogOut, LuMessageSquareHeart, LuNewspaper, LuShieldAlert, LuShieldCheck, LuUserRoundSearch, LuUsers,  } from "react-icons/lu";
+import { LuChartColumn, LuClapperboard, LuClipboardList, LuFolderSearch, LuInbox, LuLayoutDashboard, LuLogOut, LuMenu, LuX, LuMessageSquareHeart, LuNewspaper, LuShieldAlert, LuShieldCheck, LuUserRoundSearch, LuUsers,  } from "react-icons/lu";
 import { logout } from "@/app/admin/actions";
 
 const GROUPS = [
@@ -33,6 +34,7 @@ const GROUPS = [
 
 export function AdminNav() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <aside className="border-b border-line bg-surface/70 md:min-h-screen md:w-56 md:shrink-0 md:border-r md:border-b-0">
       <div className="flex items-center justify-between px-5 py-4 md:block">
@@ -40,16 +42,17 @@ export function AdminNav() {
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">Case Office</p>
           <p className="text-lg font-semibold">관리실</p>
         </Link>
-        <Link href="/" className="text-xs text-subtle hover:text-foreground md:mt-1 md:inline-block">
-          사이트 보기 <LinkArrow direction="external" />
-        </Link>
+        <div className="flex items-center gap-3 md:block">
+          <Link href="/" className="text-xs text-subtle hover:text-foreground md:mt-1 md:inline-block">사이트 보기 <LinkArrow direction="external" /></Link>
+          <button type="button" aria-label={menuOpen ? "관리실 메뉴 닫기" : "관리실 메뉴 열기"} aria-expanded={menuOpen} aria-controls="admin-navigation" onClick={() => setMenuOpen((open) => !open)} className="inline-flex size-11 items-center justify-center rounded-lg border border-line text-foreground md:hidden">{menuOpen ? <LuX aria-hidden className="size-5" /> : <LuMenu aria-hidden className="size-5" />}</button>
+        </div>
       </div>
-      <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:overflow-visible">
+      <nav id="admin-navigation" aria-label="관리실 메뉴" className={`${menuOpen ? "block" : "hidden"} max-h-[70dvh] overflow-y-auto border-t border-line px-3 pb-4 md:block md:max-h-none md:overflow-visible md:border-0`}>
         {GROUPS.map((group) => (
-          <div key={group.title} className="flex shrink-0 gap-1 md:block md:pt-3">
-            <p className="hidden px-3 pb-1 text-[11px] font-semibold text-subtle md:block">{group.title}</p>
+          <div key={group.title} className="pt-3">
+            <p className="px-3 pb-1 text-[11px] font-semibold text-subtle">{group.title}</p>
             {group.links.map(({ href, label, icon: Icon }) => (
-              <Link key={href} href={href} aria-current={(href === "/admin" ? pathname === href : pathname === href || pathname.startsWith(href + "/")) ? "page" : undefined} className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-line/50 hover:text-foreground aria-[current=page]:bg-jade/15 aria-[current=page]:font-bold aria-[current=page]:text-jade-ink">
+              <Link key={href} href={href} onClick={() => setMenuOpen(false)} aria-current={(href === "/admin" ? pathname === href : pathname === href || pathname.startsWith(href + "/")) ? "page" : undefined} className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-line/50 hover:text-foreground aria-[current=page]:bg-jade/15 aria-[current=page]:font-bold aria-[current=page]:text-jade-ink">
                 <Icon aria-hidden className="size-4" />{label}
               </Link>
             ))}

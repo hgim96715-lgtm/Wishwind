@@ -176,6 +176,7 @@ export interface CaseDetail extends CaseListItem {
 }
 
 export type RelatedKind =
+  | "INSTAGRAM_REEL"
   | "DOCUMENTARY"
   | "TV_PROGRAM"
   | "YOUTUBE"

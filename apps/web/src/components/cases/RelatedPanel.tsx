@@ -13,6 +13,7 @@ import type { CaseDetail, RelatedContent, RelatedKind, SourceType } from "@/lib/
 
 const KIND: Partial<Record<RelatedKind, { label: string; icon: IconType }>> = {
   YOUTUBE: { label: "유튜브", icon: LuMonitorPlay },
+  INSTAGRAM_REEL: { label: "인스타그램 릴스", icon: LuClapperboard },
   DOCUMENTARY: { label: "다큐멘터리", icon: LuClapperboard },
   MOVIE: { label: "영화", icon: LuFilm },
   SERIES: { label: "시리즈", icon: LuMonitorPlay },
@@ -52,13 +53,14 @@ function safeHost(url: string) {
  */
 export function RelatedPanel({ data }: { data: CaseDetail }) {
   const related = data.relatedContents ?? [];
-  const wishwindVideos = related.filter((r) => r.kind === "YOUTUBE" && r.creator?.trim().toLowerCase() === "wishwind");
+  const wishwindVideos = related.filter((r) => (r.kind === "YOUTUBE" || r.kind === "INSTAGRAM_REEL") && r.creator?.trim().toLowerCase() === "wishwind");
+  const otherReels = related.filter((r) => r.kind === "INSTAGRAM_REEL" && r.creator?.trim().toLowerCase() !== "wishwind");
   const sources = data.sources ?? [];
   const official = sources.filter((s) => OFFICIAL.includes(s.type));
 
   const hasMedia = GROUPS.some(({ kinds }) => related.some((r) => kinds.includes(r.kind)));
 
-  if (!hasMedia && wishwindVideos.length === 0 && official.length === 0) {
+  if (!hasMedia && wishwindVideos.length === 0 && otherReels.length === 0 && official.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-subtle">
         아직 모아 둔 콘텐츠가 없습니다.
@@ -76,6 +78,7 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
           </ul>
         </Section>
       )}
+      {otherReels.length > 0 && <Section title="인스타그램 릴스"><ul className="grid gap-3">{otherReels.map((item) => <li key={item.id}><ContentCard item={item} /></li>)}</ul></Section>}
       {GROUPS.map(({ title, kinds }) => {
         const items = related.filter((r) => kinds.includes(r.kind));
         if (items.length === 0) return null;
@@ -152,7 +155,7 @@ function ContentCard({ item }: { item: RelatedContent }) {
         <h4 className="mt-1 break-words text-base font-semibold leading-6 text-foreground [overflow-wrap:anywhere]">{item.title}</h4>
         {item.creator && <p className="mt-1 text-xs text-muted">{item.creator}</p>}
         {item.note && <RelatedDescription text={item.note} />}
-        <a href={item.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-fg after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{isInfoOnly(item.url) ? "정보 페이지 보기" : "콘텐츠 보기"}<LuExternalLink aria-hidden className="size-3.5" /></a>
+        <a href={item.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-fg after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{isInfoOnly(item.url) ? "정보 페이지 보기" : item.kind === "INSTAGRAM_REEL" ? "인스타그램에서 릴스 보기" : item.kind === "YOUTUBE" ? "유튜브에서 영상 보기" : "콘텐츠 보기"}<LuExternalLink aria-hidden className="size-3.5" /></a>
       </div>
     </article>
   );

@@ -16,6 +16,14 @@ describe('관련 콘텐츠 입력 검사', () => {
     expect(() => relatedAddSchema.parse({ ...base, url: 'http://example.com' })).toThrow();
   });
 
+  it('인스타그램 릴스 주소를 검증함', () => {
+    const reel = { ...base, kind: 'INSTAGRAM_REEL', platform: '인스타그램', creator: 'Wishwind' };
+    expect(relatedAddSchema.safeParse({ ...reel, url: 'https://www.instagram.com/reel/ABC123/' }).success).toBe(true);
+    expect(relatedAddSchema.safeParse({ ...reel, url: 'https://www.instagram.com/wishwind.official/reel/ABC123/' }).success).toBe(true);
+    expect(relatedAddSchema.safeParse({ ...reel, url: 'https://instagram.com.evil.example/reel/ABC123/' }).success).toBe(false);
+    expect(relatedAddSchema.safeParse({ ...reel, url: 'https://www.instagram.com/wishwind.official/' }).success).toBe(false);
+  });
+
   it('각색 작품은 메모가 있어야 함', () => {
     expect(() => relatedAddSchema.parse({ ...base, kind: 'MOVIE', isDramatized: true })).toThrow();
     expect(relatedAddSchema.parse({ ...base, kind: 'MOVIE', isDramatized: true, note: '사건을 모티브로 한 극영화' }).isDramatized).toBe(true);

@@ -10,11 +10,6 @@ import type {
   UserContentStatus,
 } from "@/lib/cases/types";
 
-interface PollsState {
-  choices: string[];
-  polls: { questionId: string; myChoice: number | null; votes: number[] | null }[];
-}
-
 const ANSWER_MAX = 500;
 const QUESTION_MAX = 200;
 
@@ -37,61 +32,6 @@ async function send<T>(path: string, method: "PUT" | "POST", body?: unknown) {
     );
   }
   return data;
-}
-
-/** 로그인 없이 고르는 객관식 의견. 고르기 전에는 득표를 숨기고, 고르면 비율을 보여 줌 */
-function PollBox({
-  choices,
-  poll,
-  onVote,
-}: {
-  choices: string[];
-  poll: PollsState["polls"][number];
-  onVote: (choice: number) => Promise<void>;
-}) {
-  const [pending, setPending] = useState(false);
-  const total = poll.votes?.reduce((n, v) => n + v, 0) ?? 0;
-  return (
-    <div className="mt-3">
-      <p className="text-xs font-semibold text-muted">가장 가까운 생각을 하나 골라 주세요</p>
-      <ul className="mt-2 space-y-1.5">
-        {choices.map((label, i) => {
-          const count = poll.votes?.[i] ?? 0;
-          const percent = total > 0 ? Math.round((count / total) * 100) : 0;
-          const mine = poll.myChoice === i;
-          return (
-            <li key={label}>
-              <button
-                type="button"
-                disabled={poll.myChoice !== null || pending}
-                aria-pressed={mine}
-                onClick={() => {
-                  setPending(true);
-                  onVote(i).finally(() => setPending(false));
-                }}
-                className={`relative flex min-h-10 w-full items-center justify-between gap-3 overflow-hidden rounded-lg border px-3 text-left text-sm transition-colors enabled:hover:border-brand/60 disabled:cursor-default ${
-                  mine ? "border-brand font-semibold" : "border-line"
-                } bg-surface`}
-              >
-                {poll.votes && (
-                  <span
-                    aria-hidden
-                    className="absolute inset-y-0 left-0 bg-brand/15"
-                    style={{ width: `${percent}%` }}
-                  />
-                )}
-                <span className="relative">{label}</span>
-                {poll.votes && <span className="relative text-xs tabular-nums text-muted">{percent}%</span>}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {poll.votes && (
-        <p className="mt-1.5 text-[11px] text-subtle">{total.toLocaleString("ko-KR")}명이 참여했습니다.</p>
-      )}
-    </div>
-  );
 }
 
 function ReportButton({ onReport }: { onReport: () => Promise<void> }) {
@@ -154,6 +94,7 @@ function NoteForm({
   initial,
   onSubmit,
   onDelete,
+  allowUncertain = false,
 }: {
   label: string;
   /** 쓰는 칸 위의 안내 한 줄 */
@@ -165,6 +106,7 @@ function NoteForm({
   onSubmit: (body: string) => Promise<string>;
   /** 내가 이미 남긴 노트일 때만: 지우기 */
   onDelete?: () => Promise<void>;
+  allowUncertain?: boolean;
 }) {
   const [body, setBody] = useState(initial);
   const [pending, setPending] = useState(false);
@@ -197,6 +139,7 @@ function NoteForm({
           className="mt-2 w-full resize-y rounded-lg border border-line bg-background p-3 text-base font-normal leading-6 outline-none focus-visible:ring-4 focus-visible:ring-brand/25"
         />
       </label>
+      {allowUncertain && !body.trim() && <button type="button" onClick={() => setBody("지금 자료만으로는 판단하기 어렵습니다.")} className="mt-2 rounded-lg border border-line px-3 py-2 text-xs font-semibold text-muted hover:border-brand/60 hover:text-foreground">지금 자료만으로는 판단하기 어렵다</button>}
       <div className="mt-1 flex items-center justify-between gap-3">
         <span className="text-xs text-subtle">
           {body.length}/{max}
@@ -255,7 +198,6 @@ export function CaseNotes({
 }) {
   const [notes, setNotes] = useState<CaseNotesState | null>(null);
   const [failed, setFailed] = useState(false);
-  const [polls, setPolls] = useState<PollsState | null>(null);
   const base = `/api/case-notes/${encodeURIComponent(slug)}`;
 
   useEffect(() => {
@@ -270,22 +212,8 @@ export function CaseNotes({
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
       });
-    if (!solved) {
-      fetch(`${base}/polls`, { signal: controller.signal, cache: "no-store" })
-        .then((res) => (res.ok ? (res.json() as Promise<PollsState>) : null))
-        .then((data) => data && setPolls(data))
-        .catch(() => null);
-    }
     return () => controller.abort();
-  }, [base, readOnly, solved]);
-
-  const votePoll = async (questionId: string, choice: number) => {
-    try {
-      setPolls(await send<PollsState>(`${base}/polls/${questionId}`, "PUT", { choice }));
-    } catch {
-      // 이미 투표했거나 차단된 경우 조용히 무시
-    }
-  };
+  }, [base, readOnly]);
 
   const save = async (path: string, method: "PUT" | "POST", body: string) => {
     const saved = await send<CaseNoteSaveResult>(`${base}${path}`, method, { body });
@@ -353,13 +281,6 @@ export function CaseNotes({
                   {q.answer}
                 </p>
               )}
-              {!readOnly && polls?.polls.find((p) => p.questionId === q.id) && (
-                <PollBox
-                  choices={polls.choices}
-                  poll={polls.polls.find((p) => p.questionId === q.id)!}
-                  onVote={(choice) => votePoll(q.id, choice)}
-                />
-              )}
               {note && (
                 <div className="mt-3 border-t border-brand/25 pt-1">
                   {note.mine && STATUS_NOTICE[note.mine.status] && (
@@ -369,7 +290,8 @@ export function CaseNotes({
                     <NoteForm
                       key={note.mine?.body ?? "new"}
                       label={note.mine ? "내 수사 노트" : "내 생각 남기기 (선택)"}
-                      guide="한 줄만 남겨도 괜찮습니다 (선택). 누군가를 탓하기보다, 같은 일을 막으려면 무엇이 필요할지 적어 주세요."
+                      guide="자료를 바탕으로 생각을 남겨 주세요. 판단을 유보해도 괜찮습니다."
+                      allowUncertain={!note.mine}
                       placeholder="이 질문에 대한 내 생각을 적어 주세요. 특정인을 범인으로 단정하는 글은 남길 수 없습니다."
                       submitLabel={note.mine ? "노트 수정하기" : "수사 노트 남기기"}
                       max={ANSWER_MAX}

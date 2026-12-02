@@ -39,6 +39,7 @@ const MEDIA_KIND: Record<RelatedKind, string> = {
   DOCUMENTARY: "다큐멘터리",
   TV_PROGRAM: "방송",
   YOUTUBE: "유튜브",
+  INSTAGRAM_REEL: "인스타그램 릴스",
   PODCAST: "팟캐스트",
   MOVIE: "영화",
   SERIES: "시리즈",

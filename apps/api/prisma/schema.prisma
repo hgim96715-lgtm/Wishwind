@@ -132,6 +132,7 @@ enum SourceType {
 }
 
 enum RelatedKind {
+  INSTAGRAM_REEL
   DOCUMENTARY
   TV_PROGRAM
   YOUTUBE

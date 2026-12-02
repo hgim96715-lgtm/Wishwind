@@ -4,7 +4,7 @@ import type { MissingDetailRow, MissingListRow } from './missing.repository.js';
 /** 모든 카드에 붙이는 제보 창구: 찾기 목적에 맞게 실제 제보로 이어지게 함 */
 export const TIP_LINKS: Record<MissingSource, { label: string; url: string }> = {
   FBI: { label: 'FBI에 제보하기', url: 'https://tips.fbi.gov' },
-  SAFE182: { label: '182에 제보하기', url: 'https://www.safe182.go.kr' },
+  SAFE182: { label: '경찰청에서 제보 안내 보기', url: 'https://www.safe182.go.kr' },
 };
 
 export const SOURCE_LABEL: Record<MissingSource, string> = {

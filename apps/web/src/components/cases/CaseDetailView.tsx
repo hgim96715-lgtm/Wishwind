@@ -78,7 +78,7 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       id: "related",
       label: "관련 콘텐츠",
       count:
-        (data.relatedContents?.filter((item) => ["DOCUMENTARY", "MOVIE", "SERIES", "BOOK"].includes(item.kind) || (item.kind === "YOUTUBE" && item.creator?.trim().toLowerCase() === "wishwind")).length ?? 0) +
+        (data.relatedContents?.filter((item) => ["DOCUMENTARY", "MOVIE", "SERIES", "BOOK", "INSTAGRAM_REEL"].includes(item.kind) || (item.kind === "YOUTUBE" && item.creator?.trim().toLowerCase() === "wishwind")).length ?? 0) +
         (data.sources?.filter((source) => ["COURT", "GOVERNMENT"].includes(source.type)).length ?? 0) ||
         undefined,
       panel: <RelatedPanel data={data} />,

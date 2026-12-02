@@ -106,7 +106,13 @@ const relatedFields = {
 export const relatedAddSchema = z.object(relatedFields).refine((v) => !v.isDramatized || !!v.note, {
   message: '각색 작품은 메모에 "사건을 모티브로 한 극영화"처럼 적어 주세요',
   path: ['note'],
-});
+}).refine((v) => {
+  if (v.kind !== RelatedKind.INSTAGRAM_REEL) return true;
+  try {
+    const url = new URL(v.url);
+    return /^(?:www\.)?instagram\.com$/i.test(url.hostname) && /^(?:\/[^/]+)?\/reel\/[^/]+\/?$/i.test(url.pathname);
+  } catch { return false; }
+}, { message: '인스타그램 릴스 주소를 입력해 주세요.', path: ['url'] });
 /** 추가와 고치기 모두 칸 전체를 보냄 (고치기는 통째로 바꿈) */
 export type RelatedAdd = z.infer<typeof relatedAddSchema>;
 
