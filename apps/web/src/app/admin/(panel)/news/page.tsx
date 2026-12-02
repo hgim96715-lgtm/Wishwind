@@ -29,7 +29,7 @@ export default function NewsPage({
     <>
       <PageTitle
         title="새 뉴스 확인"
-        description="Google 뉴스에서 사건·실종 기사의 제목과 링크를 몇 시간마다 모읍니다. 공개를 누른 기사만 브리핑룸 ‘새 소식’에 보입니다. 사건에 연결하면 그 사건의 출처와 타임라인에 기사가 한 줄 추가되고, 사건방에 없는 새 사건은 ‘수사 중’ 초안으로 만들 수 있습니다."
+        description="수집된 사건·실종 기사를 검토하고 브리핑룸에 공개합니다. 사건에 연결하거나 새 사건 초안을 만들 수 있습니다."
       />
       <div className="mb-5 flex flex-wrap items-start gap-3">
         <ActionForm action={syncNews}>

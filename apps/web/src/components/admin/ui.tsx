@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export function Badge({ children, color }: { children: ReactNode; color: string }) {
   return (
     <span
-      className="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap"
+      className="inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-bold whitespace-nowrap"
       style={{ color, borderColor: `${color}66`, backgroundColor: `${color}12` }}
     >
       {children}
@@ -13,16 +13,16 @@ export function Badge({ children, color }: { children: ReactNode; color: string 
 
 export function PageTitle({ title, description }: { title: string; description?: string }) {
   return (
-    <header className="mb-6">
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-      {description && <p className="mt-1 text-sm text-muted">{description}</p>}
+    <header className="mb-7 border-b border-line pb-5">
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      {description && <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">{description}</p>}
     </header>
   );
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-lg border border-line bg-surface p-5 ${className}`}>{children}</section>
+    <section className={`rounded-xl border border-line bg-surface p-5 shadow-sm sm:p-6 ${className}`}>{children}</section>
   );
 }
 
@@ -77,7 +77,7 @@ export function FilterTabs({
           key={item.key}
           href={item.href}
           aria-current={item.key === current ? "page" : undefined}
-          className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+          className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
             item.key === current
               ? "border-foreground bg-foreground text-surface"
               : "border-line bg-surface text-muted hover:border-foreground/40"

@@ -39,7 +39,7 @@ async function Dashboard() {
         <h2 className="font-semibold">최근 30일 채널 성과</h2>
         <p className="mt-1 text-xs text-muted">{snap.period.startDate} ~ {snap.period.endDate} · 유튜브 분석 수치는 처리 지연으로 최근 날짜가 빠질 수 있습니다.</p>
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {[["조회수", snap.totals?.views, '회'], ["시청 시간", snap.totals?.estimatedMinutesWatched, '분'], ["늘어난 구독", snap.totals?.subscribersGained, '명'], ["구독 취소", snap.totals?.subscribersLost, '명']].map(([label, value, unit]) => <div key={String(label)} className="rounded-lg border border-line p-3"><p className="text-xs text-muted">{label}</p><p className="mt-1 text-xl font-semibold">{number(value)}{value == null ? '' : unit}</p></div>)}
+          {[["조회수", snap.totals?.views, '회'], ["시청 시간", snap.totals?.estimatedMinutesWatched, '분'], ["늘어난 구독", snap.totals?.subscribersGained, '명'], ["구독 취소", snap.totals?.subscribersLost, '명']].map(([label, value, unit]) => <div key={String(label)} className="rounded-xl border border-line bg-background/40 p-4"><p className="text-sm font-semibold text-muted">{label}</p><p className="mt-2 text-3xl font-bold tabular-nums">{number(value)}{value == null ? '' : unit}</p></div>)}
         </div>
         <p className="mt-3 text-xs text-muted">현재 구독자: {number(snap.channel.subscribers)}{snap.channel.subscribers == null ? '' : '명'} · 공개 채널 수치</p>
       </Card>

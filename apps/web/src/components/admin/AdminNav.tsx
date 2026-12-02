@@ -1,26 +1,38 @@
+"use client";
 
 import { LinkArrow } from "@/components/common/LinkArrow";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { LuChartColumn, LuClapperboard, LuClipboardList, LuFolderSearch, LuInbox, LuLayoutDashboard, LuLogOut, LuMessageSquareHeart, LuNewspaper, LuShieldAlert, LuShieldCheck, LuUserRoundSearch, LuUsers,  } from "react-icons/lu";
 import { logout } from "@/app/admin/actions";
 
-const LINKS = [
-  { href: "/admin", label: "한눈에 보기", icon: LuLayoutDashboard },
-  { href: "/admin/users", label: "사용자 관리", icon: LuUsers },
-  { href: "/admin/missing", label: "실종자분들의 관리", icon: LuUserRoundSearch },
-  { href: "/admin/cases", label: "사건 검토·수정", icon: LuFolderSearch },
-  { href: "/admin/news", label: "새 뉴스 확인", icon: LuNewspaper },
-  { href: "/admin/briefing", label: "브리핑 글·공지", icon: LuClipboardList },
-  { href: "/admin/moderation", label: "부적절한 글", icon: LuShieldAlert },
-  { href: "/admin/inquiries", label: "문의", icon: LuInbox },
-  { href: "/admin/feedback", label: "의견", icon: LuMessageSquareHeart },
-  { href: "/admin/analytics", label: "성과 분석", icon: LuChartColumn },
-  { href: "/admin/instagram/manage", label: "릴스 만들기", icon: LuClapperboard },
-  { href: "/admin/privacy", label: "개인정보 처리방침", icon: LuShieldCheck },
+const GROUPS = [
+  { title: "운영 현황", links: [
+    { href: "/admin", label: "한눈에 보기", icon: LuLayoutDashboard },
+    { href: "/admin/analytics", label: "성과 분석", icon: LuChartColumn },
+    { href: "/admin/growth", label: "운영 목표·기록", icon: LuClipboardList },
+    { href: "/admin/instagram/manage", label: "릴스 만들기", icon: LuClapperboard },
+  ] },
+  { title: "콘텐츠 관리", links: [
+    { href: "/admin/cases", label: "사건 검토·수정", icon: LuFolderSearch },
+    { href: "/admin/missing", label: "실종자분들의 관리", icon: LuUserRoundSearch },
+    { href: "/admin/news", label: "새 뉴스 확인", icon: LuNewspaper },
+    { href: "/admin/briefing", label: "브리핑 글·공지", icon: LuClipboardList },
+  ] },
+  { title: "소통과 사용자", links: [
+    { href: "/admin/inquiries", label: "문의", icon: LuInbox },
+    { href: "/admin/feedback", label: "의견", icon: LuMessageSquareHeart },
+    { href: "/admin/moderation", label: "부적절한 글", icon: LuShieldAlert },
+    { href: "/admin/users", label: "사용자 관리", icon: LuUsers },
+  ] },
+  { title: "사이트 설정", links: [
+    { href: "/admin/privacy", label: "개인정보 처리방침", icon: LuShieldCheck },
+  ] },
 ] as const;
 
 export function AdminNav() {
+  const pathname = usePathname();
   return (
     <aside className="border-b border-line bg-surface/70 md:min-h-screen md:w-56 md:shrink-0 md:border-r md:border-b-0">
       <div className="flex items-center justify-between px-5 py-4 md:block">
@@ -33,15 +45,15 @@ export function AdminNav() {
         </Link>
       </div>
       <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:overflow-visible">
-        {LINKS.map(({ href, label, icon: Icon }) => (
-          <Link
-            key={href}
-            href={href}
-            className="flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-line/50 hover:text-foreground"
-          >
-            <Icon aria-hidden className="size-4" />
-            {label}
-          </Link>
+        {GROUPS.map((group) => (
+          <div key={group.title} className="flex shrink-0 gap-1 md:block md:pt-3">
+            <p className="hidden px-3 pb-1 text-[11px] font-semibold text-subtle md:block">{group.title}</p>
+            {group.links.map(({ href, label, icon: Icon }) => (
+              <Link key={href} href={href} aria-current={(href === "/admin" ? pathname === href : pathname === href || pathname.startsWith(href + "/")) ? "page" : undefined} className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-line/50 hover:text-foreground aria-[current=page]:bg-jade/15 aria-[current=page]:font-bold aria-[current=page]:text-jade-ink">
+                <Icon aria-hidden className="size-4" />{label}
+              </Link>
+            ))}
+          </div>
         ))}
         <form action={logout} className="md:mt-4">
           <button

@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { GrowthWorkspace } from "@/components/admin/GrowthWorkspace";
 import { AnalysisNav } from "@/components/admin/AnalysisNav";
 import { Card, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
@@ -17,25 +18,27 @@ function nowInKst() { return Date.now() + 9 * 3_600_000; }
 export default function GrowthPage() {
   return (
     <>
-      <PageTitle title="성장 계획" description="릴스에서 사이트 방문으로, 신뢰를 쌓아 후원과 공익 협업으로 이어지는 과정을 살펴봅니다." />
+      <PageTitle title="성장 계획" description="위시윈드의 목적과 채널 목표, 실험 결과를 한곳에서 살펴봅니다." />
       <AnalysisNav current="growth" />
       <div className="space-y-6">
+        <GrowthWorkspace />
+        <Suspense fallback={<Skeleton />}><ChannelSummary /></Suspense>
         <Suspense fallback={<Skeleton />}><ReelStatus /></Suspense>
 
         <Card className="border-jade-ink/30 bg-jade/5">
-          <p className="text-xs font-semibold text-jade-ink">지금의 제안</p>
-          <h2 className="mt-2 text-lg font-semibold">하루 1개는 필수가 아님</h2>
-          <p className="mt-2 text-sm leading-7 text-muted">매일 올릴 수 있다면 실험할 기회가 늘어나지만, 매일 게시해야 성장한다는 보장은 없습니다. 사건의 사실관계와 출처를 확인하고 무리 없이 지속할 수 있는 빈도를 우선으로 정합니다. 예를 들어 주 3~5회로 2주간 운영해 본 뒤 제작 부담과 반응을 비교해 볼 수 있습니다.</p>
-          <p className="mt-2 text-xs leading-5 text-muted">위 빈도는 위시윈드를 위한 실험 제안이며, 플랫폼의 공식 기준이나 성장 보장이 아닙니다. 게시 후 지난 시간이 다른 릴스는 같은 조건으로 비교하기 어렵습니다.</p>
+          <p className="text-xs font-bold text-jade-ink">위시윈드의 운영 목표</p>
+          <h2 className="mt-2 text-xl font-bold">매일 릴스 1개</h2>
+          <p className="mt-2 text-sm leading-7 text-muted">매일 사건 한 편을 기록하고, 사실관계와 출처를 확인한 뒤 게시합니다. 한눈에 보기에서 오늘 기록을 확인할 수 있습니다.</p>
         </Card>
 
         <section>
           <h2 className="text-lg font-semibold">다음에 확인할 흐름</h2>
           <p className="mt-1 text-sm text-muted">숫자 하나보다 콘텐츠를 본 뒤 어떤 행동으로 이어지는지 확인합니다.</p>
-          <div className="mt-3 grid gap-3 md:grid-cols-3">
+          <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             <Step number="01" title="릴스에서 관심" text="조회·건너뛰기·시청 시간을 비교하고, 비슷한 시점에 측정한 게시물끼리 첫 문장과 주제를 살펴봅니다." href="/admin/instagram/reels" link="릴스 분석 보기" />
-            <Step number="02" title="사이트에서 기록" text="인스타 유입과 처음 방문한 페이지를 확인합니다. 일부 방문은 직접 유입으로 잡힐 수 있습니다." href="/admin/analytics" link="방문자 분석 보기" />
-            <Step number="03" title="참여와 신뢰" text="저장·공유, 사이트 내 참여와 문의가 꾸준히 쌓이는지 확인합니다. 누락된 수치를 0으로 단정하지 않습니다." href="/admin/instagram" link="인스타 성과 보기" />
+            <Step number="02" title="유튜브에서 발견" text="쇼츠와 일반 영상은 따로 비교하고, 유튜브 성과의 수집 시각과 제공 여부를 확인합니다." href="/admin/youtube" link="유튜브 성과 보기" />
+            <Step number="03" title="사이트에서 기록" text="인스타 유입과 처음 방문한 페이지를 확인합니다. 일부 방문은 직접 유입으로 잡힐 수 있습니다." href="/admin/analytics" link="방문자 분석 보기" />
+            <Step number="04" title="참여와 신뢰" text="저장·공유, 사이트 내 참여와 문의가 꾸준히 쌓이는지 확인합니다. 누락된 수치를 0으로 단정하지 않습니다." href="/admin/instagram" link="인스타 성과 보기" />
           </div>
         </section>
 
@@ -107,4 +110,23 @@ async function ReelStatus() {
 
 function Stat({ label, value, hint }: { label: string; value: string; hint: string }) {
   return <Card><p className="text-xs text-muted">{label}</p><p className="mt-1 text-xl font-semibold tabular-nums">{value}</p><p className="mt-1 text-xs leading-5 text-muted">{hint}</p></Card>;
+}
+
+async function ChannelSummary() {
+  await connection();
+  type YoutubeStatus = { syncedAt: string | null; snapshot: { channel: { subscribers: string | null }; period: { startDate: string; endDate: string }; totals: { views?: number | string } | null } | null };
+  const [ig, yt, site] = await Promise.allSettled([
+    adminGet<InstagramPosts>("/instagram/posts"),
+    adminGet<YoutubeStatus>("/youtube"),
+    adminGet<{ totals: { views: number } }>("/analytics?days=7"),
+  ]);
+  const reels = ig.status === "fulfilled" ? ig.value.items.filter(p => p.kind === "REEL") : null;
+  const youtube = yt.status === "fulfilled" ? yt.value : null;
+  return <section><h2 className="text-lg font-semibold">채널 현황</h2><p className="mt-1 text-xs leading-5 text-muted">각 지표의 기간과 수집 시각이 다르므로 합산하거나 직접 비교하지 않습니다.</p>
+    <div className="mt-3 grid gap-3 md:grid-cols-3">
+      <Card><h3 className="font-semibold">인스타그램</h3><p className="mt-2 text-sm text-muted">{reels ? `기록된 릴스 ${reels.length}개` : "데이터 확인 필요"}</p><Link href="/admin/instagram/reels" className="mt-3 inline-block text-xs font-semibold text-jade-ink underline">릴스 성과 <LinkArrow /></Link></Card>
+      <Card><h3 className="font-semibold">유튜브</h3><p className="mt-2 text-sm text-muted">{youtube?.snapshot?.channel.subscribers == null ? "구독자 수 확인 필요" : `현재 구독자 ${Number(youtube.snapshot.channel.subscribers).toLocaleString("ko-KR")}명`}</p><p className="mt-1 text-xs text-subtle">{youtube?.syncedAt ? `수집 ${new Date(youtube.syncedAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })}` : "수집 시각 없음"}</p><Link href="/admin/youtube" className="mt-3 inline-block text-xs font-semibold text-jade-ink underline">유튜브 성과 <LinkArrow /></Link></Card>
+      <Card><h3 className="font-semibold">홈페이지</h3><p className="mt-2 text-sm text-muted">{site.status === "fulfilled" ? `최근 7일 페이지 조회 ${site.value.totals.views.toLocaleString("ko-KR")}회` : "데이터 확인 필요"}</p><Link href="/admin/analytics" className="mt-3 inline-block text-xs font-semibold text-jade-ink underline">방문자 분석 <LinkArrow /></Link></Card>
+    </div>
+  </section>;
 }

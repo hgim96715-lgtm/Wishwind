@@ -53,6 +53,7 @@ async function CaseTable({ q, review, published }: { q: string; review: string; 
           ...REVIEWS.map((r) => ({ key: r, label: REVIEW_LABEL[r], href: link(r), count: count(r) })),
         ]}
       />
+      <p className="mb-3 text-sm text-muted">조건에 맞는 사건 <strong className="text-lg tabular-nums text-foreground">{data.items.length}</strong>건 표시 중</p>
       <form className="mb-4 flex flex-wrap gap-2">
         {review && <input type="hidden" name="review" value={review} />}
         <input name="q" defaultValue={q} placeholder="사건 제목이나 slug" className={`${inputClass} max-w-xs`} />
@@ -67,7 +68,14 @@ async function CaseTable({ q, review, published }: { q: string; review: string; 
       {data.items.length === 0 ? (
         <Empty>조건에 맞는 사건이 없습니다.</Empty>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-line bg-surface">
+        <>
+        <ul className="space-y-3 md:hidden">{data.items.map(c => <li key={c.id} className="rounded-xl border border-line bg-surface p-4">
+          <Link href={`/admin/cases/${c.id}`} className="text-base font-bold text-foreground">{c.title}</Link>
+          <p className="mt-1 text-xs text-muted">{COUNTRY_LABEL[caseRoomCountry(c.country)]} · {CATEGORY_LABEL[c.category]}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2"><Badge color={REVIEW_COLOR[c.reviewStatus]}>{REVIEW_LABEL[c.reviewStatus]}</Badge><Badge color={caseStamp(c).color}>{caseStamp(c).label}</Badge><span className="text-xs text-muted">{c.isPublished ? "공개" : "비공개"} · 출처 {c.sourceCount}개</span></div>
+          <p className="mt-2 text-xs text-subtle">수정 {formatDateTime(c.updatedAt)}</p>
+        </li>)}</ul>
+        <div className="hidden overflow-x-auto rounded-lg border border-line bg-surface md:block">
           <table className="w-full min-w-[720px] text-sm">
             <thead className="border-b border-line text-left text-xs text-muted">
               <tr>
@@ -104,6 +112,7 @@ async function CaseTable({ q, review, published }: { q: string; review: string; 
             </tbody>
           </table>
         </div>
+        </>
       )}
     </>
   );
