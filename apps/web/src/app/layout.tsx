@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import "./globals.css";
+import "./case-reading.css";
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/site";
 import { HelpBar } from "@/components/help/HelpBar";
 import { AccountLink } from "@/components/home/AccountLink";

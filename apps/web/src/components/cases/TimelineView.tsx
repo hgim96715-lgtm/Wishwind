@@ -1,19 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { LuChevronDown } from "react-icons/lu";
 import { formatCaseDate } from "@/lib/cases/labels";
 import type { TimelineEvent } from "@/lib/cases/types";
 
 function TimelineItem({
   event,
-  index,
   isLast,
+  expanded,
+  onToggle,
 }: {
   event: TimelineEvent;
-  index: number;
   isLast: boolean;
+  expanded: boolean;
+  onToggle: () => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
   const hasDescription = !!event.description;
 
   return (
@@ -42,7 +44,7 @@ function TimelineItem({
 
       <button
         type="button"
-        onClick={() => { if (hasDescription) setExpanded((v) => !v); }}
+        onClick={() => { if (hasDescription) onToggle(); }}
         style={{
           display: "block",
           width: "100%",
@@ -51,7 +53,6 @@ function TimelineItem({
           border: "none",
           padding: 0,
           cursor: hasDescription ? "pointer" : "default",
-          outline: "none",
         }}
         aria-expanded={hasDescription ? expanded : undefined}
       >
@@ -80,50 +81,24 @@ function TimelineItem({
           }}
         >
           <span style={{ flex: 1 }}>{event.title}</span>
-          {hasDescription && (
-            <span
-              aria-hidden
-              style={{
-                flexShrink: 0,
-                fontSize: "10px",
-                color: "var(--subtle)",
-                marginTop: "4px",
-                transform: expanded ? "rotate(90deg)" : "rotate(0deg)",
-                transition: "transform 0.2s ease",
-                display: "inline-block",
-              }}
-            >
-              ▶
-            </span>
-          )}
+          {hasDescription && <LuChevronDown aria-hidden size={16} style={{ flexShrink: 0, marginTop: 3, color: "var(--subtle)", transform: expanded ? "rotate(180deg)" : undefined, transition: "transform .2s" }} />}
         </p>
+      {hasDescription && <p style={{ marginTop: "0.4rem", fontSize: "0.75rem", fontWeight: 600, color: "var(--brand-fg)" }}>{expanded ? "설명 접기" : "설명 보기"}</p>}
       </button>
-      {hasDescription && (
-        <div
-          style={{
-            overflow: "hidden",
-            maxHeight: expanded ? "400px" : "0px",
-            transition: "max-height 0.3s ease",
-          }}
-        >
-          <p
-            style={{
-              fontSize: "0.8125rem",
-              color: "var(--muted)",
-              marginTop: "0.375rem",
-              lineHeight: 1.65,
-              paddingBottom: "0.25rem",
-            }}
-          >
-            {event.description}
-          </p>
-        </div>
-      )}
+      {hasDescription && expanded && <p style={{ fontSize: "0.875rem", color: "var(--muted)", marginTop: "0.5rem", lineHeight: 1.75, overflowWrap: "anywhere" }}>{event.description}</p>}
     </li>
   );
 }
 
 export function TimelineView({ items }: { items: TimelineEvent[] }) {
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const expandable = items.filter((event) => event.description);
+  const allOpen = expandable.length > 0 && expandable.every((event) => expanded.has(event.id));
+  const toggle = (id: string) => setExpanded((previous) => {
+    const next = new Set(previous);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    return next;
+  });
   return (
     <div
       style={{
@@ -133,6 +108,7 @@ export function TimelineView({ items }: { items: TimelineEvent[] }) {
         border: "1px solid var(--line)",
       }}
     >
+      {expandable.length > 0 && <div className="mb-5 flex flex-wrap items-center justify-between gap-2"><p className="text-xs leading-5 text-muted">날짜를 누르면 당시 상황을 자세히 볼 수 있습니다.</p><button type="button" onClick={() => setExpanded(allOpen ? new Set() : new Set(expandable.map((event) => event.id)))} className="min-h-10 rounded-lg border border-line px-3 text-xs font-semibold text-foreground hover:border-brand-fg">{allOpen ? "설명 모두 접기" : "설명 모두 펼치기"}</button></div>}
       <ol style={{ position: "relative", paddingLeft: "1.75rem" }}>
         <div
           aria-hidden
@@ -152,8 +128,9 @@ export function TimelineView({ items }: { items: TimelineEvent[] }) {
           <TimelineItem
             key={e.id}
             event={e}
-            index={i}
             isLast={i === items.length - 1}
+            expanded={expanded.has(e.id)}
+            onToggle={() => toggle(e.id)}
           />
         ))}
       </ol>

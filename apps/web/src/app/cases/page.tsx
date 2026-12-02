@@ -1,3 +1,4 @@
+import { HomeLogo } from "@/components/common/HomeLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
@@ -54,6 +55,8 @@ async function CaseFileScreen({ slug, closeHref }: { slug: string; closeHref: st
       <div className="w-full px-6 pt-6 md:hidden">
         <MobileSiteHeader />
       </div>
+
+      <div className="case-desktop-logo hidden md:block"><HomeLogo /></div>
 
       {/* 상단 sticky 바 — 뒤로가기 버튼 */}
       <div

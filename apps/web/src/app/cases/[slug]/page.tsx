@@ -1,3 +1,4 @@
+import { HomeLogo } from "@/components/common/HomeLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
@@ -80,6 +81,7 @@ export default function CasePage({ params }: PageProps<"/cases/[slug]">) {
   return (
     <main className="case-direct-screen mx-auto w-full max-w-3xl px-6 pt-6 md:px-10 md:pt-0">
       <MobileSiteHeader />
+      <div className="case-desktop-logo hidden md:block"><HomeLogo /></div>
       <Link
         href="/cases"
         style={{

@@ -1,3 +1,4 @@
+import { HomeLogo } from "@/components/common/HomeLogo";
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
 import { Suspense } from "react";
@@ -5,6 +6,7 @@ import {
   CaseDetailSkeleton,
   CaseDetailView,
 } from "@/components/cases/CaseDetailView";
+import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { EscNavigator } from "@/components/cases/EscNavigator";
 
 /**
@@ -43,8 +45,12 @@ export default function CaseSheetPage({ params }: PageProps<"/cases/[slug]">) {
       {/* Esc 키 → 캐비닛 복귀 */}
       <EscNavigator closeHref="/cases" />
 
+      <div className="w-full px-6 pt-6 md:hidden"><MobileSiteHeader /></div>
+      <div className="case-desktop-logo hidden md:block"><HomeLogo /></div>
+
       {/* 상단 바 — 뒤로가기 */}
       <div
+        className="case-file-topbar"
         style={{
           position: "sticky",
           top: 0,

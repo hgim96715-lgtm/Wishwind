@@ -1,0 +1,59 @@
+/* 사건 상세: 태블릿과 웹에서는 문서 전체를 스크롤하는 읽기 화면 */
+@media (min-width: 640px) {
+  .case-file-screen, .case-direct-screen {
+    height: auto !important;
+    min-height: 0;
+    overflow: visible !important;
+    padding-bottom: 4rem !important;
+  }
+  .case-file-screen .case-file-card-wrapper {
+    flex: none;
+    max-height: none;
+    padding: 1rem 1.5rem 0;
+  }
+  .case-file-screen .case-file-card {
+    height: auto;
+    flex: none;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .case-file-screen .case-card-content { padding: 1rem 0 0 !important; }
+  .case-file-screen .case-file-card,
+  .case-file-screen .case-card-content,
+  .case-file-screen .case-detail-article,
+  .case-file-screen .cases-tab-wrap,
+  .case-file-screen .cases-tab-track-outer,
+  .case-direct-screen .case-detail-article,
+  .case-direct-screen .cases-tab-wrap,
+  .case-direct-screen .cases-tab-track-outer {
+    height: auto;
+    flex: none;
+    overflow: visible !important;
+  }
+  .case-file-screen .cases-tab-track-outer,
+  .case-direct-screen .cases-tab-track-outer { padding-bottom: 0; scrollbar-gutter: auto; }
+  .case-file-screen .cases-tab-nav,
+  .case-direct-screen .cases-tab-nav { margin-top: 1rem !important; padding-inline: 0 !important; }
+  .case-file-screen .case-file-topbar { padding-inline: 1.5rem !important; }
+}
+
+@media (min-width: 640px) {
+  .case-file-screen, .case-direct-screen { padding-bottom: 8rem !important; }
+  .case-file-screen .cases-tab-nav,
+  .case-direct-screen .cases-tab-nav {
+    position: fixed !important;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    width: min(712px, calc(100% - 3rem));
+    z-index: 30;
+    margin: 0 !important;
+    padding: 1rem !important;
+    background: var(--background) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.12);
+  }
+}

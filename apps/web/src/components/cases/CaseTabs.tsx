@@ -118,7 +118,7 @@ export function CaseTabs({
                 aria-label={tab.label}
                 aria-hidden={tabIdx !== activeIndex}
                 inert={tabIdx !== activeIndex}
-                style={{ flex: "0 0 100%", minWidth: 0, height: tabIdx === activeIndex ? "auto" : 0, overflow: tabIdx === activeIndex ? "visible" : "hidden" }}
+                style={{ flex: "0 0 100%", minWidth: 0, height: tabIdx === activeIndex ? "auto" : 0, overflow: tabIdx === activeIndex ? "visible" : "hidden", paddingBottom: tabIdx === activeIndex ? "1.5rem" : 0 }}
               >
                 <p
                   style={{
@@ -149,10 +149,10 @@ export function CaseTabs({
       <div
         className="cases-tab-nav"
         style={{
-          display: "flex",
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
           alignItems: "center",
-          justifyContent: "space-between",
-          gap: "4px",
+          gap: "8px",
           marginTop: "2.5rem",
           paddingTop: "1.25rem",
           borderTop: "1px solid var(--line)",
@@ -165,6 +165,8 @@ export function CaseTabs({
           className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap"
           style={{
             visibility: activeIndex === 0 ? "hidden" : "visible",
+            justifySelf: "start",
+            minHeight: "44px",
             padding: "7px 12px",
             borderRadius: "999px",
             background: "var(--surface)",
@@ -212,7 +214,9 @@ export function CaseTabs({
             aria-label={`다음: ${tabs[activeIndex + 1].label}`}
             className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap"
             style={{
-              padding: "7px 12px",
+              justifySelf: "end",
+              minHeight: "44px",
+              padding: "7px 14px",
               borderRadius: "999px",
               background: "var(--brand-fg)",
               border: "1px solid var(--brand-fg)",
@@ -223,7 +227,7 @@ export function CaseTabs({
               touchAction: "manipulation",
             }}
           >
-            다음: {tabs[activeIndex + 1].label}
+            다음
             <LuArrowRight aria-hidden className="size-3.5 shrink-0" />
           </button>
         ) : (
@@ -232,6 +236,8 @@ export function CaseTabs({
             onClick={() => goTo(0)}
             aria-label="처음으로"
             style={{
+              justifySelf: "end",
+              minHeight: "44px",
               padding: "7px 16px",
               borderRadius: "999px",
               background: "var(--surface)",

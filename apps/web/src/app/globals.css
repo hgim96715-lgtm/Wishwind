@@ -675,3 +675,47 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
 @media (min-width: 640px) and (max-width: 767px) {
   .case-direct-screen { padding-top: 1.5rem; }
 }
+
+/* 사건 상세 내용과 고정된 하단 이동 영역 사이에 스크롤 여백 확보 */
+@media (min-width: 640px) {
+  .case-file-screen .cases-tab-track-outer,
+  .case-direct-screen .cases-tab-track-outer {
+    padding-bottom: 1.5rem;
+    scroll-padding-bottom: 1.5rem;
+    scrollbar-gutter: stable;
+  }
+  .case-file-screen .cases-tab-nav,
+  .case-direct-screen .cases-tab-nav {
+    margin-inline: 0;
+    padding-inline: 1rem;
+    padding-top: 1rem !important;
+    padding-bottom: 0.75rem;
+    background: transparent;
+  }
+}
+
+@media (min-width: 768px) {
+  .case-file-screen { height: calc(100dvh - 4rem) !important; }
+  .case-direct-screen { height: calc(100dvh - 4rem); }
+}
+
+@media (min-width: 768px) {
+  .case-desktop-logo {
+    position: absolute;
+    top: 1.5rem;
+    left: max(1.5rem, calc((100% - 64rem) / 2 + 1.5rem));
+    z-index: 20;
+  }
+  .case-desktop-logo .brand-logo { height: 2.375rem; }
+}
+@media (min-width: 640px) {
+  .case-file-screen .case-file-topbar {
+    position: static !important;
+    max-width: 760px;
+    padding: 1rem 1rem 0 !important;
+    border: 0 !important;
+  }
+  .case-file-screen .case-file-card-wrapper { padding-top: 1rem; }
+  .case-file-screen .cases-tab-nav,
+  .case-direct-screen .cases-tab-nav { background: transparent !important; padding-inline: 1rem !important; }
+}
