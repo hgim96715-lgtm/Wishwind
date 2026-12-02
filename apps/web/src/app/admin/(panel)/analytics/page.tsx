@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
-import { setDeviceExcluded } from "@/app/admin/actions";
+import { ThisDevice } from "@/components/admin/ThisDevice";
+import { DailyTrafficChart } from "@/components/admin/DailyTrafficChart";
 import { AnalyticsTabs } from "@/components/admin/AnalyticsTabs";
 import { AnalysisNav } from "@/components/admin/AnalysisNav";
 import { Card, ErrorBox, FilterTabs, PageTitle, Skeleton } from "@/components/admin/ui";
-import { AdminApiError, NO_ANALYTICS_COOKIE, adminGet } from "@/lib/admin/session";
+import { AdminApiError, adminGet } from "@/lib/admin/session";
 import type { Analytics } from "@/lib/admin/types";
 
 export const metadata: Metadata = { title: "방문자 분석" };
@@ -27,7 +27,7 @@ export default function AnalyticsPage({ searchParams }: { searchParams: Promise<
         description="쿠키 없이 하루 단위로 방문을 추정합니다. IP와 브라우저 정보는 원문을 저장하지 않고, 날마다 바뀌는 해시만 남깁니다."
       />
       <AnalysisNav current="analytics" />
-      <Suspense fallback={null}>
+      <Suspense fallback={<div className="mb-4 min-h-20" aria-hidden />}>
         <ThisDevice />
       </Suspense>
       <AnalyticsTabs current="traffic" />
@@ -48,26 +48,6 @@ export default function AnalyticsPage({ searchParams }: { searchParams: Promise<
         })}
       </Suspense>
     </>
-  );
-}
-
-/** 관리자 본인 기기: 이 기기에서 둘러본 것은 세지 않음 (관리실에 로그인하면 자동으로 켜짐) */
-async function ThisDevice() {
-  const excluded = (await cookies()).get(NO_ANALYTICS_COOKIE)?.value === "1";
-  return (
-    <form
-      action={setDeviceExcluded.bind(null, !excluded)}
-      className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface px-4 py-3 text-sm"
-    >
-      <p className={excluded ? "text-jade-ink" : "text-muted"}>
-        {excluded
-          ? "이 기기에서 둘러본 것은 방문자 분석에 넣지 않습니다. 폰 등 다른 기기는 그 기기에서 관리실에 한 번 로그인하면 똑같이 빠집니다."
-          : "이 기기에서 둘러본 것도 지금은 방문자로 셉니다."}
-      </p>
-      <button type="submit" className="shrink-0 rounded-full border border-line px-3 py-1 text-xs hover:bg-black/5">
-        {excluded ? "이 기기도 세기" : "이 기기 빼기"}
-      </button>
-    </form>
   );
 }
 
@@ -104,120 +84,6 @@ function Bars({ rows, unit = "번" }: { rows: { label: string; value: number; su
         </li>
       ))}
     </ul>
-  );
-}
-
-function shortDay(day: string) {
-  const [, month = "", date = ""] = day.split("-");
-  return `${Number(month)}.${Number(date)}`;
-}
-
-function dayRange(first: string, last: string) {
-  if (first === last) return shortDay(first);
-  const [, firstMonth = "", firstDate = ""] = first.split("-");
-  const [, lastMonth = "", lastDate = ""] = last.split("-");
-  return firstMonth === lastMonth
-    ? `${Number(firstMonth)}.${Number(firstDate)}–${Number(lastDate)}`
-    : `${shortDay(first)}–${shortDay(last)}`;
-}
-
-/** 긴 조회 기간도 막대가 너무 가늘어지지 않도록 30일은 3일, 90일은 7일 단위로 묶음 */
-function groupDaily(daily: Analytics["daily"]) {
-  const chunkSize = daily.length <= 14 ? 1 : daily.length <= 31 ? 3 : 7;
-  const groups: { key: string; label: string; views: number; visitors: number; title: string }[] = [];
-
-  for (let i = 0; i < daily.length; i += chunkSize) {
-    const rows = daily.slice(i, i + chunkSize);
-    const first = rows[0];
-    const last = rows.at(-1);
-    if (!first || !last) continue;
-    const label = dayRange(first.day, last.day);
-    const views = rows.reduce((sum, row) => sum + row.views, 0);
-    const visitors = rows.reduce((sum, row) => sum + row.visitors, 0);
-    groups.push({
-      key: `${first.day}-${last.day}`,
-      label,
-      views,
-      visitors,
-      title: `${label} · 방문자 ${visitors}명 · 조회 ${views}번`,
-    });
-  }
-
-  return groups;
-}
-
-function DailyChart({ daily }: { daily: Analytics["daily"] }) {
-  const groups = groupDaily(daily);
-  const max = Math.max(1, ...groups.map((d) => d.views));
-  const activeDays = daily.filter((d) => d.views > 0).length;
-  const peak = daily.reduce<(typeof daily)[number] | null>((best, row) => (!best || row.views > best.views ? row : best), null);
-  const middleLabelIndex = Math.floor((groups.length - 1) / 2);
-
-  return (
-    <div aria-label="기간별 방문자와 조회수 막대 그래프">
-      <div className="mb-5 flex flex-wrap gap-x-6 gap-y-2 rounded-lg bg-background/60 px-4 py-3 text-sm">
-        <p>
-          <span className="text-subtle">방문이 있었던 날</span>{" "}
-          <strong className="ml-1 tabular-nums">{activeDays}일</strong>
-        </p>
-        <p>
-          <span className="text-subtle">조회가 가장 많았던 날</span>{" "}
-          <strong className="ml-1 tabular-nums">
-            {peak && peak.views > 0 ? `${shortDay(peak.day)} · ${peak.views.toLocaleString("ko-KR")}번` : "아직 없음"}
-          </strong>
-        </p>
-      </div>
-
-      <div className="flex gap-2" role="img" aria-label="기간별 방문자와 조회수 막대 그래프">
-        <div className="relative h-48 w-8 shrink-0 text-[11px] tabular-nums text-subtle" aria-hidden>
-          <span className="absolute top-0 right-0 -translate-y-1/2">{max.toLocaleString("ko-KR")}</span>
-          <span className="absolute top-1/2 right-0 -translate-y-1/2">{Math.round(max / 2).toLocaleString("ko-KR")}</span>
-          <span className="absolute right-0 bottom-0 translate-y-1/2">0</span>
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="relative h-48">
-            <div className="pointer-events-none absolute inset-0 flex flex-col justify-between" aria-hidden>
-              <span className="border-t border-line/80" />
-              <span className="border-t border-dashed border-line/70" />
-              <span className="border-t border-line/80" />
-            </div>
-            <div className="relative flex h-full items-end gap-1 sm:gap-2">
-              {groups.map((d) => (
-                <div key={d.key} className="group flex h-full min-w-0 flex-1 items-end justify-center gap-px" title={d.title}>
-                  <div
-                    className="w-[42%] max-w-6 rounded-t-[3px] bg-jade-deep transition-opacity group-hover:opacity-75"
-                    style={{ height: `${(d.visitors / max) * 100}%`, minHeight: d.visitors ? 3 : 0 }}
-                  />
-                  <div
-                    className="w-[42%] max-w-6 rounded-t-[3px] bg-brand transition-opacity group-hover:opacity-75"
-                    style={{ height: `${(d.views / max) * 100}%`, minHeight: d.views ? 3 : 0 }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-          {groups.length <= 7 ? (
-            <div className="mt-2 grid text-[11px] tabular-nums text-subtle" style={{ gridTemplateColumns: `repeat(${Math.max(1, groups.length)}, minmax(0, 1fr))` }}>
-              {groups.map((d) => <span key={d.key} className="text-center">{d.label}</span>)}
-            </div>
-          ) : (
-            <div className="mt-2 flex justify-between text-[11px] tabular-nums text-subtle">
-              <span>{groups[0]?.label}</span>
-              <span>{groups[middleLabelIndex]?.label}</span>
-              <span>{groups.at(-1)?.label}</span>
-            </div>
-          )}
-        </div>
-      </div>
-      <p className="mt-4 flex flex-wrap gap-4 pl-10 text-xs text-muted">
-        <span className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-sm bg-jade-deep" /> 방문자</span>
-        <span className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-sm bg-brand" /> 페이지 조회</span>
-        {daily.length > 14 && <span className="text-subtle">막대 하나는 {daily.length <= 31 ? "3일" : "7일"} 합계</span>}
-      </p>
-      <dl className="sr-only">
-        {groups.map((d) => <div key={d.key}><dt>{d.label}</dt><dd>방문자 {d.visitors}명, 조회 {d.views}번</dd></div>)}
-      </dl>
-    </div>
   );
 }
 
@@ -388,7 +254,7 @@ async function Report({ days }: { days: number }) {
       <Card>
         <h2 className="mb-1 text-base font-semibold">방문 흐름</h2>
         <p className="mb-4 text-xs text-muted">{periodLabel} · 날짜별 방문자와 페이지 조회</p>
-        <DailyChart daily={a.daily} />
+        <DailyTrafficChart daily={a.daily} />
       </Card>
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="lg:col-span-2">

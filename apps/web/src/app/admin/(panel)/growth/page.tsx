@@ -7,6 +7,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { GrowthWorkspace } from "@/components/admin/GrowthWorkspace";
 import { AnalysisNav } from "@/components/admin/AnalysisNav";
+import { TrendChart } from "@/components/admin/TrendChart";
 import { Card, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
 import type { InstagramPosts } from "@/lib/admin/types";
@@ -23,6 +24,7 @@ export default function GrowthPage() {
       <div className="space-y-6">
         <GrowthWorkspace />
         <Suspense fallback={<Skeleton />}><ChannelSummary /></Suspense>
+        <Suspense fallback={<Skeleton />}><ChannelCharts /></Suspense>
         <Suspense fallback={<Skeleton />}><ReelStatus /></Suspense>
 
         <Card className="border-jade-ink/30 bg-jade/5">
@@ -129,4 +131,20 @@ async function ChannelSummary() {
       <Card><h3 className="font-semibold">홈페이지</h3><p className="mt-2 text-sm text-muted">{site.status === "fulfilled" ? `최근 7일 페이지 조회 ${site.value.totals.views.toLocaleString("ko-KR")}회` : "데이터 확인 필요"}</p><Link href="/admin/analytics" className="mt-3 inline-block text-xs font-semibold text-jade-ink underline">방문자 분석 <LinkArrow /></Link></Card>
     </div>
   </section>;
+}
+
+async function ChannelCharts() {
+  const [ig, yt, site] = await Promise.allSettled([
+    adminGet<{ history: { day: string; followers: number }[] }>("/instagram/sync"),
+    adminGet<{ snapshot: { daily?: { day: string; views: number }[] | null } | null }>("/youtube"),
+    adminGet<{ daily: { day: string; visitors: number }[] }>("/analytics?days=30"),
+  ]);
+  const instagram = ig.status === "fulfilled" && Array.isArray(ig.value.history) ? ig.value.history.map(x => ({ day: x.day, value: x.followers })) : [];
+  const youtube = yt.status === "fulfilled" && Array.isArray(yt.value.snapshot?.daily) ? yt.value.snapshot.daily.filter(x => typeof x.day === "string" && typeof x.views === "number").map(x => ({ day: x.day, value: x.views })) : [];
+  const visitors = site.status === "fulfilled" ? site.value.daily.map(x => ({ day: x.day, value: x.visitors })) : [];
+  return <section><h2 className="text-lg font-semibold">채널 흐름</h2><p className="mt-1 text-xs text-muted">최근 30일 · 지표와 집계 시점이 달라 채널끼리 직접 비교하지 않습니다.</p><div className="mt-3 grid gap-3 xl:grid-cols-3">
+    <TrendChart title="인스타그램 팔로워" unit="명" description="매일 마지막 수집 시점의 전체 팔로워" points={instagram} empty="수집 기록이 쌓이면 추이를 볼 수 있습니다." />
+    <TrendChart title="유튜브 조회" unit="회" description="유튜브가 제공한 일별 조회수 · 반영 지연 가능" points={youtube} empty="유튜브 성과를 다시 수집하면 확인할 수 있습니다." />
+    <TrendChart title="사이트 방문자" unit="명" description="한국 시간 기준 일별 방문자 추정치" points={visitors} empty="방문 데이터를 불러오지 못했습니다." />
+  </div></section>;
 }

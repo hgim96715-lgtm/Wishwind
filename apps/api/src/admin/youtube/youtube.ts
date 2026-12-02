@@ -139,9 +139,10 @@ export class YoutubeService implements OnApplicationBootstrap, OnApplicationShut
       const totals = await this.report(token, { ...period, metrics: 'views,estimatedMinutesWatched,subscribersGained,subscribersLost' });
       const byVideo = await this.report(token, { ...period, dimensions: 'video', metrics: 'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage', sort: '-views', maxResults: '100' });
       const byType = await this.report(token, { ...period, dimensions: 'creatorContentType', metrics: 'views,estimatedMinutesWatched' });
+      const daily = await this.report(token, { ...period, dimensions: 'day', metrics: 'views', sort: 'day' }).then(rows).catch(() => null);
       const countries = await this.report(token, { ...period, dimensions: 'country', metrics: 'views', sort: '-views', maxResults: '10' }).then(rows).catch(() => null);
       const demographics = await this.report(token, { ...period, dimensions: 'ageGroup,gender', metrics: 'viewerPercentage' }).then(rows).catch(() => null);
-      const snapshot = { countries, demographics, channel: { title: channel.snippet?.title ?? 'Wishwind', subscribers: channel.statistics?.hiddenSubscriberCount ? null : channel.statistics?.subscriberCount ?? null }, period, totals: rows(totals)[0] ?? null, byVideo: rows(byVideo), byType: rows(byType), videos };
+      const snapshot = { daily, countries, demographics, channel: { title: channel.snippet?.title ?? 'Wishwind', subscribers: channel.statistics?.hiddenSubscriberCount ? null : channel.statistics?.subscriberCount ?? null }, period, totals: rows(totals)[0] ?? null, byVideo: rows(byVideo), byType: rows(byType), videos };
       await this.prisma.$executeRaw`UPDATE youtube_connection SET snapshot = ${JSON.stringify(snapshot)}::jsonb, synced_at = now() WHERE id = 1`;
       return { ok: true };
     } catch (error) {

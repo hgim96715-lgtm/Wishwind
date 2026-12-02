@@ -926,3 +926,31 @@ model PrivacyPolicy {
 
   @@map("privacy_policy")
 }
+
+model GrowthWorkspace {
+  id        Int      @id @default(1)
+  data      Json
+  revision  Int      @default(1)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  @@map("growth_workspace")
+}
+
+model InstagramAccountSnapshot {
+  id                Int       @id @default(1)
+  followers         Int
+  activity          Json?
+  previousFollowers Int?      @map("previous_followers")
+  previousAt        DateTime? @map("previous_at") @db.Timestamptz(3)
+  syncedAt          DateTime  @default(now()) @map("synced_at") @db.Timestamptz(3)
+
+  @@map("instagram_account_snapshot")
+}
+
+model InstagramFollowerHistory {
+  day       DateTime @id @db.Date
+  followers Int
+  syncedAt  DateTime @default(now()) @map("synced_at") @db.Timestamptz(3)
+
+  @@map("instagram_follower_history")
+}

@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, Injectable, Logger, OnApplicati
 import { ConfigService } from '@nestjs/config';
 import type { Env } from '../../config/env.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { InstagramAccountRepository } from './instagram-account.repository.js';
 
 const METRICS = ['views', 'reach', 'likes', 'saved', 'shares', 'ig_reels_avg_watch_time', 'reels_skip_rate'] as const;
 type Metric = typeof METRICS[number];
@@ -19,6 +20,24 @@ export function parseMetrics(data: Insight[]): Partial<Record<Metric, number>> {
   return result;
 }
 
+type FollowerActivity = { follows: number | null; unfollows: number | null; since: string; until: string };
+export function parseFollowerActivity(data: unknown, since: string, until: string): FollowerActivity | null {
+  if (!Array.isArray(data)) return null;
+  const metric = data.find((item: { name?: string }) => item?.name === 'follows_and_unfollows');
+  const breakdowns = metric?.total_value?.breakdowns;
+  if (!Array.isArray(breakdowns)) return null;
+  let follows: number | null = null, unfollows: number | null = null;
+  for (const breakdown of breakdowns) {
+    if (!Array.isArray(breakdown.dimension_keys) || breakdown.dimension_keys.length !== 1 || breakdown.dimension_keys[0] !== 'follow_type' || !Array.isArray(breakdown.results)) continue;
+    for (const result of breakdown.results) {
+      if (!Array.isArray(result.dimension_values) || result.dimension_values.length !== 1 || !Number.isSafeInteger(result.value) || result.value < 0) continue;
+      if (result.dimension_values[0] === 'FOLLOWER') follows = result.value;
+      if (result.dimension_values[0] === 'NON_FOLLOWER') unfollows = result.value;
+    }
+  }
+  return follows === null && unfollows === null ? null : { follows, unfollows, since, until };
+}
+
 @Injectable()
 export class InstagramSyncService implements OnApplicationBootstrap, OnApplicationShutdown {
   private readonly logger = new Logger(InstagramSyncService.name);
@@ -26,8 +45,9 @@ export class InstagramSyncService implements OnApplicationBootstrap, OnApplicati
   private running = false;
   private lastResult: { at: string; updated: number; created: number; skipped: number; failed: number } | null = null;
   private lastError: string | null = null;
+  private accountError: string | null = null;
 
-  constructor(private readonly config: ConfigService<Env, true>, private readonly prisma: PrismaService) {}
+  constructor(private readonly config: ConfigService<Env, true>, private readonly prisma: PrismaService, private readonly accountRepo: InstagramAccountRepository) {}
 
   onApplicationBootstrap() {
     if (!this.config.get('INSTAGRAM_SYNC_ENABLED', { infer: true }) || !this.config.get('INSTAGRAM_ACCESS_TOKEN', { infer: true })) return;
@@ -39,8 +59,9 @@ export class InstagramSyncService implements OnApplicationBootstrap, OnApplicati
 
   onApplicationShutdown() { if (this.timer) clearInterval(this.timer); }
 
-  status() {
-    return { configured: !!this.config.get('INSTAGRAM_ACCESS_TOKEN', { infer: true }), enabled: this.config.get('INSTAGRAM_SYNC_ENABLED', { infer: true }), running: this.running, lastResult: this.lastResult, lastError: this.lastError };
+  async status() {
+    const [account, history] = await Promise.all([this.accountRepo.get().catch(() => null), this.accountRepo.history().catch(() => [])]);
+    return { account, history, accountError: this.accountError, configured: !!this.config.get('INSTAGRAM_ACCESS_TOKEN', { infer: true }), enabled: this.config.get('INSTAGRAM_SYNC_ENABLED', { infer: true }), running: this.running, lastResult: this.lastResult, lastError: this.lastError };
   }
 
   async bind(postId: string, link: string) {
@@ -90,7 +111,23 @@ export class InstagramSyncService implements OnApplicationBootstrap, OnApplicati
     this.running = true;
     this.lastError = null;
     try {
-      const body = await this.get(await this.mediaPath(), { fields: 'id,caption,timestamp,media_product_type', limit: '100' }) as { data?: Media[] };
+      const mediaPath = await this.mediaPath();
+      const accountPath = mediaPath.slice(0, -'/media'.length);
+      this.accountError = null;
+      try {
+        const account = await this.get(accountPath, { fields: 'followers_count' }) as { followers_count?: unknown };
+        if (typeof account.followers_count !== 'number' || !Number.isSafeInteger(account.followers_count) || account.followers_count < 0 || account.followers_count > 2_147_483_647) throw new Error('팔로워 수를 제공받지 못했습니다.');
+        const until = Math.floor(Date.now() / 1000), since = until - 30 * 86400;
+        let activity: FollowerActivity | null = null;
+        try {
+          const insights = await this.get(`${accountPath}/insights`, { metric: 'follows_and_unfollows', period: 'day', metric_type: 'total_value', breakdown: 'follow_type', since: String(since), until: String(until) }) as { data?: unknown };
+          activity = parseFollowerActivity(insights.data, new Date(since * 1000).toISOString(), new Date(until * 1000).toISOString());
+        } catch { /* 개별 인사이트가 없어도 현재 팔로워 수는 저장 */ }
+        await this.accountRepo.save(account.followers_count, activity);
+      } catch {
+        this.accountError = '팔로워 수를 수집하지 못했습니다. Meta 계정 권한과 연결 상태를 확인해 주세요.';
+      }
+      const body = await this.get(mediaPath, { fields: 'id,caption,timestamp,media_product_type', limit: '100' }) as { data?: Media[] };
       if (!Array.isArray(body.data)) throw new Error('Instagram 게시물 응답을 읽을 수 없습니다.');
       let created = 0, updated = 0, skipped = 0, failed = 0;
       for (const media of body.data) {
