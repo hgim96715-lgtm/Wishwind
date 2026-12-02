@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { LuGavel, LuMapPin } from "react-icons/lu";
+import { LuArrowUpRight, LuGavel, LuMapPin } from "react-icons/lu";
 import { ApiUnavailableError, getCase } from "@/lib/cases/api";
 import {
   CATEGORY_LABEL,
@@ -203,9 +203,6 @@ function SentencePanel({ data }: { data: CaseDetail }) {
 }
 
 function OverviewPanel({ data }: { data: CaseDetail }) {
-  const memorialSource = data.sources?.find((source) =>
-    source.url === "https://paulaslater.com/sculpture/steven-stayner-missing-childrens-memorial/"
-  );
   const victimValue =
     data.victims.length === 0 && data.victimCountNote
       ? data.victimCountNote
@@ -245,10 +242,14 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
           {paragraphs.map((paragraph, index) => <p key={index} className="whitespace-pre-line break-words">{paragraph}</p>)}
         </div>
       )}
-      {memorialSource && (
-        <a href={memorialSource.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface/60">
-          실제 추모 동상 보기 <span aria-hidden="true" className="ml-1">↗</span>
-        </a>
+      {data.overviewLinkLabel && data.overviewLinkUrl && (
+        <div className="max-w-3xl border-l-2 border-brand/60 py-2 pl-5 sm:pl-6">
+          <a href={data.overviewLinkUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex max-w-full items-start gap-1.5 text-sm font-medium leading-6 text-foreground underline decoration-line underline-offset-4 transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:text-base">
+            <span className="min-w-0 break-words">{data.overviewLinkLabel}</span>
+            <LuArrowUpRight aria-hidden className="mt-1 size-4 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <span className="sr-only"> (새 창에서 열림)</span>
+          </a>
+        </div>
       )}
       <CaseChanges items={data.changes ?? []} />
       <RecentNews data={data} />

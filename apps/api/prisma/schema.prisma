@@ -161,6 +161,8 @@ model Case {
   imageAlt       String? @map("image_alt") @db.VarChar(300)
   imageSourceUrl String? @map("image_source_url") @db.VarChar(1000)
   imageCredit    String? @map("image_credit") @db.VarChar(300)
+  overviewLinkLabel String? @map("overview_link_label") @db.VarChar(100)
+  overviewLinkUrl String? @map("overview_link_url") @db.VarChar(1000)
 
   country  Country
   category CaseCategory

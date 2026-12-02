@@ -73,3 +73,19 @@ describe('AdminCasesService.update 이미지 관리', () => {
     expect(repo.update).toHaveBeenCalledWith('id-1', { imageData: null, imageAlt: null, imageSourceUrl: null, imageCredit: null });
   });
 });
+
+describe('AdminCasesService.update 개요 링크', () => {
+  it('문구와 주소 중 하나만 있으면 저장하지 않음', async () => {
+    const repo = { findSummary: vi.fn().mockResolvedValue({ overviewLinkLabel: null, overviewLinkUrl: null }), update: vi.fn() };
+    const service = new AdminCasesService(repo as unknown as AdminCasesRepository);
+    await expect(service.update('id-1', { overviewLinkLabel: '원본 보기' })).rejects.toBeInstanceOf(BadRequestException);
+    expect(repo.update).not.toHaveBeenCalled();
+  });
+  it('기존 링크의 문구만 변경할 수 있음', async () => {
+    const original = { overviewLinkLabel: '기존 문구', overviewLinkUrl: 'https://example.com' };
+    const repo = { findSummary: vi.fn().mockResolvedValue(original), update: vi.fn().mockResolvedValue(original), findDetail: vi.fn().mockResolvedValue(original) };
+    const service = new AdminCasesService(repo as unknown as AdminCasesRepository);
+    await service.update('id-1', { overviewLinkLabel: '새 문구' });
+    expect(repo.update).toHaveBeenCalledWith('id-1', { overviewLinkLabel: '새 문구' });
+  });
+});

@@ -151,6 +151,8 @@ export interface SuspiciousCircumstance {
 
 export interface CaseDetail extends CaseListItem {
   overview: string | null;
+  overviewLinkLabel: string | null;
+  overviewLinkUrl: string | null;
   imageData: string | null;
   imageAlt: string | null;
   imageSourceUrl: string | null;

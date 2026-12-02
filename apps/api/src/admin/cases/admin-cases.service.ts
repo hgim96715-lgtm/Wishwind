@@ -30,6 +30,9 @@ export class AdminCasesService {
   /** 공개 사건의 상태가 바뀌면 브리핑룸 '사건 변경' 초안을 만듦 */
   async update(id: string, edit: CaseEdit) {
     const before = await this.findOrThrow(id);
+    const linkLabel = edit.overviewLinkLabel === undefined ? before.overviewLinkLabel : edit.overviewLinkLabel;
+    const linkUrl = edit.overviewLinkUrl === undefined ? before.overviewLinkUrl : edit.overviewLinkUrl;
+    if (Boolean(linkLabel) !== Boolean(linkUrl)) throw new BadRequestException('개요 링크의 제목과 주소를 모두 입력해 주세요.');
     const imageData = edit.imageData === undefined ? before.imageData : edit.imageData;
     if (imageData && !(edit.imageAlt === undefined ? before.imageAlt : edit.imageAlt)) throw new BadRequestException('이미지 대체 설명을 입력해 주세요.');
     if (imageData && !(edit.imageSourceUrl === undefined ? before.imageSourceUrl : edit.imageSourceUrl)) throw new BadRequestException('이미지 출처 주소를 입력해 주세요.');

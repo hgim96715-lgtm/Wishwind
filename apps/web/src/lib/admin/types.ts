@@ -51,6 +51,8 @@ export interface AdminCaseDetail {
   title: string;
   summary: string;
   overview: string | null;
+  overviewLinkLabel: string | null;
+  overviewLinkUrl: string | null;
   imageData: string | null;
   imageAlt: string | null;
   imageSourceUrl: string | null;

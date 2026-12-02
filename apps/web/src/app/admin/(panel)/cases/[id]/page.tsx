@@ -219,6 +219,18 @@ async function CaseEditor({ id }: { id: string }) {
             <Field label="개요">
               <textarea name="overview" defaultValue={c.overview ?? ""} rows={10} className={inputClass} />
             </Field>
+            <div className="mb-5 space-y-3 rounded-xl border border-line bg-surface/60 p-4">
+              <div>
+                <h3 className="text-sm font-semibold">개요에 보여줄 링크</h3>
+                <p className="mt-1 text-xs leading-5 text-muted">사진을 직접 올리기 어려운 추모 동상이나 원본 자료 등을 연결합니다. 둘 다 비우면 링크가 표시되지 않습니다.</p>
+              </div>
+              <Field label="링크에 표시할 문구">
+                <input name="overviewLinkLabel" defaultValue={c.overviewLinkLabel ?? ""} maxLength={100} placeholder="예: 실제 추모 동상 보기" className={inputClass} />
+              </Field>
+              <Field label="연결할 주소">
+                <input name="overviewLinkUrl" type="url" defaultValue={c.overviewLinkUrl ?? ""} maxLength={1000} placeholder="https://" className={inputClass} />
+              </Field>
+            </div>
             <CaseImageField image={{ data: c.imageData, alt: c.imageAlt, sourceUrl: c.imageSourceUrl, credit: c.imageCredit }} />
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label="나라">

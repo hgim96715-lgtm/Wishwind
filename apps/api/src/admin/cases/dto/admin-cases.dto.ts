@@ -25,6 +25,8 @@ const caseImageData = z.string().max(350_000).refine((value) => {
 
 export const caseEditSchema = z
   .object({
+    overviewLinkLabel: textOrNull(100),
+    overviewLinkUrl: z.union([z.url({ protocol: /^https?$/ }).max(1000), z.null()]).optional(),
     imageData: z.union([caseImageData, z.null()]).optional(),
     imageAlt: textOrNull(300),
     imageSourceUrl: z.union([z.url({ protocol: /^https?$/ }).max(1000), z.null()]).optional(),

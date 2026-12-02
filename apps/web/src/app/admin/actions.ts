@@ -100,6 +100,8 @@ export async function updateCase(id: string, _: ActionState, form: FormData) {
         title: text(form, "title"),
         summary: text(form, "summary"),
         overview: nullable("overview"),
+        overviewLinkLabel: nullable("overviewLinkLabel"),
+        overviewLinkUrl: nullable("overviewLinkUrl"),
         victimCountNote: nullable("victimCountNote"),
         country: text(form, "country"),
         category: text(form, "category"),
