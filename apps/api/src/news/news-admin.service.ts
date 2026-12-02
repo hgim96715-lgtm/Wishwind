@@ -17,6 +17,7 @@ import {
 } from './news.mapper.js';
 import { NewsRepository, type NewsRow } from './news.repository.js';
 import { PapagoTranslator } from './papago.js';
+import { suggestCases } from './case-match.js';
 
 @Injectable()
 export class NewsAdminService {
@@ -27,14 +28,19 @@ export class NewsAdminService {
 
   async list(status: NewsStatus, scope: 'kr' | 'foreign') {
     const region = scope === 'kr' ? 'KR' : { not: 'KR' };
-    const [items, counts, candidates] = await Promise.all([
+    const [items, counts, candidates, recent] = await Promise.all([
       this.repo.listByStatus(status, region),
       this.repo.countByStatus(region),
       this.repo.caseCandidates(),
+      this.repo.listFollowupCandidates(region),
     ]);
     return {
       items: items.map((n) => toAdminNewsItem(n, candidates)),
       counts: Object.fromEntries(counts.map((c) => [c.status, c._count])),
+      followups: recent.map((item) => ({
+        ...item,
+        suggestions: suggestCases(item.titleKo ?? item.title, candidates.filter((c) => c.isPublished && c.status === CaseStatus.IN_PROGRESS)),
+      })).filter((item) => item.suggestions.length > 0),
       papago: this.papago.isConfigured(),
     };
   }

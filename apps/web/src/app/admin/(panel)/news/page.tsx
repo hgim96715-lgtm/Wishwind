@@ -72,7 +72,7 @@ const AUTO_LABEL: Record<NonNullable<NewsItem["autoVerdict"]>, { text: string; c
   HOLD: { text: "확인 필요", className: "bg-[#f5ead4] text-[#8a6420]" },
 };
 
-type NewsListResponse = { items: NewsItem[]; counts: Partial<Record<NewsStatus, number>>; papago: boolean };
+type NewsListResponse = { items: NewsItem[]; counts: Partial<Record<NewsStatus, number>>; papago: boolean; followups: NewsItem[] };
 
 async function NewsList({ status, scope }: { status: NewsStatus; scope: "kr" | "foreign" }) {
   let data: NewsListResponse;
@@ -92,6 +92,26 @@ async function NewsList({ status, scope }: { status: NewsStatus; scope: "kr" | "
         current={status}
         items={TABS.map((t) => ({ ...t, href: `/admin/news?scope=${scope}&status=${t.key}`, count: data.counts[t.key] ?? 0 }))}
       />
+      <section className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4" aria-label="수사 중인 사건의 후속 기사 검토">
+        <h2 className="font-semibold">수사 중인 사건 · 후속 기사 검토 {data.followups.length}건</h2>
+        <p className="mt-1 text-xs leading-5 text-muted">최근 확인하지 않은 기사 500건 안에서 제목이 비슷한 후보입니다. 다른 사건일 수 있으므로 원문과 사건을 확인한 뒤 연결해 주세요. 상태는 자동으로 바뀌지 않습니다.</p>
+        {data.followups.length === 0 ? <p className="mt-3 text-sm text-muted">현재 표시할 후보가 없습니다.</p> : (
+          <ul className="mt-3 space-y-3">
+            {data.followups.map((item) => (
+              <li key={item.id} className="rounded-lg border border-line bg-surface p-3">
+                <p className="text-xs font-medium text-amber-700 dark:text-amber-300">후속 기사 가능성 · 검토 필요</p>
+                <a href={item.url} target="_blank" rel="noreferrer noopener" className="mt-1 block font-semibold hover:underline">{item.titleKo ?? item.title} <LinkArrow direction="external" /></a>
+                <p className="mt-1 text-xs text-muted">{item.publisher} · {formatDateTime(item.publishedAt)} · 후보: {item.suggestions.map((c) => c.title).join(", ")}</p>
+                <ActionForm action={setNewsStatus.bind(null, item.id, item.status === "PUBLISHED" ? "PUBLISHED" : "NEW")} className="mt-3 flex flex-wrap items-center gap-2">
+                  <CaseSelect item={item} cases={cases} required />
+                  <input name="timelineTitle" maxLength={200} placeholder="타임라인 제목 (선택)" className={`${inputClass} w-64 py-1.5`} />
+                  <Button tone="ok">확인 후 사건에 연결</Button>
+                </ActionForm>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       {scope === "foreign" && (
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <p className="text-xs text-subtle">
@@ -177,16 +197,17 @@ async function NewsList({ status, scope }: { status: NewsStatus; scope: "kr" | "
 }
 
 /** 제목이 비슷한 사건을 맨 위에 두고 나머지 사건을 이어서 보여 줌. 초안 사건도 연결할 수 있음 */
-function CaseSelect({ item, cases }: { item: NewsItem; cases: AdminCaseList }) {
+function CaseSelect({ item, cases, required = false }: { item: NewsItem; cases: AdminCaseList; required?: boolean }) {
   const suggested = new Set(item.suggestions.map((c) => c.id));
   const rest = cases.items.filter((c) => !suggested.has(c.id));
   return (
     <select
       name="caseId"
+      required={required}
       defaultValue={item.caseId ?? ""}
       className={`${inputClass} w-auto max-w-64 py-1.5`}
     >
-      <option value="">사건 연결 안 함</option>
+      <option value="">{required ? "연결할 사건 선택" : "사건 연결 안 함"}</option>
       {item.suggestions.length > 0 && (
         <optgroup label="비슷한 사건">
           {item.suggestions.map((c) => (

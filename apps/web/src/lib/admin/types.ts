@@ -225,7 +225,7 @@ export interface NewsItem {
   caseId: string | null;
   case: { slug: string; title: string } | null;
   /** 제목 낱말이 겹치는 사건 후보 (연결 안 된 기사만) */
-  suggestions: { id: string; title: string; isPublished: boolean }[];
+  suggestions: { id: string; title: string; status: string; isPublished: boolean }[];
   createdAt: string;
 }
 

@@ -23,6 +23,14 @@ describe('case search visibility and parameter binding', () => {
     expect(query.values).toContain('CLEARED');
   });
 
+  it('excludes ongoing cases even when requested explicitly', async () => {
+    const { db, repo } = setup();
+    await repo.findPage({ status: 'IN_PROGRESS', take: 20 }, false);
+    expect(db.case.findMany.mock.calls[0][0].where).toMatchObject({
+      isPublished: true, status: 'IN_PROGRESS', AND: [{ status: { not: 'IN_PROGRESS' } }],
+    });
+  });
+
   it('binds punctuation as literal search text instead of SQL or wildcard syntax', async () => {
     const { db, repo } = setup();
     const q = "%' OR 1=1 --";

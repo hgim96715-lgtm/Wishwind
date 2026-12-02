@@ -26,7 +26,7 @@ export function suggestCases(newsTitle: string, cases: CaseCandidate[], limit = 
   return cases
     .map((c) => {
       const hits = tokens(c.title).filter((t) => normalized.includes(t));
-      return { id: c.id, title: c.title, isPublished: c.isPublished, score: hits.length };
+      return { id: c.id, title: c.title, status: c.status, isPublished: c.isPublished, score: hits.length };
     })
     .filter((c) => c.score >= 2)
     .sort((a, b) => b.score - a.score)

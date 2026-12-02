@@ -44,6 +44,15 @@ export class NewsRepository {
     });
   }
 
+  listFollowupCandidates(region: Prisma.NewsItemWhereInput['region']) {
+    return this.prisma.newsItem.findMany({
+      where: { region, caseId: null, reviewedAt: null, status: { in: [NewsStatus.NEW, NewsStatus.PUBLISHED] } },
+      orderBy: [{ publishedAt: { sort: 'desc', nulls: 'last' } }, { createdAt: 'desc' }],
+      take: 500,
+      include: { case: { select: { slug: true, title: true } } },
+    });
+  }
+
   countByStatus(region: Prisma.NewsItemWhereInput['region']) {
     return this.prisma.newsItem.groupBy({ by: ['status'], where: { region }, _count: true });
   }

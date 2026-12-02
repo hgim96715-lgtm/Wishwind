@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CaseReviewStatus, Country, NewsStatus, RelatedKind } from '../generated/prisma/enums.js';
+import { CaseReviewStatus, CaseStatus, Country, NewsStatus, RelatedKind } from '../generated/prisma/enums.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { ListCasesQuery } from './dto/cases.dto.js';
@@ -225,8 +225,8 @@ export type CaseDetailRow = NonNullable<
 /** 미리보기에서도 반려된 사건은 보여주지 않음 */
 function visibilityWhere(preview: boolean): Prisma.CaseWhereInput {
   return preview
-    ? { reviewStatus: { not: CaseReviewStatus.REJECTED } }
-    : { isPublished: true };
+    ? { reviewStatus: { not: CaseReviewStatus.REJECTED }, AND: [{ status: { not: CaseStatus.IN_PROGRESS } }] }
+    : { isPublished: true, AND: [{ status: { not: CaseStatus.IN_PROGRESS } }] };
 }
 
 /**

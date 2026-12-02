@@ -68,7 +68,7 @@ export function CaseFiltersForm({ filters }: { filters: CaseFilters }) {
           ))}
         </Select>
         <Select name="status" label="상태" value={filters.status}>
-          {(Object.keys(CASE_STAMP) as CaseStampKey[]).map((s) => (
+          {(Object.keys(CASE_STAMP) as CaseStampKey[]).filter((s) => s !== "IN_PROGRESS").map((s) => (
             <option key={s} value={s}>
               {CASE_STAMP[s].label}
             </option>

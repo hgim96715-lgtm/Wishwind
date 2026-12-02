@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ActionForm } from "@/components/admin/ActionForm";
+import { publishCase } from "@/app/admin/actions";
 import { Badge, Empty, ErrorBox, FilterTabs, PageTitle, Skeleton, inputClass } from "@/components/admin/ui";
 import { REVIEW_COLOR, REVIEW_LABEL, formatDateTime } from "@/lib/admin/labels";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
-import type { AdminCaseList, ReviewStatus } from "@/lib/admin/types";
+import type { AdminCaseList, AdminCaseRow, ReviewStatus } from "@/lib/admin/types";
 import { CATEGORY_LABEL, COUNTRY_LABEL, caseRoomCountry, caseStamp } from "@/lib/cases/labels";
 
 export const metadata: Metadata = { title: "사건 검토·수정" };
@@ -72,7 +74,7 @@ async function CaseTable({ q, review, published }: { q: string; review: string; 
         <ul className="space-y-3 md:hidden">{data.items.map(c => <li key={c.id} className="rounded-xl border border-line bg-surface p-4">
           <Link href={`/admin/cases/${c.id}`} className="text-base font-bold text-foreground">{c.title}</Link>
           <p className="mt-1 text-xs text-muted">{COUNTRY_LABEL[caseRoomCountry(c.country)]} · {CATEGORY_LABEL[c.category]}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-2"><Badge color={REVIEW_COLOR[c.reviewStatus]}>{REVIEW_LABEL[c.reviewStatus]}</Badge><Badge color={caseStamp(c).color}>{caseStamp(c).label}</Badge><span className="text-xs text-muted">{c.isPublished ? "공개" : "비공개"} · 출처 {c.sourceCount}개</span></div>
+          <div className="mt-3 flex flex-wrap items-center gap-2"><Badge color={REVIEW_COLOR[c.reviewStatus]}>{REVIEW_LABEL[c.reviewStatus]}</Badge><Badge color={caseStamp(c).color}>{caseStamp(c).label}</Badge><span className="text-xs text-muted">출처 {c.sourceCount}개</span><PublicationToggle item={c} /></div>
           <p className="mt-2 text-xs text-subtle">수정 {formatDateTime(c.updatedAt)}</p>
         </li>)}</ul>
         <div className="hidden overflow-x-auto rounded-lg border border-line bg-surface md:block">
@@ -101,7 +103,7 @@ async function CaseTable({ q, review, published }: { q: string; review: string; 
                   <td className="px-3 py-2.5">
                     <Badge color={REVIEW_COLOR[c.reviewStatus]}>{REVIEW_LABEL[c.reviewStatus]}</Badge>
                   </td>
-                  <td className="px-3 py-2.5">{c.isPublished ? "공개" : <span className="text-subtle">비공개</span>}</td>
+                  <td className="px-3 py-2.5"><PublicationToggle item={c} /></td>
                   <td className="px-3 py-2.5">
                     <Badge color={caseStamp(c).color}>{caseStamp(c).label}</Badge>
                   </td>
@@ -115,5 +117,18 @@ async function CaseTable({ q, review, published }: { q: string; review: string; 
         </>
       )}
     </>
+  );
+}
+
+function PublicationToggle({ item }: { item: AdminCaseRow }) {
+  const hiddenByStatus = item.isPublished && item.status === "IN_PROGRESS";
+  return (
+    <ActionForm action={publishCase.bind(null, item.id, !item.isPublished, item.slug)} inline>
+      <button type="submit" role="switch" aria-checked={item.isPublished} aria-label={`${item.title} 공개 설정`} className="inline-flex min-h-10 items-center gap-2 rounded-md text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade">
+        <span aria-hidden className={`relative h-5 w-9 rounded-full transition-colors ${item.isPublished ? "bg-jade-deep" : "bg-line"}`}><span className={`absolute left-0.5 top-0.5 size-4 rounded-full bg-white transition-transform ${item.isPublished ? "translate-x-4" : "translate-x-0"}`} /></span>
+        <span>{item.isPublished ? "공개 설정" : "비공개"}</span>
+      </button>
+      {hiddenByStatus && <p className="text-xs text-muted">수사 중 · 공개 화면에서 숨김</p>}
+    </ActionForm>
   );
 }
