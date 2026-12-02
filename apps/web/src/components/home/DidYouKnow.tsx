@@ -1,4 +1,5 @@
 
+import { DidYouKnowHeading } from "@/components/home/DidYouKnowHeading";
 import { LinkArrow } from "@/components/common/LinkArrow";
 import Link from "next/link";
 
@@ -15,15 +16,7 @@ export async function DidYouKnow() {
 
   return (
     <section aria-label="알고 계셨나요?" className="mb-6">
-      <div className="mb-3 flex items-start justify-between gap-2">
-        <h2 className="flex min-w-0 items-start gap-1.5 text-sm font-semibold sm:text-base">
-          <span className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-jade-ink-soft" aria-hidden />
-          <span className="min-w-0 [overflow-wrap:anywhere]">{isToday ? "오늘은" : "알고 계셨나요?"} · 사건이 바꾼 것들</span>
-        </h2>
-        <Link href="/changes" className="shrink-0 whitespace-nowrap text-xs text-muted transition-colors hover:text-foreground">
-          모두 보기 <LinkArrow />
-        </Link>
-      </div>
+      <DidYouKnowHeading isToday={isToday} />
       <div className="rounded-xl border border-jade/30 bg-jade/10 px-4 py-4 sm:px-5 sm:py-5">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="rounded-full bg-jade/15 px-2.5 py-1 font-semibold text-jade-ink">{item.kind === "DAY" ? "기억하는 날" : CHANGE_KIND_LABEL[item.kind]}</span>
