@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "cases": [{
+  "slug": "mary-celeste-disappearance-1872",
+  "content": {
+   "title": "유령선 메리 셀러스트호 10명 실종 사건",
+   "summary": "1872년 대서양에서 미국 상선 메리 셀러스트호가 사람이 없는 채 발견됐습니다. 배에 탔던 선장 가족과 선원 등 10명의 행방과 배를 떠난 이유는 밝혀지지 않았습니다.",
+   "overview": "1872년 11월 7일, 미국 상선 메리 셀러스트호는 산업용 알코올을 싣고 뉴욕에서 이탈리아 제노바로 향했습니다. 배에는 벤저민 브릭스 선장과 아내 세라, 두 살 딸 소피아, 선원 일곱 명 등 모두 열 명이 타고 있었습니다.\n\n약 한 달 뒤 대서양 아조레스 제도 동쪽에서 영국 선박 데이 그라티아호가 메리 셀러스트호를 발견했습니다. 배에는 아무도 없었고 구명정도 보이지 않았습니다. 선창에는 물이 차 있었지만 선체는 항해할 수 있는 상태였고, 화물과 식량도 남아 있었습니다. 데이 그라티아호 선원들은 배를 지브롤터까지 옮겼습니다.\n\n마지막 항해 기록은 11월 25일 아조레스 제도 인근에 있던 때의 것입니다. 발견 날짜는 자료에 따라 12월 4일 또는 5일로 적히는데, 당시 육상 날짜와 선박에서 쓰던 날짜의 차이로 설명하는 기록도 있습니다.\n\n지브롤터에서 구조 보상과 관련한 조사가 이뤄졌지만, 탑승자들이 왜 배를 떠났는지와 그 뒤 무슨 일이 있었는지는 밝혀지지 않았습니다. 기상 악화나 선내 물과 펌프 문제, 화물에서 나온 증기에 대한 우려 등 여러 설명이 제시됐으나 확정된 결론은 아닙니다. 따뜻한 식사가 식탁에 남아 있었다는 식의 유명한 이야기도 당시 기록으로 뒷받침되지 않습니다.\n\n선장 가족과 선원 일곱 명의 행방은 끝내 확인되지 않았습니다. 메리 셀러스트호의 이야기는 이후 소설과 영화로도 알려졌지만, 각색된 장면과 실제로 확인된 기록을 구분해서 살펴볼 필요가 있습니다.",
+   "country":"OTHER", "category":"MISSING", "status":"UNSOLVED", "location":"대서양 아조레스 제도 동쪽", "occurredAt":"1872-11-25", "occurredAtPrecision":"MONTH",
+   "timeline":[
+    {"occurredAt":"1872-11-07","occurredAtPrecision":"DAY","title":"뉴욕에서 출항","description":"선장 가족과 선원 등 10명이 탄 메리 셀러스트호가 산업용 알코올을 싣고 제노바를 향했습니다."},
+    {"occurredAt":"1872-11-25","occurredAtPrecision":"DAY","title":"마지막 항해 기록","description":"아조레스 제도 인근에서 마지막으로 알려진 항해 기록이 남았습니다."},
+    {"occurredAt":"1872-12-04","occurredAtPrecision":"DAY","title":"사람 없는 배 발견","description":"데이 그라티아호가 대서양에서 메리 셀러스트호를 발견했습니다. 육상 날짜로 12월 4일이며, 당시 선박 날짜로는 5일로 기록되기도 합니다."},
+    {"occurredAt":"1872-12-01","occurredAtPrecision":"MONTH","title":"지브롤터에서 조사","description":"발견된 배가 지브롤터로 옮겨진 뒤 구조 보상과 관련한 조사가 진행됐습니다."}
+   ],
+   "victims":[],"suspects":[],"questions":[{"question":"남아 있는 항해 기록과 발견 당시의 증거로 무엇을 확인할 수 있고, 무엇은 여전히 알 수 없을까요?"}],
+   "circumstances":[
+    {"title":"물과 펌프 문제 가능성","description":"배에 찬 물이나 펌프 문제가 탑승자들이 위험을 판단하는 데 영향을 줬을 수 있다는 설명이 있습니다. 당시 어떤 판단이 내려졌는지는 확인되지 않았습니다."},
+    {"title":"화물의 알코올 증기 가능성","description":"화물에서 나온 증기를 위험하게 여겨 배를 떠났을 수 있다는 가설도 있습니다. 발견 당시 보고와 맞지 않는 부분이 있어 사실로 단정할 수 없습니다."}
+   ]
+  },
+  "sources":[
+   {"url":"https://publications.gc.ca/collections/collection_2015/mdn-dnd/D12-19-8-9-eng.pdf","title":"The Odyssey of the Mary Celeste","publisher":"The Crowsnest / Government of Canada","type":"OTHER","accessedAt":"2026-12-02"},
+   {"url":"https://www.smithsonianmag.com/history/abandoned-ship-the-mary-celeste-174488104/","title":"Abandoned Ship: The Mary Celeste","publisher":"Smithsonian Magazine","type":"NEWS","accessedAt":"2026-12-02"},
+   {"url":"https://www.history.com/articles/what-happened-to-the-mary-celeste","title":"What Happened to the Mary Celeste?","publisher":"HISTORY","type":"NEWS","accessedAt":"2026-12-02"}
+  ],"claims":[],"changes":[],"related":[]
+ }]
+}

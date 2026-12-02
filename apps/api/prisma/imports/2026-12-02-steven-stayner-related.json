@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "steven-stayner-abduction-1972",
+      "sources": [],
+      "claims": [],
+      "changes": [],
+      "related": [
+        {
+          "kind": "DOCUMENTARY",
+          "title": "납치보다 더 무서운 이야기: 스티븐 스테이너 사건 그 후",
+          "platform": "Disney+",
+          "url": "https://www.disneyplus.com/ko-kr/browse/entity-d840873f-211e-47a8-864b-8aa7c54d193c",
+          "note": "2022년 다큐시리즈. 스티븐의 납치와 귀환, 이후 가족이 겪은 일을 다룹니다. 마지막 회는 가족과 관련된 별개의 사건을 다룹니다."
+        },
+        {
+          "kind": "DOCUMENTARY",
+          "title": "납치보다 더 무서운 이야기: 스티븐 스테이너 사건 그 후",
+          "platform": "Apple TV",
+          "url": "https://tv.apple.com/kr/show/납치보다-더-무서운-이야기-스티븐-스테이너-사건-그-후/umc.cmc.2b50iuzohrjvr34jt44y96ec4",
+          "note": "디즈니+ 다큐시리즈와 같은 작품의 Apple TV 안내 페이지입니다. 시청 가능 여부는 지역과 연결된 서비스에 따라 다를 수 있습니다."
+        },
+        {
+          "kind": "YOUTUBE",
+          "title": "Steven Stayner's abduction changes family's life forever",
+          "platform": "ABC News",
+          "url": "https://www.youtube.com/watch?v=Z8TFWZLSTMc",
+          "note": "ABC News의 공식 영상으로 스티븐의 납치와 가족의 이야기를 다룹니다. 영어 영상입니다."
+        },
+        {
+          "kind": "SERIES",
+          "title": "I Know My First Name Is Steven",
+          "platform": "IMDb",
+          "url": "https://www.imdb.com/title/tt0097553/",
+          "note": "1989년 NBC TV 미니시리즈로, 스티븐의 경험을 바탕으로 각색한 드라마입니다. IMDb 작품 정보 페이지이며 시청 링크는 아닙니다.",
+          "isDramatized": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "steven-stayner-abduction-1972",
+      "content": {
+        "title": "스티븐 스테이너 납치 사건",
+        "summary": "1972년 미국 캘리포니아에서 일곱 살 스티븐 스테이너가 납치됐습니다. 7년여 뒤 그는 같은 범인에게 납치된 다섯 살 티모시 화이트와 함께 경찰을 찾아갔습니다.",
+        "overview": "1972년 12월 4일, 미국 캘리포니아주 머세드에서 일곱 살 스티븐 스테이너가 학교를 마치고 집으로 가던 중 납치됐습니다. 가족은 스티븐의 행방을 알지 못한 채 그를 찾아 나섰습니다.\n\n납치에 가담한 케네스 파넬은 스티븐에게 다른 이름을 쓰게 했습니다. 부모가 더는 그를 원하지 않아 자신이 맡게 됐다는 거짓말도 했습니다. 스티븐은 약 7년 3개월 동안 파넬과 함께 지내며 성적 학대를 겪었습니다.\n\n1980년 2월, 파넬은 유카이아에서 다섯 살 티모시 화이트를 납치했습니다. 당시 열네 살이던 스티븐은 같은 해 3월 1일 티모시와 함께 빠져나와 경찰서를 찾아갔습니다. 두 아이는 그곳에서 각자의 가족에게 돌아갈 수 있었습니다.\n\n파넬은 스티븐과 티모시를 납치한 혐의로 유죄 판결을 받았습니다. 스티븐을 납치할 때 가담한 어빈 머피도 유죄 판결을 받았습니다.\n\n가족에게 돌아온 스티븐은 오랜 시간 떨어져 지낸 뒤 달라진 일상에 적응해야 했습니다. 그는 1989년 오토바이 사고로 24세에 세상을 떠났습니다.",
+        "country": "US",
+        "category": "KIDNAPPING",
+        "status": "SOLVED",
+        "location": "미국 캘리포니아주 머세드·유카이아",
+        "occurredAt": "1972-12-04",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1972-12-04",
+            "occurredAtPrecision": "DAY",
+            "title": "하교하던 스티븐 납치",
+            "description": "일곱 살 스티븐 스테이너가 머세드에서 납치됐습니다."
+          },
+          {
+            "occurredAt": "1980-02-14",
+            "occurredAtPrecision": "DAY",
+            "title": "티모시 화이트 납치",
+            "description": "파넬이 유카이아에서 다섯 살 티모시 화이트를 납치했습니다."
+          },
+          {
+            "occurredAt": "1980-03-01",
+            "occurredAtPrecision": "DAY",
+            "title": "스티븐과 티모시 탈출",
+            "description": "스티븐이 티모시와 함께 파넬에게서 벗어나 경찰서를 찾아갔고 두 사람은 가족에게 돌아갔습니다."
+          },
+          {
+            "occurredAt": "1982-02-03",
+            "occurredAtPrecision": "DAY",
+            "title": "스티븐 납치 사건 선고",
+            "description": "법원이 스티븐 납치에 대해 파넬과 공범 머피에게 형을 선고했습니다."
+          },
+          {
+            "occurredAt": "1989-09-16",
+            "occurredAtPrecision": "DAY",
+            "title": "스티븐 스테이너 사망",
+            "description": "스티븐은 24세에 오토바이 사고로 세상을 떠났습니다."
+          }
+        ],
+        "victims": [],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "장기간 실종됐다 돌아온 피해자와 가족에게 어떤 지원이 이어져야 할까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://law.justia.com/cases/california/court-of-appeal/3d/119/392.html",
+          "title": "Parnell v. Superior Court (People) (1981)",
+          "publisher": "California Court of Appeal / Justia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "url": "https://www.upi.com/Archives/1982/02/03/Kenneth-Parnell-convicted-of-kidnaping-a-7-year-old-boy-and/3908381560400/",
+          "title": "Kenneth Parnell sentenced for kidnapping Steven Stayner",
+          "publisher": "UPI",
+          "type": "NEWS",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "url": "https://abcnews.com/amp/US/steven-cary-stayner-tale-brothers-horror-heroism/story?id=60529944",
+          "title": "Steven and Cary Stayner: The tale of two brothers",
+          "publisher": "ABC News",
+          "type": "NEWS",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "url": "https://www.latimes.com/archives/la-xpm-1989-09-22-vw-766-story.html",
+          "title": "Who Was Steven?",
+          "publisher": "Los Angeles Times",
+          "type": "NEWS",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "claims": [],
+      "changes": [],
+      "related": []
+    }
+  ]
+}
