@@ -7,6 +7,8 @@ const SAFE182_LIST_URL = 'https://www.safe182.go.kr/api/lcm/findChildList.do';
 const ROW_SIZE = 100;
 const MAX_PAGES = 30;
 const REQUEST_TIMEOUT_MS = 20_000;
+const MAX_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 1_000;
 /** 실종아동법 대상만: 010 아동(18세 미만), 060 지적장애인, 070 치매질환자. 가출인(020) 등은 가져오지 않음 */
 const TARGETS = ['010', '060', '070'];
 
@@ -45,12 +47,7 @@ export class Safe182Client {
     });
     for (const t of TARGETS) form.append('writngTrgetDscds', t);
 
-    const res = await fetch(SAFE182_LIST_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', Accept: 'application/json' },
-      body: form,
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
+    const res = await this.requestPage(page, form);
     if (!res.ok) throw new Error(`안전Dream API 응답 ${res.status} (page ${page})`);
     const body = safe182ListSchema.parse(await res.json());
     if (body.result === '80') throw new Error('안전Dream 일일 조회 건수를 초과했습니다');
@@ -60,4 +57,35 @@ export class Safe182Client {
     }
     return body;
   }
+
+  private async requestPage(page: number, form: URLSearchParams): Promise<Response> {
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+      let res: Response;
+      try {
+        res = await fetch(SAFE182_LIST_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', Accept: 'application/json' },
+          body: form,
+          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        });
+      } catch (error) {
+        const cause = error instanceof Error ? error.cause : null;
+        const rawCode = cause && typeof cause === 'object' && 'code' in cause ? cause.code : undefined;
+        const allowed = ['ETIMEDOUT', 'ECONNRESET', 'ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET', 'CERT_HAS_EXPIRED', 'UNABLE_TO_VERIFY_LEAF_SIGNATURE'];
+        const code = typeof rawCode === 'string' && allowed.includes(rawCode) ? rawCode : error instanceof Error && error.name === 'TimeoutError' ? 'TIMEOUT' : 'NETWORK_ERROR';
+        if (attempt === MAX_ATTEMPTS) throw new Error(`안전Dream 연결 실패 (page ${page}, ${code}, ${attempt}회 시도)`);
+        this.logger.warn(`안전Dream 연결 실패 (page ${page}, ${code}), 재시도 ${attempt}/${MAX_ATTEMPTS - 1}`);
+        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS * attempt));
+        continue;
+      }
+      if ((res.status === 429 || res.status >= 500) && attempt < MAX_ATTEMPTS) {
+        this.logger.warn(`안전Dream API 응답 ${res.status} (page ${page}), 재시도 ${attempt}/${MAX_ATTEMPTS - 1}`);
+        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS * attempt));
+        continue;
+      }
+      return res;
+    }
+    throw new Error(`안전Dream 연결 실패 (page ${page})`);
+  }
+
 }
