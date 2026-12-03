@@ -12,9 +12,10 @@ export async function ThisDevice() {
     >
       <p className={excluded ? "text-jade-ink" : "text-muted"}>
         {excluded
-          ? "이 기기에서 둘러본 것은 방문자 분석에 넣지 않습니다. 폰 등 다른 기기는 그 기기에서 관리실에 한 번 로그인하면 똑같이 빠집니다."
-          : "이 기기에서 둘러본 것도 지금은 방문자로 셉니다."}
+          ? "이 브라우저에서 둘러본 기록은 방문자 분석에서 제외됩니다."
+          : "이 브라우저의 방문은 분석에 포함됩니다."}
       </p>
+      <p className="w-full text-xs leading-5 text-muted">휴대폰과 태블릿도 각각 같은 브라우저에서 관리실에 로그인하면 제외됩니다. 인스타그램·유튜브 앱 안에서 연 브라우저와 사파리·크롬은 서로 별개이므로 각각 설정해야 합니다. 시크릿 모드나 브라우저 데이터 삭제 후에는 다시 설정해야 합니다.</p>
       <button type="submit" className="shrink-0 rounded-full border border-line px-3 py-1 text-xs hover:bg-black/5">
         {excluded ? "이 기기도 세기" : "이 기기 빼기"}
       </button>
