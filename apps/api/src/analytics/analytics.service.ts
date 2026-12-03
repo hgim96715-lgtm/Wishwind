@@ -90,7 +90,7 @@ export class AnalyticsService {
     ]);
     // 들어온 곳(검색·SNS·직접·다른 사이트)과 처음 연 페이지
     const sources: Record<TrafficSource, number> = { search: 0, sns: 0, direct: 0, other: 0 };
-    const socialChannels: Record<SocialChannel, number> = { instagram: 0, facebook: 0, youtube: 0, youtubeShorts: 0 };
+    const socialChannels: Record<SocialChannel, number> = { instagram: 0, facebook: 0, threads: 0, youtube: 0, youtubeShorts: 0 };
     const landingCount = new Map<string, number>();
     for (const v of firstVisits) {
       sources[sourceOf(v.host)]++;

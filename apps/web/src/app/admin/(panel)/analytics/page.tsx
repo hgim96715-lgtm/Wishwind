@@ -239,13 +239,13 @@ async function Report({ days }: { days: number }) {
         </div>
       </Card>
       <Card>
-        <h2 className="text-base font-semibold">인스타그램·페이스북·유튜브 유입</h2>
+        <h2 className="text-base font-semibold">인스타그램·페이스북·스레드·유튜브 유입</h2>
         <p className="mt-1 text-xs leading-5 text-muted">{periodLabel} 하루 단위로 처음 확인된 유입 경로입니다. 같은 사람이 다른 날 방문하면 다시 집계되며, 출처가 전달되지 않은 방문은 구분할 수 없습니다.</p>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           <Number_ label="인스타그램" value={a.socialChannels ? `${a.socialChannels.instagram.toLocaleString("ko-KR")}명` : "확인 중"} />
           <Number_ label="페이스북" value={a.socialChannels?.facebook == null ? "확인 중" : `${a.socialChannels.facebook.toLocaleString("ko-KR")}명`} />
-          <Number_ label="유튜브 쇼츠" value={a.socialChannels ? `${a.socialChannels.youtubeShorts.toLocaleString("ko-KR")}명` : "확인 중"} hint="쇼츠 전용 링크" />
-          <Number_ label="그 밖의 유튜브" value={a.socialChannels ? `${a.socialChannels.youtube.toLocaleString("ko-KR")}명` : "확인 중"} hint="쇼츠 여부 확인 불가 포함" />
+          <Number_ label="스레드" value={a.socialChannels?.threads == null ? "확인 중" : `${a.socialChannels.threads.toLocaleString("ko-KR")}명`} />
+          <Number_ label="유튜브" value={a.socialChannels ? `${(a.socialChannels.youtube + a.socialChannels.youtubeShorts).toLocaleString("ko-KR")}명` : "확인 중"} hint="기존 쇼츠 링크 포함" />
         </div>
         <TrafficLinks />
       </Card>
@@ -282,7 +282,7 @@ async function Report({ days }: { days: number }) {
               </p>
               <h3 className="mt-6 mb-1 text-xs font-semibold text-muted">들어온 곳별 페이지 이용</h3>
               <p className="mb-3 text-xs leading-5 text-subtle">
-                &lsquo;한 페이지만&rsquo;은 하루 동안 한 종류의 페이지만 기록된 방문이며, &lsquo;홈만&rsquo;은 그 페이지가 홈인 경우입니다. 같은 페이지를 다시 열어도 한 페이지로 셉니다. 실제로 사이트를 떠났는지 또는 한 번의 방문에서 머문 시간은 측정하지 않습니다. 인스타 링크에는 <code>?utm_source=ig</code>, 페이스북 링크에는 <code>?utm_source=facebook</code>, 쇼츠 링크에는 <code>?utm_source=youtube_shorts</code>를 붙이면 출처가 전달되지 않는 경우에도 링크를 통한 방문을 구분할 수 있습니다.
+                &lsquo;한 페이지만&rsquo;은 하루 동안 한 종류의 페이지만 기록된 방문이며, &lsquo;홈만&rsquo;은 그 페이지가 홈인 경우입니다. 같은 페이지를 다시 열어도 한 페이지로 셉니다. 실제로 사이트를 떠났는지 또는 한 번의 방문에서 머문 시간은 측정하지 않습니다. 채널별 유입 확인 링크를 사용하면 출처가 전달되지 않는 경우에도 링크를 통한 방문을 구분할 수 있습니다.
               </p>
               {a.bounceBySource?.length ? (
                 <div className="overflow-x-auto">
