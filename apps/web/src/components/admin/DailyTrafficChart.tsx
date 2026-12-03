@@ -10,6 +10,7 @@ function MetricChart({ daily, metric, label, unit, color }: { daily: Analytics["
   return <div className="min-w-0 rounded-xl border border-line bg-background/40 p-3 sm:p-4">
     <div className="flex items-center gap-2 text-sm font-semibold"><span aria-hidden className="size-2.5 rounded-full" style={{ background: color }} />{label}</div>
     <p className="mt-1 text-xs leading-5 text-muted">{metric === "visitors" ? "날짜별 방문자 추정치" : "날짜별 페이지를 연 횟수"} · {unit}</p>
+    {daily.length === 1 && <p className="mt-2 text-lg font-bold tabular-nums" style={{ color }}>{daily[0][metric].toLocaleString("ko-KR")}{unit}</p>}
     <div className="mt-3 h-48 sm:h-56" role="img" aria-label={`${label} 일별 추이: ${first?.day ?? ""}부터 ${last?.day ?? ""}까지`}>
       <ResponsiveLine data={data} margin={{ top: 12, right: 20, bottom: 32, left: 45 }}
         xScale={{ type: "time", format: "%Y-%m-%d", precision: "day", useUTC: true }} xFormat="time:%Y-%m-%d"
@@ -17,7 +18,7 @@ function MetricChart({ daily, metric, label, unit, color }: { daily: Analytics["
         axisBottom={{ format: "%m.%d", tickValues: daily.length === 1 ? [daily[0].day] : ticks, tickSize: 0, tickPadding: 9 }}
         axisLeft={{ tickSize: 0, tickPadding: 7, tickValues: 4, format: value => Number(value).toLocaleString("ko-KR") }}
         colors={[color]} lineWidth={2.5} curve="linear" enableArea areaOpacity={0.08} animate={false}
-        pointSize={daily.length > 31 ? 3 : 6} pointColor="var(--surface)" pointBorderWidth={2} pointBorderColor={{ from: "seriesColor" }}
+        pointSize={daily.length === 1 ? 11 : daily.length > 31 ? 3 : 7} pointColor={{ from: "seriesColor" }} pointBorderWidth={2} pointBorderColor="var(--surface)"
         enableGridX={false} enableGridY useMesh
         theme={{ text: { fill: "var(--muted)", fontSize: 10 }, grid: { line: { stroke: "var(--line)", strokeWidth: 1 } }, tooltip: { container: { background: "var(--surface)", color: "var(--foreground)", border: "1px solid var(--line)", borderRadius: 8 } } }}
         tooltip={({ point }) => <div className="rounded-lg border border-line bg-surface px-3 py-2 text-xs shadow-lg"><p className="text-muted">{String(point.data.xFormatted)}</p><strong>{label} {Number(point.data.y).toLocaleString("ko-KR")}{unit}</strong></div>}
@@ -37,7 +38,7 @@ export function DailyTrafficChart({ daily }: { daily: Analytics["daily"] }) {
     </div>
     <div className="grid gap-3 lg:grid-cols-2">
       <MetricChart daily={daily} metric="visitors" label="방문자" unit="명" color="var(--jade-ink)" />
-      <MetricChart daily={daily} metric="views" label="페이지 조회" unit="번" color="var(--brand)" />
+      <MetricChart daily={daily} metric="views" label="페이지 조회" unit="번" color="var(--brand-fg)" />
     </div>
     <p className="mt-3 text-xs leading-5 text-muted">두 차트의 세로 눈금은 각각 다릅니다. 방문자는 하루 단위 추정치이며, 날짜별 값을 눌러 확인할 수 있습니다.</p>
     <details className="mt-3 text-xs text-muted"><summary className="cursor-pointer">날짜별 숫자 보기</summary><ul className="mt-2 max-h-48 space-y-1 overflow-y-auto">{daily.map(row => <li key={row.day}>{row.day} · 방문자 {row.visitors.toLocaleString("ko-KR")}명 · 페이지 조회 {row.views.toLocaleString("ko-KR")}번</li>)}</ul></details>
