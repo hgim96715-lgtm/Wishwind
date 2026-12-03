@@ -12,6 +12,7 @@ import { AdminMissingController } from './missing/admin-missing.controller.js';
 import { AdminPrivacyPolicyController, PrivacyPolicyController, PrivacyPolicyService } from './privacy/privacy.controller.js';
 import { YoutubeController, YoutubeService } from './youtube/youtube.js';
 import { AdminAuthController } from './auth/admin-auth.controller.js';
+import { AdminLoginLimitRepository } from './auth/admin-login-limit.repository.js';
 import { AdminInstagramController } from './instagram/admin-instagram.controller.js';
 import { InstagramSyncService } from './instagram/instagram-sync.service.js';
 import { AdminCasesController } from './cases/admin-cases.controller.js';
@@ -31,6 +32,7 @@ import { AdminOverviewService } from './overview/admin-overview.service.js';
 @Module({
   controllers: [GrowthController, AdminUsersController, AdminMissingController, AdminAuthController, AdminOverviewController, AdminCasesController, AdminModerationController, AdminInstagramController, YoutubeController, PrivacyPolicyController, AdminPrivacyPolicyController],
   providers: [
+    AdminLoginLimitRepository,
     GrowthService,
     AdminUsersRepository,
     AdminUsersService,

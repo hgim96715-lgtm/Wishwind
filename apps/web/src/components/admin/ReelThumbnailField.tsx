@@ -11,14 +11,14 @@ export async function makeThumbnail(file: File): Promise<string> {
     image.src = url;
     await image.decode();
     if (!image.naturalWidth || !image.naturalHeight) throw new Error("이미지를 읽을 수 없습니다.");
-    const scale = Math.min(1, 900 / Math.max(image.naturalWidth, image.naturalHeight));
+    const scale = Math.min(1, 480 / Math.max(image.naturalWidth, image.naturalHeight));
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
     canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
     const context = canvas.getContext("2d");
     if (!context) throw new Error("이미지를 처리할 수 없습니다.");
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    for (const quality of [0.82, 0.7, 0.58, 0.45, 0.3]) {
+    for (const quality of [0.78, 0.65, 0.5, 0.4, 0.3]) {
       const result = canvas.toDataURL("image/webp", quality);
       if (!result.startsWith("data:image/webp;base64,")) throw new Error("이 브라우저에서는 이미지를 처리할 수 없습니다.");
       if (result.length <= 340_000) return result;

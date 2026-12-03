@@ -956,3 +956,12 @@ model InstagramFollowerHistory {
 
   @@map("instagram_follower_history")
 }
+
+model AdminLoginLimit {
+  key       String   @id
+  attempts  Int
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+
+  @@index([expiresAt], map: "admin_login_limits_expires_at_idx")
+  @@map("admin_login_limits")
+}

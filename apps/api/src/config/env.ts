@@ -40,6 +40,7 @@ export const envSchema = z
 
     ADMIN_PASSWORD: optional(z.string().min(12, '12자 이상이어야 합니다')),
     ADMIN_SESSION_SECRET: optional(z.string().min(32, '32자 이상이어야 합니다')),
+    ADMIN_PROXY_SECRET: optional(z.string().min(32, '32자 이상이어야 합니다')),
     YOUTUBE_CLIENT_ID: optional(z.string().min(1)),
     YOUTUBE_CLIENT_SECRET: optional(z.string().min(1)),
     YOUTUBE_REDIRECT_URI: optional(z.url()),

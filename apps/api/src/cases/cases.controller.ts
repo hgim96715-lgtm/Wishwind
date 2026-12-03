@@ -1,4 +1,5 @@
-import { Controller, Get, Param, ParseUUIDPipe, Query, Res } from '@nestjs/common';
+import { Controller, Get, Headers, Param, ParseUUIDPipe, Query, Res } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import type { Response } from 'express';
 import { ZodPipe } from '../common/pipes/zod-validation.pipe.js';
 import { CasesService } from './cases.service.js';
@@ -35,9 +36,14 @@ export class CasesController {
   }
 
   @Get('reels/:id/image')
-  async reelImage(@Param('id', ParseUUIDPipe) id: string, @Res() res: Response) {
+  async reelImage(@Param('id', ParseUUIDPipe) id: string, @Headers('if-none-match') ifNoneMatch: string | undefined, @Res() res: Response) {
     const image = await this.cases.reelThumbnail(id);
-    res.set({ 'Content-Type': 'image/webp', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    const etag = `"${createHash('sha256').update(image).digest('base64url')}"`;
+    res.set({ 'Content-Type': 'image/webp', 'Cache-Control': 'private, max-age=30, must-revalidate', ETag: etag, 'X-Content-Type-Options': 'nosniff' });
+    if (ifNoneMatch?.split(',').some((tag) => tag.trim().replace(/^W\//, '') === etag)) {
+      res.status(304).end();
+      return;
+    }
     res.send(image);
   }
 
