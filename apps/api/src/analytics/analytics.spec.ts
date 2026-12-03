@@ -72,6 +72,14 @@ describe('유튜브·쇼츠 유입 구분', () => {
     expect(socialChannelOf(null)).toBeNull();
     expect(socialChannelOf('example.com')).toBeNull();
   });
+  it('페이스북 태그, 앱과 참조 도메인을 한 채널로 분류한다', () => {
+    for (const value of ['utm:fb', 'utm:facebook', 'app:facebook', 'l.facebook.com', 'm.facebook.com', 'fb.com', 'fb.me']) {
+      expect(socialChannelOf(value)).toBe('facebook');
+      expect(sourceOf(value)).toBe('sns');
+    }
+    expect(referrerLabel('utm:fb')).toBe('페이스북 (링크)');
+    expect(socialChannelOf('notfacebook.com')).toBeNull();
+  });
   it('인스타와 유튜브 경로가 SNS로 분류된다', () => {
     for (const value of ['utm:ig', 'app:instagram', 'l.instagram.com', 'utm:youtube_shorts', 'utm:youtube', 'youtu.be']) {
       expect(sourceOf(value)).toBe('sns');

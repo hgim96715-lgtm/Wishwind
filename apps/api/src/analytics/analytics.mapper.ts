@@ -116,6 +116,7 @@ const UTM_LABEL: Record<string, string> = {
 const HOST_LABEL: [RegExp, string][] = [
   [/(^|\.)instagram\.com$/i, '인스타그램 (링크)'],
   [/(^|\.)facebook\.com$/i, '페이스북'],
+  [/(^|\.)fb\.(com|me)$/i, '페이스북'],
   [/^t\.co$/i, 'X(트위터)'],
   [/(^|\.)google\./i, '구글'],
   [/(^|\.)naver\.com$/i, '네이버'],
@@ -136,18 +137,20 @@ export function referrerLabel(host: string | null) {
 }
 
 /** 유튜브 전체와 쇼츠 전용 태그를 구분함. 일반 유튜브 도메인만으로는 쇼츠인지 알 수 없음 */
-export type SocialChannel = 'instagram' | 'youtube' | 'youtubeShorts';
+export type SocialChannel = 'instagram' | 'facebook' | 'youtube' | 'youtubeShorts';
 export function socialChannelOf(host: string | null): SocialChannel | null {
   if (!host) return null;
   const value = host.toLowerCase();
   if (value.startsWith('utm:')) {
     const source = value.slice(4);
     if (['ig', 'instagram'].includes(source)) return 'instagram';
+    if (['fb', 'facebook'].includes(source)) return 'facebook';
     if (['youtube_shorts', 'youtube-shorts', 'yt_shorts'].includes(source)) return 'youtubeShorts';
     if (['youtube', 'yt'].includes(source)) return 'youtube';
     return null;
   }
   if (value === 'app:instagram' || /(^|\.)instagram\.com$/.test(value)) return 'instagram';
+  if (value === 'app:facebook' || /(^|\.)facebook\.com$/.test(value) || /(^|\.)fb\.(com|me)$/.test(value)) return 'facebook';
   if (/(^|\.)youtube\.com$/.test(value) || value === 'youtu.be') return 'youtube';
   return null;
 }
