@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "halifax-explosion-1917",
+      "content": {
+        "title": "핼리팩스 대폭발과 보스턴의 크리스마스트리",
+        "summary": "1917년 캐나다 핼리팩스항에서 탄약을 실은 배가 폭발해 약 2,000명이 숨졌습니다. 보스턴의 구호에 감사하며 노바스코샤주는 훗날 크리스마스트리를 보내는 전통을 이어갑니다.",
+        "overview": "1917년 12월 6일 아침, 캐나다 노바스코샤주 핼리팩스항의 좁은 수로에서 프랑스 화물선 몽블랑호와 노르웨이 선박 이모호가 충돌했습니다. 몽블랑호에는 제1차 세계대전 중 사용될 폭발물이 실려 있었고, 충돌 뒤 배에 불이 붙었습니다.\n\n리치먼드 철도 조차장에서 일하던 열차 운행 담당자 빈센트(빈스) 콜먼은 불타는 배에 폭발물이 실려 있다는 경고를 듣고 대피하려다 전신기로 돌아왔습니다. 그는 핼리팩스로 들어오는 열차를 멈추라는 긴급 전보를 보냈고, 곧이어 일어난 폭발로 숨졌습니다. 이 전보가 약 300명이 탄 10호 여객열차를 직접 멈췄는지는 기록이 엇갈리지만, 철도망에 위험을 알리는 데 기여했습니다.\n\n불길을 지켜보던 사람들은 배에 실린 위험한 화물의 존재를 알지 못한 채 항구 주변에 모여들었습니다. 오전 9시 4분 무렵 몽블랑호가 폭발하면서 강한 충격파가 핼리팩스와 건너편 다트머스를 덮쳤습니다. 집과 건물이 무너지고 창문이 산산이 부서졌으며, 많은 사람이 가족과 이웃을 잃었습니다.\n\n약 2,000명이 숨지고 약 9,000명이 다쳤습니다. 도시의 의료진과 주민들은 피해자 구조에 나섰고, 캐나다의 여러 지역에서도 의료진과 구호 물자를 보냈습니다.\n\n미국 매사추세츠주 보스턴도 사고 소식을 듣고 의사와 간호사, 식량과 의료 물자를 실은 구호 열차를 준비했습니다. 폭설로 열차 운행이 늦어졌지만 12월 8일 아침 핼리팩스에 도착해 구조와 치료를 도왔습니다.\n\n핼리팩스는 도움에 대한 감사의 뜻으로 1918년 보스턴에 크리스마스트리를 보냈습니다. 나무를 보내는 관습은 1971년 다시 시작됐고, 이후 노바스코샤주가 매년 보스턴에 나무를 선물하고 있습니다. 보스턴의 크리스마스트리는 참사의 희생자와 생존자, 그리고 어려운 순간 서로를 도운 사람들을 기억하게 합니다.",
+        "country": "OTHER",
+        "category": "OTHER",
+        "status": "SOLVED",
+        "location": "캐나다 노바스코샤주 핼리팩스항",
+        "occurredAt": "1917-12-06",
+        "occurredAtPrecision": "DAY",
+        "victimCountNote": "사망 약 2,000명 · 부상 약 9,000명",
+        "timeline": [
+          {
+            "occurredAt": "1917-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "핼리팩스항에서 두 선박 충돌",
+            "description": "폭발물을 실은 몽블랑호와 이모호가 좁은 수로에서 충돌한 뒤 몽블랑호에 불이 붙었습니다."
+          },
+          {
+            "occurredAt": "1917-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "빈스 콜먼의 경고 전보",
+            "description": "열차 운행 담당자 빈스 콜먼은 위험을 알리고 열차를 멈추라는 전보를 보낸 뒤 폭발로 숨졌습니다. 10호 여객열차가 그의 경고로 멈췄는지는 기록이 엇갈립니다."
+          },
+          {
+            "occurredAt": "1917-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "몽블랑호 폭발",
+            "description": "오전 9시 4분 무렵 배가 폭발해 핼리팩스와 다트머스에 막대한 인명과 건물 피해가 발생했습니다."
+          },
+          {
+            "occurredAt": "1917-12-08",
+            "occurredAtPrecision": "DAY",
+            "title": "보스턴 구호 열차 도착",
+            "description": "폭설로 지연된 구호 열차가 의료진과 구호 물자를 싣고 도착해 피해자들을 도왔습니다."
+          },
+          {
+            "occurredAt": "1918-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "감사의 크리스마스트리",
+            "description": "핼리팩스가 구호에 대한 감사의 뜻으로 보스턴에 크리스마스트리를 보냈습니다."
+          },
+          {
+            "occurredAt": "1971-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "나무를 보내는 전통 재개",
+            "description": "노바스코샤에서 보스턴으로 크리스마스트리를 보내는 전통이 다시 시작됐습니다."
+          }
+        ],
+        "victims": [],
+        "suspects": [],
+        "questions": [],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://archives.novascotia.ca/explosion/",
+          "title": "1917 Halifax Explosion: A Vision of Regeneration",
+          "publisher": "Nova Scotia Archives",
+          "type": "GOVERNMENT",
+          "accessedAt": "2026-12-03"
+        },
+        {
+          "url": "https://novascotia.ca/treeforboston/history.asp",
+          "title": "Tree for Boston: About the Tradition",
+          "publisher": "Government of Nova Scotia",
+          "type": "GOVERNMENT",
+          "accessedAt": "2026-12-03"
+        },
+        {
+          "url": "https://cdn.halifax.ca/sites/default/files/documents/city-hall/regional-council/230124rc121_0.pdf",
+          "title": "Halifax Regional Council heritage report",
+          "publisher": "Halifax Regional Municipality",
+          "type": "GOVERNMENT",
+          "accessedAt": "2026-12-03"
+        },
+        {
+          "url": "https://museum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion",
+          "title": "Vincent Coleman and the Halifax Explosion",
+          "publisher": "Nova Scotia Museum",
+          "type": "GOVERNMENT",
+          "accessedAt": "2026-12-03"
+        },
+        {
+          "url": "https://www.warmuseum.ca/firstworldwar/history/life-at-home-during-the-war/wartime-tragedies/the-halifax-explosion/",
+          "title": "The Halifax Explosion",
+          "publisher": "Canadian War Museum",
+          "type": "OTHER",
+          "accessedAt": "2026-12-03"
+        }
+      ],
+      "claims": [],
+      "changes": [],
+      "related": []
+    }
+  ]
+}
