@@ -6,6 +6,7 @@ import { useState } from "react";
 import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail } from "react-icons/lu";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
+import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
 import { RoomGrid } from "@/components/home/RoomGrid";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
@@ -188,6 +189,7 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
         <p className="mt-3 max-w-xl text-sm leading-7 text-muted md:mt-4">{t.body}</p>
       </section>
 
+      <HomeConnectionNotice />
       <RoomGrid lang={lang} />
 
       {children}

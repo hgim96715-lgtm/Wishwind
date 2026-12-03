@@ -4,22 +4,37 @@ import { LinkArrow } from "@/components/common/LinkArrow";
 import Link from "next/link";
 
 import { RelatedDescription } from "@/components/cases/RelatedDescription";
-import { CHANGE_KIND_LABEL, getTodayChange } from "@/lib/cases/changes";
+import { HomeFailureReporter } from "@/components/home/HomeConnectionNotice";
+import { connection } from "next/server";
+import { API_URL } from "@/lib/cases/api";
+import { pickToday, CHANGE_KIND_LABEL } from "@/lib/cases/changes";
 import { CardStoryPreview } from "@/components/card-stories/CardStoryPreview";
-import { featuredCardStory } from "@/lib/card-stories";
+import { selectDailyCardStory } from "@/lib/card-story-rotation";
+import type { CardStory } from "@/lib/card-stories";
+import type { CaseChangeWithCase } from "@/lib/cases/types";
+import { HomeStoryPlaceholder } from "@/components/home/HomeStoryPlaceholder";
 
 /**
  * 홈 대표 카드: 기념일이 있는 날은 오늘의 기념일, 없는 날은 날짜 기준 공개 사건 순환
  */
 export async function DidYouKnow() {
-  const picked = await getTodayChange();
-  const item = picked?.item;
-  const story = await featuredCardStory();
+  const [changes, stories] = await Promise.allSettled([
+    fetch(`${API_URL}/cases/changes`, { cache: "no-store" }).then(async (res) => { if (!res.ok) throw new Error("changes unavailable"); return ((await res.json()) as { items: CaseChangeWithCase[] }).items; }),
+    fetch(`${API_URL}/card-stories`, { cache: "no-store" }).then(async (res) => { if (!res.ok) throw new Error("stories unavailable"); return await res.json() as CardStory[]; }),
+  ]);
+  await connection();
+  const item = changes.status === "fulfilled" ? pickToday(changes.value)?.item : undefined;
+  // The featured story rotates by the current day.
+  // eslint-disable-next-line react-hooks/purity
+  const story = stories.status === "fulfilled" ? selectDailyCardStory(stories.value, Date.now()) : undefined;
+  const failed = changes.status === "rejected" || stories.status === "rejected";
 
   return (
     <section aria-label="알고 계셨나요?" className="mb-6">
+      <HomeFailureReporter id="stories" failed={failed} />
       <DidYouKnowHeading isToday={false} />
       <div className={`grid gap-3 ${story && item ? "md:grid-cols-2" : ""}`}>
+      {!story && !item && <HomeStoryPlaceholder />}
       {story && <CardStoryPreview story={story} />}
       {item && <article className="flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -37,10 +52,7 @@ export async function DidYouKnow() {
         </div>
         <div className="mt-auto flex flex-wrap items-start gap-x-5 gap-y-1 pt-4">
           <Link href={`/cases/${item.case.slug}`} className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-jade-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade">사건 보기 <LinkArrow /></Link>
-          <details className="text-xs">
-            <summary className="inline-flex min-h-10 cursor-pointer items-center text-muted underline-offset-2 hover:text-foreground hover:underline">출처 보기</summary>
-            <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-1 block max-w-full break-words leading-5 text-muted underline underline-offset-2 hover:text-foreground">{item.sourceTitle} <LinkArrow direction="external" /></a>
-          </details>
+          <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" aria-label={`${item.sourceTitle} 출처 보기 (새 창)`} className="inline-flex min-h-10 items-center gap-1 text-xs text-muted underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade">출처 보기 <LinkArrow direction="external" /></a>
         </div>
       </article>}
       </div>

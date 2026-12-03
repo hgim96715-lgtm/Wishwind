@@ -3,7 +3,7 @@
 import { LinkArrow } from "@/components/common/LinkArrow";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuPlay } from "react-icons/lu";
 import { useLang } from "@/components/home/HomeLangContext";
 import { CATEGORY_LABEL, CATEGORY_COLOR, CASE_STAMP } from "@/lib/cases/labels";
@@ -63,6 +63,10 @@ function occurredYear(iso: string | null): string | null {
 
 export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
   const { lang } = useLang();
+  const listRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    if (items.length === 0 && listRef.current) listRef.current.scrollLeft = 0;
+  }, [items.length]);
 
   return (
     <section aria-labelledby="reel-cases-title" className="mb-8">
@@ -80,7 +84,18 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
       </div>
 
       {/* 모든 카드가 가장 긴 내용에 맞춰 같은 높이로 늘어남 */}
-      <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 items-stretch gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul ref={listRef} className="-mx-6 flex snap-x snap-mandatory scroll-px-6 items-stretch gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {items.length === 0 && <li className="flex min-h-[19rem] w-[190px] shrink-0 snap-start flex-col rounded-xl border border-line bg-surface p-3">
+          <div aria-hidden className="mx-1 mt-3 mb-4 rounded-sm bg-[#eee6d5] p-1.5 pb-4"><div className="aspect-[4/3] bg-line/60" /></div>
+          <p className="mt-2 text-sm leading-6 text-muted">{lang === "en" ? "Stories will appear here when available." : "이곳에서 영상으로 다룬 사건을 살펴볼 수 있습니다."}</p>
+          <button type="button" onClick={() => window.location.reload()} className="mt-3 inline-flex min-h-10 items-center self-start text-xs font-medium text-jade-ink underline underline-offset-2">{lang === "en" ? "Refresh" : "새로고침"}</button>
+        </li>}
+        {items.length === 0 && [1, 2, 3, 4].map((slot) => <li key={slot} aria-hidden="true" className="min-h-[19rem] w-[190px] shrink-0 snap-start rounded-xl border border-line bg-surface p-3">
+          <div className="mx-1 mt-3 mb-4 rounded-sm bg-[#eee6d5] p-1.5 pb-4"><div className="aspect-[4/3] bg-line/60" /></div>
+          <div className="h-4 w-11 rounded bg-line/70" />
+          <div className="mt-2 h-4 w-4/5 rounded bg-line/70" />
+          <div className="mt-2 h-3 w-3/5 rounded bg-line/70" />
+        </li>)}
         {items.map((c, index) => (
           <li key={c.slug} className="flex min-h-[19rem] w-[190px] shrink-0 snap-start">
             <ReelCaseCard c={c} eager={index < 5} highPriority={index === 0} />

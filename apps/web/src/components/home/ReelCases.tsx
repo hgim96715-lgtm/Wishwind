@@ -1,3 +1,4 @@
+import { HomeFailureReporter } from "@/components/home/HomeConnectionNotice";
 import { preload } from "react-dom";
 import { getReelCases } from "@/lib/cases/api";
 import { ReelCasesDisplay } from "@/components/home/ReelCasesDisplay";
@@ -8,9 +9,9 @@ export async function ReelCases() {
   try {
     items = await getReelCases();
   } catch {
-    return null;
+    return <><HomeFailureReporter id="videos" failed /><ReelCasesDisplay items={[]} /></>;
   }
-  if (items.length === 0) return null;
+  if (items.length === 0) return <ReelCasesDisplay items={[]} />;
 
   // 첫 카드의 이미지는 목록이 스트리밍되는 즉시 브라우저에 알려 요청을 앞당긴다.
   if (items[0].thumbnailUrl) preload(items[0].thumbnailUrl, { as: "image", fetchPriority: "high" });
