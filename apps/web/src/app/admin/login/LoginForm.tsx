@@ -1,10 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { login } from "../actions";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, {});
+
+  useEffect(() => {
+    if (state.ok) window.location.replace("/admin");
+  }, [state.ok]);
   return (
     <form action={action} className="mt-6 space-y-3">
       <input
@@ -22,10 +26,10 @@ export function LoginForm() {
       )}
       <button
         type="submit"
-        disabled={pending}
+        disabled={pending || Boolean(state.ok)}
         className="w-full rounded-md bg-foreground py-2.5 text-sm font-medium text-surface disabled:opacity-60"
       >
-        {pending ? "확인 중…" : "들어가기"}
+        {pending || state.ok ? "확인 중…" : "들어가기"}
       </button>
     </form>
   );

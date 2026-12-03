@@ -67,7 +67,7 @@ export async function login(_: ActionState, form: FormData): Promise<ActionState
   (await cookies()).set(ADMIN_HINT_COOKIE, "1", { sameSite: "lax", path: "/", maxAge: ADMIN_COOKIE_MAX_AGE });
   // 관리자가 로그인한 기기는 로그아웃 뒤에도 방문자 분석에서 뺌 (관리실 '방문자 분석'에서 다시 셀 수 있음)
   (await cookies()).set(NO_ANALYTICS_COOKIE, "1", { sameSite: "lax", path: "/", httpOnly: true, maxAge: NO_ANALYTICS_MAX_AGE });
-  redirect("/admin");
+  return { ok: "로그인했습니다." };
 }
 
 /** 이 기기에서 둘러본 것을 방문자 분석에서 빼거나 다시 셈 */
