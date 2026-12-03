@@ -13,8 +13,7 @@ export const metadata: Metadata = {
   description: "바라몽과 함께 알아보는 카드뉴스와 사건이 바꾼 법, 제도, 기억하는 날을 살펴봅니다.",
 };
 
-export default async function ChangesPage({ searchParams }: { searchParams: Promise<{ case?: string }> }) {
-  const caseSlug = (await searchParams).case;
+export default function ChangesPage({ searchParams }: { searchParams: Promise<{ case?: string }> }) {
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-12 pt-6 md:py-16">
       <MobileSiteHeader />
@@ -39,7 +38,7 @@ export default async function ChangesPage({ searchParams }: { searchParams: Prom
         <h2 id="case-changes-title" className="mt-1 text-xl font-bold">사건이 바꾼 것들</h2>
         <p className="mt-1 text-sm leading-6 text-muted">사건을 계기로 생긴 법과 제도, 기억하는 날을 모았습니다.</p>
       <Suspense fallback={<p className="mt-10 text-sm text-subtle">불러오는 중입니다…</p>}>
-        <ChangeList caseSlug={caseSlug} />
+        <ChangeList searchParams={searchParams} />
       </Suspense>
       </section>
     </main>
@@ -56,7 +55,8 @@ async function CardSection() {
       </section>;
 }
 
-async function ChangeList({ caseSlug }: { caseSlug?: string }) {
+async function ChangeList({ searchParams }: { searchParams: Promise<{ case?: string }> }) {
+  const caseSlug = (await searchParams).case;
   const items = await getChanges();
   if (items.length === 0) {
     return <p className="mt-10 text-sm text-subtle">아직 정리된 내용이 없습니다. 곧 채워 넣겠습니다.</p>;
