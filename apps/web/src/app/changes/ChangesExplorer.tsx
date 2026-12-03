@@ -18,18 +18,20 @@ const FILTERS: { value: ChangeKind | "ALL"; label: string }[] = [
   { value: "DAY", label: "기억하는 날" },
 ];
 
-export function ChangesExplorer({ items }: { items: CaseChangeWithCase[] }) {
+export function ChangesExplorer({ items, initialCaseSlug }: { items: CaseChangeWithCase[]; initialCaseSlug?: string }) {
+  const [caseSlug, setCaseSlug] = useState(initialCaseSlug ?? "");
   const [kind, setKind] = useState<ChangeKind | "ALL">("ALL");
   const [query, setQuery] = useState("");
   const [visible, setVisible] = useState(PAGE_SIZE);
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("ko-KR");
-    return items.filter((item) => (kind === "ALL" || item.kind === kind) &&
+    return items.filter((item) => (!caseSlug || item.case.slug === caseSlug) && (kind === "ALL" || item.kind === kind) &&
       (!term || [item.name, item.case.title, item.description, item.year?.toString(), item.country ? COUNTRY_LABEL[item.country] : ""].some((value) => value?.toLocaleLowerCase("ko-KR").includes(term))));
-  }, [items, kind, query]);
+  }, [items, kind, query, caseSlug]);
 
   return (
     <section className="mt-8" aria-label="사건이 바꾼 것들 둘러보기">
+      {caseSlug && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-jade/30 bg-jade/5 px-4 py-3 text-sm"><span>{items.find((item) => item.case.slug === caseSlug)?.case.title ?? "선택한 사건"}의 변화</span><Link href="/changes#case-changes" onClick={() => setCaseSlug("")} className="font-semibold text-jade-ink underline underline-offset-4">모든 이야기 보기</Link></div>}
       <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
         <label htmlFor="change-search" className="text-sm font-semibold">관심 있는 변화를 찾아보세요</label>
         <div className="relative mt-3">
@@ -39,7 +41,7 @@ export function ChangesExplorer({ items }: { items: CaseChangeWithCase[] }) {
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="변화 유형 선택">
           {FILTERS.map((filter) => (
             <button key={filter.value} type="button" aria-pressed={kind === filter.value} onClick={() => { setKind(filter.value); setVisible(PAGE_SIZE); }} className={`rounded-full border px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade ${kind === filter.value ? "border-jade bg-jade/15 text-jade-ink" : "border-line bg-background text-muted hover:text-foreground"}`}>
-              {filter.label} <span className="ml-1 tabular-nums text-xs">{filter.value === "ALL" ? items.length : items.filter((item) => item.kind === filter.value).length}</span>
+              {filter.label} <span className="ml-1 tabular-nums text-xs">{items.filter((item) => (!caseSlug || item.case.slug === caseSlug) && (filter.value === "ALL" || item.kind === filter.value)).length}</span>
             </button>
           ))}
         </div>

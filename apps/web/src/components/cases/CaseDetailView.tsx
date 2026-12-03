@@ -251,7 +251,7 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
           </a>
         </div>
       )}
-      <CaseChanges items={data.changes ?? []} />
+      <CaseChanges items={data.changes ?? []} caseSlug={data.slug} />
       <RecentNews data={data} />
     </div>
   );

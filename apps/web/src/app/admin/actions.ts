@@ -23,7 +23,7 @@ export async function saveCardStory(id: string, _: ActionState, form: FormData):
   let slides: unknown;
   try { slides = JSON.parse(text(form, "slides")); } catch { return { error: "카드 이미지를 확인해 주세요." }; }
   try {
-    await adminSend(`/card-stories/${id}`, "PUT", { title: text(form, "title"), summary: text(form, "summary"), body: text(form, "body"), sourceTitle: text(form, "sourceTitle"), sourceUrl: text(form, "sourceUrl"), checkedOn: text(form, "checkedOn"), slides, isPublished: text(form, "isPublished") === "true" });
+    await adminSend(`/card-stories/${id}`, "PUT", { title: text(form, "title"), summary: text(form, "summary"), body: text(form, "body"), sourceTitle: text(form, "sourceTitle"), sourceUrl: text(form, "sourceUrl"), relatedCaseSlug: text(form, "relatedCaseSlug") || null, checkedOn: text(form, "checkedOn"), slides, isPublished: text(form, "isPublished") === "true" });
   } catch (error) { if (error instanceof AdminApiError) return { error: error.message }; throw error; }
   redirect("/admin/card-stories");
 }

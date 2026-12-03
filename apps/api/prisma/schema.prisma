@@ -984,6 +984,7 @@ model CardStory {
   body        String   @db.Text
   sourceTitle String   @map("source_title") @db.VarChar(200)
   sourceUrl   String   @map("source_url") @db.Text
+  relatedCaseSlug String? @map("related_case_slug") @db.VarChar(200)
   checkedOn   DateTime @map("checked_on") @db.Date
   slides      Json
   isPublished Boolean  @default(false) @map("is_published")
@@ -992,5 +993,6 @@ model CardStory {
   updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
 
   @@index([isPublished, publishedAt(sort: Desc)], map: "card_stories_public_idx")
+  @@index([relatedCaseSlug], map: "card_stories_related_case_slug_idx")
   @@map("card_stories")
 }

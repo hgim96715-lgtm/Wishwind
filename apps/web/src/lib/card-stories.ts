@@ -2,7 +2,7 @@ import { API_URL } from "@/lib/cases/api";
 import { connection } from "next/server";
 import { selectDailyCardStory } from "@/lib/card-story-rotation";
 
-export type CardStory = { id: string; title: string; summary: string; body: string; sourceTitle: string; sourceUrl: string; checkedOn: string; publishedAt: string; slides: { alt: string; url: string }[] };
+export type CardStory = { id: string; title: string; summary: string; body: string; sourceTitle: string; sourceUrl: string; relatedCaseSlug?: string | null; checkedOn: string; publishedAt: string; slides: { alt: string; url: string }[] };
 export type AdminCardStory = Omit<CardStory, "slides" | "publishedAt"> & { slides: { alt: string; image: string }[]; isPublished: boolean; publishedAt: string | null };
 
 export async function publishedStories(): Promise<CardStory[]> {

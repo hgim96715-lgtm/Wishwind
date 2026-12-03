@@ -8,7 +8,7 @@ import type { MissingDetail } from "@/lib/missing/types";
 import { fileUrl, recordFileEvent } from "@/lib/files/client";
 
 type Load={state:"loading"}|{state:"error";message:string}|{state:"ready";data:MissingDetail};
-export function MissingCard({id,regionLabel,onClose,onViewed,onLighting,onSupported}:{id:string;regionLabel:string;onClose:()=>void;onViewed?:(id:string)=>void;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void}){
+export function MissingCard({id,regionLabel,onClose,onViewed,onLighting,onSupported,onNext}:{id:string;regionLabel:string;onClose:()=>void;onViewed?:(id:string)=>void;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void;onNext?:()=>void}){
   const [load,setLoad]=useState<Load>({state:"loading"});
   const closeRef=useRef<HTMLButtonElement>(null),dragY=useRef<number|null>(null);
   useEffect(()=>{const ac=new AbortController();fetch(`/missing/person/${encodeURIComponent(id)}`,{signal:ac.signal}).then(async r=>{if(!r.ok)throw new Error("정보를 불러오지 못했음");return r.json() as Promise<MissingDetail>;}).then(data=>{if(!ac.signal.aborted){setLoad({state:"ready",data});onViewed?.(id);}}).catch(e=>{if(e.name!=="AbortError")setLoad({state:"error",message:e.message});});return()=>ac.abort();},[id,onViewed]);
@@ -22,7 +22,7 @@ export function MissingCard({id,regionLabel,onClose,onViewed,onLighting,onSuppor
     <button ref={closeRef} type="button" aria-label="닫기" onClick={onClose} className="absolute right-3 top-3 rounded-full p-2 text-[#8c806d] hover:bg-[#f3e4c0]"><LuX size={20}/></button>
     {load.state==="loading"&&<p role="status" className="py-12 text-center text-sm">이야기를 불러오는 중…</p>}
     {load.state==="error"&&<p role="alert" className="py-12 text-center text-sm">{load.message}</p>}
-    {load.state==="ready"&&<CardBody data={load.data} regionLabel={regionLabel} onLighting={onLighting} onSupported={onSupported}/>}
+    {load.state==="ready"&&<><CardBody data={load.data} regionLabel={regionLabel} onLighting={onLighting} onSupported={onSupported}/>{onNext&&<div className="mt-3 flex justify-center"><button type="button" onClick={onNext} className="min-h-11 rounded-full border-2 border-[#cbb88b] bg-[#fbf1d9] px-5 text-xs font-semibold text-[#5a3d22] hover:bg-[#f3e4c0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a3d22]">다른 분도 함께 기억하기 →</button></div>}</>}
   </motion.div>;
 }
 function CardBody({data,regionLabel,onLighting,onSupported}:{data:MissingDetail;regionLabel:string;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void}){
@@ -33,8 +33,8 @@ function CardBody({data,regionLabel,onLighting,onSupported}:{data:MissingDetail;
   const pending=useRef(false),version=useRef(0),alive=useRef(true);
   const storageKey=`wishwind-lit:${data.id}`;
   const sync=useCallback((value:number)=>{setCount(value);onLighting?.(data.id,value);},[data.id,onLighting]);
-  useEffect(()=>{alive.current=true;const ac=new AbortController();const initialVersion=version.current;let saved=false;try{saved=localStorage.getItem(storageKey)==="1";}catch{}setLit(saved);
-    fetch(`/missing/person/${data.id}/light`,{signal:ac.signal,cache:"no-store"}).then(async r=>{if(!r.ok)throw new Error();return r.json() as Promise<{count:number;lit:boolean}>;}).then(result=>{if(ac.signal.aborted||version.current!==initialVersion)return;sync(result.count);setLit(result.lit||saved);setReady(true);}).catch(e=>{if(e.name!=="AbortError"){setReady(true);setError("응원 수를 불러오지 못했음. 바람 보내기로 다시 시도할 수 있음.");}});
+  useEffect(()=>{alive.current=true;const ac=new AbortController();const initialVersion=version.current;let saved=false;try{saved=localStorage.getItem(storageKey)==="1";}catch{}
+    fetch(`/missing/person/${data.id}/light`,{signal:ac.signal,cache:"no-store"}).then(async r=>{if(!r.ok)throw new Error();return r.json() as Promise<{count:number;lit:boolean}>;}).then(result=>{if(ac.signal.aborted||version.current!==initialVersion)return;sync(result.count);setLit(result.lit||saved);setReady(true);}).catch(e=>{if(e.name!=="AbortError"){setLit(saved);setReady(true);setError("응원 수를 불러오지 못했음. 바람 보내기로 다시 시도할 수 있음.");}});
     return()=>{ac.abort();alive.current=false;};
   },[data.id,storageKey,sync]);
   const light=async()=>{

@@ -27,6 +27,9 @@ export async function DidYouKnow() {
   // The featured story rotates by the current day.
   // eslint-disable-next-line react-hooks/purity
   const story = stories.status === "fulfilled" ? selectDailyCardStory(stories.value, Date.now()) : undefined;
+  // eslint-disable-next-line react-hooks/purity
+  const storyAge = story?.publishedAt ? Date.now() - Date.parse(story.publishedAt) : NaN;
+  const isNewStory = Number.isFinite(storyAge) && storyAge >= 0 && storyAge < 7 * 24 * 60 * 60 * 1000;
   const failed = changes.status === "rejected" || stories.status === "rejected";
 
   return (
@@ -35,7 +38,7 @@ export async function DidYouKnow() {
       <DidYouKnowHeading isToday={false} />
       <div className={`grid gap-3 ${story && item ? "md:grid-cols-2" : ""}`}>
       {!story && !item && <HomeStoryPlaceholder />}
-      {story && <CardStoryPreview story={story} />}
+      {story && <CardStoryPreview story={story} isNew={isNewStory} />}
       {item && <article className="flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="font-semibold text-jade-ink">사건이 바꾼 것들</span>

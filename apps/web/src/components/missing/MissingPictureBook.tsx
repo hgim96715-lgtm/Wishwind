@@ -78,6 +78,8 @@ export function MissingPictureBook() {
   const remember=(id:string)=>{const p=lights.people.find(x=>x.id===id);if(!memory.includes(id)){const next=[...memory,id];setMemory(next);try{localStorage.setItem(MEMORY_KEY,JSON.stringify(next));}catch{}}setNotice(n=>({text:`${p?.name??""}님의 바람개비가 힘차게 돌아가요`,n:(n?.n??0)+1}));};
   const card=(p:MissingSummary)=><Portrait key={p.id} person={p} featured={false} remembered={memory.includes(p.id)} onRemember={()=>remember(p.id)} onSelect={()=>lights.select(p.id)}/>;
   const total=sections.reduce((n,s)=>n+s.length,0);
+  const otherPeople=sections.flat();
+  const nextPerson=otherPeople.length>1?()=>{const i=otherPeople.findIndex(p=>p.id===lights.selected);lights.select(otherPeople[(i+1)%otherPeople.length].id);}:undefined;
   return <div className="garden-wall" data-phase={phase} data-season={season}>
     <div inert={!!lights.selected}><GardenHero grouped={lights.grouped} covered={!!lights.selected} weather={heroWeather}/></div>
     <GardenCorner sound={sound} weather={weather} className={scrolled?"garden-corner-fixed garden-corner-hidden":"garden-corner-fixed"}/>
@@ -92,6 +94,6 @@ export function MissingPictureBook() {
       <p role="status">{lights.status==="error"?<button onClick={lights.retry}>목록 다시 불러오기</button>:lights.status==="loading"?"":"조건에 맞는 공개 정보가 없음."}</p>}
     </section>
     {notice && <p key={notice.n} role="status" className="wall-notice">{notice.text}</p>}
-    {lights.selected && <><div className="fixed inset-0 z-40 bg-black/30" onClick={lights.close}/><MissingCard id={lights.selected} key={lights.selected} regionLabel={regionLabel(lights.people.find(p=>p.id===lights.selected)?.region??"")} onClose={lights.close} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name=>setNotice(n=>({text:`${name}님의 바람개비가 힘차게 돌아가요`,n:(n?.n??0)+1}))}/></>}
+    {lights.selected && <><div className="fixed inset-0 z-40 bg-black/30" onClick={lights.close}/><MissingCard id={lights.selected} key={lights.selected} regionLabel={regionLabel(lights.people.find(p=>p.id===lights.selected)?.region??"")} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name=>setNotice(n=>({text:`${name}님의 바람개비가 힘차게 돌아가요`,n:(n?.n??0)+1}))}/></>}
   </div>;
 }

@@ -6,9 +6,9 @@ import { ZodPipe } from '../common/pipes/zod-validation.pipe.js';
 import { CardStoriesRepository, type CardStory } from './card-stories.repository.js';
 
 const slide = z.object({ image: z.string().max(240000).regex(/^data:image\/webp;base64,UklGR[0-9a-zA-Z+/=]+$/), alt: z.string().trim().min(1).max(300) });
-const schema = z.object({ title: z.string().trim().min(1).max(200), summary: z.string().trim().min(1).max(1000), body: z.string().trim().min(1).max(15000), sourceTitle: z.string().trim().min(1).max(200), sourceUrl: z.url({ protocol: /^https?$/ }), checkedOn: z.iso.date(), slides: z.array(slide).min(1).max(6), isPublished: z.boolean() });
+const schema = z.object({ title: z.string().trim().min(1).max(200), summary: z.string().trim().min(1).max(1000), body: z.string().trim().min(1).max(15000), sourceTitle: z.string().trim().min(1).max(200), sourceUrl: z.url({ protocol: /^https?$/ }), relatedCaseSlug: z.string().trim().regex(/^[a-z0-9_-]{1,200}$/).nullable().optional(), checkedOn: z.iso.date(), slides: z.array(slide).min(1).max(6), isPublished: z.boolean() });
 function publicStory(story: CardStory) {
-  return { id: story.id, title: story.title, summary: story.summary, body: story.body, sourceTitle: story.sourceTitle, sourceUrl: story.sourceUrl, checkedOn: story.checkedOn, publishedAt: story.publishedAt, slides: story.slides.map((s, index) => ({ alt: s.alt, url: `/api/card-stories/${story.id}/images/${index}` })) };
+  return { id: story.id, title: story.title, summary: story.summary, body: story.body, sourceTitle: story.sourceTitle, sourceUrl: story.sourceUrl, relatedCaseSlug: story.relatedCaseSlug, checkedOn: story.checkedOn, publishedAt: story.publishedAt, slides: story.slides.map((s, index) => ({ alt: s.alt, url: `/api/card-stories/${story.id}/images/${index}` })) };
 }
 
 @Controller('card-stories')
@@ -29,5 +29,5 @@ export class AdminCardStoriesController {
   constructor(private readonly repo: CardStoriesRepository) {}
   @Get() list() { return this.repo.list(false); }
   @Get(':id') async get(@Param('id', ParseUUIDPipe) id: string) { const story = await this.repo.find(id, false); if (!story) throw new NotFoundException(); return story; }
-  @Put(':id') async save(@Param('id', ParseUUIDPipe) id: string, @Body(new ZodPipe(schema)) body: z.infer<typeof schema>) { await this.repo.save(id, body); return { ok: true }; }
+  @Put(':id') async save(@Param('id', ParseUUIDPipe) id: string, @Body(new ZodPipe(schema)) body: z.infer<typeof schema>) { if (body.relatedCaseSlug && !await this.repo.caseExists(body.relatedCaseSlug)) throw new NotFoundException("연결할 사건을 찾을 수 없습니다."); await this.repo.save(id, { ...body, relatedCaseSlug: body.relatedCaseSlug ?? null }); return { ok: true }; }
 }

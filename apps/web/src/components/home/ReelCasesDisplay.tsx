@@ -83,6 +83,7 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
         </Link>
       </div>
 
+      <p className="mb-3 text-xs leading-5 text-muted">{lang === "en" ? "Explore the stories behind our recent videos. Swipe to see more." : "영상에서 만난 사건의 이야기를 더 살펴보세요. 옆으로 넘겨 다른 사건도 볼 수 있습니다."}</p>
       {/* 모든 카드가 가장 긴 내용에 맞춰 같은 높이로 늘어남 */}
       <ul ref={listRef} className="-mx-6 flex snap-x snap-mandatory scroll-px-6 items-stretch gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.length === 0 && <li className="flex min-h-[19rem] w-[190px] shrink-0 snap-start flex-col rounded-xl border border-line bg-surface p-3">
@@ -98,7 +99,7 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
         </li>)}
         {items.map((c, index) => (
           <li key={c.slug} className="flex min-h-[19rem] w-[190px] shrink-0 snap-start">
-            <ReelCaseCard c={c} eager={index < 5} highPriority={index === 0} />
+            <ReelCaseCard c={c} eager={index < 5} highPriority={index === 0} featured={index === 0} />
           </li>
         ))}
       </ul>
@@ -107,7 +108,8 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
 }
 
 /** 홈과 전체 목록에서 같은 사건 카드 디자인을 사용함 */
-export function ReelCaseCard({ c, eager = false, highPriority = false }: { c: ReelItem; eager?: boolean; highPriority?: boolean }) {
+export function ReelCaseCard({ c, eager = false, highPriority = false, featured = false }: { c: ReelItem; eager?: boolean; highPriority?: boolean; featured?: boolean }) {
+  const { lang } = useLang();
   // 범죄 유형을 확정할 수 없는 미해결 사건은 기타 대신 사건 상태를 보여 줌.
   const showUnsolved = c.category === "OTHER" && c.status === "UNSOLVED";
   const badgeColor = showUnsolved ? CASE_STAMP.UNSOLVED.color : (CATEGORY_COLOR[c.category] ?? "#888");
@@ -133,6 +135,7 @@ export function ReelCaseCard({ c, eager = false, highPriority = false }: { c: Re
       >
         {badgeLabel}
       </span>
+      {featured && <span className="mt-2 text-[11px] font-semibold text-brand-fg">{lang === "en" ? "Latest video" : "최근 영상"}</span>}
       <p className="mt-2 w-full text-sm font-semibold leading-snug [overflow-wrap:anywhere]">{c.title}</p>
       <p className="mt-1 w-full text-xs leading-relaxed text-muted [overflow-wrap:anywhere]">
         {[occurredYear(c.occurredAt), c.location].filter(Boolean).join(" · ")}
