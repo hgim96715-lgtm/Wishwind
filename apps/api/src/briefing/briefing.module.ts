@@ -5,10 +5,12 @@ import { BriefingController } from './briefing.controller.js';
 import { BriefingRepository } from './briefing.repository.js';
 import { BriefingService } from './briefing.service.js';
 import { OpinionSummarizer } from './opinion-summarizer.js';
+import { AdminCardStoriesController, CardStoriesController } from './card-stories.controller.js';
+import { CardStoriesRepository } from './card-stories.repository.js';
 
 /** 브리핑룸(공개)과 브리핑 글 관리 */
 @Module({
-  controllers: [BriefingController, BriefingAdminController],
-  providers: [BriefingRepository, BriefingService, BriefingAdminService, OpinionSummarizer],
+  controllers: [BriefingController, BriefingAdminController, CardStoriesController, AdminCardStoriesController],
+  providers: [BriefingRepository, BriefingService, BriefingAdminService, OpinionSummarizer, CardStoriesRepository],
 })
 export class BriefingModule {}

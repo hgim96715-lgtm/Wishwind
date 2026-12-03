@@ -965,3 +965,21 @@ model AdminLoginLimit {
   @@index([expiresAt], map: "admin_login_limits_expires_at_idx")
   @@map("admin_login_limits")
 }
+
+model CardStory {
+  id          String   @id @db.Uuid
+  title       String   @db.VarChar(200)
+  summary     String   @db.Text
+  body        String   @db.Text
+  sourceTitle String   @map("source_title") @db.VarChar(200)
+  sourceUrl   String   @map("source_url") @db.Text
+  checkedOn   DateTime @map("checked_on") @db.Date
+  slides      Json
+  isPublished Boolean  @default(false) @map("is_published")
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(6)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@index([isPublished, publishedAt(sort: Desc)], map: "card_stories_public_idx")
+  @@map("card_stories")
+}

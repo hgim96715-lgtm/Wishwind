@@ -7,8 +7,8 @@ import { useLang } from "@/components/home/HomeLangContext";
 export function DidYouKnowHeading({ isToday }: { isToday: boolean }) {
   const { lang } = useLang();
   const title = lang === "en"
-    ? `${isToday ? "On this day" : "Did you know?"} · Changes sparked by cases`
-    : `${isToday ? "오늘은" : "알고 계셨나요?"} · 사건이 바꾼 것들`;
+    ? `${isToday ? "On this day" : "Did you know?"} · Baramong's stories`
+    : `${isToday ? "오늘은" : "알고 계셨나요?"} · 바라몽의 이야기`;
   return (
     <div className="mb-3 flex items-start justify-between gap-2">
       <h2 className="flex min-w-0 items-start gap-1.5 text-sm font-semibold sm:text-base">

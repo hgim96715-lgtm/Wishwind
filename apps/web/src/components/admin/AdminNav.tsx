@@ -20,6 +20,7 @@ const GROUPS = [
     { href: "/admin/missing", label: "실종자분들의 관리", icon: LuUserRoundSearch },
     { href: "/admin/news", label: "새 뉴스 확인", icon: LuNewspaper },
     { href: "/admin/briefing", label: "브리핑 글·공지", icon: LuClipboardList },
+    { href: "/admin/card-stories", label: "바라몽 이야기", icon: LuClipboardList },
   ] },
   { title: "소통과 사용자", links: [
     { href: "/admin/inquiries", label: "문의", icon: LuInbox },
