@@ -18,6 +18,8 @@ const ROOM_LABEL: Record<string, string> = {
   missing: "실종자들의 정원",
   briefing: "브리핑룸",
   contact: "문의하기",
+  changes: "알고 계셨나요?",
+  help: "도움받는 곳",
 };
 
 export default function AnalyticsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -145,6 +147,11 @@ const SEARCH_CONSOLES = [
   },
 ];
 
+function countryName(code: string | null) {
+  if (!code) return "국가 확인 안 됨";
+  try { return new Intl.DisplayNames(["ko"], { type: "region" }).of(code) ?? code; } catch { return code; }
+}
+
 function safeDecode(path: string) {
   try {
     return decodeURI(path);
@@ -250,98 +257,64 @@ async function Report({ days }: { days: number }) {
         <TrafficLinks />
       </Card>
       <Card>
+        <h2 className="text-base font-semibold">어느 나라에서 찾아왔나</h2>
+        <p className="mt-2 text-xs leading-5 text-muted">{periodLabel} · 접속 IP로 추정한 국가이며 VPN 등으로 실제 위치와 다를 수 있습니다. 기능 추가 전 기록은 국가 확인 안 됨으로 표시됩니다.</p>
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div><h3 className="mb-3 text-sm font-semibold">국가별 페이지 이용</h3>
+            {a.countries?.length ? <div className="space-y-2">{a.countries.map((c) => {
+              const pages = c.country ? (a.countryPages ?? []).filter((p) => p.country === c.country) : [];
+              return <details key={c.country ?? "unknown"} className="rounded-lg border border-line bg-background/40 p-3"><summary className="cursor-pointer text-sm font-semibold">{countryName(c.country)} · 기기·일 {c.visitors}건 · 페이지 조회 {c.views}회</summary>
+                {c.country ? <ul className="mt-3 max-h-60 space-y-2 overflow-y-auto">{pages.map((p) => <li key={p.path} className="flex flex-wrap justify-between gap-x-3 text-sm"><span>{p.label}</span><span className="text-xs text-muted">기기·일 {p.visitors}건 · 조회 {p.views}회</span></li>)}</ul> : <p className="mt-2 text-xs text-muted">이전 기록 또는 국가를 확인하지 못한 방문입니다.</p>}
+              </details>;
+            })}</div> : <p className="text-sm text-muted">아직 기록이 없습니다.</p>}
+          </div>
+          <div className="rounded-lg border border-line bg-background/40 p-4"><h3 className="text-sm font-semibold">영어로 전환</h3><p className="mt-2 text-2xl font-bold tabular-nums">{a.languageSwitches?.find((row) => row.language === "en")?.switches ?? 0}회</p><p className="mt-2 text-xs leading-5 text-muted">영어 전환 버튼을 누른 횟수입니다. 같은 사람이 여러 번 누를 수 있으며, 저장된 영어 설정으로 다시 방문한 경우는 포함하지 않습니다. 기능 추가 이후부터 기록됩니다.</p></div>
+        </div>
+        <p className="mt-4 text-xs leading-5 text-muted">기기·일은 하루 단위 기기·접속 환경의 추정치입니다. 같은 사람도 다른 날이나 다른 기기에서는 다시 셉니다. 국가와 사용하는 언어가 같다고 단정할 수 없습니다.</p>
+      </Card>
+      <Card>
         <h2 className="mb-1 text-base font-semibold">방문 흐름</h2>
         <p className="mb-4 text-xs text-muted">{periodLabel} · 날짜별 방문자와 페이지 조회</p>
         <DailyTrafficChart daily={a.daily} />
       </Card>
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="lg:col-span-2">
-          <h2 className="mb-1 text-sm font-semibold">유입 분석</h2>
-          <p className="mb-5 text-xs leading-5 text-subtle">
-            유입 유형은 방문자가 처음 들어온 방식이고, 참조 도메인은 모든 페이지 조회에서 확인된 이전 사이트입니다. 기준이 달라 숫자는 서로 같지 않을 수 있습니다.
-          </p>
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-            <div>
-              <h3 className="mb-1 text-xs font-semibold text-muted">처음 들어온 방식 · 방문자 기준</h3>
-              <p className="mb-4 text-xs text-subtle">첫 유입 경로 기준입니다. 인스타그램 등 일부 유입은 직접 유입으로 분류될 수 있습니다.</p>
-              {sourceTotal ? (
-                <Bars
-                  unit="명"
-                  rows={(Object.keys(SOURCE_LABEL) as (keyof Analytics["sources"])[]).map((k) => ({
-                    label: SOURCE_LABEL[k],
-                    value: a.sources[k],
-                    sub: `${Math.round((a.sources[k] / sourceTotal) * 100)}%`,
-                  }))}
-                />
-              ) : (
-                <p className="text-sm text-subtle">아직 기록이 없습니다.</p>
-              )}
-              <p className="mt-4 rounded-md bg-background/60 px-3 py-2 text-xs text-muted">
-                하루 동안 한 페이지만 연 방문 {a.singlePageVisitors.toLocaleString("ko-KR")}건
-                {sourceTotal > 0 && ` · ${Math.round((a.singlePageVisitors / sourceTotal) * 100)}%`}
-              </p>
-              <h3 className="mt-6 mb-1 text-xs font-semibold text-muted">들어온 곳별 페이지 이용</h3>
-              <p className="mb-3 text-xs leading-5 text-subtle">
-                &lsquo;한 페이지만&rsquo;은 하루 동안 한 종류의 페이지만 기록된 방문이며, &lsquo;홈만&rsquo;은 그 페이지가 홈인 경우입니다. 같은 페이지를 다시 열어도 한 페이지로 셉니다. 실제로 사이트를 떠났는지 또는 한 번의 방문에서 머문 시간은 측정하지 않습니다. 채널별 유입 확인 링크를 사용하면 출처가 전달되지 않는 경우에도 링크를 통한 방문을 구분할 수 있습니다.
-              </p>
-              {a.bounceBySource?.length ? (
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[20rem] text-sm">
-                    <thead>
-                      <tr className="text-left text-xs text-subtle">
-                        <th scope="col" className="pb-2 font-normal">들어온 곳</th>
-                        <th scope="col" className="pb-2 text-right font-normal">방문</th>
-                        <th scope="col" className="pb-2 text-right font-normal">한 페이지만</th>
-                        <th scope="col" className="pb-2 text-right font-normal">홈만</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {a.bounceBySource.map((r) => (
-                        <tr key={r.host} className="border-t border-line">
-                          <th scope="row" className="max-w-[11rem] truncate py-2 pr-3 text-left font-medium" title={r.host}>{r.host}</th>
-                          <td className="py-2 text-right tabular-nums">{r.visitors}</td>
-                          <td className="py-2 text-right tabular-nums">
-                            {r.single}명 <span className="text-xs text-subtle">({Math.round((r.single / r.visitors) * 100)}%)</span>
-                          </td>
-                          <td className="py-2 text-right tabular-nums">{r.homeOnly}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <p className="text-sm text-subtle">아직 기록이 없습니다.</p>
-              )}
-              <h3 className="mt-6 mb-1 text-xs font-semibold text-muted">들어온 곳별로 살펴본 페이지</h3>
-              <p className="mb-3 text-xs leading-5 text-subtle">하루 단위로 처음 확인된 유입 경로에 그날 같은 기기가 연 페이지를 묶어 표시합니다. 한 기기가 여러 페이지를 볼 수 있으며 정확한 방문 순서나 사람 수는 알 수 없습니다.</p>
-              {a.sourcePages?.length ? (
-                <div className="space-y-2">
-                  {a.sourcePages.map((source) => (
-                    <details key={source.host} className="rounded-lg border border-line bg-background/50 p-3">
-                      <summary className="cursor-pointer font-medium text-foreground">{source.host} · {source.pages.length}개 페이지</summary>
-                      <ul className="mt-2 max-h-72 space-y-2 overflow-y-auto pr-1">
-                        {source.pages.map((page) => (
-                          <li key={page.path} className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-                            <span className="break-words">{page.label}</span>
-                            <span className="shrink-0 text-xs text-muted">{page.visitors.toLocaleString('ko-KR')}명 · {page.views.toLocaleString('ko-KR')}회</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </details>
-                  ))}
-                </div>
-              ) : <p className="text-sm text-subtle">확인된 페이지 기록이 없습니다.</p>}
-            </div>
-            <div className="border-t border-line pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-              <h3 className="mb-1 text-xs font-semibold text-muted">참조 도메인 · 페이지 조회 기준</h3>
-              <p className="mb-4 text-xs text-subtle">링크를 누르기 직전에 머물던 외부 사이트입니다. 로그인 경유 주소도 포함될 수 있습니다.</p>
-              {a.referrers.length ? (
-                <Bars rows={a.referrers.map((r) => ({ label: r.host, value: r.views }))} />
-              ) : (
-                <p className="text-sm text-subtle">외부 사이트에서 들어온 기록이 아직 없습니다.</p>
-              )}
-            </div>
+          <h2 className="text-base font-semibold">유입 분석 · 어디에서 와서 무엇을 봤나</h2>
+          <p className="mt-2 text-xs leading-5 text-muted">{periodLabel} · 유입 건수는 하루 단위 기기·접속 환경 기준입니다. 같은 기기가 다른 날 방문하면 다시 셉니다. 실제 방문 종료나 방문 순서는 알 수 없습니다.</p>
+          <p className="mt-2 text-xs leading-5 text-muted">연결 주소만 기록된 경우 실제 페이지 열람은 확인할 수 없습니다. 기록이 없다는 것은 보지 않았다는 뜻이 아닙니다.</p>
+          <div className="mt-5 grid gap-4 xl:grid-cols-2">
+            {a.bounceBySource?.map((source) => {
+              const pages = a.sourcePages?.find((row) => row.host === source.host)?.pages ?? [];
+              const actualPages = pages.filter((page) => !["/ig", "/fb", "/threads", "/yt"].includes(page.path));
+              const otherSingle = Math.max(0, source.single - source.homeOnly);
+              const unknown = source.unknown;
+              const multiple = source.multiple;
+              return <section key={source.host} className="min-w-0 rounded-xl border border-line bg-background/40 p-4 sm:p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="break-all font-semibold">{source.host}</h3><span className="text-sm font-semibold tabular-nums">유입 {source.visitors.toLocaleString("ko-KR")}건</span></div>
+                {unknown == null || multiple == null ? <p className="mt-3 text-xs text-muted">상세 집계는 API 업데이트 후 표시됩니다.</p> : <>
+                  <div className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-line/50" aria-hidden>
+                    {[[source.homeOnly, "bg-jade-deep"], [otherSingle, "bg-steel"], [multiple, "bg-brand"], [unknown, "bg-subtle"]].map(([value, color], i) => <span key={i} className={String(color)} style={{ width: `${Number(value) / source.visitors * 100}%` }} />)}
+                  </div>
+                  <p className="mt-3 text-xs leading-5 text-muted">같은 날 같은 기기에서 확인된 페이지를 기준으로 나눴습니다.</p>
+                  <dl className="mt-3 space-y-3 text-sm">
+                    <div className="flex items-start justify-between gap-4"><div><dt>홈 한 페이지만 확인</dt><dd className="mt-0.5 text-xs leading-5 text-muted">홈을 열었고 다른 페이지는 기록되지 않음</dd></div><dd className="shrink-0 font-semibold tabular-nums">{source.homeOnly}건</dd></div>
+                    <div className="flex items-start justify-between gap-4"><div><dt>홈이 아닌 한 페이지만 확인</dt><dd className="mt-0.5 text-xs leading-5 text-muted">사건방 등 한 페이지만 기록됨</dd></div><dd className="shrink-0 font-semibold tabular-nums">{otherSingle}건</dd></div>
+                    <div className="flex items-start justify-between gap-4"><div><dt>두 페이지 이상 확인</dt><dd className="mt-0.5 text-xs leading-5 text-muted">서로 다른 페이지를 둘 이상 연 기록이 있음</dd></div><dd className="shrink-0 font-semibold tabular-nums">{multiple}건</dd></div>
+                    <div className="flex items-start justify-between gap-4"><div><dt>연 페이지 확인 불가</dt><dd className="mt-0.5 text-xs leading-5 text-muted">연결 링크만 기록돼 실제로 본 페이지는 알 수 없음</dd></div><dd className="shrink-0 font-semibold tabular-nums">{unknown}건</dd></div>
+                  </dl>
+                </>}
+                <details className="mt-4 border-t border-line pt-3"><summary className="cursor-pointer text-sm font-semibold text-jade-ink">기록된 페이지 보기 · {actualPages.length}개</summary>
+                  <p className="mt-2 text-xs leading-5 text-muted">유입 건수는 해당 페이지가 기록된 기기·일 수, 조회 횟수는 페이지를 연 총 횟수입니다.</p>
+                  {actualPages.length ? <ul className="mt-3 max-h-64 space-y-3 overflow-y-auto pr-1">{actualPages.map((page) => <li key={page.path} className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm"><span className="min-w-0 break-words">{page.label}</span><span className="shrink-0 text-xs tabular-nums text-muted">유입 {page.visitors}건 · 조회 {page.views}회</span></li>)}</ul> : <p className="mt-2 text-sm text-muted">실제 페이지 열람 기록이 없습니다.</p>}
+                </details>
+              </section>;
+            })}
+            {!a.bounceBySource?.length && <p className="text-sm text-subtle">아직 기록이 없습니다.</p>}
           </div>
+          <p className="mt-4 text-xs leading-5 text-muted">한 기기가 여러 페이지를 볼 수 있어 페이지별 건수를 더하면 유입 건수보다 클 수 있습니다. 영상별 유입은 영상마다 구분된 링크가 있어야 확인할 수 있습니다.</p>
+          <details className="mt-5 border-t border-line pt-4"><summary className="cursor-pointer text-sm font-semibold">유입 유형과 참조 사이트 자세히 보기</summary>
+            <div className="mt-4 grid gap-6 lg:grid-cols-2"><div><h3 className="mb-3 text-xs font-semibold text-muted">처음 들어온 방식</h3><Bars unit="건" rows={(Object.keys(SOURCE_LABEL) as (keyof Analytics["sources"])[]).map((k) => ({label: SOURCE_LABEL[k], value: a.sources[k], sub: sourceTotal ? `${Math.round(a.sources[k] / sourceTotal * 100)}%` : "0%"}))} /></div><div><h3 className="mb-3 text-xs font-semibold text-muted">참조 사이트 · 페이지 조회 기준</h3>{a.referrers.length ? <Bars rows={a.referrers.map((r) => ({ label: r.host, value: r.views }))} /> : <p className="text-sm text-subtle">기록이 없습니다.</p>}</div></div>
+          </details>
         </Card>
         <Card>
           <h2 className="mb-1 text-sm font-semibold">처음 연 페이지</h2>
@@ -372,19 +345,14 @@ async function Report({ days }: { days: number }) {
           </ul>
         </Card>
         <Card>
-          <h2 className="mb-4 text-sm font-semibold">방별 조회수</h2>
-          {a.rooms.length ? (
-            <>
-              <Bars rows={a.rooms.map((r) => ({ label: ROOM_LABEL[r.room] ?? r.room, value: r.views }))} />
-              <p className="mt-3 text-xs text-subtle">숫자는 그 방의 페이지를 연 횟수입니다.</p>
-            </>
-          ) : (
-            <p className="text-sm text-subtle">아직 기록이 없습니다.</p>
-          )}
+          <h2 className="mb-1 text-sm font-semibold">방별 조회수</h2>
+          <p className="mb-4 text-xs leading-5 text-subtle">{periodLabel} · 각 방의 목록과 상세 페이지를 연 횟수 합계입니다. 관리자 방문 제외가 설정된 브라우저는 집계하지 않습니다.</p>
+          <Bars rows={Object.entries(ROOM_LABEL).map(([room, label]) => ({ label, value: a.rooms.find((r) => r.room === room)?.views ?? 0 }))} />
+          <p className="mt-3 text-xs leading-5 text-subtle">0회는 기록된 조회가 없다는 뜻이며 실제 방문이 없었다고 확정할 수 없습니다. 연결 실패 등으로 기록이 누락될 수 있습니다.</p>
         </Card>
         <Card>
           <h2 className="mb-1 text-sm font-semibold">많이 본 페이지</h2>
-          <p className="mb-4 text-xs text-subtle">페이지 조회 횟수 · 일별 기기 추정 수. 같은 기기도 다른 날에는 다시 셉니다.</p>
+          <p className="mb-4 text-xs text-subtle">사건 상세를 제외한 상위 15개 페이지 · 조회 횟수와 일별 기기 추정 수입니다. 사건 상세는 아래에서 따로 표시합니다.</p>
           {a.topPaths.length ? (
             <Bars rows={a.topPaths.map((r) => ({ label: r.label, value: r.views, sub: `${r.visitors}명`, title: safeDecode(r.path) }))} />
           ) : (
@@ -393,7 +361,7 @@ async function Report({ days }: { days: number }) {
         </Card>
         <Card>
           <h2 className="mb-1 text-sm font-semibold">많이 본 사건</h2>
-          <p className="mb-4 text-xs text-subtle">사건 상세를 연 횟수 · 일별 기기 추정 수. 이전에 사건방에서 파일 형태로 연 기록은 누락됐을 수 있습니다.</p>
+          <p className="mb-4 text-xs text-subtle">사건 상세 상위 10개 · 연 횟수와 일별 기기 추정 수입니다. 이전 파일 형태 열람이나 연결 실패는 누락됐을 수 있습니다.</p>
           {a.topCases.length ? (
             <Bars
               rows={a.topCases.map((r) => ({

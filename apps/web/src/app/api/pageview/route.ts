@@ -17,19 +17,21 @@ export async function POST(request: Request) {
   const host = (request.headers.get("host") ?? "").replace(/:\d+$/, "").replace(/^www\./, "");
   if (/^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(host)) return new Response(null, { status: 204 });
   try {
-    await fetch(`${API_URL}/analytics/pageview`, {
+    const response = await fetch(`${API_URL}/analytics/pageview`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
         "x-visitor-ip": ip,
         "x-visitor-ua": ua.slice(0, 500),
         "x-site-host": host,
+        "x-visitor-country": /^[A-Z]{2}$/.test(request.headers.get("x-vercel-ip-country") ?? "") ? request.headers.get("x-vercel-ip-country")! : "",
       },
       body: (await request.text()).slice(0, 2000),
       cache: "no-store",
     });
+    if (!response.ok) console.error(`[pageview] 기록 API 응답 오류: ${response.status}`);
   } catch {
-    // API가 꺼져 있어도 무시
+    console.error("[pageview] 기록 API에 연결하지 못함");
   }
   return new Response(null, { status: 204 });
 }

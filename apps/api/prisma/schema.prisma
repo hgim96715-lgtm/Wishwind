@@ -734,12 +734,23 @@ model PageView {
   path         String  @db.VarChar(300)
   visitorHash  String  @map("visitor_hash") @db.VarChar(64)
   referrerHost String? @map("referrer_host") @db.VarChar(200)
+  country      String? @db.VarChar(2)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   @@index([createdAt])
   @@index([path, createdAt])
   @@map("page_views")
+}
+
+model LanguageSwitch {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  visitorHash String   @map("visitor_hash") @db.VarChar(64)
+  language    String   @db.VarChar(2)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@map("language_switches")
 }
 
 enum FileTarget {

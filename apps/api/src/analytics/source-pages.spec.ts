@@ -6,7 +6,7 @@ describe('유입 경로별로 열어본 페이지', () => {
   it('같은 출처 이름을 합치고 페이지별 방문 수와 조회 수를 표시함', async () => {
     const empty = vi.fn().mockResolvedValue([]);
     const repo = {
-      daily: empty, topPaths: empty, topCases: empty, referrers: empty, rooms: empty,
+      daily: empty, topPaths: empty, topCases: empty, referrers: empty, rooms: empty, countries: empty, countryPages: empty, languageSwitches: empty,
       since: vi.fn().mockResolvedValue({ views: 0, visitors: 0 }),
       participation: vi.fn().mockResolvedValue({}), topAnsweredQuestions: empty,
       firstVisits: empty, singlePageVisitors: vi.fn().mockResolvedValue(0), hourly: empty,

@@ -30,14 +30,16 @@ export function HomeLangProvider({ children }: { children: ReactNode }) {
     } catch {}
   }, []);
 
-  const toggle = () =>
-    setLang((l) => {
-      const next: Lang = l === "ko" ? "en" : "ko";
-      try {
-        localStorage.setItem(LANG_KEY, next);
-      } catch {}
-      return next;
-    });
+  const toggle = () => {
+    const next: Lang = lang === "ko" ? "en" : "ko";
+    setLang(next);
+    try { localStorage.setItem(LANG_KEY, next); } catch {}
+    const body = JSON.stringify({ path: window.location.pathname, event: "language_switch", language: next });
+    const blob = new Blob([body], { type: "application/json" });
+    if (!navigator.sendBeacon?.("/api/pageview", blob)) {
+      void fetch("/api/pageview", { method: "POST", body, keepalive: true, headers: { "content-type": "application/json" } }).catch(() => {});
+    }
+  };
 
   return <LangCtx.Provider value={{ lang, toggle, failures, setFailure }}>{children}</LangCtx.Provider>;
 }

@@ -17,14 +17,16 @@ const SKIP = /^\/(admin|api|_next)(\/|$)/;
  * "날마다 바뀌는 비밀값 + IP + 브라우저"의 해시만 저장함 → 같은 날 안에서만 같은 사람으로 셈, 날이 바뀌면 추적 불가
  */
 /** 같은 이름으로 보이는 들어온 곳(예: l.instagram.com과 utm 값)을 합침 */
-function mergeByLabel(rows: { host: string | null; visitors: number; single: number; homeOnly: number }[]) {
-  const map = new Map<string, { host: string; visitors: number; single: number; homeOnly: number }>();
+function mergeByLabel(rows: { host: string | null; visitors: number; single: number; homeOnly: number; unknown: number; multiple: number }[]) {
+  const map = new Map<string, { host: string; visitors: number; single: number; homeOnly: number; unknown: number; multiple: number }>();
   for (const r of rows) {
     const host = referrerLabel(r.host || null);
-    const cur = map.get(host) ?? { host, visitors: 0, single: 0, homeOnly: 0 };
+    const cur = map.get(host) ?? { host, visitors: 0, single: 0, homeOnly: 0, unknown: 0, multiple: 0 };
     cur.visitors += r.visitors;
     cur.single += r.single;
     cur.homeOnly += r.homeOnly;
+    cur.unknown += r.unknown;
+    cur.multiple += r.multiple;
     map.set(host, cur);
   }
   return [...map.values()].sort((a, b) => b.visitors - a.visitors);
@@ -53,14 +55,20 @@ export class AnalyticsService {
     return createHash('sha256').update(`${daily}|${ip}|${ua}`).digest('hex');
   }
 
-  async record(input: PageViewInput, ip: string, ua: string, siteHost?: string) {
+  async record(input: PageViewInput, ip: string, ua: string, siteHost?: string, country?: string) {
     const path = input.path.split(/[?#]/)[0] || '/';
     if (!ua || BOT.test(ua) || SKIP.test(path)) return { recorded: false };
     if ((siteHost && LOCAL_HOST.test(siteHost)) || LOCAL_IP.test(ip)) return { recorded: false };
     const referrer = referrerHost(input.referrer, siteHost);
     // localhost 페이지에서 눌러 들어온 것은 내가 개발 중에 확인한 것이므로 세지 않음
     if (referrer && LOCAL_HOST.test(referrer)) return { recorded: false };
+    if (input.event === 'language_switch') {
+      if (!input.language) return { recorded: false };
+      await this.repo.createLanguageSwitch({ visitorHash: this.visitorHash(ip, ua, kstDay()), language: input.language });
+      return { recorded: true };
+    }
     await this.repo.createPageView({
+      country: country && /^[A-Z]{2}$/.test(country) ? country : null,
       path,
       visitorHash: this.visitorHash(ip, ua, kstDay()),
       // 링크에 출처 표시(utm_source)가 있으면 그것을 우선함. 앱 안 브라우저는 이전 사이트를 안 알려 주는 경우가 많음
@@ -72,7 +80,7 @@ export class AnalyticsService {
   async stats(days: number) {
     const since = kstPeriodStart(days);
     const todayStart = new Date(`${kstDay()}T00:00:00+09:00`);
-    const [daily, topPaths, topCases, referrers, rooms, today, participation, topAnsweredQuestions, firstVisits, singlePageVisitors, hourlyRows, bounceRows, sentenceVotes, rememberedCases, sourcePageRows] = await Promise.all([
+    const [daily, topPaths, topCases, referrers, rooms, today, participation, topAnsweredQuestions, firstVisits, singlePageVisitors, hourlyRows, bounceRows, sentenceVotes, rememberedCases, sourcePageRows, countryRows, countryPageRows, languageSwitches] = await Promise.all([
       this.repo.daily(since),
       this.repo.topPaths(since),
       this.repo.topCases(since),
@@ -88,6 +96,9 @@ export class AnalyticsService {
       this.repo.sentenceVoteBreakdown(since),
       this.repo.rememberBreakdown(since),
       this.repo.sourcePages(since),
+      this.repo.countries(since),
+      this.repo.countryPages(since),
+      this.repo.languageSwitches(since),
     ]);
     // 들어온 곳(검색·SNS·직접·다른 사이트)과 처음 연 페이지
     const sources: Record<TrafficSource, number> = { search: 0, sns: 0, direct: 0, other: 0 };
@@ -127,6 +138,9 @@ export class AnalyticsService {
       singlePageVisitors,
       bounceBySource: mergeByLabel(bounceRows),
       sourcePages,
+      countries: countryRows,
+      countryPages: await this.labelPaths(countryPageRows),
+      languageSwitches,
       tips: growthTips({
         days,
         visitorDays,

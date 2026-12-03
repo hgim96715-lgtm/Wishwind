@@ -22,7 +22,7 @@ async function CurrentPrivacyPolicy() {
   if (!response.ok) return <PrivacyUnavailable />;
   const policy = await response.json() as { content: string | null };
   if (policy.content === null) return <DefaultPrivacyPolicy />;
-  return <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 leading-7"><HomeLogo /><h1 className="mt-10 text-3xl font-semibold tracking-tight">개인정보 처리방침</h1><div className="mt-6 break-words">{policy.content.split(/\n{2,}/).map((paragraph, i) => /^\d+\. [^\n]+$/.test(paragraph.trim()) ? <h2 key={i} className="mt-8 text-lg font-semibold">{paragraph}</h2> : <p key={i} className="mt-3 whitespace-pre-wrap text-muted">{paragraph.split(/(https?:\/\/[^\s)]+)/g).map((part, j) => /^https?:\/\//.test(part) ? <a key={j} href={part} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">{part}</a> : part)}</p>)}</div></main>;
+  return <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 leading-7"><HomeLogo /><h1 className="mt-10 text-3xl font-semibold tracking-tight">개인정보 처리방침</h1><div className="mt-6 break-words">{policy.content.split(/\n{2,}/).map((paragraph, i) => /^\d+\. [^\n]+$/.test(paragraph.trim()) ? <h2 key={i} className="mt-8 text-lg font-semibold">{paragraph}</h2> : <p key={i} className="mt-3 whitespace-pre-wrap text-muted">{paragraph.split(/(https?:\/\/[^\s)]+)/g).map((part, j) => /^https?:\/\//.test(part) ? <a key={j} href={part} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">{part}</a> : part)}</p>)}</div><section className="mt-8 text-muted"><h2 className="font-semibold text-foreground">방문 통계 안내</h2><p className="mt-2">방문 통계에는 IP 주소 원문을 저장하지 않으며, 접속 국가 추정값, 열람한 페이지와 언어 전환 횟수를 이용합니다. 방문 수는 날마다 바뀌는 해시값을 기준으로 추정합니다.</p></section></main>;
 }
 function PrivacyUnavailable() {
   return <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16"><HomeLogo /><h1 className="mt-10 text-3xl font-semibold">개인정보 처리방침</h1><p className="mt-4 text-muted">일시적으로 내용을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.</p></main>;
@@ -46,7 +46,7 @@ function DefaultPrivacyPolicy() {
           전화번호는 요청하지도 저장하지도 않습니다. 사이트에서 쓰는 닉네임은 네이버·구글에서 가져오지 않고, 직접 정한 것만
           저장합니다(정하지 않으면 &lsquo;바람 123&rsquo; 같은 무작위 이름).
         </li>
-        <li>방문 통계: IP 주소 원문은 저장하지 않고, 날마다 바뀌는 해시값으로만 방문 수를 셉니다.</li>
+        <li>방문 통계: IP 주소 원문은 저장하지 않고, 날마다 바뀌는 해시값으로 방문 수를 셉니다. 접속 국가(추정), 열람한 페이지와 언어 전환 횟수도 통계에 이용합니다.</li>
       </ul>
 
       <h2 className="mt-8 text-lg font-semibold">2. 쓰는 곳</h2>

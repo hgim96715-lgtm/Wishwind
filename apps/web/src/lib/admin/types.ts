@@ -179,7 +179,10 @@ export interface Analytics {
   hourly: { hour: number; views: number }[];
   singlePageVisitors: number;
   /** 들어온 곳별 방문자와 한 페이지만 보고 나간 방문자 */
-  bounceBySource?: { host: string; visitors: number; single: number; homeOnly: number }[];
+  bounceBySource?: { host: string; visitors: number; single: number; homeOnly: number; unknown?: number; multiple?: number }[];
+  countries?: { country: string | null; visitors: number; views: number }[];
+  countryPages?: { country: string; path: string; label: string; visitors: number; views: number }[];
+  languageSwitches?: { language: string; switches: number; visitors: number }[];
   sourcePages?: { host: string; pages: { path: string; label: string; visitors: number; views: number }[] }[];
   /** 숫자를 보고 만든 할 일 제안 */
   tips: string[];

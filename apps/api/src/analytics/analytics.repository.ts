@@ -9,8 +9,32 @@ type PathRow = { path: string; views: number; visitors: number };
 export class AnalyticsRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  createPageView(data: { path: string; visitorHash: string; referrerHost: string | null }) {
+  createPageView(data: { path: string; visitorHash: string; referrerHost: string | null; country: string | null }) {
     return this.prisma.pageView.create({ data });
+  }
+
+  createLanguageSwitch(data: { visitorHash: string; language: string }) {
+    return this.prisma.languageSwitch.create({ data });
+  }
+
+  countries(since: Date) {
+    return this.prisma.$queryRaw<{ country: string | null; visitors: number; views: number }[]>`
+      SELECT country, count(DISTINCT visitor_hash)::int AS visitors, count(*)::int AS views
+      FROM page_views WHERE created_at >= ${since} AND path NOT IN ('/ig', '/fb', '/threads', '/yt')
+      GROUP BY country ORDER BY visitors DESC, views DESC`;
+  }
+
+  countryPages(since: Date) {
+    return this.prisma.$queryRaw<{ country: string; path: string; visitors: number; views: number }[]>`
+      SELECT country, path, count(DISTINCT visitor_hash)::int AS visitors, count(*)::int AS views
+      FROM page_views WHERE created_at >= ${since} AND country IS NOT NULL AND path NOT IN ('/ig', '/fb', '/threads', '/yt')
+      GROUP BY country, path ORDER BY views DESC, visitors DESC`;
+  }
+
+  languageSwitches(since: Date) {
+    return this.prisma.$queryRaw<{ language: string; switches: number; visitors: number }[]>`
+      SELECT language, count(*)::int AS switches, count(DISTINCT visitor_hash)::int AS visitors
+      FROM language_switches WHERE created_at >= ${since} GROUP BY language`;
   }
 
   daily(since: Date) {
@@ -69,19 +93,19 @@ export class AnalyticsRepository {
     const rows = await this.prisma.$queryRaw<{ n: number }[]>`
       SELECT count(*)::int AS n FROM (
         SELECT visitor_hash FROM page_views WHERE created_at >= ${since}
-        GROUP BY visitor_hash HAVING count(DISTINCT path) = 1
+        GROUP BY visitor_hash HAVING count(DISTINCT path) FILTER (WHERE path NOT IN ('/ig', '/fb', '/threads', '/yt')) = 1
       ) t`;
     return rows[0]?.n ?? 0;
   }
 
   /** 들어온 곳별 하루 단위 방문자와 한 종류의 페이지만 연 수 */
   sourceBounce(since: Date) {
-    return this.prisma.$queryRaw<{ host: string; visitors: number; single: number; homeOnly: number }[]>`
+    return this.prisma.$queryRaw<{ host: string; visitors: number; single: number; homeOnly: number; unknown: number; multiple: number }[]>`
       WITH v AS (
         SELECT visitor_hash,
-               (array_agg(path ORDER BY created_at, id))[1] AS landing,
+               (array_agg(path ORDER BY created_at, id) FILTER (WHERE path NOT IN ('/ig', '/fb', '/threads', '/yt')))[1] AS landing,
                coalesce((array_agg(referrer_host ORDER BY created_at, id))[1], '') AS host,
-               count(DISTINCT path)::int AS distinct_paths
+               count(DISTINCT path) FILTER (WHERE path NOT IN ('/ig', '/fb', '/threads', '/yt'))::int AS distinct_paths
         FROM page_views
         WHERE created_at >= ${since}
         GROUP BY visitor_hash
@@ -89,6 +113,8 @@ export class AnalyticsRepository {
       SELECT host,
              count(*)::int AS visitors,
              (count(*) FILTER (WHERE distinct_paths = 1))::int AS single,
+             (count(*) FILTER (WHERE distinct_paths = 0))::int AS unknown,
+             (count(*) FILTER (WHERE distinct_paths > 1))::int AS multiple,
              (count(*) FILTER (WHERE distinct_paths = 1 AND landing = '/'))::int AS "homeOnly"
       FROM v
       GROUP BY host

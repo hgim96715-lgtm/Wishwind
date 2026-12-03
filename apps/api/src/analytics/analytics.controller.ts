@@ -16,8 +16,9 @@ export class AnalyticsController {
     @Headers('x-visitor-ip') ip: string | undefined,
     @Headers('x-visitor-ua') ua: string | undefined,
     @Headers('x-site-host') siteHost: string | undefined,
+    @Headers('x-visitor-country') country: string | undefined,
   ) {
-    return this.analytics.record(body, ip ?? '', ua ?? '', siteHost);
+    return this.analytics.record(body, ip ?? '', ua ?? '', siteHost, country);
   }
 
   @Get('admin/analytics')
