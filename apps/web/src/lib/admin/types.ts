@@ -180,6 +180,7 @@ export interface Analytics {
   singlePageVisitors: number;
   /** 들어온 곳별 방문자와 한 페이지만 보고 나간 방문자 */
   bounceBySource?: { host: string; visitors: number; single: number; homeOnly: number }[];
+  sourcePages?: { host: string; pages: { path: string; label: string; visitors: number; views: number }[] }[];
   /** 숫자를 보고 만든 할 일 제안 */
   tips: string[];
   participation: {

@@ -72,7 +72,7 @@ export class AnalyticsService {
   async stats(days: number) {
     const since = kstPeriodStart(days);
     const todayStart = new Date(`${kstDay()}T00:00:00+09:00`);
-    const [daily, topPaths, topCases, referrers, rooms, today, participation, topAnsweredQuestions, firstVisits, singlePageVisitors, hourlyRows, bounceRows, sentenceVotes, rememberedCases] = await Promise.all([
+    const [daily, topPaths, topCases, referrers, rooms, today, participation, topAnsweredQuestions, firstVisits, singlePageVisitors, hourlyRows, bounceRows, sentenceVotes, rememberedCases, sourcePageRows] = await Promise.all([
       this.repo.daily(since),
       this.repo.topPaths(since),
       this.repo.topCases(since),
@@ -87,6 +87,7 @@ export class AnalyticsService {
       this.repo.sourceBounce(since),
       this.repo.sentenceVoteBreakdown(since),
       this.repo.rememberBreakdown(since),
+      this.repo.sourcePages(since),
     ]);
     // 들어온 곳(검색·SNS·직접·다른 사이트)과 처음 연 페이지
     const sources: Record<TrafficSource, number> = { search: 0, sns: 0, direct: 0, other: 0 };
@@ -104,6 +105,16 @@ export class AnalyticsService {
     const hourly = Array.from({ length: 24 }, (_, hour) => ({ hour, views: hourlyRows.find((r) => r.hour === hour)?.views ?? 0 }));
     const peak = hourly.reduce((best, h) => (h.views > best.views ? h : best), hourly[0]);
     const labeledCases = await this.labelPaths(topCases);
+    const labeledSourcePages = await this.labelPaths(sourcePageRows);
+    const bySource = new Map<string, Map<string, { path: string; label: string; visitors: number; views: number }>>();
+    for (const row of labeledSourcePages) {
+      const host = referrerLabel(row.host || null);
+      const pages = bySource.get(host) ?? new Map();
+      const previous = pages.get(row.path);
+      pages.set(row.path, previous ? { ...previous, visitors: previous.visitors + row.visitors, views: previous.views + row.views } : { path: row.path, label: row.label, visitors: row.visitors, views: row.views });
+      bySource.set(host, pages);
+    }
+    const sourcePages = [...bySource].map(([host, pages]) => ({ host, pages: [...pages.values()].sort((a, b) => b.visitors - a.visitors || b.views - a.views) }));
     const visitorDays = daily.reduce((n, d) => n + d.visitors, 0);
     return {
       days,
@@ -115,6 +126,7 @@ export class AnalyticsService {
       hourly,
       singlePageVisitors,
       bounceBySource: mergeByLabel(bounceRows),
+      sourcePages,
       tips: growthTips({
         days,
         visitorDays,

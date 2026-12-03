@@ -35,6 +35,10 @@ export function fillDays(rows: { day: string; views: number; visitors: number }[
 
 const PAGE_LABEL: Record<string, string> = {
   '/': '홈',
+  '/ig': '인스타그램 링크 경유 · 홈 열람 확인 안 됨',
+  '/fb': '페이스북 링크 경유 · 홈 열람 확인 안 됨',
+  '/threads': '스레드 링크 경유 · 홈 열람 확인 안 됨',
+  '/yt': '유튜브 링크 경유 · 홈 열람 확인 안 됨',
   '/cases': '사건방',
   '/missing': '실종자들의 정원',
   '/briefing': '브리핑룸',

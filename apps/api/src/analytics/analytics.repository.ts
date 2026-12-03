@@ -29,7 +29,7 @@ export class AnalyticsRepository {
     return this.prisma.$queryRaw<PathRow[]>`
       SELECT path, count(*)::int AS views, count(DISTINCT visitor_hash)::int AS visitors
       FROM page_views
-      WHERE created_at >= ${since} AND path NOT LIKE '/cases/%'
+      WHERE created_at >= ${since} AND path NOT LIKE '/cases/%' AND path NOT IN ('/ig', '/fb', '/threads', '/yt')
       GROUP BY path
       ORDER BY views DESC
       LIMIT 15`;
@@ -61,7 +61,7 @@ export class AnalyticsRepository {
       SELECT DISTINCT ON (visitor_hash) path, referrer_host AS host
       FROM page_views
       WHERE created_at >= ${since}
-      ORDER BY visitor_hash, created_at`;
+      ORDER BY visitor_hash, created_at, id`;
   }
 
   /** 하루 단위 방문자 중 한 종류의 페이지만 연 수. 실제 이탈·세션 종료는 측정하지 않음 */
@@ -79,8 +79,8 @@ export class AnalyticsRepository {
     return this.prisma.$queryRaw<{ host: string; visitors: number; single: number; homeOnly: number }[]>`
       WITH v AS (
         SELECT visitor_hash,
-               (array_agg(path ORDER BY created_at))[1] AS landing,
-               coalesce((array_agg(referrer_host ORDER BY created_at))[1], '') AS host,
+               (array_agg(path ORDER BY created_at, id))[1] AS landing,
+               coalesce((array_agg(referrer_host ORDER BY created_at, id))[1], '') AS host,
                count(DISTINCT path)::int AS distinct_paths
         FROM page_views
         WHERE created_at >= ${since}
@@ -94,6 +94,23 @@ export class AnalyticsRepository {
       GROUP BY host
       ORDER BY visitors DESC
       LIMIT 12`;
+  }
+
+  /** 처음 유입된 곳별로 하루 단위 방문자가 연 페이지와 조회 횟수 */
+  sourcePages(since: Date) {
+    return this.prisma.$queryRaw<{ host: string | null; path: string; visitors: number; views: number }[]>`
+      WITH entries AS (
+        SELECT DISTINCT ON (visitor_hash) visitor_hash, referrer_host AS host
+        FROM page_views
+        WHERE created_at >= ${since}
+        ORDER BY visitor_hash, created_at, id
+      ), visits AS (
+        SELECT e.host, p.visitor_hash, p.path
+        FROM page_views p JOIN entries e ON e.visitor_hash = p.visitor_hash
+        WHERE p.created_at >= ${since}
+      )
+      SELECT host, path, count(DISTINCT visitor_hash)::int AS visitors, count(*)::int AS views
+      FROM visits GROUP BY host, path ORDER BY visitors DESC, views DESC`;
   }
 
   /** 한국 시간 시각(0~23시)별 조회수 */
@@ -110,7 +127,7 @@ export class AnalyticsRepository {
     return this.prisma.$queryRaw<{ room: string; views: number }[]>`
       SELECT coalesce(nullif(split_part(path, '/', 2), ''), 'home') AS room, count(*)::int AS views
       FROM page_views
-      WHERE created_at >= ${since}
+      WHERE created_at >= ${since} AND path NOT IN ('/ig', '/fb', '/threads', '/yt')
       GROUP BY 1
       ORDER BY views DESC`;
   }

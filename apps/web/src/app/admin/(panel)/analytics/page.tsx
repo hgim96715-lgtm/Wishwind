@@ -301,8 +301,7 @@ async function Report({ days }: { days: number }) {
                           <th scope="row" className="max-w-[11rem] truncate py-2 pr-3 text-left font-medium" title={r.host}>{r.host}</th>
                           <td className="py-2 text-right tabular-nums">{r.visitors}</td>
                           <td className="py-2 text-right tabular-nums">
-                            {r.single}
-                            <span className="ml-1 text-xs text-subtle">{Math.round((r.single / r.visitors) * 100)}%</span>
+                            {r.single}명 <span className="text-xs text-subtle">({Math.round((r.single / r.visitors) * 100)}%)</span>
                           </td>
                           <td className="py-2 text-right tabular-nums">{r.homeOnly}</td>
                         </tr>
@@ -313,6 +312,25 @@ async function Report({ days }: { days: number }) {
               ) : (
                 <p className="text-sm text-subtle">아직 기록이 없습니다.</p>
               )}
+              <h3 className="mt-6 mb-1 text-xs font-semibold text-muted">들어온 곳별로 살펴본 페이지</h3>
+              <p className="mb-3 text-xs leading-5 text-subtle">하루 단위로 처음 확인된 유입 경로에 그날 같은 기기가 연 페이지를 묶어 표시합니다. 한 기기가 여러 페이지를 볼 수 있으며 정확한 방문 순서나 사람 수는 알 수 없습니다.</p>
+              {a.sourcePages?.length ? (
+                <div className="space-y-2">
+                  {a.sourcePages.map((source) => (
+                    <details key={source.host} className="rounded-lg border border-line bg-background/50 p-3">
+                      <summary className="cursor-pointer font-medium text-foreground">{source.host} · {source.pages.length}개 페이지</summary>
+                      <ul className="mt-2 max-h-72 space-y-2 overflow-y-auto pr-1">
+                        {source.pages.map((page) => (
+                          <li key={page.path} className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+                            <span className="break-words">{page.label}</span>
+                            <span className="shrink-0 text-xs text-muted">{page.visitors.toLocaleString('ko-KR')}명 · {page.views.toLocaleString('ko-KR')}회</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ))}
+                </div>
+              ) : <p className="text-sm text-subtle">확인된 페이지 기록이 없습니다.</p>}
             </div>
             <div className="border-t border-line pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <h3 className="mb-1 text-xs font-semibold text-muted">참조 도메인 · 페이지 조회 기준</h3>
