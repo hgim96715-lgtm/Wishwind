@@ -229,6 +229,9 @@ export interface NewsItem {
   createdAt: string;
 }
 
+export type InstagramAudienceItem = { label: string; percentage: number };
+export type InstagramAudience = { countries: InstagramAudienceItem[]; ageGroups: InstagramAudienceItem[]; genders: InstagramAudienceItem[]; followStatus?: InstagramAudienceItem[] };
+
 export interface InstagramPostRow {
   hasThumbnail: boolean;
   instagramMediaId?: string | null;
@@ -254,7 +257,9 @@ export interface InstagramPostRow {
   srcProfile: number | null;
   srcStory: number | null;
   srcSearch: number | null;
+  srcFeed: number | null;
   srcFollow: number | null;
+  audience: InstagramAudience | null;
   retention: { t: number; p: number }[] | null;
 }
 

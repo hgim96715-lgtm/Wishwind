@@ -4,7 +4,7 @@ import { AdminGuard } from '../auth/admin.guard.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { ZodPipe } from '../../common/pipes/zod-validation.pipe.js';
 
-const schema = z.object({ data: z.object({ instagramGoal: z.string().max(500), youtubeGoal: z.string().max(500), siteGoal: z.string().max(500), experiment: z.string().max(5000), observation: z.string().max(5000) }), revision: z.number().int().min(0) });
+const schema = z.object({ data: z.object({ instagramGoal: z.string().max(500), youtubeGoal: z.string().max(500), siteGoal: z.string().max(500), experiment: z.string().max(5000), observation: z.string().max(5000), instagramMetric: z.enum(["reelViews", "followers"]).optional(), youtubeMetric: z.enum(["subscribers", "views30"]).optional(), siteMetric: z.enum(["visitors7", "views7"]).optional(), instagramTarget: z.string().regex(/^(?:[1-9]\d{0,8})?$/).optional(), youtubeTarget: z.string().regex(/^(?:[1-9]\d{0,8})?$/).optional(), siteTarget: z.string().regex(/^(?:[1-9]\d{0,8})?$/).optional(), instagramStartedOn: z.union([z.iso.date(), z.literal("")]).optional(), youtubeStartedOn: z.union([z.iso.date(), z.literal("")]).optional(), siteStartedOn: z.union([z.iso.date(), z.literal("")]).optional() }), revision: z.number().int().min(0) });
 type Input = z.infer<typeof schema>;
 type Row = { data: Input['data']; revision: number; updated_at: Date };
 @Injectable()

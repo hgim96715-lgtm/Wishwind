@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { addInstagramPost, deleteInstagramPost, linkInstagramPost, updateInstagramPost } from "@/app/admin/actions";
 import { ActionForm, Button } from "@/components/admin/ActionForm";
+import { InstagramAudienceView } from "@/components/admin/InstagramAudienceView";
 import { InstagramPostFields } from "@/components/admin/InstagramPostFields";
 import { Card, Empty, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
@@ -99,6 +100,7 @@ async function Records() {
                   </ActionForm>
                 </div>
               </div>
+              <InstagramAudienceView audience={p.audience} />
               {sync?.configured && p.kind === "REEL" && !p.instagramMediaId && <details className="mt-3 rounded-md border border-line px-3 py-2">
                 <summary className="cursor-pointer text-sm font-medium">기존 릴스 연결</summary>
                 <p className="mt-2 text-xs text-muted">이 기록에 해당하는 인스타그램 릴스 링크를 입력합니다. 연결된 계정에서만 찾습니다.</p>

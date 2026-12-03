@@ -1,10 +1,11 @@
 
-import { LinkArrow } from "@/components/common/LinkArrow";
 
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { syncYoutube, disconnectYoutube } from './actions';
 import { ActionForm, Button } from '@/components/admin/ActionForm';
+import { YoutubeVideosList } from '@/components/admin/YoutubeVideosList';
+import { YoutubeAudienceCharts } from '@/components/admin/YoutubeAudienceCharts';
 import { AnalysisNav } from '@/components/admin/AnalysisNav';
 import { Card, ErrorBox, PageTitle, Skeleton } from '@/components/admin/ui';
 import { AdminApiError, adminGet } from '@/lib/admin/session';
@@ -14,7 +15,6 @@ type Row = Record<string, string | number>;
 type Snapshot = { countries: Row[] | null; demographics: Row[] | null; channel: { title: string; subscribers: string | null }; period: { startDate: string; endDate: string }; totals: Row | null; byType: Row[]; byVideo: Row[]; videos: { id: string; snippet?: { title?: string; publishedAt?: string }; statistics?: { viewCount?: string; likeCount?: string; commentCount?: string } }[] };
 type Status = { configured: boolean; connected: boolean; snapshot: Snapshot | null; syncedAt: string | null; lastError: string | null; running: boolean };
 const number = (value: string | number | null | undefined) => value == null ? '제공되지 않음' : Number(value).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
-const metric = (value: string | number | null | undefined, unit: string) => value == null ? '제공되지 않음' : `${number(value)}${unit}`;
 const kind = (type: string | number | undefined) => type === 'SHORTS' ? '쇼츠' : type === 'VIDEO_ON_DEMAND' ? '일반 동영상' : type === 'LIVE_STREAM' ? '라이브' : '유형 확인 불가';
 
 export default function YoutubePage() {
@@ -45,9 +45,8 @@ async function Dashboard() {
       </Card>
       <Card><h2 className="font-semibold">쇼츠와 일반 영상</h2><p className="mt-1 text-xs text-muted">조회가 발생한 콘텐츠 유형 기준 · 최근 30일</p><ul className="mt-3 space-y-2">{snap.byType.length ? snap.byType.map((row) => <li key={String(row.creatorContentType)} className="flex justify-between gap-3 border-b border-line py-2 text-sm"><span>{kind(row.creatorContentType)}</span><span>{number(row.views)}회 · {number(row.estimatedMinutesWatched)}분</span></li>) : <li className="text-sm text-muted">아직 제공된 분석 데이터가 없습니다.</li>}</ul></Card>
       <Card><h2 className="font-semibold">시청자 국가·연령·성별</h2><p className="mt-1 text-xs text-muted">최근 30일 · YouTube가 데이터를 제공하지 않으면 결과를 표시하지 않습니다. 표본이 적으면 일부 항목이 제외될 수 있습니다.</p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2"><div><h3 className="text-sm font-semibold">국가별 조회</h3>{snap.countries?.length ? <ul className="mt-2 space-y-1 text-sm">{snap.countries.map((r) => <li key={String(r.country)}>{r.country} · {metric(r.views, '회')}</li>)}</ul> : <p className="mt-2 text-sm text-muted">제공된 데이터가 없습니다.</p>}</div>
-        <div><h3 className="text-sm font-semibold">연령·성별 비율</h3>{snap.demographics?.length ? <ul className="mt-2 space-y-1 text-sm">{snap.demographics.map((r) => <li key={`${r.ageGroup}-${r.gender}`}>{r.ageGroup} · {r.gender === 'male' ? '남성' : r.gender === 'female' ? '여성' : '사용자 지정'} · {metric(r.viewerPercentage, '%')}</li>)}</ul> : <p className="mt-2 text-sm text-muted">제공된 데이터가 없습니다.</p>}</div></div></Card>
-      <Card><h2 className="font-semibold">영상별 성과</h2><p className="mt-1 text-xs text-muted">최근 영상 최대 50개 · 누적 조회수와 최근 30일 분석은 기준이 다릅니다. 평균 시청률은 영상별 제공값입니다.</p><ul className="mt-3 space-y-3">{snap.videos.map((video) => { const report = snap.byVideo.find((r) => r.video === video.id); return <li key={video.id} className="rounded-lg border border-line p-4"><a className="font-semibold text-jade-ink" href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`} target="_blank" rel="noreferrer noopener">{video.snippet?.title ?? '제목 없음'} <LinkArrow direction="external" /></a><p className="mt-1 text-xs text-muted">{kind(report?.creatorContentType)} · 누적 조회 {metric(video.statistics?.viewCount, '회')} · 좋아요 {metric(video.statistics?.likeCount, '개')} · 댓글 {metric(video.statistics?.commentCount, '개')}</p><p className="mt-2 text-sm text-muted">최근 30일 조회 {metric(report?.views, '회')} · 평균 시청 {metric(report?.averageViewDuration, '초')} · 평균 시청률 {metric(report?.averageViewPercentage, '%')}</p></li>; })}</ul></Card>
+        <YoutubeAudienceCharts countries={snap.countries} demographics={snap.demographics} /></Card>
+      <Card><h2 className="font-semibold">영상별 성과</h2><p className="mt-1 text-xs text-muted">최근 영상 최대 50개 · 누적 조회수와 최근 30일 분석은 기준이 다릅니다. 평균 시청률은 영상별 제공값입니다.</p><YoutubeVideosList videos={snap.videos} reports={snap.byVideo} /></Card>
     </>}
   </div>;
 }

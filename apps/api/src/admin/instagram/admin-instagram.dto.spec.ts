@@ -16,3 +16,16 @@ describe('인스타 기록 이미지 검증', () => {
     expect(instagramPostSchema.safeParse({ ...post, thumbnailData: `data:image/webp;base64,${'A'.repeat(350_000)}` }).success).toBe(false);
   });
 });
+
+describe('게시물별 시청자 구성', () => {
+  it('시청자 비율을 보존하고 생략을 허용한다', () => {
+    const audience = { countries: [{ label: '대한민국', percentage: 80.5 }], ageGroups: [{ label: '25–34세', percentage: 45 }], genders: [{ label: '여성', percentage: 0 }], followStatus: [{ label: '팔로워가 아닌 사람', percentage: 99.3 }] };
+    expect(instagramPostSchema.parse({ ...post, audience }).audience).toEqual(audience);
+    expect(instagramPostSchema.parse(post).audience).toBeUndefined();
+    expect(instagramPostSchema.parse({ ...post, srcFeed: 0.8 }).srcFeed).toBe(0.8);
+  });
+  it('범위 밖의 비율과 이름 없는 항목을 거절한다', () => {
+    const audience = { countries: [{ label: '', percentage: 101 }], ageGroups: [], genders: [] };
+    expect(instagramPostSchema.safeParse({ ...post, audience }).success).toBe(false);
+  });
+});

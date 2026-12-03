@@ -883,7 +883,9 @@ model InstagramPost {
   srcProfile  Float? @map("src_profile") // 프로필
   srcStory    Float? @map("src_story") // 스토리
   srcSearch   Float? @map("src_search") // 검색
+  srcFeed     Float? @map("src_feed") // 조회 출처: 피드
   srcFollow   Float? @map("src_follow") // 팔로워(피드·홈 등)
+  audience    Json? // 게시물별 수동 기록 시청자 구성
   retention   Json? // 시청 유지 곡선 [{t: 초, p: %}] (그래프에서 읽은 근사값)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)

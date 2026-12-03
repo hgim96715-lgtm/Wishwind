@@ -426,6 +426,16 @@ const optNum = (form: FormData, key: string) => {
   return raw === "" || Number.isNaN(Number(raw)) ? null : Number(raw);
 };
 
+function instagramAudience(form: FormData) {
+  const groups = ["countries", "ageGroups", "genders", "followStatus"] as const;
+  const result = Object.fromEntries(groups.map((group) => {
+    const labels = form.getAll(`audience_${group}_label`).map(String);
+    const percentages = form.getAll(`audience_${group}_percentage`).map(String);
+    return [group, labels.map((label, index) => ({ label: label.trim(), percentage: percentages[index]?.trim() ?? "" })).filter((item) => item.label || item.percentage).map((item) => ({ label: item.label, percentage: item.percentage === "" ? -1 : Number(item.percentage) }))];
+  })) as Record<(typeof groups)[number], { label: string; percentage: number }[]>;
+  return groups.some((group) => result[group].length) ? result : null;
+}
+
 function instagramBody(form: FormData) {
   return {
     postedOn: text(form, "postedOn"),
@@ -450,6 +460,8 @@ function instagramBody(form: FormData) {
     srcProfile: optNum(form, "srcProfile"),
     srcStory: optNum(form, "srcStory"),
     srcSearch: optNum(form, "srcSearch"),
+    srcFeed: optNum(form, "srcFeed"),
+    audience: instagramAudience(form),
   };
 }
 

@@ -22,7 +22,7 @@ export default function GrowthPage() {
       <PageTitle title="성장 계획" description="위시윈드의 목적과 채널 목표, 실험 결과를 한곳에서 살펴봅니다." />
       <AnalysisNav current="growth" />
       <div className="space-y-6">
-        <GrowthWorkspace />
+        <Suspense fallback={<Skeleton />}><WorkspaceWithMetrics /></Suspense>
         <Suspense fallback={<Skeleton />}><ChannelSummary /></Suspense>
         <Suspense fallback={<Skeleton />}><ChannelCharts /></Suspense>
         <Suspense fallback={<Skeleton />}><ReelStatus /></Suspense>
@@ -70,6 +70,20 @@ export default function GrowthPage() {
       </div>
     </>
   );
+}
+
+
+async function WorkspaceWithMetrics() {
+  const [posts, sync, youtube, site] = await Promise.allSettled([
+    adminGet<InstagramPosts>("/instagram/posts"),
+    adminGet<{ account: { followers: number; syncedAt: string } | null }>("/instagram/sync"),
+    adminGet<{ syncedAt: string | null; snapshot: { channel: { subscribers: string | null }; totals: { views?: number | string } | null; period: { startDate: string; endDate: string } } | null }>("/youtube"),
+    adminGet<{ totals: { views: number; visitorDays: number } }>("/analytics?days=7"),
+  ]);
+  const reelViews = posts.status === "fulfilled" ? posts.value.items.filter((item) => item.kind === "REEL" && item.views !== null).map((item) => item.views as number) : [];
+  const yt = youtube.status === "fulfilled" ? youtube.value : null;
+  const parsed = (value: string | number | null | undefined) => value == null || !Number.isFinite(Number(value)) ? null : Number(value);
+  return <GrowthWorkspace metrics={{ reelViews: reelViews.length ? Math.max(...reelViews) : null, followers: sync.status === "fulfilled" ? sync.value.account?.followers ?? null : null, subscribers: parsed(yt?.snapshot?.channel.subscribers), views30: parsed(yt?.snapshot?.totals?.views), visitors7: site.status === "fulfilled" ? site.value.totals.visitorDays : null, views7: site.status === "fulfilled" ? site.value.totals.views : null }} />;
 }
 
 function Step({ number, title, text, href, link }: { number: string; title: string; text: string; href: string; link: string }) {

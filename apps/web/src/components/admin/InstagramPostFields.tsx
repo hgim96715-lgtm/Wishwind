@@ -1,3 +1,4 @@
+import { InstagramAudienceFields } from "@/components/admin/InstagramAudienceFields";
 import { ReelThumbnailField } from "@/components/admin/ReelThumbnailField";
 import { CaseSlugPicker, type CaseOption } from "@/components/admin/CaseSlugPicker";
 import { Field, inputClass } from "@/components/admin/ui";
@@ -25,6 +26,7 @@ const REEL_FIELDS = [
   ["srcProfile", "출처: 프로필(%)"],
   ["srcStory", "출처: 스토리(%)"],
   ["srcSearch", "출처: 검색(%)"],
+  ["srcFeed", "출처: 피드(%)"],
 ] as const;
 
 /** 기록 추가와 기록 수정이 같은 입력칸을 씀. post가 있으면 그 값이 처음에 채워짐 */
@@ -67,6 +69,7 @@ export function InstagramPostFields({ post, today, cases = [] }: { post?: Instag
           ))}
         </div>
       </details>
+      <InstagramAudienceFields audience={post?.audience} />
       <Field label="메모 (선택)">
         <input name="note" maxLength={500} defaultValue={post?.note ?? ""} className={inputClass} />
       </Field>

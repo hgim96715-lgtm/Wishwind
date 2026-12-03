@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { ReelsTrendChart } from "@/components/admin/ReelsTrendChart";
 import { AnalysisNav } from "@/components/admin/AnalysisNav";
 import { Card, Empty, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
@@ -43,15 +44,13 @@ async function Charts() {
     if (error instanceof AdminApiError) return <ErrorBox message={error.message} />;
     throw error;
   }
-  const reels = data.items.filter((p) => p.kind === "REEL" && (p.views ?? p.reach) > 0).sort((a, b) => a.postedOn.localeCompare(b.postedOn));
+  const reels = data.items.filter((p) => p.kind === "REEL").sort((a, b) => a.postedOn.localeCompare(b.postedOn));
   if (reels.length === 0) return <Empty>릴스 인사이트 기록이 없습니다. 릴스 만들기에서 릴스를 기록해 주세요.</Empty>;
 
   const withSkip = reels.filter((r) => r.skipRate !== null);
   const withAverageWatch = reels.filter((r) => r.avgWatchSec !== null);
-  const maxAverageWatch = Math.max(1, ...withAverageWatch.map((r) => r.avgWatchSec ?? 0));
   const withWatch = reels.filter((r) => r.avgWatchSec !== null && r.durationSec);
-  const withSrc = reels.filter((r) => r.srcReels !== null || r.srcExplore !== null || r.srcProfile !== null || r.srcStory != null || r.srcSearch != null);
-  const maxViews = Math.max(1, ...reels.map((r) => r.views ?? 0));
+  const withSrc = reels.filter((r) => r.srcReels !== null || r.srcExplore !== null || r.srcProfile !== null || r.srcStory != null || r.srcSearch != null || r.srcFeed != null);
 
   const avgSkip = withSkip.length > 0 ? withSkip.reduce((n, r) => n + (r.skipRate ?? 0), 0) / withSkip.length : null;
   const withViews = reels.filter((r) => r.views !== null);
@@ -79,33 +78,23 @@ async function Charts() {
         {missingWatch.length > 0 && <p className="mt-2 text-xs leading-5 text-muted">시청 시간 또는 영상 길이 확인 필요: {missingWatch.map((r) => r.postedOn.slice(5)).join(", ")} · <Link href="/admin/instagram/manage" className="font-semibold text-jade-ink underline">릴스 만들기에서 확인</Link></p>}
       </Card>
 
-      <ChartCard title="릴스별 조회" note="각 릴스의 조회수를 비교합니다. 집계 시점이 다를 수 있습니다.">
-        <Bars rows={withViews.map((r) => ({ key: r.id, label: label(r), value: r.views ?? 0, max: maxViews, text: `${fmt(r.views ?? 0)}회`, color: "#4f78a8" }))} />
+      <ChartCard title="릴스별 조회 비교" note="게시 순서대로 각 릴스의 조회수를 비교합니다. 시간에 따른 한 영상의 조회 변화가 아니며 집계 시점은 다를 수 있습니다.">
+        <ReelsTrendChart points={reels.map((r) => ({ id: r.id, day: r.postedOn, title: r.title, value: r.views }))} mode="bars" unit="회" color="#79a9df" empty="수집된 조회수가 없습니다." />
       </ChartCard>
 
-      <ChartCard title="건너뛰기 비율" note="기록된 건너뛰기 비율입니다. 빨간 선은 비교를 위한 임의의 70% 표시입니다.">
-        {withSkip.length === 0 ? (
-          <Empty>건너뛰기 비율 기록이 없습니다.</Empty>
-        ) : (
-          <Bars rows={withSkip.map((r) => ({ key: r.id, label: label(r), value: r.skipRate ?? 0, max: 100, text: `${(r.skipRate ?? 0).toFixed(1)}%`, color: (r.skipRate ?? 0) > 70 ? "#b5543a" : "#3f8f84" }))} marker={70} />
-        )}
+      <ChartCard title="건너뛰기 비율" note="게시 순서별 건너뛰기 비율을 릴스마다 비교합니다. 기록되지 않은 값은 표시하지 않습니다.">
+        <ReelsTrendChart points={reels.map((r) => ({ id: r.id, day: r.postedOn, title: r.title, value: r.skipRate }))} mode="dots" unit="%" color="#ee9580" empty="건너뛰기 비율 기록이 없습니다." />
       </ChartCard>
 
       <ChartCard title="평균 시청 시간" note="인스타그램이 제공한 평균 시청 시간입니다. 영상 길이가 없어도 수집된 값을 표시합니다.">
-        {withAverageWatch.length === 0 ? <Empty>수집된 평균 시청 시간이 없습니다.</Empty> : (
-          <Bars rows={withAverageWatch.map((r) => ({ key: r.id, label: label(r), value: r.avgWatchSec ?? 0, max: maxAverageWatch, text: `${fmt(r.avgWatchSec ?? 0, 1)}초`, color: "#3f8f84" }))} />
-        )}
+        <ReelsTrendChart points={reels.map((r) => ({ id: r.id, day: r.postedOn, title: r.title, value: r.avgWatchSec }))} mode="lollipop" unit="초" color="#82cdbb" empty="수집된 평균 시청 시간이 없습니다." />
       </ChartCard>
 
-      <ChartCard title="평균 시청 시간 ÷ 영상 길이" note="평균 재생 시간을 영상 길이와 비교합니다. 반복 재생이 포함될 수 있습니다. 평균 시청 시간과 영상 길이가 모두 있어야 표시됩니다.">
-        {withWatch.length === 0 ? (
-          <Empty>평균 조회 시간과 영상 길이 기록이 없습니다.</Empty>
-        ) : (
-          <Bars rows={withWatch.map((r) => ({ key: r.id, label: label(r), value: ((r.avgWatchSec ?? 0) / (r.durationSec ?? 1)) * 100, max: 100, text: `${fmt(r.avgWatchSec ?? 0, 1)}초 / ${r.durationSec}초 (${(((r.avgWatchSec ?? 0) / (r.durationSec ?? 1)) * 100).toFixed(0)}%)`, color: "#a07a2c" }))} />
-        )}
+      <ChartCard title="평균 시청 시간 ÷ 영상 길이" note="평균 시청 시간과 영상 길이를 비교합니다. 반복 재생이 포함될 수 있어 100%를 넘을 수 있습니다.">
+        <ReelsTrendChart points={reels.map((r) => ({ id: r.id, day: r.postedOn, title: r.title, value: r.avgWatchSec !== null && r.durationSec ? r.avgWatchSec / r.durationSec * 100 : null }))} mode="lollipop" unit="%" color="#d7b363" empty="평균 시청 시간과 영상 길이 기록이 없습니다." />
       </ChartCard>
 
-      <ChartCard title="조회 출처" note="기록된 릴스 탭·탐색 탭·프로필·스토리·검색 출처 비율입니다.">
+      <ChartCard title="조회 출처" note="기록된 릴스 탭·탐색 탭·프로필·스토리·검색·피드 출처 비율입니다.">
         {withSrc.length === 0 ? (
           <Empty>조회 출처 기록이 없습니다.</Empty>
         ) : (
@@ -117,6 +106,7 @@ async function Charts() {
                 ["프로필", r.srcProfile, COLORS[3]],
                 ["스토리", r.srcStory, COLORS[4]],
                 ["검색", r.srcSearch, COLORS[1]],
+                ["피드", r.srcFeed, COLORS[5]],
               ] as const;
               return (
                 <div key={r.id} className="text-sm">
@@ -128,7 +118,7 @@ async function Charts() {
               );
             })}
             <p className="flex flex-wrap gap-3 pt-1 text-xs text-muted">
-              {[["릴스 탭", COLORS[0]], ["탐색 탭", COLORS[2]], ["프로필", COLORS[3]], ["스토리", COLORS[4]], ["검색", COLORS[1]]].map(([n, c]) => (
+              {[["릴스 탭", COLORS[0]], ["탐색 탭", COLORS[2]], ["프로필", COLORS[3]], ["스토리", COLORS[4]], ["검색", COLORS[1]], ["피드", COLORS[5]]].map(([n, c]) => (
                 <span key={n} className="inline-flex items-center gap-1">
                   <span className="size-2 rounded-full" style={{ background: c }} />
                   {n}

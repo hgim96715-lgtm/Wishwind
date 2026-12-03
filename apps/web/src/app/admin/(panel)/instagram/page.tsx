@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { syncInstagram } from "@/app/admin/actions";
 import { ActionForm, Button } from "@/components/admin/ActionForm";
+import { InstagramReachList } from "@/components/admin/InstagramReachList";
 import { AnalysisNav } from "@/components/admin/AnalysisNav";
-import { Card, Empty, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
+import { Card, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
 import type { InstagramPostRow, InstagramPosts } from "@/lib/admin/types";
 
@@ -68,7 +69,6 @@ async function Dashboard() {
   const today = new Date(nowKst).toISOString().slice(0, 10);
   const since = new Date(nowKst - 29 * 86_400_000).toISOString().slice(0, 10);
   const recent = data.items.filter((p) => p.postedOn >= since && p.postedOn <= today);
-  const maxReach = Math.max(1, ...recent.map((p) => p.reach));
 
   return (
     <>
@@ -109,20 +109,7 @@ async function Dashboard() {
 
       <section>
         <h2 className="text-lg font-semibold">게시물별 도달</h2>
-        {recent.length === 0 ? (
-          <div className="mt-3">
-            <Empty>최근 30일에 기록한 게시물이 없습니다.</Empty>
-          </div>
-        ) : (
-          <ul className="mt-3 space-y-2">
-            {recent.slice(0, 12).map((p) => (
-              <li key={p.id} className="rounded-xl border border-line bg-surface p-3 text-sm">
-                <div className="flex items-start justify-between gap-3"><span className="min-w-0"><span className="mr-2 text-xs tabular-nums text-muted">{p.postedOn.slice(5)}</span>{p.title}</span><strong className="shrink-0 tabular-nums">{p.reach.toLocaleString("ko-KR")}명</strong></div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-line/60"><div className="h-full rounded-full bg-jade-deep" style={{ width: `${(p.reach / maxReach) * 100}%` }} /></div>
-              </li>
-            ))}
-          </ul>
-        )}
+        <InstagramReachList posts={recent} />
       </section>
 
 

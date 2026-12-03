@@ -42,7 +42,9 @@ export const instagramPostSchema = z.object({
   srcProfile: optional(pct),
   srcStory: optional(pct),
   srcSearch: optional(pct),
+  srcFeed: optional(pct),
   srcFollow: pct.nullable().optional(),
+  audience: z.object({ countries: z.array(z.object({ label: z.string().trim().min(1).max(80), percentage: z.number().min(0).max(100) })).max(30), ageGroups: z.array(z.object({ label: z.string().trim().min(1).max(80), percentage: z.number().min(0).max(100) })).max(30), genders: z.array(z.object({ label: z.string().trim().min(1).max(80), percentage: z.number().min(0).max(100) })).max(30), followStatus: z.array(z.object({ label: z.string().trim().min(1).max(80), percentage: z.number().min(0).max(100) })).max(30).default([]) }).nullable().optional(),
   retention: z.array(z.object({ t: z.number().min(0).max(3600), p: pct })).max(60).nullable().optional(),
 });
 export type InstagramPostInput = z.infer<typeof instagramPostSchema>;
