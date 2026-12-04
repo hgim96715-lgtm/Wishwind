@@ -1,14 +1,11 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { HomeLogo } from "@/components/common/HomeLogo";
+import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { MissingPictureBook } from "@/components/missing/MissingPictureBook";
 import { getMissing } from "@/lib/missing/api";
 import { formatMissingDate } from "@/lib/missing/regions";
 import { displayName } from "@/lib/og/helpers";
-
-// The garden owns its palette. Do not advertise automatic OS dark recoloring.
-export const viewport: Viewport = { colorScheme: "only light", themeColor: "#efe9df" };
 
 const ROOM_DESCRIPTION = "정원 전시에서 지역별로 실종자의 공개 사진과 마지막 목격 정보를 확인하고 공식 제보처를 찾을 수 있습니다.";
 
@@ -45,14 +42,13 @@ export async function generateMetadata({ searchParams }: PageProps<"/missing">):
 
 export default function MissingPage() {
   return (
-    <main className="garden-theme-scope relative bg-[#dce7df] text-[#34483e]">
-      <header className="expo-header pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-3 py-3 sm:px-5 sm:py-5 [&_a]:pointer-events-auto">
-        <HomeLogo onSky />
-
-      </header>
-      <MissingPictureBook />
-      <Suspense fallback={null}><RequestMetadata /></Suspense>
-    </main>
+    <div className="home-scene flex flex-1 flex-col">
+      <main className="relative w-full flex-1">
+        <MobileSiteHeader overlay />
+        <MissingPictureBook />
+        <Suspense fallback={null}><RequestMetadata /></Suspense>
+      </main>
+    </div>
   );
 }
 

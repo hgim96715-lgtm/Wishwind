@@ -1,0 +1,181 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { LuWind } from "react-icons/lu";
+import { HomeLogo } from "@/components/common/HomeLogo";
+import { regionLabel } from "@/lib/missing/regions";
+import type { MissingSummary } from "@/lib/missing/types";
+
+/** 같은 값이면 늘 같은 배치가 나오는 작은 난수 (서버·클라이언트 어긋남 없음) */
+function seeded(seed: number) {
+  let s = seed;
+  return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+}
+
+const BLADES = ["#d98a6c", "#e6bd62", "#7fae94", "#8fa8c4"];
+
+interface Wheel { x: number; y: number; s: number; turn: number; tone: number }
+
+/** 언덕 위에 줄지어 꽂힌 바람개비 들판: 뒤쪽은 작고 흐리게, 앞쪽은 크게 */
+function makeField(): Wheel[] {
+  const rand = seeded(20261204);
+  const rows = [
+    { y: 352, s: 0.34, n: 16 },
+    { y: 392, s: 0.46, n: 13 },
+    { y: 440, s: 0.6, n: 10 },
+    { y: 500, s: 0.78, n: 8 },
+    { y: 568, s: 1, n: 6 },
+  ];
+  const out: Wheel[] = [];
+  rows.forEach(row => {
+    for (let i = 0; i < row.n; i++) {
+      const slot = 1440 / row.n;
+      const x = slot * i + slot * (0.2 + rand() * 0.6);
+      out.push({ x, y: row.y + (rand() - 0.5) * 18, s: row.s * (0.85 + rand() * 0.3), turn: rand() * 90, tone: Math.floor(rand() * 4) });
+    }
+  });
+  return out;
+}
+
+function Pinwheel({ w, index }: { w: Wheel; index: number }) {
+  const r = 32 * w.s;
+  const stake = 70 * w.s;
+  return (
+    <g transform={`translate(${w.x} ${w.y})`} opacity={0.55 + w.s * 0.45}>
+      <line x1="0" y1="0" x2="0" y2={stake} stroke="var(--pole)" strokeWidth={Math.max(1.2, 3 * w.s)} strokeLinecap="round" />
+      <ellipse className="gf-lamp" cx="0" cy={stake} rx={r * 0.9} ry={r * 0.22} />
+      <g className="gf-rotor" data-i={index}>
+        <g transform={`rotate(${w.turn})`}>
+          {[0, 1, 2, 3].map(k => (
+            <path key={k} d={`M0 0 L${-r} ${-r * 0.32} L${-r * 0.55} ${-r} Z`} transform={`rotate(${k * 90})`} fill={BLADES[(w.tone + k) % 4]} />
+          ))}
+          <circle r={Math.max(1.4, 3.4 * w.s)} fill="var(--pin-cap)" />
+        </g>
+      </g>
+    </g>
+  );
+}
+
+/**
+ * 실종자들의 정원 첫머리: 홈과 같은 수채화 하늘·언덕 위에 바람개비 들판.
+ * 화면을 쓸면(마우스·손가락) 가까운 바람개비부터 빨리 돌았다가 천천히 잦아듦.
+ */
+export function GardenField({ total, today, onSelect }: { total: number; today: MissingSummary[]; onSelect: (id: string) => void }) {
+  const field = useMemo(() => makeField(), []);
+  const box = useRef<HTMLElement>(null);
+  const [winter, setWinter] = useState(false);
+
+  useEffect(() => {
+    const f = requestAnimationFrame(() => setWinter(new Date().getMonth() === 11));
+    return () => cancelAnimationFrame(f);
+  }, []);
+
+  useEffect(() => {
+    const root = box.current;
+    if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rotors = [...root.querySelectorAll<SVGGElement>(".gf-rotor")];
+    const anims = rotors.map((el, i) => el.animate([{ rotate: "0deg" }, { rotate: "360deg" }], { duration: 5200 + (i % 7) * 600, iterations: Infinity }));
+    const speed = rotors.map(() => 1);
+    let centers: { x: number; y: number }[] = [];
+    const measure = () => { centers = rotors.map(el => { const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; }); };
+    measure();
+    let last: { x: number; y: number; t: number } | null = null;
+    let frame = 0;
+    const tick = () => {
+      let moving = false;
+      speed.forEach((v, i) => {
+        const next = 1 + (v - 1) * 0.96;
+        speed[i] = next;
+        if (Math.abs(next - v) > 0.002) { anims[i].updatePlaybackRate(next); moving = true; }
+      });
+      frame = moving ? requestAnimationFrame(tick) : 0;
+    };
+    const blow = (e: PointerEvent) => {
+      const now = performance.now();
+      const gust = last ? Math.min(1, Math.hypot(e.clientX - last.x, e.clientY - last.y) / Math.max(16, now - last.t) / 1.6) : 0.3;
+      last = { x: e.clientX, y: e.clientY, t: now };
+      centers.forEach((c, i) => {
+        const d = Math.hypot(c.x - e.clientX, c.y - e.clientY);
+        const push = Math.max(0, 1 - d / 320) * (2 + gust * 9);
+        if (1 + push > speed[i]) speed[i] = 1 + push;
+      });
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const visible = new IntersectionObserver(([entry]) => anims.forEach(a => (entry.isIntersecting ? a.play() : a.pause())));
+    visible.observe(root);
+    root.addEventListener("pointermove", blow);
+    addEventListener("resize", measure);
+    addEventListener("scroll", measure, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      visible.disconnect();
+      anims.forEach(a => a.cancel());
+      root.removeEventListener("pointermove", blow);
+      removeEventListener("resize", measure);
+      removeEventListener("scroll", measure);
+    };
+  }, []);
+
+  return (
+    <section ref={box} className="gf" data-winter={winter || undefined} aria-labelledby="garden-title">
+      <svg className="gf-land" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <filter id="gf-bleed"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="14" /></filter>
+        </defs>
+        <g filter="url(#gf-bleed)">
+          <path d="M-20 330 C 200 280 420 300 640 332 S 1040 372 1260 318 S 1420 296 1460 304 V640 H-20 Z" fill="var(--hill-back)" />
+          <path d="M-20 420 C 240 384 460 396 700 428 S 1120 452 1460 404 V640 H-20 Z" fill="var(--hill-mid)" />
+          <path d="M-20 520 C 280 492 560 506 820 526 S 1240 540 1460 508 V640 H-20 Z" fill="var(--ground)" />
+          {winter && <g className="gf-snowcap" fill="none" strokeLinecap="round">
+          <path d="M-20 334 C 200 284 420 304 640 336 S 1040 376 1260 322 S 1420 300 1460 308" />
+          <path d="M-20 424 C 240 388 460 400 700 432 S 1120 456 1460 408" />
+        </g>}
+        </g>
+        {field.map((w, i) => <Pinwheel key={i} w={w} index={i} />)}
+      </svg>
+      {winter && <div className="gf-snow" aria-hidden="true" />}
+
+      <div className="gf-inner">
+        <div className="gf-copy">
+          <div className="hidden md:block"><HomeLogo /></div>
+          <h1 id="garden-title" className="font-display">실종자들의 정원</h1>
+          <p className="gf-lead">
+            {total > 0 ? <>지금 <b>{total.toLocaleString("ko-KR")}분</b>이 집으로 돌아오기를 기다리고 있어요.</> : "집으로 돌아오기를 기다리는 분들을 함께 기억하는 곳이에요."}
+            {" "}얼굴을 한 번 더 보고, 기억해 주세요.
+          </p>
+          <p className="gf-hint"><LuWind aria-hidden="true" /> 들판을 쓸면 바람개비가 돌아요</p>
+        </div>
+
+        {today.length > 0 && (
+          <div className="gf-today">
+            <h2 className="font-display">오늘 다시 기억할 분</h2>
+            <ul>
+              {today.map(p => (
+                <li key={p.id}>
+                  <button type="button" onClick={() => onSelect(p.id)} aria-label={`${p.name} 님 이야기와 제보처 보기`}>
+                    <span className="gf-tape" aria-hidden="true" />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.thumbUrl ?? ""} alt="" referrerPolicy="no-referrer" />
+                    <strong className="font-display">{p.name}</strong>
+                    <small>{[p.missingDate?.slice(0, 4) && `${p.missingDate.slice(0, 4)}년`, regionLabel(p.region).split(" · ").pop()].filter(Boolean).join(" · ")}</small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <Image
+        src={winter ? "/images/winter-garden/baramong.webp" : "/images/rooms/missing-character.webp"}
+        alt=""
+        width={256}
+        height={256}
+        unoptimized
+        priority
+        className="gf-baramong"
+      />
+    </section>
+  );
+}
