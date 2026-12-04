@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { INVESTIGATION_TECHNIQUES } from "@/lib/briefing/techniques";
 import { notFound } from "next/navigation";
 import { LuArrowUpRight, LuGavel, LuMapPin } from "react-icons/lu";
 import { ApiUnavailableError, getCase } from "@/lib/cases/api";
@@ -269,6 +270,7 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
         </div>
       )}
       <CaseChanges items={data.changes ?? []} caseSlug={data.slug} />
+      <CaseTechniques slug={data.slug} />
       <RecentNews data={data} />
     </div>
   );
@@ -288,6 +290,40 @@ function FactRow({
       <dt className="text-xs text-subtle">{label}</dt>
       <dd className="break-words font-medium leading-6">{value}</dd>
     </div>
+  );
+}
+
+/** 철자를 고치기 전 slug로도 같은 기술을 찾음 */
+const TECH_SLUG_ALIAS: Record<string, string> = { "jacqueline-dunlevy-murder": "jacqueline-dunleavy-murder" };
+
+/** 이 사건과 이어진 수사 기술 (사건방 '사건을 푸는 기술'에 있던 설명을 해당 사건 안으로 옮김) */
+function CaseTechniques({ slug }: { slug: string }) {
+  const key = TECH_SLUG_ALIAS[slug] ?? slug;
+  const techs = INVESTIGATION_TECHNIQUES.filter((t) => t.caseSlugs.includes(key));
+  if (techs.length === 0) return null;
+  return (
+    <section aria-label="이 사건과 이어진 수사 기술" className="space-y-3">
+      <h3 className="text-sm font-semibold">이 사건과 이어진 수사 기술</h3>
+      {techs.map((t) => (
+        <details key={t.id} className="group rounded-xl bg-background/60 p-4">
+          <summary className="flex cursor-pointer list-none items-start gap-3">
+            <span className="mt-0.5 shrink-0 rounded-md bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-jade-ink">{t.badge}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold leading-snug">{t.title}</span>
+              <span className="mt-1 block text-sm leading-6 text-muted">{t.definition}</span>
+            </span>
+            <span aria-hidden className="mt-1 text-xs text-subtle group-open:hidden">더 보기</span>
+            <span aria-hidden className="mt-1 hidden text-xs text-subtle group-open:inline">접기</span>
+          </summary>
+          <p className="mt-3 text-sm leading-7 text-muted">{t.detail}</p>
+          {t.link && (
+            <Link href={t.link.href} className="mt-2 inline-block text-sm font-medium text-jade-ink underline underline-offset-4">
+              {t.link.label}
+            </Link>
+          )}
+        </details>
+      ))}
+    </section>
   );
 }
 

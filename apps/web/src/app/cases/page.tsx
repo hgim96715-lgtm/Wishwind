@@ -4,13 +4,12 @@ import { LuArrowLeft, LuX } from "react-icons/lu";
 import { Suspense } from "react";
 import { CaseDetailView, CaseDetailSkeleton } from "@/components/cases/CaseDetailView";
 import { EscNavigator } from "@/components/cases/EscNavigator";
-import { CaseSolvingTech } from "@/components/briefing/CaseSolvingTech";
 import { CaseFiltersForm } from "@/components/cases/CaseFilters";
 import { CaseList, CaseListSkeleton } from "@/components/cases/CaseList";
 import { CasesHero } from "@/components/cases/CasesHero";
 import { ScrollLock } from "@/components/cases/ScrollLock";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
-import { hasActiveFilters, parseCaseFilters } from "@/lib/cases/filters";
+import { parseCaseFilters } from "@/lib/cases/filters";
 import { getCase } from "@/lib/cases/api";
 
 export const metadata: Metadata = {
@@ -78,7 +77,6 @@ export default function CasesPage({ searchParams }: PageProps<"/cases">) {
         }
         const closeHref = `/cases${closeParams.size ? `?${closeParams}` : ""}`;
 
-        const filtered = hasActiveFilters(filters);
         return (
           <div className="home-scene flex flex-1 flex-col">
             <main className="relative mx-auto w-full max-w-5xl flex-1 px-6 pb-24">
@@ -92,13 +90,6 @@ export default function CasesPage({ searchParams }: PageProps<"/cases">) {
                   <CaseList filters={filters} />
                 </Suspense>
               </section>
-              {!filtered && (
-                <section className="mt-24">
-                  <Suspense fallback={<div aria-hidden className="h-[4.25rem] rounded-2xl bg-surface" />}>
-                    <CaseSolvingTech />
-                  </Suspense>
-                </section>
-              )}
             </main>
             {file && <CaseFileOverlay slug={file} closeHref={closeHref} />}
           </div>
