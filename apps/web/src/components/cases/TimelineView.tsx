@@ -34,26 +34,25 @@ function RouteMap({ count, active, vertical, caption }: { count: number; active:
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="block h-full w-full" role="img" aria-label={`사건의 흐름 ${count}단계 중 ${active + 1}번째`}>
       {/* 종이와 수채 번짐 */}
-      <rect x="0" y="0" width={w} height={h} rx="14" fill="var(--surface)" />
+      <rect x="0" y="0" width={w} height={h} rx="14" style={{ fill: "var(--surface)" }} />
       <g opacity="0.55">
-        <ellipse cx={w * 0.78} cy={h * 0.22} rx={w * 0.22} ry={h * 0.13} fill="var(--hill-mid)" />
-        <ellipse cx={w * 0.18} cy={h * 0.72} rx={w * 0.2} ry={h * 0.16} fill="var(--hill-back)" opacity="0.6" />
-        <ellipse cx={w * 0.62} cy={h * 0.84} rx={w * 0.16} ry={h * 0.08} fill="var(--sky-top)" />
+        <ellipse cx={w * 0.78} cy={h * 0.22} rx={w * 0.22} ry={h * 0.13} style={{ fill: "var(--hill-mid)" }} />
+        <ellipse cx={w * 0.18} cy={h * 0.72} rx={w * 0.2} ry={h * 0.16} style={{ fill: "var(--hill-back)" }} opacity="0.6" />
+        <ellipse cx={w * 0.62} cy={h * 0.84} rx={w * 0.16} ry={h * 0.08} style={{ fill: "var(--sky-top)" }} />
       </g>
       {/* 등고선 */}
-      <g fill="none" stroke="var(--line)" strokeWidth="1">
+      <g style={{ fill: "none", stroke: "var(--line)" }} strokeWidth="1">
         <path d={`M 0 ${h * 0.3} Q ${w * 0.3} ${h * 0.2} ${w * 0.55} ${h * 0.34} T ${w} ${h * 0.28}`} />
         <path d={`M 0 ${h * 0.55} Q ${w * 0.35} ${h * 0.45} ${w * 0.6} ${h * 0.6} T ${w} ${h * 0.52}`} />
         <path d={`M 0 ${h * 0.8} Q ${w * 0.25} ${h * 0.72} ${w * 0.5} ${h * 0.84} T ${w} ${h * 0.78}`} />
       </g>
       {/* 아직 가지 않은 길 (점선) */}
-      <path d={d} fill="none" stroke="var(--subtle)" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="4 6" strokeLinecap="round" />
+      <path d={d} style={{ fill: "none", stroke: "var(--subtle)" }} strokeOpacity="0.55" strokeWidth="2" strokeDasharray="4 6" strokeLinecap="round" />
       {/* 지나온 길 */}
       <path
         d={d}
         pathLength={100}
-        fill="none"
-        stroke="var(--brand-fg)"
+        style={{ fill: "none", stroke: "var(--brand-fg)" }}
         strokeWidth="3"
         strokeLinecap="round"
         strokeDasharray="100"
@@ -65,15 +64,14 @@ function RouteMap({ count, active, vertical, caption }: { count: number; active:
         const now = i === active;
         return (
           <g key={i} transform={`translate(${x} ${y})`}>
-            {now && <circle r="15" fill="var(--brand-fg)" opacity="0.18" className="animate-[pin-ring_1.6s_ease-out_infinite] motion-reduce:animate-none" style={{ transformBox: "fill-box", transformOrigin: "center" }} />}
+            {now && <circle r="15" opacity="0.18" className="animate-[pin-ring_1.6s_ease-out_infinite] motion-reduce:animate-none" style={{ fill: "var(--brand-fg)", transformBox: "fill-box", transformOrigin: "center" }} />}
             <circle
               r={now ? 10 : 7.5}
-              fill={past || now ? "var(--brand-fg)" : "var(--surface)"}
-              stroke={past || now ? "var(--brand-fg)" : "var(--subtle)"}
+              style={{ fill: past || now ? "var(--brand-fg)" : "var(--surface)", stroke: past || now ? "var(--brand-fg)" : "var(--subtle)" }}
               strokeWidth="1.5"
               className="transition-all duration-300"
             />
-            <text textAnchor="middle" dy="0.35em" fontSize={now ? 10 : 8.5} fontWeight="700" fill={past || now ? "var(--surface)" : "var(--muted)"}>
+            <text textAnchor="middle" dy="0.35em" fontSize={now ? 10 : 8.5} fontWeight="700" style={{ fill: past || now ? "var(--surface)" : "var(--muted)" }}>
               {i + 1}
             </text>
           </g>
@@ -81,16 +79,42 @@ function RouteMap({ count, active, vertical, caption }: { count: number; active:
       })}
       {/* 나침반 (세로 지도에만) */}
       {vertical && <g transform={`translate(${w - 22} ${h - 22})`} opacity="0.6">
-        <circle r="10" fill="none" stroke="var(--subtle)" />
-        <path d="M0 -8 L2.5 0 L0 8 L-2.5 0 Z" fill="var(--subtle)" />
-        <text y="-12" textAnchor="middle" fontSize="7" fill="var(--subtle)">N</text>
+        <circle r="10" style={{ fill: "none", stroke: "var(--subtle)" }} />
+        <path d="M0 -8 L2.5 0 L0 8 L-2.5 0 Z" style={{ fill: "var(--subtle)" }} />
+        <text y="-12" textAnchor="middle" fontSize="7" style={{ fill: "var(--subtle)" }}>N</text>
       </g>}
       {caption && (
-        <text x="14" y={h - 14} fontSize="10" fill="var(--muted)" style={{ fontFamily: "var(--font-display)" }}>
+        <text x="14" y={h - 14} fontSize="10" style={{ fill: "var(--muted)", fontFamily: "var(--font-display)" }}>
           {caption}
         </text>
       )}
     </svg>
+  );
+}
+
+/** 두 줄보다 길 때만 '더 읽기'를 보여 줌 */
+function ClampedText({ text, expanded, onToggle }: { text: string; expanded: boolean; onToggle: () => void }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [overflow, setOverflow] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setOverflow(el.scrollHeight > el.clientHeight + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text]);
+  return (
+    <>
+      <p ref={ref} className={`mt-2 text-[15px] leading-7 text-muted [overflow-wrap:anywhere] ${expanded ? "" : "line-clamp-2"}`}>{text}</p>
+      {(overflow || expanded) && (
+        <button type="button" onClick={onToggle} aria-expanded={expanded} className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-semibold text-muted hover:text-foreground">
+          {expanded ? "접기" : "더 읽기"}
+          <LuChevronDown aria-hidden className={`size-3.5 transition-transform ${expanded ? "rotate-180" : ""}`} />
+        </button>
+      )}
+    </>
   );
 }
 
@@ -122,19 +146,7 @@ function TimelineItem({
       </span>
       <p className="text-xs font-semibold text-brand-fg">{formatCaseDate(event.occurredAt, event.occurredAtPrecision, "Asia/Seoul")}</p>
       <p className="mt-1 font-display text-lg font-extrabold leading-snug break-keep">{event.title}</p>
-      {hasDescription && (
-        <>
-          {expanded ? (
-            <p className="mt-2 text-[15px] leading-7 text-muted [overflow-wrap:anywhere]">{event.description}</p>
-          ) : (
-            <p className="mt-2 line-clamp-2 text-[15px] leading-7 text-muted">{event.description}</p>
-          )}
-          <button type="button" onClick={onToggle} aria-expanded={expanded} className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-semibold text-muted hover:text-foreground">
-            {expanded ? "접기" : "더 읽기"}
-            <LuChevronDown aria-hidden className={`size-3.5 transition-transform ${expanded ? "rotate-180" : ""}`} />
-          </button>
-        </>
-      )}
+      {hasDescription && <ClampedText text={event.description!} expanded={expanded} onToggle={onToggle} />}
     </li>
   );
 }

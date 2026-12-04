@@ -26,7 +26,7 @@ function stripInterceptionMarker(slug: string) {
  */
 export default function CaseSheetPage({ params }: PageProps<"/cases/[slug]">) {
   return (
-    <CaseSheet mode="drawer" closeHref="/cases">
+    <CaseSheet mode="drawer" closeHref="/cases" back>
       <Suspense fallback={<CaseDetailSkeleton />}>
         {params.then(({ slug }) => <CaseDetailView slug={stripInterceptionMarker(slug)} />)}
       </Suspense>

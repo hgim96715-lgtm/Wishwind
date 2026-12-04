@@ -74,10 +74,10 @@ export default function PrinciplesPage() {
         <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-jade/10 blur-2xl" />
         <span aria-hidden className="pointer-events-none absolute -bottom-20 left-10 size-56 rounded-full bg-brand/10 blur-2xl" />
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
-          <Image src="/images/rooms/help-character.webp" alt="" width={256} height={256} priority unoptimized className="size-20 shrink-0 object-contain sm:size-28" />
+          <Image src="/images/rooms/principles-character.webp" alt="" width={408} height={512} priority unoptimized className="h-24 w-auto shrink-0 object-contain sm:h-32" />
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Our Principles</p>
-            <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+            <p className="text-sm font-semibold text-jade-ink">운영 원칙</p>
+            <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight md:text-4xl">
               기억하되, 상처 주지 않기
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-muted md:text-base md:leading-8">

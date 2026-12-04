@@ -32,21 +32,19 @@ export function SheetPending() {
       {/* 서류철 링크가 CSS(has)로 '눌린 상태'를 알아보게 하는 표시 */}
       <span hidden data-pending />
       {createPortal(
-    <div className="fixed inset-0 z-50" role="status" aria-label="사건 파일을 여는 중">
-      <div aria-hidden className="absolute inset-0 bg-[#2f2c28]/40 backdrop-blur-[2px]" />
-      <div className="absolute inset-x-0 bottom-0 mx-auto flex max-h-[90dvh] w-full max-w-3xl flex-col rounded-t-3xl border border-b-0 border-line bg-paper shadow-[0_-12px_40px_rgb(47_44_40/0.18)]">
-        <div className="relative flex h-12 shrink-0 items-center justify-center">
-          <span aria-hidden className="pointer-events-none absolute top-1/2 left-6 flex -translate-y-1/2 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-subtle md:left-10">
-                <LuFolderOpen className="size-3.5" />
-                Case File
-              </span>
-              <span aria-hidden className="h-1.5 w-12 rounded-full bg-line" />
-          <LuX aria-hidden className="absolute top-1/2 right-5 size-5 -translate-y-1/2 text-subtle" />
+    // 진짜 서류철과 같은 자리·모양으로 바로 띄움 (아래에서 올라오는 움직임 없음)
+    <div className="home-scene fixed inset-0 z-40 overflow-y-auto" role="status" aria-label="사건 파일을 여는 중">
+      <div aria-hidden className="fixed inset-0 hidden bg-[#2b2218]/45 backdrop-blur-[2px] sm:block" />
+      <div className="relative mx-auto min-h-full w-full bg-background sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl">
+        <div className="flex h-[3.75rem] items-center gap-3 border-b border-line px-5 sm:px-10">
+          <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm font-semibold text-muted">
+            <LuFolderOpen aria-hidden className="size-4" />
+            사건 파일을 펼치는 중
+          </span>
+          <LuX aria-hidden className="ml-auto size-5 text-subtle" />
         </div>
-        <div className="overflow-y-auto px-6 pb-12 [scrollbar-width:none] md:px-10 [&::-webkit-scrollbar]:hidden">
-          <div className="pt-4">
-            <CaseDetailSkeleton />
-          </div>
+        <div className="px-5 pb-20 pt-8 sm:px-10">
+          <CaseDetailSkeleton />
         </div>
       </div>
     </div>,
