@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
@@ -41,9 +40,6 @@ export default function ReelCasesPage() {
             <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background">
               <FaYoutube aria-hidden className="size-4" /> 유튜브
             </a>
-            <Link href="/cases" className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background">
-              사건방 전체 보기
-            </Link>
           </div>
         </section>
       </main>
