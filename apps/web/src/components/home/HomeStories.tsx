@@ -1,0 +1,92 @@
+import Link from "next/link";
+import { LinkArrow } from "@/components/common/LinkArrow";
+import { RelatedDescription } from "@/components/cases/RelatedDescription";
+import type { CardStory } from "@/lib/card-stories";
+
+export interface HomeChange {
+  kindLabel: string;
+  year: number | null;
+  name: string;
+  description: string;
+  sourceUrl: string;
+  sourceTitle: string;
+  caseSlug: string;
+  caseTitle: string;
+}
+
+/** 카드뉴스 앞 장 세 장을 손에 쥔 카드처럼 겹쳐 둠. 마우스를 올리면 부채처럼 펼쳐짐 */
+function StoryFan({ story }: { story: CardStory }) {
+  const slides = story.slides.slice(0, 3);
+  const pose = [
+    "z-30 rotate-0 group-hover:-translate-y-1",
+    "z-20 -rotate-[6deg] -translate-x-3 group-hover:-rotate-[12deg] group-hover:-translate-x-7",
+    "z-10 -rotate-[12deg] -translate-x-5 group-hover:-rotate-[22deg] group-hover:-translate-x-14",
+  ];
+  return (
+    <div aria-hidden className="relative ml-12 aspect-[4/5] w-36 shrink-0 sm:ml-14 sm:w-44">
+      {slides.map((s, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={s.url}
+          src={s.url}
+          alt=""
+          className={`absolute inset-0 h-full w-full origin-bottom-right rounded-xl object-cover shadow-[0_14px_30px_-12px_rgb(8_12_30/0.55)] ring-1 ring-black/5 transition-transform duration-500 ease-out motion-reduce:transition-none ${pose[i]}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** 홈 '바라몽의 이야기': 왼쪽은 카드뉴스, 오른쪽은 사건이 남긴 변화 한 가지. 상자 없이 가는 선으로만 나눔 */
+export function HomeStories({ story, isNewStory, change }: { story?: CardStory; isNewStory: boolean; change?: HomeChange }) {
+  return (
+    <div className={`grid gap-10 ${story && change ? "md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-0" : ""}`}>
+      {story && (
+        <Link href={`/changes/cards/${story.id}`} className="group flex flex-col gap-7 outline-none sm:flex-row sm:items-center sm:gap-12 md:pr-12">
+          <StoryFan story={story} />
+          <span className="min-w-0">
+            <span className="block text-sm font-semibold text-jade-ink">{isNewStory ? "새 카드뉴스" : "카드뉴스"}</span>
+            <span className="mt-2 block text-2xl font-bold leading-snug tracking-tight break-keep underline-offset-4 group-hover:underline group-focus-visible:underline">{story.title}</span>
+            <span className="mt-3 block text-[15px] leading-7 text-muted break-keep">{story.summary}</span>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
+              {story.slides.length > 1 ? `${story.slides.length}장 넘겨 보기` : "카드뉴스 보기"} <LinkArrow />
+            </span>
+          </span>
+        </Link>
+      )}
+
+      {change && (
+        <article className={`min-w-0 ${story ? "border-t border-line pt-10 md:border-l md:border-t-0 md:pl-12 md:pt-0" : ""}`}>
+          <p className="text-sm font-semibold text-brand-fg">사건이 바꾼 것들</p>
+          {change.year && (
+            <p className="mt-2 text-[clamp(3rem,9vw,4.5rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums text-foreground/90">
+              {change.year}
+            </p>
+          )}
+          <h3 className="mt-4 text-lg font-bold leading-snug break-keep">
+            <span className="mr-2 inline-block rounded-md bg-surface px-1.5 py-0.5 align-[0.1em] text-xs font-semibold text-muted">{change.kindLabel}</span>
+            {change.name}
+          </h3>
+          <p className="mt-2 text-sm text-muted break-keep">
+            <Link href={`/cases/${change.caseSlug}`} className="font-medium text-foreground underline decoration-line underline-offset-4 hover:decoration-current">
+              {change.caseTitle}
+            </Link>
+            에서 비롯됐어요.
+          </p>
+          <div className="mt-1">
+            <RelatedDescription text={change.description} />
+          </div>
+          <a
+            href={change.sourceUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label={`${change.sourceTitle} 출처 보기 (새 창)`}
+            className="mt-4 inline-flex items-center gap-1 text-xs text-subtle underline-offset-2 hover:text-foreground hover:underline"
+          >
+            출처 {change.sourceTitle} <LinkArrow direction="external" />
+          </a>
+        </article>
+      )}
+    </div>
+  );
+}
