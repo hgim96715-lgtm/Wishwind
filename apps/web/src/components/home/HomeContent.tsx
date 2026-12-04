@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail } from "react-icons/lu";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
@@ -64,11 +64,25 @@ const NAV_LINKS = [
 function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: () => void; accountLink?: React.ReactNode }) {
   const { lang, toggle } = useLang();
 
+  // 메뉴가 열린 동안 뒤 페이지가 같이 스크롤되지 않게 제자리에 고정 (아이폰은 body를 고정해야 막힘)
+  useEffect(() => {
+    if (!open) return;
+    const y = window.scrollY;
+    const html = document.documentElement.style, body = document.body.style;
+    const prev = { overflow: html.overflow, position: body.position, top: body.top, width: body.width };
+    html.overflow = "hidden";
+    body.position = "fixed"; body.top = `-${y}px`; body.width = "100%";
+    return () => {
+      html.overflow = prev.overflow; body.position = prev.position; body.top = prev.top; body.width = prev.width;
+      window.scrollTo(0, y);
+    };
+  }, [open]);
+
   return (
     <>
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+          className="fixed inset-x-0 top-0 z-40 h-lvh bg-black/40 backdrop-blur-sm"
           onClick={onClose}
           aria-hidden
         />
@@ -77,7 +91,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         role="dialog"
         aria-modal
         aria-label="메뉴"
-        className="fixed inset-y-0 right-0 z-50 flex w-72 flex-col bg-background shadow-2xl transition-transform duration-300"
+        className="fixed right-0 top-0 z-50 flex h-lvh w-72 flex-col bg-background shadow-2xl transition-transform duration-300"
         style={{ transform: open ? "translateX(0)" : "translateX(100%)" }}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
@@ -92,7 +106,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-5 py-4">
+        <nav className="flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+6rem)]">
           <button
             type="button"
             onClick={() => { toggle(); onClose(); }}
