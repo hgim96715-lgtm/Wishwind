@@ -34,4 +34,4 @@ Google API를 통해 받은 정보의 사용 및 다른 앱으로의 이전은 �
 
 6. 문의
 
-개인정보에 대해 궁금한 점은 문의하기(https://wishwind.vercel.app/contact)로 남겨 주세요.`;
+개인정보에 대해 궁금한 점은 문의하기(https://wishwind.org/contact)로 남겨 주세요.`;

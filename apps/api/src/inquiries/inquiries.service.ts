@@ -6,7 +6,7 @@ import { InquiriesRepository } from './inquiries.repository.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DAILY_LIMIT = 5;
-const INQUIRY_KINDS = [InquiryKind.QUESTION, InquiryKind.CORRECTION];
+const INQUIRY_KINDS = [InquiryKind.REMOVAL, InquiryKind.QUESTION, InquiryKind.CORRECTION];
 
 /** 관리자가 보기 전이고 답변·처리 전인 글만 고칠 수 있음 */
 export function canEdit(q: { status: InquiryStatus; reply: string | null; seenAt: Date | null }) {
@@ -28,7 +28,9 @@ export class InquiriesService {
       message:
         input.kind === InquiryKind.FEEDBACK
           ? '의견을 보냈습니다. 고맙습니다.'
-          : '문의를 보냈습니다. 답변은 이 페이지에서 확인할 수 있습니다.',
+          : input.kind === InquiryKind.REMOVAL
+            ? '요청을 받았습니다. 가장 먼저 확인하고, 처리 결과는 이 페이지에 남겨 드립니다.'
+            : '문의를 보냈습니다. 답변은 이 페이지에서 확인할 수 있습니다.',
       mine: await this.mine(voterId),
     };
   }

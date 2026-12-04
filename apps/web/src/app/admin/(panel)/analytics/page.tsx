@@ -137,7 +137,7 @@ const SOURCE_LABEL: Record<keyof Analytics["sources"], string> = {
 const SEARCH_CONSOLES = [
   {
     name: "구글 서치 콘솔",
-    href: "https://search.google.com/search-console?resource_id=https%3A%2F%2Fwishwind.vercel.app%2F",
+    href: "https://search.google.com/search-console?resource_id=https%3A%2F%2Fwishwind.org%2F",
     hint: "색인 현황, 검색어, 'URL 검사'로 색인 생성 요청",
   },
   {

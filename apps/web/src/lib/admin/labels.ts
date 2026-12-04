@@ -57,6 +57,7 @@ export const INQUIRY_KIND_LABEL: Record<InquiryKind, string> = {
   QUESTION: "문의",
   CORRECTION: "정정 요청",
   FEEDBACK: "의견",
+  REMOVAL: "삭제·비공개 요청",
 };
 
 export const INQUIRY_STATUS_LABEL: Record<InquiryStatus, string> = {

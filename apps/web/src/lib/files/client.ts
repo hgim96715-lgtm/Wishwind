@@ -1,5 +1,5 @@
 export type FileType = "case" | "missing";
-export type ShareChannel = "link" | "native" | "flyer";
+export type ShareChannel = "link" | "native" | "flyer" | "kakao";
 
 export interface FileStats {
   views: number;

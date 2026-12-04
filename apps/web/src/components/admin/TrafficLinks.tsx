@@ -3,10 +3,10 @@
 import { useState } from "react";
 
 const links = [
-  { label: "인스타그램", url: "https://wishwind.vercel.app/ig" },
-  { label: "페이스북", url: "https://wishwind.vercel.app/fb" },
-  { label: "스레드", url: "https://wishwind.vercel.app/threads" },
-  { label: "유튜브", url: "https://wishwind.vercel.app/yt" },
+  { label: "인스타그램", url: "https://wishwind.org/ig" },
+  { label: "페이스북", url: "https://wishwind.org/fb" },
+  { label: "스레드", url: "https://wishwind.org/threads" },
+  { label: "유튜브", url: "https://wishwind.org/yt" },
 ];
 
 export function TrafficLinks() {

@@ -26,7 +26,7 @@ export function HelpLink({ className = "" }: { className?: string }) {
  */
 export function HelpBar({ accountLink }: { accountLink?: React.ReactNode }) {
   const pathname = usePathname();
-  const hasMobileHeader = pathname === "/cases" || pathname.startsWith("/cases/") || pathname.startsWith("/changes/") || ["/help", "/changes", "/briefing", "/reels", "/me", "/login", "/contact"].includes(pathname);
+  const hasMobileHeader = pathname === "/cases" || pathname.startsWith("/cases/") || pathname.startsWith("/changes/") || ["/help", "/changes", "/briefing", "/reels", "/me", "/login", "/contact", "/principles"].includes(pathname);
   if (pathname === "/" || pathname.startsWith("/missing") || pathname.startsWith("/admin")) return null;
   return (
     <div className={`mx-auto w-full max-w-5xl items-center justify-end gap-2 px-6 pt-6 ${hasMobileHeader ? "hidden md:flex" : "flex"}`}>

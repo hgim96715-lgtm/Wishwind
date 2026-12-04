@@ -29,7 +29,7 @@ export interface Me {
   clouds: { id: string; body: string; status: ContentStatus; createdAt: string }[];
   inquiries: {
     id: string;
-    kind: "QUESTION" | "CORRECTION" | "FEEDBACK";
+    kind: "QUESTION" | "CORRECTION" | "FEEDBACK" | "REMOVAL";
     status: "OPEN" | "ANSWERED" | "CLOSED";
     body: string;
     createdAt: string;

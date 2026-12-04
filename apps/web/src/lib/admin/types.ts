@@ -4,7 +4,7 @@ export type ReviewStatus = "DRAFT" | "NEEDS_REVIEW" | "VERIFIED" | "REJECTED";
 export type ContentStatus = "PUBLISHED" | "HELD" | "BLOCKED" | "HIDDEN";
 export type BriefingKind = "NOTICE" | "NEWS" | "CASE_UPDATE" | "OPINION";
 export type BriefingStatus = "DRAFT" | "PUBLISHED";
-export type InquiryKind = "QUESTION" | "CORRECTION" | "FEEDBACK";
+export type InquiryKind = "QUESTION" | "CORRECTION" | "FEEDBACK" | "REMOVAL";
 export type InquiryStatus = "OPEN" | "ANSWERED" | "CLOSED";
 export type DatePrecision = "DAY" | "MONTH" | "YEAR" | "UNKNOWN";
 

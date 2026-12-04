@@ -25,7 +25,7 @@ import { YoutubeService } from './youtube.js';
 describe('YouTube OAuth connection', () => {
   const values: Record<string, string> = {
     YOUTUBE_CLIENT_ID: 'client-id', YOUTUBE_CLIENT_SECRET: 'client-secret',
-    YOUTUBE_REDIRECT_URI: 'https://wishwind.vercel.app/admin/youtube/callback',
+    YOUTUBE_REDIRECT_URI: 'https://wishwind.org/admin/youtube/callback',
     ADMIN_SESSION_SECRET: 'a-long-random-admin-secret-for-tests-only',
   };
   const config = { get: (name: string) => values[name] };

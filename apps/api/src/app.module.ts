@@ -16,6 +16,7 @@ import { NewsModule } from './news/news.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { StatsModule } from './stats/stats.module.js';
 import { SentenceVotesModule } from './sentence-votes/sentence-votes.module.js';
+import { WeeklyModule } from './weekly/weekly.module.js';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { SentenceVotesModule } from './sentence-votes/sentence-votes.module.js';
     CaseImportModule,
     AccountModule,
     StatsModule,
+    WeeklyModule,
   ],
   controllers: [AppController],
   providers: [AppService],

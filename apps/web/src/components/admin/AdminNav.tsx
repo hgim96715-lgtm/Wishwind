@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { LuChartColumn, LuClapperboard, LuClipboardList, LuFolderSearch, LuInbox, LuLayoutDashboard, LuLogOut, LuMenu, LuX, LuMessageSquareHeart, LuNewspaper, LuShieldAlert, LuShieldCheck, LuUserRoundSearch, LuUsers,  } from "react-icons/lu";
+import { LuCalendarDays, LuChartColumn, LuClapperboard, LuClipboardList, LuFolderSearch, LuInbox, LuLayoutDashboard, LuLogOut, LuMenu, LuX, LuMessageSquareHeart, LuNewspaper, LuShieldAlert, LuShieldCheck, LuUserRoundSearch, LuUsers,  } from "react-icons/lu";
 import { logout } from "@/app/admin/actions";
 
 const GROUPS = [
@@ -14,6 +14,7 @@ const GROUPS = [
     { href: "/admin/analytics", label: "성과 분석", icon: LuChartColumn },
     { href: "/admin/growth", label: "운영 목표·기록", icon: LuClipboardList },
     { href: "/admin/instagram/manage", label: "릴스 만들기", icon: LuClapperboard },
+    { href: "/admin/weekly", label: "이번 주의 사건 파일", icon: LuCalendarDays },
   ] },
   { title: "콘텐츠 관리", links: [
     { href: "/admin/cases", label: "사건 검토·수정", icon: LuFolderSearch },

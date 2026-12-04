@@ -497,3 +497,26 @@ export async function setHomeFeatured(slug: string, featured: boolean, _: Action
     featured ? "홈 대표 사건으로 지정했습니다." : "홈 대표 지정을 풀었습니다.",
   );
 }
+
+// ---- 이번 주의 사건 파일 ----
+
+export async function saveWeeklyPick(_: ActionState, form: FormData): Promise<ActionState> {
+  const choices = [0, 1, 2, 3].map((i) => text(form, `choice${i}`)).filter(Boolean);
+  if (choices.length < 2) return { error: "보기는 2개 이상 적어 주세요." };
+  let reset = false;
+  const result = await run(async () => {
+    const saved = await adminSend<{ ok: boolean; resetVotes: boolean }>("/weekly", "PUT", {
+      weekStart: text(form, "weekStart"),
+      caseSlug: text(form, "caseSlug"),
+      question: text(form, "question"),
+      choices,
+      note: text(form, "note") || undefined,
+    });
+    reset = saved.resetVotes;
+  }, "저장했습니다.");
+  return result.ok && reset ? { ok: "저장했습니다. 사건이나 보기가 바뀌어 그 주의 기존 참여 기록을 비웠습니다." } : result;
+}
+
+export async function removeWeeklyPick(weekStart: string): Promise<ActionState> {
+  return run(() => adminSend(`/weekly/${weekStart}`, "DELETE"), "지웠습니다.");
+}

@@ -6,8 +6,6 @@ import { BriefingFeed, BriefingSkeleton } from "@/components/briefing/BriefingFe
 import { RoomHeader } from "@/components/room/RoomHeader";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { RoomEntrance } from "@/components/room/RoomEntrance";
-import { CardStoryPreview } from "@/components/card-stories/CardStoryPreview";
-import { featuredCardStory } from "@/lib/card-stories";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/briefing" },
@@ -24,7 +22,6 @@ export default function BriefingPage() {
       <Suspense fallback={<BriefingSkeleton />}>
         <BriefingFeed />
       </Suspense>
-      <Suspense fallback={null}><BriefingCardStory /></Suspense>
       <section className="mt-14 flex flex-col items-start gap-3 rounded-xl border border-dashed border-line bg-surface/70 p-6 sm:flex-row sm:items-center">
         <LuMegaphone aria-hidden className="size-6 shrink-0 text-steel-ink" />
         <div className="flex-1">
@@ -44,12 +41,3 @@ export default function BriefingPage() {
   );
 }
 
-async function BriefingCardStory() {
-  const story = await featuredCardStory();
-  if (!story) return null;
-  return <section className="mt-12" aria-labelledby="briefing-card-story-title">
-        <p className="text-xs font-semibold text-jade-ink">바라몽의 알고 계셨나요?</p>
-        <h2 id="briefing-card-story-title" className="mb-4 mt-1 text-lg font-semibold">함께 알아두면 좋은 이야기</h2>
-        <CardStoryPreview story={story} compact />
-      </section>;
-}

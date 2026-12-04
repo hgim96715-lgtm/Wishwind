@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 
 export interface CaseTab {
@@ -58,6 +58,16 @@ export function CaseTabs({
     roRef.current = ro;
     return () => ro.disconnect();
   }, [activeIndex]);
+
+  // 주소 끝의 #탭id(예: 홈 '이번 주의 사건 파일'에서 온 #questions)로 그 탭을 바로 엶
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const index = tabs.findIndex((t) => t.id === id);
+    if (index > 0) setActiveIndex(index);
+    // 처음 열 때만 확인함
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const goTo = (index: number) => {
     const next = Math.max(0, Math.min(index, tabs.length - 1));

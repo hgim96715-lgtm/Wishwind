@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 
-type Kind = "QUESTION" | "CORRECTION" | "FEEDBACK";
+type Kind = "QUESTION" | "CORRECTION" | "FEEDBACK" | "REMOVAL";
 type Status = "OPEN" | "ANSWERED" | "CLOSED";
 
 interface MyInquiry {
@@ -19,17 +19,18 @@ interface MyInquiry {
 }
 
 const KINDS: { value: Kind; label: string; hint: string }[] = [
+  { value: "REMOVAL", label: "삭제·비공개 요청", hint: "피해자·유족·당사자" },
   { value: "CORRECTION", label: "정정 요청", hint: "사건 기록에서 틀린 내용" },
   { value: "QUESTION", label: "문의", hint: "궁금한 점" },
   { value: "FEEDBACK", label: "의견", hint: "사이트에 바라는 점" },
 ];
-const KIND_LABEL: Record<Kind, string> = { QUESTION: "문의", CORRECTION: "정정 요청", FEEDBACK: "의견" };
+const KIND_LABEL: Record<Kind, string> = { QUESTION: "문의", CORRECTION: "정정 요청", FEEDBACK: "의견", REMOVAL: "삭제·비공개 요청" };
 const STATUS_LABEL: Record<Status, string> = { OPEN: "확인 중", ANSWERED: "답변 완료", CLOSED: "확인 완료" };
 const MAX = 2000;
 const dateFmt = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium" });
 
-export function ContactForm({ initialCase }: { initialCase: string }) {
-  const [kind, setKind] = useState<Kind>(initialCase ? "CORRECTION" : "QUESTION");
+export function ContactForm({ initialCase, initialKind }: { initialCase: string; initialKind?: Kind }) {
+  const [kind, setKind] = useState<Kind>(initialKind ?? (initialCase ? "CORRECTION" : "QUESTION"));
   const [body, setBody] = useState("");
   const [caseSlug, setCaseSlug] = useState(initialCase);
   const [pending, setPending] = useState(false);
@@ -73,7 +74,7 @@ export function ContactForm({ initialCase }: { initialCase: string }) {
       <form onSubmit={submit} className="mt-8 space-y-4 rounded-xl border border-line bg-surface p-6">
         <fieldset>
           <legend className="mb-2 text-sm font-medium">어떤 내용인가요?</legend>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {KINDS.map((k) => (
               <label
                 key={k.value}
@@ -95,6 +96,18 @@ export function ContactForm({ initialCase }: { initialCase: string }) {
             ))}
           </div>
         </fieldset>
+        {kind === "REMOVAL" && (
+          <div className="rounded-lg border border-jade/30 bg-jade/5 px-4 py-3 text-sm leading-6 text-muted">
+            <p className="font-semibold text-foreground">이 요청은 다른 문의보다 먼저 확인합니다.</p>
+            <p className="mt-1">
+              어느 사건(또는 어느 분의 정보)인지, 어떤 부분을 내리거나 가려 주기를 바라는지 적어 주세요. 신분을 증명할 서류는 받지 않으며,
+              확인이 끝날 때까지 해당 내용을 먼저 비공개로 돌리는 것을 원칙으로 합니다.
+            </p>
+            <p className="mt-1">
+              답변을 이 페이지가 아닌 곳에서 받기를 원하시면 <a href="mailto:hgim96715@gmail.com" className="font-medium text-foreground underline underline-offset-2">메일</a>로 보내 주셔도 됩니다.
+            </p>
+          </div>
+        )}
         {kind !== "FEEDBACK" && (
           <label className="block">
             <span className="mb-1 block text-sm font-medium">관련 사건 주소 (선택)</span>
@@ -120,6 +133,8 @@ export function ContactForm({ initialCase }: { initialCase: string }) {
             placeholder={
               kind === "CORRECTION"
                 ? "어느 부분이 어떻게 다른지, 확인할 수 있는 기사나 자료가 있다면 함께 알려 주세요."
+                : kind === "REMOVAL"
+                ? "예: ○○ 사건 페이지의 피해자 이름과 사진을 내려 주세요. 연락처는 적지 않으셔도 됩니다."
                 : "자유롭게 적어 주세요. 이름, 연락처 같은 개인정보는 적지 말아 주세요."
             }
             className="w-full rounded-md border border-line bg-white/60 px-3 py-2 text-sm outline-none focus:border-foreground/50"

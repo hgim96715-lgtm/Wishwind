@@ -7,6 +7,7 @@ import { HomeNewsServer } from "@/components/home/HomeNewsServer";
 import { HomeNewsSkeleton } from "@/components/home/HomeNews";
 import { AccountLinkSkeleton, DidYouKnowSkeleton, ReelCasesSkeleton } from "@/components/home/HomeSkeletons";
 import { HomeContent } from "@/components/home/HomeContent";
+import { WeeklyCaseFile } from "@/components/home/WeeklyCaseFile";
 
 // 대표 주소를 홈에만 지정함 (다른 페이지가 홈을 대표 주소로 물려받지 않게 레이아웃에서는 뺌)
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -19,6 +20,12 @@ export default function Home() {
       accountLink={
         <Suspense fallback={<AccountLinkSkeleton />}>
           <AccountLink />
+        </Suspense>
+      }
+      top={
+        // 이번 주 사건을 정하지 않은 주에는 빈 상자가 깜빡이지 않도록 자리를 잡지 않음
+        <Suspense fallback={null}>
+          <WeeklyCaseFile />
         </Suspense>
       }
     >

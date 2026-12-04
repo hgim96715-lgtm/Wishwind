@@ -13,7 +13,7 @@ export type FileTargetParams = z.infer<typeof fileTargetSchema>;
 
 export const fileEventSchema = z.object({
   kind: z.enum(['VIEW', 'SHARE']),
-  /** 공유 방법: 링크 복사, 휴대폰 공유 창, 스토리 전단지 저장 */
-  channel: z.enum(['link', 'native', 'flyer']).optional(),
+  /** 공유 방법: 링크 복사, 휴대폰 공유 창, 스토리 전단지 저장, 카카오톡 */
+  channel: z.enum(['link', 'native', 'flyer', 'kakao']).optional(),
 });
 export type FileEventInput = z.infer<typeof fileEventSchema>;

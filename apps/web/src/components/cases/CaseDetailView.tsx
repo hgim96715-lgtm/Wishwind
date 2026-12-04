@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LuArrowUpRight, LuGavel, LuMapPin } from "react-icons/lu";
 import { ApiUnavailableError, getCase } from "@/lib/cases/api";
@@ -54,9 +55,14 @@ export async function CaseDetailView({ slug }: { slug: string }) {
     data.suspects.length +
     (data.status === "SOLVED" ? sentencedSuspects(data).length : data.suspiciousCircumstances.length);
 
-  const tabs: CaseTab[] = [
+  const relatedCount =
+    (data.relatedContents?.filter((item) => ["DOCUMENTARY", "MOVIE", "SERIES", "BOOK", "INSTAGRAM_REEL"].includes(item.kind) || (item.kind === "YOUTUBE" && item.creator?.trim().toLowerCase() === "wishwind")).length ?? 0) +
+    (data.sources?.filter((source) => ["COURT", "GOVERNMENT"].includes(source.type)).length ?? 0);
+
+  // 내용이 없는 탭은 아예 만들지 않음. "아직 없습니다" 화면이 이어지면 비어 있는 사이트로 보이기 때문
+  const tabs: CaseTab[] = ([
     { id: "overview", label: "개요", panel: <OverviewPanel data={data} /> },
-    {
+    data.timeline.length > 0 && {
       id: "timeline",
       label: "타임라인",
       count: data.timeline.length,
@@ -68,22 +74,19 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       count: peopleCount || undefined,
       panel: <PeopleFactsPanel data={data} />,
     },
-    {
+    data.unsolvedQuestions.length > 0 && {
       id: "questions",
       label: "핵심질문",
-      count: data.unsolvedQuestions.length || undefined,
+      count: data.unsolvedQuestions.length,
       panel: <QuestionsPanel data={data} />,
     },
-    {
+    relatedCount > 0 && {
       id: "related",
       label: "관련 콘텐츠",
-      count:
-        (data.relatedContents?.filter((item) => ["DOCUMENTARY", "MOVIE", "SERIES", "BOOK", "INSTAGRAM_REEL"].includes(item.kind) || (item.kind === "YOUTUBE" && item.creator?.trim().toLowerCase() === "wishwind")).length ?? 0) +
-        (data.sources?.filter((source) => ["COURT", "GOVERNMENT"].includes(source.type)).length ?? 0) ||
-        undefined,
+      count: relatedCount,
       panel: <RelatedPanel data={data} />,
     },
-  ];
+  ] as (CaseTab | false)[]).filter((tab): tab is CaseTab => tab !== false);
 
   return (
     <article className="case-detail-article">
@@ -110,7 +113,21 @@ export async function CaseDetailView({ slug }: { slug: string }) {
         <CaseActions slug={data.slug} title={data.title} />
       </div>
       <CaseTabs tabs={tabs} />
+      <CaseFeedbackLinks slug={data.slug} />
     </article>
+  );
+}
+
+/** 사건마다 정정·삭제 요청으로 바로 이어지는 길. 유족이나 당사자가 연락처를 찾아 헤매지 않게 함 */
+function CaseFeedbackLinks({ slug }: { slug: string }) {
+  const q = encodeURIComponent(slug);
+  return (
+    <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed border-line pt-4 text-xs leading-6 text-subtle">
+      <span>기록에 틀린 부분이 있거나 내려야 할 내용이 있나요?</span>
+      <Link href={`/contact?case=${q}&kind=correction`} className="font-medium text-muted underline underline-offset-2 hover:text-foreground">정정 요청</Link>
+      <Link href={`/contact?case=${q}&kind=removal`} className="font-medium text-muted underline underline-offset-2 hover:text-foreground">삭제·비공개 요청</Link>
+      <Link href="/principles" className="font-medium text-muted underline underline-offset-2 hover:text-foreground">운영 원칙</Link>
+    </p>
   );
 }
 

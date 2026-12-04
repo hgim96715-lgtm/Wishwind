@@ -10,7 +10,7 @@ const STATUS: Record<string, { label: string; tone: string }> = {
   HIDDEN: { label: "숨김", tone: "bg-line/60 text-subtle" },
   BLOCKED: { label: "게시 안 됨", tone: "bg-clay-wash text-clay-ink-deep" },
 };
-const INQUIRY = { QUESTION: "문의", CORRECTION: "정정 요청", FEEDBACK: "의견" } as const;
+const INQUIRY = { QUESTION: "문의", CORRECTION: "정정 요청", FEEDBACK: "의견", REMOVAL: "삭제·비공개 요청" } as const;
 const day = (iso: string) =>
   new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeZone: "Asia/Seoul" }).format(new Date(iso));
 

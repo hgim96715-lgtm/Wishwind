@@ -57,6 +57,7 @@ const NAV_LINKS = [
   { href: "/briefing", label: "브리핑룸" },
   { href: "/changes", label: "사건이 바꾼 것들" },
   { href: "/contact", label: "문의하기" },
+  { href: "/principles", label: "운영 원칙" },
 ];
 
 /** 모바일 슬라이드 드로어 */
@@ -166,7 +167,7 @@ export function HomeMobileHeader({ accountLink }: { accountLink?: React.ReactNod
   );
 }
 
-function HomeContentInner({ children, accountLink }: { children: React.ReactNode; accountLink?: React.ReactNode }) {
+function HomeContentInner({ children, accountLink, top }: { children: React.ReactNode; accountLink?: React.ReactNode; top?: React.ReactNode }) {
   const { lang } = useLang();
   const t = lang === "ko" ? KO : EN;
 
@@ -190,6 +191,8 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
       </section>
 
       <HomeConnectionNotice />
+      {/* 이번 주의 사건 파일: 참여를 한 곳에 모으려고 방 카드보다 먼저 둠 */}
+      {top}
       <RoomGrid lang={lang} />
 
       {children}
@@ -234,6 +237,7 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
           <LuMail aria-hidden="true" className="size-4" />
           <span>{t.contact}</span>
         </a>
+        <Link href="/principles" className="transition-colors hover:text-foreground">{lang === "ko" ? "운영 원칙" : "Principles"}</Link>
         <Link href="/privacy" className="transition-colors hover:text-foreground">{lang === "ko" ? "개인정보처리방침" : "Privacy"}</Link>
         <p className="text-subtle">© Wishwind</p>
       </footer>
@@ -241,10 +245,10 @@ function HomeContentInner({ children, accountLink }: { children: React.ReactNode
   );
 }
 
-export function HomeContent({ children, accountLink }: { children: React.ReactNode; accountLink?: React.ReactNode }) {
+export function HomeContent({ children, accountLink, top }: { children: React.ReactNode; accountLink?: React.ReactNode; top?: React.ReactNode }) {
   return (
     <HomeLangProvider>
-      <HomeContentInner accountLink={accountLink}>{children}</HomeContentInner>
+      <HomeContentInner accountLink={accountLink} top={top}>{children}</HomeContentInner>
     </HomeLangProvider>
   );
 }

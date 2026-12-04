@@ -199,6 +199,7 @@ model Case {
   newsItems               NewsItem[]
   relatedContents         RelatedContent[]
   changes                 CaseChange[]
+  weeklyPicks             WeeklyPick[]
 
   @@index([isPublished, occurredAt(sort: Desc)])
   @@index([reviewStatus])
@@ -691,6 +692,8 @@ enum InquiryKind {
   QUESTION
   CORRECTION
   FEEDBACK
+  /// 유족·당사자의 삭제·비공개 요청. 다른 문의보다 먼저 확인함
+  REMOVAL
 }
 
 enum InquiryStatus {
@@ -996,4 +999,41 @@ model CardStory {
   @@index([isPublished, publishedAt(sort: Desc)], map: "card_stories_public_idx")
   @@index([relatedCaseSlug], map: "card_stories_related_case_slug_idx")
   @@map("card_stories")
+}
+
+/// 이번 주의 사건 파일: 한 주에 사건 하나를 골라 질문 하나에 참여를 모음 (홈 최상단)
+model WeeklyPick {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  /// 한국 시간 기준 그 주의 월요일
+  weekStart DateTime @unique @map("week_start") @db.Date
+  caseId    String   @map("case_id") @db.Uuid
+  question  String   @db.VarChar(200)
+  /// 보기 2~4개. 특정인을 지목하는 보기는 만들지 않음
+  choices   String[] @db.VarChar(80)
+  /// 운영자가 덧붙이는 한 줄 (선택)
+  note      String?  @db.VarChar(300)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  case  Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  votes WeeklyVote[]
+
+  @@index([caseId])
+  @@map("weekly_picks")
+}
+
+model WeeklyVote {
+  id      String @id @default(uuid(7)) @db.Uuid
+  pickId  String @map("pick_id") @db.Uuid
+  voterId String @map("voter_id") @db.Uuid
+  choice  Int    @db.SmallInt
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  pick WeeklyPick @relation(fields: [pickId], references: [id], onDelete: Cascade)
+
+  @@unique([pickId, voterId])
+  @@index([pickId, choice])
+  @@map("weekly_votes")
 }

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { regionLabel } from "@/lib/missing/regions";
 import type { Briefing } from "@/lib/briefing/api";
+import { MissingShare } from "@/components/missing/MissingShare";
 
 type MissingItem = Briefing["missing"][number];
 
@@ -81,36 +82,32 @@ export function NewMissingCard({ missing }: { missing: MissingItem[] }) {
         </div>
       </div>
 
-      <div className="mt-4 flex w-full flex-wrap justify-center gap-2">
-        <Link
-          href={`/missing?person=${encodeURIComponent(person.id)}`}
-          className="inline-flex min-h-10 items-center justify-center rounded-md bg-jade-deep px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-80"
+      <div className="mt-4 w-full">
+        <MissingShare
+          key={person.id}
+          tone="site"
+          person={{ id: person.id, name: person.name, source: person.source, missingDate: person.missingDate, place: regionText }}
         >
-          자세히 보고 응원 남기기
-        </Link>
-        {missing.length > 1 && (
-          <button
-            type="button"
-            onClick={next}
-            className="inline-flex min-h-10 items-center justify-center gap-1 rounded-md border border-jade/30 bg-surface px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line/30"
+          <Link
+            href={`/missing?person=${encodeURIComponent(person.id)}`}
+            className="inline-flex min-h-10 items-center justify-center rounded-md border border-jade/30 bg-surface px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line/30"
           >
-            다른 분 보기
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+            자세히 보고 응원 남기기
+          </Link>
+          {missing.length > 1 && (
+            <button
+              type="button"
+              onClick={next}
+              className="inline-flex min-h-10 items-center justify-center gap-1 rounded-md border border-jade/30 bg-surface px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line/30"
             >
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-          </button>
-        )}
+              다른 분 보기
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+          )}
+        </MissingShare>
       </div>
     </section>
   );
