@@ -8,7 +8,8 @@
 .gf {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: clamp(560px, 88svh, 760px);
-  background: linear-gradient(180deg, var(--sky-top), var(--sky-low) 62%);
+  --gf-top: var(--sky-top); --gf-low: var(--sky-low);
+  background: linear-gradient(180deg, var(--gf-top), var(--gf-low) 62%);
   touch-action: pan-y;
   -webkit-user-select: none; user-select: none;
   -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
@@ -57,8 +58,8 @@
 .gf-place-error { margin: .5rem 0 0; font-size: 12.5px; color: var(--brand-fg); }
 
 /* 내 위치 날씨: 흐림·안개는 하늘을 회색빛으로, 비는 빗줄기 */
-.gf[data-sky="cloudy"], .gf[data-sky="rain"] { background: linear-gradient(180deg, color-mix(in srgb, var(--sky-top) 62%, #9aa3a8), color-mix(in srgb, var(--sky-low) 75%, #b9bcb8) 62%); }
-.gf[data-sky="fog"] { background: linear-gradient(180deg, color-mix(in srgb, var(--sky-top) 45%, #d6d8d4), color-mix(in srgb, var(--sky-low) 55%, #e2e2dc) 62%); }
+.gf[data-sky="cloudy"], .gf[data-sky="rain"] { --gf-top: color-mix(in srgb, var(--sky-top) 62%, #9aa3a8); --gf-low: color-mix(in srgb, var(--sky-low) 75%, #b9bcb8); }
+.gf[data-sky="fog"] { --gf-top: color-mix(in srgb, var(--sky-top) 45%, #d6d8d4); --gf-low: color-mix(in srgb, var(--sky-low) 55%, #e2e2dc); }
 .gf[data-sky="fog"] .gf-land { opacity: .8; }
 .gf-rain { position: absolute; inset: -20% 0 0; z-index: 0; pointer-events: none; opacity: .45;
   background-image: repeating-linear-gradient(103deg, transparent 0 22px, rgb(200 214 222 / .7) 22px 23px, transparent 23px 47px);
@@ -235,7 +236,6 @@
   --sky-top: #161d26; --sky-low: #33403f; --hill-back: #2e3934; --hill-mid: #262f2b; --ground: #1e2220;
   --pole: #8c8672; --pin-cap: #ece3d0; --background: var(--ground); --foreground: #ece3d0; --surface: #282d29; --line: #3a413b; --muted: #b5ac98; --subtle: #857e6d; --brand-fg: #e3a072;
 }
-:root[data-garden-phase="night"]:has(.home-scene) { background: #161d26; }
 :root[data-garden-phase="sunset"] .gf[data-winter] { --hill-back: #c4bdb0; --hill-mid: #e2d5c6; --ground: #f5e9da; }
 :root[data-garden-phase="morning"] .gf[data-winter] { --hill-back: #c8d3c2; --hill-mid: #e2e6d8; --ground: #f7f1e6; }
 :root[data-garden-phase="night"] .home-scene::after { opacity: .5; }
@@ -296,3 +296,6 @@ html:has(.gp) body { overscroll-behavior-x: none; }
 .gf-today img.is-ready { opacity: 1; }
 :root[data-garden-phase="night"] .gf-card-skel { filter: brightness(.88); }
 @media (prefers-reduced-motion: reduce) { .gf-skel-photo { animation: none; } .gf-today img { transition: none; } }
+
+/* 색을 읽어 오는 보이지 않는 표본 (GardenField가 위·아래 브라우저 테두리 색을 맞출 때 씀) */
+.gf-probe { position: absolute; width: 0; height: 0; overflow: hidden; color: var(--gf-top); background-color: var(--background); pointer-events: none; }

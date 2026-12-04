@@ -11,6 +11,8 @@ export function ThemeColorSync() {
   const pathname = usePathname();
   useEffect(() => {
     const apply = () => {
+      // 실종자들의 정원은 시간대·날씨에 따라 스스로 맞춤 (GardenField)
+      if (document.querySelector(".gf-probe")) return;
       const scene = document.querySelector<HTMLElement>(".home-scene");
       const css = getComputedStyle(scene ?? document.documentElement);
       const color = (scene ? css.getPropertyValue("--sky-top") : css.getPropertyValue("--background")).trim();

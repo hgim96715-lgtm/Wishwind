@@ -135,6 +135,23 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
     return () => { cancelAnimationFrame(f); clearInterval(timer); document.removeEventListener("visibilitychange", update); delete root.dataset.gardenPhase; };
   }, [place]);
   const sky = here.weather && here.weather !== "clear" ? here.weather : undefined;
+
+  // 아이폰 상태 표시줄·주소창, 위아래로 당겼을 때 드러나는 바탕까지 지금 정원 하늘(위)·땅(아래) 색으로 맞춤
+  const probe = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = probe.current;
+    if (!el || !clock) return;
+    const f = requestAnimationFrame(() => {
+      const css = getComputedStyle(el);
+      const top = css.color, ground = css.backgroundColor;
+      const root = document.documentElement.style;
+      root.backgroundColor = top;
+      root.backgroundImage = `linear-gradient(${top} 50%, ${ground} 50%)`;
+      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); m.content = top; });
+    });
+    return () => cancelAnimationFrame(f);
+  }, [clock, sky]);
+  useEffect(() => () => { const root = document.documentElement.style; root.backgroundColor = ""; root.backgroundImage = ""; }, []);
   const snowing = winter || sky === "snow";
 
   useEffect(() => {
@@ -202,6 +219,7 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
         <ellipse cx="722" cy="588" rx="46" ry="8" className="gf-baramong-shadow" />
         <image className="gf-baramong" href={winter ? "/images/winter-garden/baramong.webp" : "/images/rooms/missing-character.webp"} x="660" y="464" width="124" height="124" />
       </svg>
+      <span ref={probe} className="gf-probe" aria-hidden="true" />
       <div className="gf-stars" aria-hidden="true" />
       {snowing && <div className="gf-snow" aria-hidden="true" />}
       {sky === "rain" && <div className="gf-rain" aria-hidden="true" />}
