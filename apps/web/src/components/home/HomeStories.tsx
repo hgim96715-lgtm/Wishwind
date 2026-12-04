@@ -15,7 +15,7 @@ export interface HomeChange {
 }
 
 /** 카드뉴스 앞 장 세 장을 손에 쥔 카드처럼 겹쳐 둠. 마우스를 올리면 부채처럼 펼쳐짐 */
-function StoryFan({ story }: { story: CardStory }) {
+export function StoryFan({ story, className = "relative ml-14 mb-6 aspect-[4/5] w-36 shrink-0 sm:mb-0 sm:w-40 lg:w-44" }: { story: CardStory; className?: string }) {
   const slides = story.slides.slice(0, 3);
   const pose = [
     "z-30 rotate-0 lg:group-hover:-translate-y-1",
@@ -23,7 +23,7 @@ function StoryFan({ story }: { story: CardStory }) {
     "z-10 -rotate-[10deg] -translate-x-4 lg:group-hover:-rotate-[22deg] lg:group-hover:-translate-x-14",
   ];
   return (
-    <div aria-hidden className="relative ml-14 aspect-[4/5] w-36 shrink-0 sm:w-40 lg:w-44">
+    <div aria-hidden className={className}>
       {slides.map((s, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
