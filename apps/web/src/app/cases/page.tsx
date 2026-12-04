@@ -63,7 +63,7 @@ export default function CasesPage({ searchParams }: PageProps<"/cases">) {
                 </Suspense>
               </section>
             </main>
-            {file && <CaseFileOverlay slug={file} closeHref={closeHref} />}
+            {file && <CaseFileOverlay key={file} slug={file} closeHref={closeHref} />}
           </div>
         );
       })}
