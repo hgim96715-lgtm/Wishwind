@@ -82,6 +82,21 @@ export function MissingPictureBook() {
     });
     return () => cancelAnimationFrame(f);
   }, []);
+  // 카드가 열려 있는 동안 뒤 페이지가 같이 스크롤되지 않게 고정 (아이폰은 overflow만으론 안 막혀 body를 제자리에 고정)
+  const open = !!lights.selected;
+  useEffect(() => {
+    if (!open) return;
+    const y = window.scrollY;
+    const body = document.body.style;
+    const prev = { position: body.position, top: body.top, width: body.width, overflow: document.documentElement.style.overflow };
+    document.documentElement.style.overflow = "hidden";
+    body.position = "fixed"; body.top = `-${y}px`; body.width = "100%";
+    return () => {
+      body.position = prev.position; body.top = prev.top; body.width = prev.width;
+      document.documentElement.style.overflow = prev.overflow;
+      window.scrollTo(0, y);
+    };
+  }, [open]);
   useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 2800); return () => clearTimeout(t); }, [notice]);
 
   const choices = useMemo(() => groupByRegion(lights.people), [lights.people]);
@@ -175,7 +190,7 @@ export function MissingPictureBook() {
       {notice && <p key={notice.n} role="status" className="gp-notice">{notice.text}</p>}
       {lights.selected && <>
         <div className="fixed inset-0 z-40 bg-black/30" onClick={lights.close} />
-        <MissingCard id={lights.selected} key={lights.selected} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "")} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name => setNotice(n => ({ text: `${name}님의 바람개비가 힘차게 돌아가요`, n: (n?.n ?? 0) + 1 }))} />
+        <MissingCard id={lights.selected} key={lights.selected} preview={lights.people.find(p => p.id === lights.selected)} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "")} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name => setNotice(n => ({ text: `${name}님의 바람개비가 힘차게 돌아가요`, n: (n?.n ?? 0) + 1 }))} />
       </>}
     </div>
   );

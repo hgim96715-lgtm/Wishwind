@@ -15,8 +15,12 @@
 @media (min-width: 768px) { .mc-head { grid-template-columns: 150px minmax(0, 1fr); gap: 1.6rem; } }
 .mc-polaroid { position: relative; margin: .4rem 0 0; padding: 7px 7px 22px; background: #fffdf7; rotate: -2.5deg; box-shadow: 0 14px 24px -12px rgb(60 44 24 / .55), 0 1px 3px rgb(60 44 24 / .15); }
 .mc-tape { position: absolute; z-index: 1; left: 50%; top: -10px; width: 60px; height: 19px; translate: -50% 0; rotate: 4deg; background: #f1d9a0d9; }
-.mc-photo { aspect-ratio: 4 / 5; overflow: hidden; background: #efe6d2; display: grid; place-items: center; }
+.mc-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #efe6d2; display: grid; place-items: center; }
+.mc-photo > * { grid-area: 1 / 1; }
 .mc-photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.12) saturate(.94); }
+.mc-full { opacity: 0; transition: opacity .35s ease; }
+.mc-full.is-ready { opacity: 1; }
+.mc-loading { margin: 1.6rem 0 .8rem; text-align: center; font-size: .86rem; color: #8a7d64; }
 .mc-photo span { padding: .5rem; font-size: .72rem; color: #8a7d64; text-align: center; }
 .mc-name { margin: .2rem 0 .55rem; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800; line-height: 1.2; color: #3a2f22; overflow-wrap: anywhere; }
 .mc-line { margin: .15rem 0 0; font-size: .86rem; line-height: 1.55; color: #6e604b; }
@@ -62,3 +66,11 @@
 
 :root[data-garden-phase="night"] .mc-sheet { filter: brightness(.94); }
 @media (prefers-reduced-motion: reduce) { .mc-wind[aria-pressed="true"] .mc-pin svg g { animation: none; } }
+
+/* 위 막대(손잡이·닫기)는 카드를 스크롤해도 늘 위에 붙어 있음 */
+.mc-bar { position: sticky; top: 0; z-index: 5; margin: 0 -1.25rem; padding: 0 1.25rem; background: linear-gradient(#fbf6ea 70%, rgb(251 246 234 / 0)); }
+@media (min-width: 768px) { .mc-bar { margin: 0 -2.25rem; padding: 0 2.25rem; } }
+.mc-handle { padding: .75rem 0 1.25rem; touch-action: none; }
+.mc-close { position: absolute; right: .6rem; top: .5rem; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: #6e604b; background: #fbf6eacc; }
+.mc-close:hover { background: #efe6d2; }
+.mc-close:focus-visible { outline: 3px solid #e2b35c; outline-offset: 2px; }

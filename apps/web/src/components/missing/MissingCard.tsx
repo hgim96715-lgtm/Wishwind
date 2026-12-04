@@ -6,11 +6,11 @@ import { LuMapPin, LuX, LuChevronDown, LuArrowUpRight, LuPhone } from "react-ico
 import "./missing-card.css";
 import { NoPhoto } from "./NoPhoto";
 import { formatMissingDate } from "@/lib/missing/regions";
-import type { MissingDetail } from "@/lib/missing/types";
+import type { MissingDetail, MissingSummary } from "@/lib/missing/types";
 import { MissingShare } from "./MissingShare";
 
 type Load={state:"loading"}|{state:"error";message:string}|{state:"ready";data:MissingDetail};
-export function MissingCard({id,regionLabel,onClose,onViewed,onLighting,onSupported,onNext}:{id:string;regionLabel:string;onClose:()=>void;onViewed?:(id:string)=>void;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void;onNext?:()=>void}){
+export function MissingCard({id,regionLabel,preview,onClose,onViewed,onLighting,onSupported,onNext}:{id:string;regionLabel:string;preview?:MissingSummary;onClose:()=>void;onViewed?:(id:string)=>void;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void;onNext?:()=>void}){
   const [load,setLoad]=useState<Load>({state:"loading"});
   const closeRef=useRef<HTMLButtonElement>(null),dragY=useRef<number|null>(null);
   useEffect(()=>{const ac=new AbortController();fetch(`/missing/person/${encodeURIComponent(id)}`,{signal:ac.signal}).then(async r=>{if(!r.ok)throw new Error("정보를 불러오지 못했음");return r.json() as Promise<MissingDetail>;}).then(data=>{if(!ac.signal.aborted){setLoad({state:"ready",data});onViewed?.(id);}}).catch(e=>{if(e.name!=="AbortError")setLoad({state:"error",message:e.message});});return()=>ac.abort();},[id,onViewed]);
@@ -20,18 +20,17 @@ export function MissingCard({id,regionLabel,onClose,onViewed,onLighting,onSuppor
     window.addEventListener("keydown",key);return()=>{window.removeEventListener("keydown",key);previous?.focus();};
   },[onClose]);
   return <motion.div role="dialog" aria-modal="true" aria-label="실종자 정보" initial={{y:28,opacity:0}} animate={{y:0,opacity:1}} exit={{y:28,opacity:0}} transition={{duration:.2}} className="garden-person-dialog mc-sheet fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[88dvh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] px-5 pb-[max(18px,env(safe-area-inset-bottom))] md:bottom-6 md:w-[min(92vw,760px)] md:rounded-[28px] md:px-9">
-    <div className="pb-5 pt-3" style={{touchAction:"none"}} onPointerDown={e=>{dragY.current=e.clientY;e.currentTarget.setPointerCapture(e.pointerId);}} onPointerUp={e=>{if(dragY.current!==null&&e.clientY-dragY.current>90)onClose();dragY.current=null;}} onPointerCancel={()=>{dragY.current=null;}}><div className="mx-auto h-1.5 w-12 rounded-full bg-[#d9ccb0]" /></div>
-    <button ref={closeRef} type="button" aria-label="닫기" onClick={onClose} className="absolute right-3 top-3 grid size-11 place-items-center rounded-full text-[#8c806d] hover:bg-[#efe6d2]"><LuX size={20}/></button>
-    {load.state==="loading"&&<p role="status" className="py-12 text-center text-sm">이야기를 불러오는 중…</p>}
+    <div className="mc-bar"><div className="mc-handle" style={{touchAction:"none"}} onPointerDown={e=>{dragY.current=e.clientY;e.currentTarget.setPointerCapture(e.pointerId);}} onPointerUp={e=>{if(dragY.current!==null&&e.clientY-dragY.current>90)onClose();dragY.current=null;}} onPointerCancel={()=>{dragY.current=null;}}><div className="mx-auto h-1.5 w-12 rounded-full bg-[#d9ccb0]" /></div>
+    <button ref={closeRef} type="button" aria-label="닫기" onClick={onClose} className="mc-close"><LuX size={20}/></button></div>
+    {load.state==="loading"&&<>{preview&&<CardHead name={preview.name} thumb={preview.thumbUrl} photo={null} missingDate={preview.missingDate} age={preview.ageAtMissing!==null?`당시 ${preview.ageAtMissing}세`:""} place={preview.lastSeenPlace||regionLabel}/>}<p role="status" className="mc-loading">이야기를 불러오는 중…</p></>}
     {load.state==="error"&&<p role="alert" className="py-12 text-center text-sm">{load.message}</p>}
-    {load.state==="ready"&&<><CardBody data={load.data} regionLabel={regionLabel} onLighting={onLighting} onSupported={onSupported}/>{onNext&&<div className="mt-3 flex justify-center"><button type="button" onClick={onNext} className="mc-next">다른 분도 함께 기억하기 <span aria-hidden="true">→</span></button></div>}</>}
+    {load.state==="ready"&&<><CardBody data={load.data} thumb={preview?.thumbUrl??null} regionLabel={regionLabel} onLighting={onLighting} onSupported={onSupported}/>{onNext&&<div className="mt-3 flex justify-center"><button type="button" onClick={onNext} className="mc-next">다른 분도 함께 기억하기 <span aria-hidden="true">→</span></button></div>}</>}
   </motion.div>;
 }
-function CardBody({data,regionLabel,onLighting,onSupported}:{data:MissingDetail;regionLabel:string;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void}){
+function CardBody({data,thumb,regionLabel,onLighting,onSupported}:{data:MissingDetail;thumb:string|null;regionLabel:string;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void}){
   const [count,setCount]=useState(data.lightCount??0),[lit,setLit]=useState(false),[busy,setBusy]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState("");
   const [supportMessage,setSupportMessage]=useState("");
   const [appearanceExpanded,setAppearanceExpanded]=useState(false);
-  const [photoFailed,setPhotoFailed]=useState(false);
   const [translation,setTranslation]=useState<string|null>(null),[translating,setTranslating]=useState(false),[translationError,setTranslationError]=useState("");
   const pending=useRef(false),version=useRef(0),alive=useRef(true);
   const storageKey=`wishwind-lit:${data.id}`;
@@ -49,18 +48,7 @@ function CardBody({data,regionLabel,onLighting,onSupported}:{data:MissingDetail;
   const translate=async()=>{setTranslating(true);setTranslationError("");try{const r=await fetch(`/missing/person/${data.id}/translation`),body=await r.json();if(!r.ok||!body.descriptionKo)throw new Error();setTranslation(body.descriptionKo);}catch{setTranslationError("번역하지 못했음. 원문을 확인할 수 있음.");}finally{setTranslating(false);}};
   const age=data.ageNow!==null?`추정 ${data.ageNow}세`:data.ageAtMissing!==null?`당시 ${data.ageAtMissing}세`:"";
   return <>
-    <div className="mc-head">
-      <figure className="mc-polaroid">
-        <span aria-hidden="true" className="mc-tape"/>
-        <div className="mc-photo">{data.photoUrl&&!photoFailed?/* eslint-disable-next-line @next/next/no-img-element */<img src={data.photoUrl} alt={`${data.name}님 사진`} referrerPolicy="no-referrer" onError={()=>setPhotoFailed(true)}/>:<NoPhoto name={data.name} failed={photoFailed} small/>}</div>
-      </figure>
-      <div className="min-w-0 pr-8">
-        <h2 className="font-display mc-name">{data.name}</h2>
-        <p className="mc-line">{formatMissingDate(data.missingDate)} 실종</p>
-        {age&&<p className="mc-line">{age}</p>}
-        <p className="mc-line mc-place"><LuMapPin aria-hidden="true"/>{data.lastSeenPlace||regionLabel}</p>
-      </div>
-    </div>
+    <CardHead name={data.name} thumb={thumb} photo={data.photoUrl} missingDate={data.missingDate} age={age} place={data.lastSeenPlace||regionLabel}/>
     <div className="mc-body">
       <section className="mc-note">
         <h3 className="font-display">인상착의</h3>
@@ -82,4 +70,29 @@ function CardBody({data,regionLabel,onLighting,onSupported}:{data:MissingDetail;
     </div>
     <p className="mc-source">자료 출처 <a href={data.sourceUrl} target="_blank" rel="noreferrer">{data.sourceLabel}</a>, 지금까지 {count}명이 바람을 보냈어요</p>
   </>;
+}
+
+
+/** 카드 머리: 목록에서 이미 받은 작은 사진을 바로 보여 주고, 큰 사진이 다 내려오면 부드럽게 바꿔 끼움 */
+function CardHead({name,thumb,photo,missingDate,age,place}:{name:string;thumb:string|null;photo:string|null;missingDate:string|null;age:string;place:string}){
+  const [thumbFailed,setThumbFailed]=useState(false),[photoFailed,setPhotoFailed]=useState(false),[photoReady,setPhotoReady]=useState(false);
+  const hasThumb=!!thumb&&!thumbFailed,hasPhoto=!!photo&&!photoFailed&&photo!==thumb;
+  return <div className="mc-head">
+    <figure className="mc-polaroid">
+      <span aria-hidden="true" className="mc-tape"/>
+      <div className="mc-photo">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {hasThumb&&<img src={thumb!} alt={hasPhoto&&photoReady?"":`${name}님 사진`} referrerPolicy="no-referrer" onError={()=>setThumbFailed(true)}/>}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {hasPhoto&&<img className={photoReady?"mc-full is-ready":"mc-full"} src={photo!} alt={`${name}님 사진`} referrerPolicy="no-referrer" onLoad={()=>setPhotoReady(true)} onError={()=>setPhotoFailed(true)}/>}
+        {!hasThumb&&!(hasPhoto&&photoReady)&&<NoPhoto name={name} failed={thumbFailed||photoFailed} small/>}
+      </div>
+    </figure>
+    <div className="min-w-0 pr-8">
+      <h2 className="font-display mc-name">{name}</h2>
+      <p className="mc-line">{formatMissingDate(missingDate)} 실종</p>
+      {age&&<p className="mc-line">{age}</p>}
+      <p className="mc-line mc-place"><LuMapPin aria-hidden="true"/>{place}</p>
+    </div>
+  </div>;
 }
