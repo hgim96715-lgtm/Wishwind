@@ -134,7 +134,7 @@ export function MissingPictureBook() {
   return (
     <div className="gp garden-theme-scope">
       <div inert={!!lights.selected}>
-        <GardenField total={allCount} today={today} onSelect={lights.select} />
+        <GardenField total={allCount} today={today} loading={lights.status === "loading"} onSelect={lights.select} />
       </div>
 
       <section id="garden-list" className="gp-inner" inert={!!lights.selected} aria-label="기다리는 분들">

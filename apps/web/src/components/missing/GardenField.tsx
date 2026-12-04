@@ -108,7 +108,7 @@ function Pinwheel({ w, index }: { w: Wheel; index: number }) {
  * 실종자들의 정원 첫머리: 홈과 같은 수채화 하늘·언덕 위에 바람개비 들판.
  * 화면을 쓸면(마우스·손가락) 가까운 바람개비부터 빨리 돌았다가 천천히 잦아듦.
  */
-export function GardenField({ total, today, onSelect }: { total: number; today: MissingSummary[]; onSelect: (id: string) => void }) {
+export function GardenField({ total, today, loading = false, onSelect }: { total: number; today: MissingSummary[]; loading?: boolean; onSelect: (id: string) => void }) {
   const field = useMemo(() => makeField(), []);
   const box = useRef<HTMLElement>(null);
   const [winter, setWinter] = useState(false);
@@ -211,7 +211,7 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
           <div className="hidden md:block"><HomeLogo /></div>
           <h1 id="garden-title" className="font-display">실종자들의 정원</h1>
           <p className="gf-lead">
-            {total > 0 ? <>지금 <b>{total.toLocaleString("ko-KR")}분</b>이 집으로 돌아오기를 기다리고 있어요.</> : "집으로 돌아오기를 기다리는 분들을 함께 기억하는 곳이에요."}
+            {total > 0 ? <>지금 <b>{total.toLocaleString("ko-KR")}분</b>이 집으로 돌아오기를 기다리고 있어요.</> : "집으로 돌아오기를 기다리는 분들이 있어요."}
             {" "}얼굴을 한 번 더 보고, 기억해 주세요.
           </p>
           <p className="gf-meta">
@@ -224,18 +224,25 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
           {here.error && <p role="status" className="gf-place-error">{here.error}</p>}
         </div>
 
-        {shown.length > 0 && (
+        {(shown.length > 0 || loading) && (
           <div className="gf-today">
             <h2 className="font-display">오늘 다시 기억할 분</h2>
-            <ul>
+            <ul aria-busy={shown.length === 0 || undefined}>
+              {shown.length === 0 && [0, 1, 2].map(i => (
+                <li key={i} aria-hidden="true">
+                  <span className="gf-card-skel"><span className="gf-tape" /><span className="gf-photo gf-skel-photo" /><strong className="font-display">&nbsp;</strong><small>&nbsp;</small></span>
+                </li>
+              ))}
               {shown.map(p => (
                 <li key={p.id}>
                   <button type="button" onClick={() => onSelect(p.id)} aria-label={`${p.name} 님 이야기와 제보처 보기`}>
                     <span className="gf-tape" aria-hidden="true" />
+                    <span className="gf-photo">
                     {p.thumbUrl
                       // eslint-disable-next-line @next/next/no-img-element
-                      ? <img src={p.thumbUrl} alt="" referrerPolicy="no-referrer" onError={() => setBroken(b => new Set(b).add(p.id))} />
+                      ? <img src={p.thumbUrl} alt="" referrerPolicy="no-referrer" ref={el => { if (el?.complete && el.naturalWidth) el.classList.add("is-ready"); }} onLoad={e => e.currentTarget.classList.add("is-ready")} onError={() => setBroken(b => new Set(b).add(p.id))} />
                       : <NoPhoto name={p.name} small />}
+                    </span>
                     <strong className="font-display">{p.name}</strong>
                     <small>{[p.missingDate?.slice(0, 4) && `${p.missingDate.slice(0, 4)}년`, regionLabel(p.region).split(" · ").pop()].filter(Boolean).join(" · ")}</small>
                   </button>
