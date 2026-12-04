@@ -85,7 +85,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         aria-label="밤 화면으로 보기"
         onClick={toggle}
         className={`theme-switch relative h-7 w-[54px] shrink-0 rounded-full border ${
-          dark ? "border-[#3d4a63] bg-[#24304a]" : "border-[#e6cfa6] bg-[#f6e3bf]"
+          dark ? "border-[#4a5249] bg-[#2c332f]" : "border-[#e6cfa6] bg-[#f6e3bf]"
         } ${animate ? "transition-colors duration-300" : ""} ${theme ? "" : "invisible"}`}
       >
         {/* 밤에만 보이는 작은 별 */}
@@ -103,7 +103,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         />
         <span
           className={`absolute left-0.5 top-1/2 flex h-6 w-6 items-center justify-center rounded-full shadow-sm ${
-            dark ? "bg-[#33405c]" : "bg-[#fffaf2]"
+            dark ? "bg-[#3d4640]" : "bg-[#fffaf2]"
           } ${animate ? "transition-[transform,background-color] duration-500 ease-out motion-reduce:transition-none" : ""}`}
           style={{ transform: `translateY(-50%) translateX(${dark ? 24 : 0}px) rotate(${dark ? 360 : 0}deg)` }}
         >

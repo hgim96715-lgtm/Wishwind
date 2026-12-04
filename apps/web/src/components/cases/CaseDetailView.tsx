@@ -3,7 +3,7 @@ import Link from "next/link";
 import { INVESTIGATION_TECHNIQUES } from "@/lib/briefing/techniques";
 import { notFound } from "next/navigation";
 import { LuArrowUpRight, LuGavel, LuMapPin } from "react-icons/lu";
-import { ApiUnavailableError, getCase } from "@/lib/cases/api";
+import { ApiUnavailableError, getCase, getSimilarCases } from "@/lib/cases/api";
 import {
   CATEGORY_LABEL,
   COUNTRY_LABEL,
@@ -108,8 +108,38 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       </header>
 
       <CaseTabs tabs={tabs} />
+      <NextCases category={data.category} slug={data.slug} />
       <CaseFeedbackLinks slug={data.slug} />
     </article>
+  );
+}
+
+/** 다 읽은 뒤 이어서 볼 같은 유형 사건 */
+async function NextCases({ category, slug }: { category: string; slug: string }) {
+  const items = await getSimilarCases(category, slug);
+  if (items.length === 0) return null;
+  return (
+    <section aria-labelledby="next-cases-title" className="mt-16 border-t border-line pt-10">
+      <h2 id="next-cases-title" className="font-display text-xl font-extrabold">이어서 펼쳐 볼 사건</h2>
+      <ul className="mt-5 grid gap-3">
+        {items.map((c) => (
+          <li key={c.slug}>
+            <Link
+              href={`/cases?file=${encodeURIComponent(c.slug)}`}
+              scroll={false}
+              className="group flex items-center gap-4 rounded-2xl bg-surface px-5 py-4 transition-colors hover:bg-foreground hover:text-background"
+            >
+              <span className="w-12 shrink-0 font-display text-lg font-extrabold tabular-nums opacity-70">{c.occurredAt ? new Date(c.occurredAt).getUTCFullYear() : "—"}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold leading-snug break-keep">{c.title}</span>
+                <span className="mt-0.5 line-clamp-1 block text-sm opacity-70">{c.summary}</span>
+              </span>
+              <LuArrowUpRight aria-hidden className="size-5 shrink-0 opacity-60" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

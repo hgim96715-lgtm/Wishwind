@@ -63,6 +63,16 @@ export async function getReelCases(all = false): Promise<CaseListResponse["items
   return (await request<{ items: CaseListResponse["items"] }>(all ? "/cases/reels/all" : "/cases/reels"))?.items ?? [];
 }
 
+/** 사건 파일 끝 '이어서 펼쳐 볼 사건': 같은 유형 사건 몇 건 (실패하면 빈 목록) */
+export async function getSimilarCases(category: string, exclude: string, take = 3): Promise<CaseListResponse["items"]> {
+  try {
+    const page = await request<CaseListResponse>(`/cases?take=12&category=${encodeURIComponent(category)}`);
+    return (page?.items ?? []).filter((c) => c.slug !== exclude).slice(0, take);
+  } catch {
+    return [];
+  }
+}
+
 /** 관리실에서 홈 대표로 지정한 사건 (없으면 빈 목록) */
 export async function getHomeFeatured(): Promise<CaseListResponse["items"]> {
   return (await request<{ items: CaseListResponse["items"] }>("/cases/featured"))?.items ?? [];
