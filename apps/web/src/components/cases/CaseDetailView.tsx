@@ -278,15 +278,18 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
           </figcaption>}
         </figure>
       )}
-      <dl className="rounded-xl border border-line bg-surface/60 px-4 py-4 text-sm sm:px-5">
-        <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4">
-          <FactRow label="발생 일자" value={formatCaseDate(data.occurredAt, data.occurredAtPrecision)} />
-          <FactRow label="발생 국가" value={COUNTRY_LABEL[caseRoomCountry(data.country)]} />
-          <FactRow label="사건 유형" value={CATEGORY_LABEL[data.category]} />
-          <FactRow label="피해자" value={victimValue} />
-          {data.location && <FactRow label="발생 장소" value={data.location} wide />}
-        </div>
-      </dl>
+      {/* 카드뉴스처럼 모눈 종이에 적어 테이프로 붙인 기록 카드 (밤에도 종이색 그대로) */}
+      <figure className="relative max-w-xl -rotate-[0.6deg] rounded-[4px] bg-[#f6efe0] px-6 pb-5 pt-7 text-[#3d3428] shadow-[0_18px_36px_-20px_rgb(30_20_10/0.6)] [background-image:linear-gradient(rgb(120_100_70/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.08)_1px,transparent_1px)] [background-size:22px_22px] motion-reduce:rotate-0 sm:px-8">
+        <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-[1.5deg] rounded-[2px] bg-[#dccaa5]/85" />
+        <figcaption className="font-display text-sm font-extrabold text-[#7a6a52]">사건 기록 카드</figcaption>
+        <dl className="mt-2 divide-y divide-dashed divide-[#cdbf9f] text-[15px]">
+          <RecordRow label="일어난 날" value={formatCaseDate(data.occurredAt, data.occurredAtPrecision)} />
+          {data.location && <RecordRow label="장소" value={data.location} />}
+          <RecordRow label="나라" value={COUNTRY_LABEL[caseRoomCountry(data.country)]} />
+          <RecordRow label="사건 유형" value={CATEGORY_LABEL[data.category]} />
+          <RecordRow label="피해자" value={victimValue} />
+        </dl>
+      </figure>
       {paragraphs && paragraphs.length > 0 && (
         <div className="max-w-3xl space-y-4 text-[15px] leading-8 text-muted sm:text-base sm:leading-8">
           {paragraphs.map((paragraph, index) => <p key={index} className="whitespace-pre-line break-words">{paragraph}</p>)}
@@ -308,19 +311,11 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
   );
 }
 
-function FactRow({
-  label,
-  value,
-  wide,
-}: {
-  label: string;
-  value: string;
-  wide?: boolean;
-}) {
+function RecordRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className={`flex min-w-0 flex-col gap-1 ${wide ? "col-span-full" : ""}`}>
-      <dt className="text-xs text-subtle">{label}</dt>
-      <dd className="break-words font-medium leading-6">{value}</dd>
+    <div className="flex items-baseline gap-4 py-2.5">
+      <dt className="w-20 shrink-0 text-xs text-[#8a7b63]">{label}</dt>
+      <dd className="min-w-0 break-words font-semibold leading-6">{value}</dd>
     </div>
   );
 }
