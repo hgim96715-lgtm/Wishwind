@@ -182,4 +182,5 @@ Wishwind는 사건을 자극적으로 소비하기 위한 곳이 아닙니다.
 | 번역 | Papago API (해외 뉴스 제목) |
 | 외부 데이터 | FBI Wanted API, 안전Dream(경찰청) 실종자 API, Google 뉴스 RSS, 공공데이터포털 경찰청 범죄 발생건수 API, e-나라지표 형법범죄율·법무부 재복역률 |
 | 테스트 · 린트 | Vitest, oxlint |
+| 파일 저장소 | Cloudflare R2 (실종자 사진, 릴스 이미지) |
 | 배포 | Vercel (웹), Railway (API), Neon (DB) |
