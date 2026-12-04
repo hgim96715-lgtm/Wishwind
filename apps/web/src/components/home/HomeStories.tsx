@@ -18,12 +18,12 @@ export interface HomeChange {
 function StoryFan({ story }: { story: CardStory }) {
   const slides = story.slides.slice(0, 3);
   const pose = [
-    "z-30 rotate-0 group-hover:-translate-y-1",
-    "z-20 -rotate-[6deg] -translate-x-3 group-hover:-rotate-[12deg] group-hover:-translate-x-7",
-    "z-10 -rotate-[12deg] -translate-x-5 group-hover:-rotate-[22deg] group-hover:-translate-x-14",
+    "z-30 rotate-0 lg:group-hover:-translate-y-1",
+    "z-20 -rotate-[5deg] -translate-x-2 lg:group-hover:-rotate-[12deg] lg:group-hover:-translate-x-7",
+    "z-10 -rotate-[10deg] -translate-x-4 lg:group-hover:-rotate-[22deg] lg:group-hover:-translate-x-14",
   ];
   return (
-    <div aria-hidden className="relative ml-12 aspect-[4/5] w-36 shrink-0 sm:ml-14 sm:w-44">
+    <div aria-hidden className="relative ml-14 aspect-[4/5] w-36 shrink-0 sm:w-40 lg:w-44">
       {slides.map((s, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -40,9 +40,9 @@ function StoryFan({ story }: { story: CardStory }) {
 /** 홈 '바라몽의 이야기': 왼쪽은 카드뉴스, 오른쪽은 사건이 남긴 변화 한 가지. 상자 없이 가는 선으로만 나눔 */
 export function HomeStories({ story, isNewStory, change }: { story?: CardStory; isNewStory: boolean; change?: HomeChange }) {
   return (
-    <div className={`grid gap-10 ${story && change ? "md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-0" : ""}`}>
+    <div className={`grid gap-10 ${story && change ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-0" : ""}`}>
       {story && (
-        <Link href={`/changes/cards/${story.id}`} className="group flex flex-col gap-7 outline-none sm:flex-row sm:items-center sm:gap-12 md:pr-12">
+        <Link href={`/changes/cards/${story.id}`} className="group flex flex-col gap-7 outline-none sm:flex-row sm:items-center sm:gap-10 lg:pr-12">
           <StoryFan story={story} />
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-jade-ink">{isNewStory ? "새 카드뉴스" : "카드뉴스"}</span>
@@ -56,10 +56,10 @@ export function HomeStories({ story, isNewStory, change }: { story?: CardStory; 
       )}
 
       {change && (
-        <article className={`min-w-0 ${story ? "border-t border-line pt-10 md:border-l md:border-t-0 md:pl-12 md:pt-0" : ""}`}>
+        <article className={`min-w-0 ${story ? "border-t border-line pt-10 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0" : ""}`}>
           <p className="text-sm font-semibold text-brand-fg">사건이 바꾼 것들</p>
           {change.year && (
-            <p className="mt-2 text-[clamp(3rem,9vw,4.5rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums text-foreground/90">
+            <p className="mt-2 text-[clamp(2.75rem,8vw,4.25rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums text-foreground/90">
               {change.year}
             </p>
           )}

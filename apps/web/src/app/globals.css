@@ -745,7 +745,7 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   --hill-back: #b0c1de;
   --hill-mid: #d0daec;
   --ground: #eef1f7;
-  --stick: rgb(29 36 64 / 0.32);
+  --pole: #8c94ab;
   --pin-cap: #ffffff;
   --background: var(--ground);
   --foreground: #1b2240;
@@ -767,7 +767,7 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   --hill-back: #2a375e;
   --hill-mid: #1f2a4c;
   --ground: #161d37;
-  --stick: rgb(214 222 240 / 0.42);
+  --pole: #8d96b3;
   --pin-cap: #f4ecdd;
   --foreground: #f1ebe0;
   --surface: #1f2849;
@@ -786,7 +786,7 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
     --hill-back: #2a375e;
     --hill-mid: #1f2a4c;
     --ground: #161d37;
-    --stick: rgb(214 222 240 / 0.42);
+    --pole: #8d96b3;
     --pin-cap: #f4ecdd;
     --foreground: #f1ebe0;
     --surface: #1f2849;
