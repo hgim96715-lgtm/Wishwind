@@ -825,3 +825,9 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   .tape-track { animation: none; }
 }
 
+
+/* 타임라인 지도: 지금 사건 핀 둘레가 잔잔히 퍼짐 */
+@keyframes pin-ring {
+  0% { transform: scale(0.6); opacity: 0.45; }
+  100% { transform: scale(1.6); opacity: 0; }
+}

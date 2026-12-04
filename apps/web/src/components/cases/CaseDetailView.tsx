@@ -377,7 +377,7 @@ function RecentNews({ data }: { data: CaseDetail }) {
 
 function TimelinePanel({ data }: { data: CaseDetail }) {
   if (data.timeline.length === 0) return <Empty>정리된 타임라인이 아직 없습니다.</Empty>;
-  return <TimelineView items={data.timeline} />;
+  return <TimelineView items={data.timeline} location={data.location} />;
 }
 
 /** API가 공개 조건을 통과한 가해자에게만 신상공개 정보를 내려줌 */
