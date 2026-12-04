@@ -6,14 +6,19 @@ import {
   LuExternalLink,
   LuFilm,
   LuLandmark,
+  LuMic,
   LuMonitorPlay,
+  LuTv,
+  LuYoutube,
 } from "react-icons/lu";
 import { formatCaseDate } from "@/lib/cases/labels";
 import { RelatedDescription } from "./RelatedDescription";
 import type { CaseDetail, RelatedContent, RelatedKind, SourceType } from "@/lib/cases/types";
 
 const KIND: Partial<Record<RelatedKind, { label: string; icon: IconType }>> = {
-  YOUTUBE: { label: "유튜브", icon: LuMonitorPlay },
+  YOUTUBE: { label: "유튜브", icon: LuYoutube },
+  TV_PROGRAM: { label: "방송", icon: LuTv },
+  PODCAST: { label: "팟캐스트", icon: LuMic },
   INSTAGRAM_REEL: { label: "인스타그램 릴스", icon: FaInstagram },
   DOCUMENTARY: { label: "다큐멘터리", icon: LuClapperboard },
   MOVIE: { label: "영화", icon: LuFilm },
@@ -21,10 +26,13 @@ const KIND: Partial<Record<RelatedKind, { label: string; icon: IconType }>> = {
   BOOK: { label: "책", icon: LuBookOpen },
 };
 
-/** 화면에서 묶는 순서: 다큐 → 영화·시리즈 → 책 (유튜브·팟캐스트·방송 제외) */
+/** 화면에서 묶는 순서: 다큐 → 방송 → 영화·시리즈 → 유튜브 → 팟캐스트 → 책. 등록된 관련 콘텐츠는 종류와 상관없이 모두 보여 줌 */
 const GROUPS: { title: string; kinds: RelatedKind[] }[] = [
   { title: "다큐", kinds: ["DOCUMENTARY"] },
+  { title: "방송", kinds: ["TV_PROGRAM"] },
   { title: "영화·시리즈", kinds: ["MOVIE", "SERIES"] },
+  { title: "유튜브", kinds: ["YOUTUBE"] },
+  { title: "팟캐스트", kinds: ["PODCAST"] },
   { title: "책", kinds: ["BOOK"] },
 ];
 
@@ -59,7 +67,7 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
   const sources = data.sources ?? [];
   const official = sources.filter((s) => OFFICIAL.includes(s.type));
 
-  const hasMedia = GROUPS.some(({ kinds }) => related.some((r) => kinds.includes(r.kind)));
+  const hasMedia = GROUPS.some(({ kinds }) => related.some((r) => kinds.includes(r.kind) && !wishwindVideos.includes(r)));
 
   if (!hasMedia && wishwindVideos.length === 0 && otherReels.length === 0 && official.length === 0) {
     return (
@@ -81,7 +89,7 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
       )}
       {otherReels.length > 0 && <Section title="인스타그램 릴스"><ul className="grid gap-3">{otherReels.map((item) => <li key={item.id}><ContentCard item={item} /></li>)}</ul></Section>}
       {GROUPS.map(({ title, kinds }) => {
-        const items = related.filter((r) => kinds.includes(r.kind));
+        const items = related.filter((r) => kinds.includes(r.kind) && !wishwindVideos.includes(r));
         if (items.length === 0) return null;
         return (
           <Section key={title} title={title}>
