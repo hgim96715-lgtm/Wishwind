@@ -1,3 +1,4 @@
+import { ThemeColorSync } from "@/components/common/ThemeColorSync";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
@@ -24,8 +25,8 @@ const geistMono = Geist_Mono({
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#efe9df" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c1a17" },
+    { media: "(prefers-color-scheme: light)", color: "#c9dcda" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b2322" },
   ],
 };
 
@@ -117,6 +118,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <HelpBar accountLink={<Suspense fallback={null}><AccountLink /></Suspense>} />
         </Suspense>
         {children}
+        <ThemeColorSync />
         <Suspense fallback={null}>
           <PageViewTracker />
         </Suspense>
