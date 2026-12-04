@@ -145,15 +145,20 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
       const css = getComputedStyle(el);
       const top = css.color, ground = css.backgroundColor;
       const root = document.documentElement.style;
-      root.backgroundColor = top;
-      root.backgroundImage = `linear-gradient(${top} 50%, ${ground} 50%)`;
+      // 문서 바탕은 땅 색. 하늘 색은 문서 맨 위 한 화면 반 높이에만 깔아 둠
+      // (html 바탕 그림은 화면 크기 단위로 반복되므로 반드시 no-repeat: 반복되면 페이지 아래에서도 하늘 색이 비쳐 주소창이 그 색이 됨)
+      root.backgroundColor = ground;
+      root.backgroundImage = `linear-gradient(${top}, ${top})`;
+      root.backgroundRepeat = "no-repeat";
+      root.backgroundSize = "100% 50vh";
+      root.backgroundPosition = "top";
       // 아이폰 Safari는 이 색으로 아래 주소창을 칠함: 목록 바탕(땅) 색에 맞춰야 아래가 따로 놀지 않음.
       // 위 상태 표시줄은 페이지가 비쳐 보여서 하늘이 그대로 보임
       document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); m.content = ground; });
     });
     return () => cancelAnimationFrame(f);
   }, [clock, sky]);
-  useEffect(() => () => { const root = document.documentElement.style; root.backgroundColor = ""; root.backgroundImage = ""; }, []);
+  useEffect(() => () => { const root = document.documentElement.style; root.backgroundColor = ""; root.backgroundImage = ""; root.backgroundRepeat = ""; root.backgroundSize = ""; root.backgroundPosition = ""; }, []);
   const snowing = winter || sky === "snow";
 
   useEffect(() => {
