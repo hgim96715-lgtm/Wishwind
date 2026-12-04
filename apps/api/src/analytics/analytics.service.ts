@@ -49,6 +49,30 @@ export class AnalyticsService {
     private readonly config: ConfigService<Env, true>,
   ) {}
 
+  private publicSocialCache: { day: string; result: ReturnType<AnalyticsService['loadPublicSocial']> } | null = null;
+
+  publicSocial() {
+    const now = Date.now();
+    const day = kstDay(now);
+    if (this.publicSocialCache?.day === day) return this.publicSocialCache.result;
+    const result = this.loadPublicSocial(day, now);
+    this.publicSocialCache = { day, result };
+    void result.catch(() => { if (this.publicSocialCache?.result === result) this.publicSocialCache = null; });
+    return result;
+  }
+
+  private async loadPublicSocial(day: string, now: number) {
+    const since = kstPeriodStart(30, now);
+    const visits = await this.repo.firstVisits(since);
+    const counts = { instagram: 0, facebook: 0, youtube: 0 };
+    for (const visit of visits) {
+      const channel = socialChannelOf(visit.host);
+      if (channel === 'instagram' || channel === 'facebook' || channel === 'youtube') counts[channel]++;
+      if (channel === 'youtubeShorts') counts.youtube++;
+    }
+    return { counts, periodStart: kstDay(since.getTime()), periodEnd: day, updatedAt: new Date().toISOString() };
+  }
+
   visitorHash(ip: string, ua: string, day: string) {
     const secret = this.config.get('ADMIN_SESSION_SECRET', { infer: true }) ?? processSalt;
     const daily = createHmac('sha256', secret).update(`visitor:${day}`).digest('hex');

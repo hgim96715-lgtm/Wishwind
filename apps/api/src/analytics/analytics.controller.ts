@@ -21,6 +21,11 @@ export class AnalyticsController {
     return this.analytics.record(body, ip ?? '', ua ?? '', siteHost, country);
   }
 
+  @Get('analytics/public-social')
+  publicSocial() {
+    return this.analytics.publicSocial();
+  }
+
   @Get('admin/analytics')
   @UseGuards(AdminGuard)
   stats(@Query(new ZodPipe(statsQuerySchema)) query: StatsQuery) {
