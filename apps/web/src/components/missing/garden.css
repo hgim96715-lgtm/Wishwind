@@ -117,9 +117,12 @@
 .gp-dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--tone); }
 .gp-dot-all { background: conic-gradient(#f1c85b 0 25%, #d98d66 0 50%, #8b9f91 0 75%, #77a8bf 0); }
 
-.gp-filters { display: flex; gap: .5rem; margin: .8rem 0 0; }
-.gp-search { flex: 1; max-width: 22rem; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem; border-radius: 2rem; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
-.gp-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: .92rem; color: var(--foreground); }
+.gp-filters { display: flex; gap: .5rem; margin: .8rem 0 0; min-width: 0; }
+.gp-filters .region-picker { flex: none; min-width: 0; }
+.gp-filters .region-trigger { max-width: 9.5rem; }
+@media (min-width: 640px) { .gp-filters .region-trigger { max-width: 15rem; } }
+.gp-search { flex: 1 1 0; min-width: 0; max-width: 22rem; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem; border-radius: 2rem; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.gp-search input { flex: 1; width: 100%; min-width: 0; background: none; border: 0; outline: none; font-size: 16px; color: var(--foreground); }
 .gp-search:focus-within { border-color: var(--brand-fg); }
 
 .gp-lane { margin-top: 2.8rem; }
