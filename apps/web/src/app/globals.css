@@ -797,3 +797,13 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
     --jade-ink: #86d3c1;
   }
 }
+
+/* 사건방 폴리스 라인: 천천히 흐름 (움직임 줄이기 설정이면 멈춤) */
+@keyframes tape-scroll {
+  to { transform: translateX(-50%); }
+}
+.tape-track { animation: tape-scroll 60s linear infinite; }
+.tape-track-reverse { animation-direction: reverse; animation-duration: 75s; }
+@media (prefers-reduced-motion: reduce) {
+  .tape-track { animation: none; }
+}

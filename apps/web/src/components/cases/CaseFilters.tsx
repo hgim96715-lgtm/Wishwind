@@ -34,9 +34,10 @@ export function CaseFiltersForm({ filters }: { filters: CaseFilters }) {
       action="/cases"
       method="get"
       role="search"
-      className="rounded-2xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgb(47_44_40/0.05)]"
+      className="rounded-2xl bg-surface p-3 shadow-[0_20px_40px_-24px_rgb(5_8_20/0.6)] sm:p-4"
     >
-      <label className="relative block">
+      <div className="flex gap-2">
+      <label className="relative block flex-1">
         <span className="sr-only">사건 검색</span>
         <LuSearch
           aria-hidden
@@ -48,11 +49,20 @@ export function CaseFiltersForm({ filters }: { filters: CaseFilters }) {
           defaultValue={filters.q}
           maxLength={100}
           placeholder="사건 이름, 지역, 키워드로 찾아보기"
-          className="w-full rounded-xl border border-line bg-background py-2.5 pr-3 pl-10 text-sm outline-none placeholder:text-subtle focus:border-brand/50 focus:ring-4 focus:ring-brand/10"
+          className="w-full rounded-xl border border-line bg-background py-3 pr-3 pl-10 text-[15px] outline-none placeholder:text-subtle focus:border-foreground/40"
         />
       </label>
+        <button type="submit" className="shrink-0 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90">
+          찾기
+        </button>
+      </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-[repeat(4,minmax(8rem,1fr))_auto_auto]">
+      <details className="group mt-2" open={!!(filters.country || filters.category || filters.status || filters.related || filters.yearFrom || filters.yearTo)}>
+        <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 px-1 text-sm font-medium text-muted hover:text-foreground">
+          조건으로 찾기
+          <LuChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+        </summary>
+      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-[repeat(4,minmax(8rem,1fr))_auto_auto]">
         <Select name="country" label="국가" value={filters.country}>
           {COUNTRY_ORDER.map((c) => (
             <option key={c} value={c}>
@@ -93,9 +103,9 @@ export function CaseFiltersForm({ filters }: { filters: CaseFilters }) {
         <div className="col-span-2 flex gap-2 sm:col-span-1">
           <button
             type="submit"
-            className="flex-1 rounded-xl bg-brand px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#b05c3f] lg:flex-none"
+            className="flex-1 rounded-xl border border-line px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors hover:bg-foreground hover:text-background lg:flex-none"
           >
-            찾기
+            이 조건으로
           </button>
           {active && (
             <Link
@@ -108,6 +118,7 @@ export function CaseFiltersForm({ filters }: { filters: CaseFilters }) {
           )}
         </div>
       </div>
+      </details>
     </form>
   );
 }

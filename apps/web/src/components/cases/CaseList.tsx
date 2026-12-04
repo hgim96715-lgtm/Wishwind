@@ -1,6 +1,6 @@
 import { ApiUnavailableError, InvalidQueryError, getCases, getFilePicks, getMediaCases } from "@/lib/cases/api";
 import { hasActiveFilters, type CaseFilters } from "@/lib/cases/filters";
-import { Bookshelf } from "./Bookshelf";
+import { EvidenceWall } from "./EvidenceWall";
 import { Notice } from "./Notice";
 
 /** 개발 중에만 서버 실행 방법 같은 안내를 보여 줌 (배포 사이트에는 노출하지 않음) */
@@ -56,26 +56,19 @@ export async function CaseList({ filters }: { filters: CaseFilters }) {
   }
 
   return (
-    <>
-      {filtered && (
-        <p aria-live="polite" className="mb-6 text-sm text-muted">
-          찾은 사건 파일 <span className="font-semibold text-foreground">{data.items.length}</span>건
-        </p>
-      )}
-      <Bookshelf items={data.items} pinnedSlugs={pinned} mediaItems={filtered ? [] : media} />
-    </>
+    <EvidenceWall items={data.items} pinnedSlugs={pinned} mediaItems={filtered ? [] : media} filtered={filtered} />
   );
 }
 
 export function CaseListSkeleton() {
   return (
     <div aria-busy className="space-y-12">
-      {Array.from({ length: 2 }, (_, i) => (
-        <div key={i}>
-          <div className="mb-3 h-7 w-24 animate-pulse rounded-md bg-line/70" />
-          <div className="h-64 animate-pulse rounded-xl bg-[#e2d2b8]/70" />
-        </div>
-      ))}
+      <div className="h-8 w-56 animate-pulse rounded-md bg-surface" />
+      <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
+        {Array.from({ length: 8 }, (_, i) => (
+          <div key={i} className="aspect-[4/5] animate-pulse rounded-[3px] bg-surface" />
+        ))}
+      </div>
     </div>
   );
 }
