@@ -734,3 +734,66 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
     margin-top: 9.75rem;
   }
 }
+
+/* ── 홈: 바람개비 언덕 ──────────────────────────────
+   홈 전체를 하나의 풍경으로 묶음. 밝은 화면은 해 뜰 녘, 어두운 화면은 해 질 녘.
+   이 범위 안에서는 공용 토큰(--background·--surface 등)을 풍경 색으로 바꿔
+   이번 주 사건 파일·영상 카드·바라몽 이야기도 같은 색 안에 놓이게 함 */
+.home-scene {
+  --sky-top: #c3d2ea;
+  --sky-low: #f7e5cf;
+  --hill-back: #b0c1de;
+  --hill-mid: #d0daec;
+  --ground: #eef1f7;
+  --stick: rgb(29 36 64 / 0.32);
+  --pin-cap: #ffffff;
+  --background: var(--ground);
+  --foreground: #1b2240;
+  --surface: #ffffff;
+  --line: #d8deeb;
+  --muted: #545f80;
+  --subtle: #8b93ad;
+  --dots: transparent;
+  --brand-fg: #b4583a;
+  --jade-ink: #23685d;
+  --clay-wash: #fbebe4;
+  --jade-wash: #e2f0ec;
+  background-color: var(--ground);
+  color: var(--foreground);
+}
+:root[data-theme="dark"] .home-scene {
+  --sky-top: #141d38;
+  --sky-low: #39456e;
+  --hill-back: #2a375e;
+  --hill-mid: #1f2a4c;
+  --ground: #161d37;
+  --stick: rgb(214 222 240 / 0.42);
+  --pin-cap: #f4ecdd;
+  --foreground: #f1ebe0;
+  --surface: #1f2849;
+  --line: #2e3a62;
+  --muted: #aeb6cd;
+  --subtle: #78829f;
+  --brand-fg: #ee9a7a;
+  --jade-ink: #86d3c1;
+  --clay-wash: #3a2a33;
+  --jade-wash: #1d3140;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .home-scene {
+    --sky-top: #141d38;
+    --sky-low: #39456e;
+    --hill-back: #2a375e;
+    --hill-mid: #1f2a4c;
+    --ground: #161d37;
+    --stick: rgb(214 222 240 / 0.42);
+    --pin-cap: #f4ecdd;
+    --foreground: #f1ebe0;
+    --surface: #1f2849;
+    --line: #2e3a62;
+    --muted: #aeb6cd;
+    --subtle: #78829f;
+    --brand-fg: #ee9a7a;
+    --jade-ink: #86d3c1;
+  }
+}

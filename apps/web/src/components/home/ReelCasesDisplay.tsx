@@ -1,6 +1,5 @@
 "use client";
 
-import { LinkArrow } from "@/components/common/LinkArrow";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -69,41 +68,63 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
   }, [items.length]);
 
   return (
-    <section aria-labelledby="reel-cases-title" className="mb-8">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 id="reel-cases-title" className="flex items-center gap-1.5 text-sm font-semibold">
-          <LuPlay aria-hidden className="size-3.5 fill-brand-fg text-brand-fg" />
-          {lang === "en" ? "Cases in Videos" : "영상으로 다룬 사건"}
-        </h2>
-        <Link
-          href="/reels"
-          className="shrink-0 whitespace-nowrap text-xs text-muted transition-colors hover:text-foreground"
-        >
-          {lang === "en" ? "See all" : "전체 보기"} <LinkArrow />
+    <section aria-labelledby="reel-cases-title" className="mb-16 md:mb-24">
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <div>
+          <h2 id="reel-cases-title" className="text-2xl font-bold tracking-tight md:text-3xl">
+            {lang === "en" ? "Cases in our videos" : "영상으로 다룬 사건"}
+          </h2>
+          <p className="mt-1.5 text-sm text-muted">{lang === "en" ? "Pick up where the video left off." : "영상에서 본 사건을 이어서 읽어 보세요."}</p>
+        </div>
+        <Link href="/reels" className="shrink-0 whitespace-nowrap pb-1 text-sm font-medium text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline">
+          {lang === "en" ? "All videos" : "영상 모두 보기"}
         </Link>
       </div>
 
-      <p className="mb-3 text-xs leading-5 text-muted">{lang === "en" ? "Explore the stories behind our recent videos. Swipe to see more." : "영상에서 만난 사건의 이야기를 더 살펴보세요. 옆으로 넘겨 다른 사건도 볼 수 있습니다."}</p>
-      {/* 모든 카드가 가장 긴 내용에 맞춰 같은 높이로 늘어남 */}
-      <ul ref={listRef} className="-mx-6 flex snap-x snap-mandatory scroll-px-6 items-stretch gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {items.length === 0 && <li className="flex min-h-[19rem] w-[190px] shrink-0 snap-start flex-col rounded-xl border border-line bg-surface p-3">
-          <div aria-hidden className="mx-1 mt-3 mb-4 rounded-sm bg-[#eee6d5] p-1.5 pb-4"><div className="aspect-[4/3] bg-line/60" /></div>
-          <p className="mt-2 text-sm leading-6 text-muted">{lang === "en" ? "Stories will appear here when available." : "이곳에서 영상으로 다룬 사건을 살펴볼 수 있습니다."}</p>
-          <button type="button" onClick={() => window.location.reload()} className="mt-3 inline-flex min-h-10 items-center self-start text-xs font-medium text-jade-ink underline underline-offset-2">{lang === "en" ? "Refresh" : "새로고침"}</button>
-        </li>}
-        {items.length === 0 && [1, 2, 3, 4].map((slot) => <li key={slot} aria-hidden="true" className="min-h-[19rem] w-[190px] shrink-0 snap-start rounded-xl border border-line bg-surface p-3">
-          <div className="mx-1 mt-3 mb-4 rounded-sm bg-[#eee6d5] p-1.5 pb-4"><div className="aspect-[4/3] bg-line/60" /></div>
-          <div className="h-4 w-11 rounded bg-line/70" />
-          <div className="mt-2 h-4 w-4/5 rounded bg-line/70" />
-          <div className="mt-2 h-3 w-3/5 rounded bg-line/70" />
-        </li>)}
+      <ul ref={listRef} className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden">
+        {items.length === 0 && [0, 1, 2, 3].map((slot) => (
+          <li key={slot} aria-hidden="true" className="aspect-[3/4] w-[11.5rem] shrink-0 snap-start rounded-2xl bg-surface md:w-[13.5rem]" />
+        ))}
         {items.map((c, index) => (
-          <li key={c.slug} className="flex min-h-[19rem] w-[190px] shrink-0 snap-start">
-            <ReelCaseCard c={c} eager={index < 5} highPriority={index === 0} featured={index === 0} />
+          <li key={c.slug} className="w-[11.5rem] shrink-0 snap-start md:w-[13.5rem]">
+            <HomeReelCard c={c} eager={index < 4} highPriority={index === 0} latest={index === 0} />
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+/** 홈 전용: 세로 영상 모양 카드. 그림 위에 제목을 얹음 */
+function HomeReelCard({ c, eager, highPriority, latest }: { c: ReelItem; eager: boolean; highPriority: boolean; latest: boolean }) {
+  const { lang } = useLang();
+  const showUnsolved = c.category === "OTHER" && c.status === "UNSOLVED";
+  const color = showUnsolved ? CASE_STAMP.UNSOLVED.color : (CATEGORY_COLOR[c.category] ?? "#888");
+  const label = showUnsolved ? CASE_STAMP.UNSOLVED.label : CATEGORY_LABEL[c.category];
+  const year = occurredYear(c.occurredAt);
+  return (
+    <Link
+      href={`/cases/${c.slug}`}
+      className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-surface outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+    >
+      <div aria-hidden className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none">
+        {c.thumbnailUrl ? (
+          <ReelThumbnail key={c.thumbnailUrl} url={c.thumbnailUrl} category={c.category} eager={eager} highPriority={highPriority} />
+        ) : (
+          <div className="h-full w-full" style={{ background: `linear-gradient(160deg, ${color}55, ${color}18)` }} />
+        )}
+      </div>
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0d1226]/90 via-[#0d1226]/25 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 p-3.5 text-[#f6f1e7]">
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold">
+          <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: color }} />
+          {label}
+          {latest && <span className="ml-auto rounded-full bg-[#f6f1e7]/15 px-2 py-0.5 font-medium">{lang === "en" ? "Latest" : "최근 영상"}</span>}
+        </p>
+        <p className="mt-1.5 text-[15px] font-bold leading-snug break-keep [overflow-wrap:anywhere]">{c.title}</p>
+        {(year || c.location) && <p className="mt-1 line-clamp-1 text-[11px] text-[#f6f1e7]/70">{[year, c.location].filter(Boolean).join(", ")}</p>}
+      </div>
+    </Link>
   );
 }
 

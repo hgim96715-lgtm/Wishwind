@@ -151,91 +151,91 @@ export function SiteMenu({ accountLink }: { accountLink?: React.ReactNode }) {
 
 export function HomeMobileHeader({ accountLink }: { accountLink?: React.ReactNode }) {
   return (
-    <>
-      {/* 모바일 헤더 (md 미만) */}
-      <div className="mb-6 flex items-center justify-between gap-4 max-[319px]:gap-1 md:hidden">
-        <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={120} height={40} priority className="brand-logo home-brand-logo h-[2.375rem] w-auto max-[319px]:h-7 max-[239px]:h-5" /></Link>
-        <div className="flex shrink-0 items-center gap-2 max-[319px]:gap-1">
-          {/* 바람개비 토글 (레이블 숨김) */}
-          <ThemeToggle />
-          <SiteMenu accountLink={accountLink} />
-        </div>
+    // 언덕 그림 위에 겹쳐 놓는 머리 (md 미만)
+    <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-6 pt-5 max-[319px]:gap-1 md:hidden">
+      <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={120} height={40} priority className="brand-logo home-brand-logo h-[2.375rem] w-auto max-[319px]:h-7 max-[239px]:h-5" /></Link>
+      <div className="flex shrink-0 items-center gap-2 max-[319px]:gap-1">
+        <ThemeToggle />
+        <SiteMenu accountLink={accountLink} />
       </div>
-
-
-    </>
+    </div>
   );
 }
+
+const HELP = [
+  { key: "emergency", n: "112", color: "#d4553f" },
+  { key: "missing", n: "182", color: "#3f8f84" },
+  { key: "mental", n: "109", color: "#4f78a8" },
+] as const;
 
 function HomeContentInner({ children, accountLink, top, hero }: { children: React.ReactNode; accountLink?: React.ReactNode; top?: React.ReactNode; hero?: React.ReactNode }) {
   const { lang } = useLang();
   const t = lang === "ko" ? KO : EN;
+  const helpLabel = { emergency: t.emergencyLabel, missing: t.missingLabel, mental: t.mentalLabel };
 
   return (
-    <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-16 pt-6 md:pt-6">
-      {/* PC 헤더 (md 이상) */}
-      <div className="absolute top-6 right-6 z-20 hidden items-center gap-2 md:flex [&_button]:text-[#f4ecdd]">
-        <ThemeToggle />
-        <SiteMenu accountLink={accountLink} />
-      </div>
-
-      <HomeMobileHeader accountLink={accountLink} />
-
-      {/* 첫 화면: 사건 하나가 바람개비 하나인 언덕 */}
-      {hero}
-
-      <HomeConnectionNotice />
-      {/* 이번 주의 사건 파일: 참여를 한 곳에 모으려고 방 카드보다 먼저 둠 */}
-      {top}
-      <RoomDoors lang={lang} />
-
-      {children}
-
-      {/* Help banner — 한 줄 레이아웃 */}
-      <div className="relative mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-2.5 py-3 max-[299px]:px-1.5 sm:px-4 dark:border-line dark:bg-surface">
-        <Link href="/help" aria-label={t.helpTitle} className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade-ink" />
-        <div className="pointer-events-none relative flex min-w-0 flex-nowrap items-center gap-1 min-[375px]:gap-1.5 sm:gap-2">
-          <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[clamp(10px,3vw,14px)] font-semibold text-foreground min-[375px]:mr-1 sm:mr-3 sm:gap-1.5">
-            <LuHeartHandshake aria-hidden className="size-3 shrink-0 text-jade-ink max-[350px]:hidden sm:size-3.5" />
-            <span className="max-[299px]:sr-only">{t.helpTitle}</span>
-            <span aria-hidden="true" className="min-[300px]:hidden">{lang === "ko" ? "도움" : "Help"}</span>
-          </span>
-          <span aria-hidden className="min-w-0 flex-1" />
-          {[
-            { label: t.emergencyLabel, n: "112", color: "home-help-emergency" },
-            { label: t.missingLabel, n: "182", color: "home-help-missing" },
-            { label: t.mentalLabel, n: "109", color: "home-help-mental" },
-          ].map((c) => (
-            <a
-              key={c.n}
-              href={`tel:${c.n}`}
-              aria-label={`${c.label} ${c.n}`}
-              className={`pointer-events-auto shrink-0 whitespace-nowrap rounded-full border px-1.5 py-1 text-[clamp(9px,2.6vw,12px)] font-medium max-[299px]:px-1 sm:px-2 ${c.color}`}
-            >
-              <span className="max-[239px]:sr-only">{c.label} </span><span className="font-semibold tabular-nums">{c.n}</span>
-            </a>
-          ))}
+    <div className="home-scene flex min-h-screen flex-1 flex-col">
+      <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-12">
+        {/* PC 머리 (md 이상) */}
+        <div className="absolute top-6 right-6 z-20 hidden items-center gap-2 md:flex">
+          <ThemeToggle />
+          <SiteMenu accountLink={accountLink} />
         </div>
-      </div>
+        <HomeMobileHeader accountLink={accountLink} />
 
-      {/* Footer */}
-      <footer className="mt-8 flex flex-wrap items-center justify-center gap-1.5 whitespace-nowrap border-t border-line pt-3 text-[clamp(9px,2.7vw,12px)] max-[299px]:gap-1 text-muted sm:gap-4 sm:text-sm">
-        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" aria-label={t.instagram} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
-          <FaInstagram aria-hidden="true" className="size-4" />
-          <span className="max-[359px]:hidden">@wishwind.official</span>
-        </a>
-        <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" aria-label={lang === "ko" ? "위시윈드 유튜브" : "Wishwind YouTube"} className="inline-flex items-center justify-center transition-colors hover:text-foreground">
-          <FaYoutube aria-hidden="true" className="size-4" />
-        </a>
-        <a href="mailto:hgim96715@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
-          <LuMail aria-hidden="true" className="size-4" />
-          <span>{t.contact}</span>
-        </a>
-        <Link href="/principles" className="transition-colors hover:text-foreground">{lang === "ko" ? "운영 원칙" : "Principles"}</Link>
-        <Link href="/privacy" className="transition-colors hover:text-foreground">{lang === "ko" ? "개인정보처리방침" : "Privacy"}</Link>
-        <p className="text-subtle">© Wishwind</p>
-      </footer>
-    </main>
+        {/* 첫 화면: 사건 하나가 바람개비 하나인 언덕 */}
+        {hero}
+
+        <HomeConnectionNotice />
+        {top}
+        <RoomDoors lang={lang} />
+
+        {children}
+
+        {/* 도움이 필요할 때: 언덕의 맨 아래, 늘 같은 자리 */}
+        <section aria-labelledby="home-help-title" className="mt-8 flex flex-col gap-5 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+          <Link href="/help" className="group flex items-center gap-4">
+            <Image src="/images/rooms/help-character.webp" alt="" width={128} height={128} unoptimized className="size-16 shrink-0 object-contain transition-transform duration-300 group-hover:-translate-y-1" />
+            <span>
+              <span id="home-help-title" className="block text-lg font-bold underline-offset-4 group-hover:underline">{t.helpTitle}</span>
+              <span className="mt-0.5 block text-sm text-muted">{t.helpSub}</span>
+            </span>
+          </Link>
+          <div className="flex flex-wrap gap-2">
+            {HELP.map((c) => (
+              <a
+                key={c.n}
+                href={`tel:${c.n}`}
+                aria-label={`${helpLabel[c.key]} ${c.n} 전화 걸기`}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-sm transition-transform hover:-translate-y-0.5"
+              >
+                <span aria-hidden className="size-2 rounded-full" style={{ backgroundColor: c.color }} />
+                <span className="text-muted">{helpLabel[c.key]}</span>
+                <span className="font-bold tabular-nums">{c.n}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <footer className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" aria-label={t.instagram} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
+            <FaInstagram aria-hidden="true" className="size-4" />
+            <span>@wishwind.official</span>
+          </a>
+          <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" aria-label={lang === "ko" ? "위시윈드 유튜브" : "Wishwind YouTube"} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
+            <FaYoutube aria-hidden="true" className="size-4" />
+            <span>YouTube</span>
+          </a>
+          <a href="mailto:hgim96715@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
+            <LuMail aria-hidden="true" className="size-4" />
+            <span>{t.contact}</span>
+          </a>
+          <Link href="/principles" className="transition-colors hover:text-foreground">{lang === "ko" ? "운영 원칙" : "Principles"}</Link>
+          <Link href="/privacy" className="transition-colors hover:text-foreground">{lang === "ko" ? "개인정보처리방침" : "Privacy"}</Link>
+          <p className="text-subtle md:ml-auto">© Wishwind</p>
+        </footer>
+      </main>
+    </div>
   );
 }
 

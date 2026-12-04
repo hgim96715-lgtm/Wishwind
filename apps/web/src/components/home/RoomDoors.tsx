@@ -4,33 +4,52 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROOMS, ROOMS_EN } from "@/lib/rooms";
 
-/** 세 방으로 들어가는 문. 방마다 바람개비 날개 색 하나를 깃발처럼 씀 */
+/** 방 색 날개 하나짜리 작은 바람개비 */
+function Blade({ color }: { color: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className="size-4 shrink-0">
+      {[0, 90, 180, 270].map((r, i) => (
+        <path key={r} d="M10 10 L10 1 Q17 1.8 17.4 7.6 Z" transform={`rotate(${r} 10 10)`} fill={color} opacity={i === 0 ? 1 : 0.28} />
+      ))}
+    </svg>
+  );
+}
+
+/** 언덕 아래 세 방. 상자 대신 바라몽이 서 있는 자리로 나눔 */
 export function RoomDoors({ lang = "ko" }: { lang?: "ko" | "en" }) {
   const rooms = lang === "en" ? ROOMS_EN : ROOMS;
   return (
-    <nav aria-label={lang === "en" ? "Rooms" : "방 목록"} className="mb-12 grid gap-3 md:grid-cols-3 md:gap-4">
-      {rooms.map((room) => (
-        <Link
-          key={room.slug}
-          href={room.href}
-          className="group relative flex min-h-[7.5rem] items-center gap-4 overflow-hidden rounded-2xl bg-surface py-4 pl-5 pr-3 outline-none ring-(--accent) transition-shadow focus-visible:ring-2 md:min-h-[15rem] md:flex-col md:items-start md:justify-between md:p-6"
-          style={{ "--accent": room.accent } as React.CSSProperties}
-        >
-          <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 md:inset-x-0 md:bottom-auto md:h-1.5 md:w-auto" style={{ backgroundColor: room.accent }} />
-          <span className="min-w-0 flex-1 md:flex-none">
-            <span className="block text-xl font-bold tracking-tight md:text-2xl">{room.title}</span>
-            <span className="mt-1.5 block text-sm leading-6 text-muted break-keep">{room.description}</span>
-          </span>
-          <Image
-            src={`/images/rooms/${room.slug}-character.webp`}
-            alt=""
-            width={256}
-            height={256}
-            unoptimized
-            className="h-20 w-20 shrink-0 object-contain transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-[-4deg] motion-reduce:transition-none md:-mb-2 md:h-28 md:w-28 md:self-end"
-          />
-        </Link>
-      ))}
+    <nav aria-label={lang === "en" ? "Rooms" : "방 목록"} className="-mt-2 mb-16 md:mb-24">
+      <ul className="grid divide-y divide-line md:grid-cols-3 md:gap-10 md:divide-y-0">
+        {rooms.map((room) => (
+          <li key={room.slug}>
+            <Link
+              href={room.href}
+              className="group flex items-center gap-5 rounded-2xl py-5 outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-offset-background md:flex-col md:items-start md:gap-6 md:py-0"
+              style={{ "--tw-ring-color": room.accent } as React.CSSProperties}
+            >
+              <span className="relative grid size-[5.5rem] shrink-0 place-items-end md:size-40">
+                <span aria-hidden className="absolute inset-x-1 bottom-0 h-1/3 rounded-[50%] opacity-25 transition-transform duration-300 group-hover:scale-x-110" style={{ backgroundColor: room.accent }} />
+                <Image
+                  src={`/images/rooms/${room.slug}-character.webp`}
+                  alt=""
+                  width={256}
+                  height={256}
+                  unoptimized
+                  className="relative h-full w-full object-contain object-bottom transition-transform duration-300 ease-out group-hover:-translate-y-2 motion-reduce:transition-none"
+                />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2">
+                  <Blade color={room.accent} />
+                  <span className="text-xl font-bold tracking-tight md:text-2xl">{room.title}</span>
+                </span>
+                <span className="mt-2 block max-w-[22rem] text-sm leading-6 text-muted break-keep">{room.description}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }

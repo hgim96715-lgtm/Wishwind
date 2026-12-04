@@ -44,7 +44,7 @@ export default function Home() {
       </Suspense>
 
       {/* 오늘의 기념일 or 대표 사건 카드 */}
-      <section aria-label="알고 계셨나요?" className="mb-6">
+      <section aria-label="바라몽의 이야기" className="mb-16 md:mb-24">
         <DidYouKnowHeading isToday={false} />
         <Suspense fallback={<DidYouKnowSkeleton />}>
           <DidYouKnow />
