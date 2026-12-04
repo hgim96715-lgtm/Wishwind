@@ -10,11 +10,11 @@
 /* 카드 목록 배경도 위쪽 물결(.garden-gate::after)과 정확히 같은 색으로, 같은 시간대 기준(data-phase)을 써서 경계가 안 생기게 함 */
 .garden-wall[data-phase=morning]{background-color:#fde8d7}
 .garden-wall[data-phase=sunset]{background-color:#f3c493}
-.garden-wall[data-phase=night]{background-color:#243456;color:#e4dfd0}
+.garden-wall[data-phase=night]{background-color:#252d35;color:#e4dfd0}
 .garden-wall[data-phase=night] .wall-path-head p{color:#a9aec4}
 .garden-wall[data-phase=night] .wall-path-head span{color:color-mix(in srgb,var(--tape) 70%,#d8d2bd)}
-.garden-wall[data-phase=night] .wall-filters label{background:#2c3550ee}
-.garden-wall[data-phase=night] .wall-more{background:#2c3550;border-color:#4a5578;color:#e4dfd0}
+.garden-wall[data-phase=night] .wall-filters label{background:#2f3841ee}
+.garden-wall[data-phase=night] .wall-more{background:#2f3841;border-color:#52606a;color:#e4dfd0}
 
 .wall-filters label{background:#fffaeeee;box-shadow:0 4px 14px #5a4a2a1f;backdrop-filter:blur(6px)}
 
@@ -50,7 +50,7 @@
 .garden-gate-scene canvas{pointer-events:none!important}
 .garden-gate::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;z-index:1;pointer-events:none;background:#f1e8d4;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C14 6 22 18 36 11 S62 4 74 13 S98 20 112 10 S140 3 152 12 S178 19 192 9 S222 5 240 13 V30 H0Z'/%3E%3C/svg%3E") 0 100%/240px 30px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C14 6 22 18 36 11 S62 4 74 13 S98 20 112 10 S140 3 152 12 S178 19 192 9 S222 5 240 13 V30 H0Z'/%3E%3C/svg%3E") 0 100%/240px 30px repeat-x}
 /* 하늘색(시간대)과 그 아래 물결 색이 안 맞아 경계가 뚝 끊겨 보이던 거: 시간대 하늘 색에 맞춤 */
-.garden-gate[data-phase="night"]::after{background:#243456}
+.garden-gate[data-phase="night"]::after{background:#252d35}
 .garden-gate[data-phase="sunset"]::after{background:#f3c493}
 .garden-gate[data-phase="morning"]::after{background:#fde8d7}
 
@@ -137,24 +137,24 @@
 
 /* 밤의 지역 선택 창 */
 .garden-wall[data-phase="night"] .region-trigger {
-  background: #2c3550;
+  background: #2f3841;
   border-color: #8490a6;
   color: #f3ecda;
 }
 .garden-wall[data-phase="night"] .region-panel {
-  background: #283650;
+  background: #2b343c;
   border-color: #64718a;
   box-shadow: 0 22px 40px -18px #0b152bcc, 0 2px 6px #101a2c66;
 }
 .garden-wall[data-phase="night"] .region-panel h3 { color: #f0e8d5; }
 .garden-wall[data-phase="night"] .region-panel h3::after { border-color: #657087; }
 .garden-wall[data-phase="night"] .region-chip {
-  background: #35445e;
+  background: #38434c;
   border-color: #71809a;
   color: #f4eee0;
 }
 .garden-wall[data-phase="night"] .region-chip small { color: #c8d0d5; }
-.garden-wall[data-phase="night"] .region-chip:hover { background: #455874; border-color: #a6b5be; }
+.garden-wall[data-phase="night"] .region-chip:hover { background: #4a5761; border-color: #a6b5be; }
 .garden-wall[data-phase="night"] .region-chip[aria-pressed="true"] {
   background: #8aa47f;
   border-color: #aec4a0;
@@ -182,3 +182,48 @@
 /* 겨울 정원의 하늘과 눈밭을 부드럽게 조정한다. */
 .garden-gate[data-winter] .garden-gate-scene{filter:saturate(.78) brightness(.94)}
 .garden-gate[data-winter] .garden-gate-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(100,119,139,.08),transparent 42%,rgba(161,176,186,.1) 68%,transparent)}
+
+/* ===== 2026-12 정원 입구 다시 짜기: 장식은 뒤로 작게, 바람개비 들판이 보이고, 오늘 기억할 세 분이 앞에 ===== */
+.garden-winter-sign{width:clamp(130px,15vw,210px);left:19%;top:22%}
+.garden-winter-tree{width:clamp(110px,14vw,190px);left:76%;bottom:46%}
+.garden-winter-gifts{left:76%;bottom:45%;width:clamp(44px,6vw,80px)}
+.garden-winter-tree-far{width:clamp(44px,6vw,80px);left:58%;bottom:55%;opacity:.8;filter:saturate(.7) drop-shadow(0 4px 4px #1d283b22)}
+.garden-winter-snowman{width:clamp(70px,8vw,120px);right:3%;bottom:30%}
+.garden-winter-baramong{width:clamp(80px,10vw,140px);left:7%;bottom:12%;transform:none}
+.garden-winter-baramong img{animation:gate-sway 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes gate-sway{50%{rotate:2deg;translate:0 -3px}}
+
+/* 수채화 점처럼 천천히 내리는 눈 */
+.garden-snow{position:absolute;inset:-20% 0 0;pointer-events:none;opacity:.75;background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 90px 120px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 160px 60px,#fffdf6 50%,transparent 51%),radial-gradient(1.8px 1.8px at 230px 170px,#fff 50%,transparent 51%),radial-gradient(2.4px 2.4px at 60px 210px,#fff 50%,transparent 51%);background-size:260px 240px;animation:gate-snow 18s linear infinite}
+@keyframes gate-snow{to{background-position:40px 240px,-30px 240px,20px 240px,-20px 240px,30px 240px}}
+
+/* 오늘 기억할 세 분: 눈밭에 꽂아둔 폴라로이드 */
+.gate-today{position:absolute;z-index:2;left:50%;bottom:6.4rem;transform:translateX(-50%);width:min(560px,94vw);text-align:center}
+.gate-today-label{display:inline-block;margin:0 0 .9rem;padding:.3rem .9rem;border-radius:2rem;background:#fffaf0e6;color:#4b5b4f;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:700;font-size:.92rem;box-shadow:0 4px 14px -6px #2d3a2f55}
+.gate-today ul{display:flex;justify-content:center;gap:clamp(.6rem,2.4vw,1.4rem);margin:0;padding:0;list-style:none}
+.gate-today li{flex:0 1 150px;min-width:0;rotate:var(--r);transition:rotate .3s,translate .3s}
+.gate-today li:hover,.gate-today li:focus-within{rotate:0deg;translate:0 -6px}
+.gate-today button{position:relative;display:flex;flex-direction:column;width:100%;padding:8px 8px 10px;border:0;border-radius:3px;background:#fffaf0;box-shadow:0 14px 26px -12px #24303b88,0 2px 5px #24303b22;color:#3f3a2e;cursor:pointer;font:inherit;text-align:center}
+.gate-today button:focus-visible{outline:3px solid #e2b35c;outline-offset:3px}
+.gate-today img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#efe6d2;filter:sepia(.18) saturate(.9)}
+.gate-today strong{margin-top:.45rem;font-family:"Nanum Myeongjo",Georgia,serif;font-size:1rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gate-today small{margin-top:.15rem;font-size:.72rem;color:#7a6f5a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gate-today-tape{position:absolute;left:50%;top:-9px;width:56px;height:18px;translate:-50% 0;rotate:-3deg;background:#f1d9a0d9;box-shadow:0 1px 2px #0001}
+.gate-today li:nth-child(2) .gate-today-tape{background:#bcd3c4d9;rotate:2deg}
+.gate-today li:nth-child(3) .gate-today-tape{background:#e7b7a4d9}
+.garden-gate[data-phase="night"] .gate-today img{filter:sepia(.2) saturate(.85) brightness(.9)}
+
+@media(max-width:600px){
+.garden-winter-sign{width:32%;left:4%;top:17%;transform:none}
+.garden-winter-tree{width:24%;left:72%;bottom:52%}
+.garden-winter-gifts{left:72%;bottom:51%;width:11%}
+.garden-winter-tree-far{width:10%;left:52%;bottom:60%}
+.garden-winter-snowman{width:17%;right:3%;bottom:44%}
+.garden-winter-baramong{display:none}
+.gate-today{bottom:5.6rem}
+.gate-today li{flex-basis:30%}
+.gate-today button{padding:5px 5px 7px}
+.gate-today strong{font-size:.86rem}
+.gate-today-label{font-size:.82rem;margin-bottom:.7rem}
+}
+@media(prefers-reduced-motion:reduce){.garden-snow,.garden-winter-baramong img{animation:none}}

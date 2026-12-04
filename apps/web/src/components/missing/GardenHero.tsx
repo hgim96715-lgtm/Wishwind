@@ -7,6 +7,7 @@ import { LuChevronDown } from "react-icons/lu";
 import type { MissingSummary } from "@/lib/missing/types";
 import type { Weather } from "@/lib/weather/types";
 import { currentHour } from "./time-of-day";
+import { regionLabel } from "@/lib/missing/regions";
 import { phaseAt, type GardenPhase } from "./garden/expo-environment";
 
 const Scene = dynamic(() => import("./garden/ExhibitionScene"), { ssr: false });
@@ -15,7 +16,7 @@ const Scene = dynamic(() => import("./garden/ExhibitionScene"), { ssr: false });
  * 카드 화면 맨 위의 정원 입구: 3D 정원을 보기만 하는 장면으로 깔고(걷기·누르기 없음),
  * 화면 밖으로 내려가면 3D 그리기를 멈춰 카드 목록을 볼 때 폰이 뜨거워지지 않게 함.
  */
-export function GardenHero({ grouped, covered = false, weather = null }: { grouped: MissingSummary[][]; covered?: boolean; weather?: Weather | null }) {
+export function GardenHero({ grouped, covered = false, weather = null, onSelect }: { grouped: MissingSummary[][]; covered?: boolean; weather?: Weather | null; onSelect?: (id: string) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<GardenPhase>("day");
   const [visible, setVisible] = useState(true);
@@ -34,6 +35,20 @@ export function GardenHero({ grouped, covered = false, weather = null }: { group
   }, []);
   const people = useMemo(() => grouped.flatMap((rows, garden) => rows.map(p => ({ id: p.id, lightCount: p.lightCount, garden }))), [grouped]);
   const noop = useMemo(() => () => {}, []);
+  // 오늘 다시 기억할 세 분: 사진이 공개된 분들 중 날마다 다른 분이 앞에 오도록 고름 (네 길을 번갈아)
+  const [day, setDay] = useState(0);
+  useEffect(() => { const f = requestAnimationFrame(() => setDay(Math.floor(Date.now() / 86_400_000))); return () => cancelAnimationFrame(f); }, []);
+  const today = useMemo(() => {
+    const lanes = grouped.map(rows => rows.filter(p => p.thumbUrl));
+    const picks: MissingSummary[] = [];
+    for (let k = 0; picks.length < 3 && k < 12; k++) {
+      const lane = lanes[(day + k) % Math.max(lanes.length, 1)] ?? [];
+      if (!lane.length) continue;
+      const p = lane[(day * 7 + k) % lane.length];
+      if (!picks.some(x => x.id === p.id)) picks.push(p);
+    }
+    return picks;
+  }, [grouped, day]);
 
 
   return (
@@ -46,6 +61,7 @@ export function GardenHero({ grouped, covered = false, weather = null }: { group
           <Scene phase={phase} weather={weather} reducedMotion={still} paused={!visible || covered} idle={!visible || covered} december={december} people={people} boost={null} onSelect={noop} view={0} onView={noop} lockLook />
         </div>
         {december && <div className="garden-winter-decor" aria-hidden="true">
+          <div className="garden-snow" />
           <Image width={800} height={800} className="garden-winter-tree-far" src="/images/winter-garden/tree.webp" alt="" />
           <Image width={800} height={800} className="garden-winter-tree" src="/images/winter-garden/tree.webp" alt="" />
           <div className="garden-winter-gifts">
@@ -57,30 +73,25 @@ export function GardenHero({ grouped, covered = false, weather = null }: { group
               </g>
             </svg>
           </div>
-          <div className="garden-winter-mailbox">
-            <svg viewBox="0 0 90 150" aria-hidden="true">
-              <ellipse cx="45" cy="144" rx="34" ry="5" fill="#48536b" opacity=".18" />
-              <path d="M35 100h20v41H35z" fill="#9d7960" stroke="#755846" strokeWidth="3" />
-              <path d="M11 48c0-24 15-36 34-36s34 12 34 36v55H11z" fill="#b86b62" stroke="#755447" strokeWidth="4" strokeLinejoin="round" />
-              <path d="M13 45c1-23 14-33 32-33s31 10 32 33c-9 3-15 0-19-3-6 5-11 5-17 0-7 6-15 7-28 3z" fill="#f8f4ea" stroke="#dbcfc0" strokeWidth="2" />
-              <rect x="22" y="59" width="46" height="7" rx="3" fill="#704c42" /><rect x="29" y="76" width="32" height="17" rx="2" fill="#efd9b5" />
-              <path d="m29 77 16 10 16-10" fill="none" stroke="#a78872" strokeWidth="2" />
-            </svg>
-          </div>
-          <div className="garden-winter-campfire">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <ellipse cx="50" cy="91" rx="35" ry="5" fill="#48536b" opacity=".18" />
-              <path d="M19 85 75 69l6 9-55 16zM22 70l58 15-5 9-58-15z" fill="#987456" stroke="#765943" strokeWidth="3" strokeLinejoin="round" />
-              <g className="garden-winter-flame"><path d="M50 78C29 73 31 58 41 47c0 9 7 8 6-4-1-11 8-17 12-25 1 15 13 22 13 39 0 12-9 20-22 21z" fill="#e6a165" /><path d="M51 77c-10-3-9-11-3-18 1 5 4 3 6-4 5 5 9 10 8 15-1 5-5 7-11 7z" fill="#f5d698" /></g>
-            </svg>
-          </div>
-          <span className="garden-winter-piece garden-winter-sleigh"><Image width={800} height={800} src="/images/winter-garden/sleigh.webp" alt="" /></span>
-          <span className="garden-winter-piece garden-winter-deer"><Image width={800} height={800} src="/images/winter-garden/deer.webp" alt="" /></span>
           <span className="garden-winter-piece garden-winter-sign"><Image width={800} height={800} src="/images/winter-garden/sign.webp" alt="" /></span>
           <span className="garden-winter-piece garden-winter-snowman"><Image width={800} height={800} src="/images/winter-garden/snowman.webp" alt="" /></span>
           <span className="garden-winter-piece garden-winter-baramong"><Image width={800} height={800} src="/images/winter-garden/baramong.webp" alt="" /></span>
         </div>}
         <h1 className="sr-only">실종자들의 정원</h1>
+        {today.length > 0 && <div className="gate-today">
+          <p className="gate-today-label">오늘 다시 기억할 분</p>
+          <ul>
+            {today.map((p, i) => <li key={p.id} style={{ "--r": `${[-3, 1.5, -1][i]}deg` } as React.CSSProperties}>
+              <button type="button" onClick={() => onSelect?.(p.id)} aria-label={`${p.name} 님 상세와 제보처 보기`}>
+                <span className="gate-today-tape" aria-hidden="true" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.thumbUrl ?? ""} alt="" loading="eager" referrerPolicy="no-referrer" />
+                <strong>{p.name}</strong>
+                <small>{p.missingDate ? p.missingDate.slice(0, 4) + "년" : ""} {regionLabel(p.region)}</small>
+              </button>
+            </li>)}
+          </ul>
+        </div>}
       </section>
       <div className="garden-gate-actions">
         <a className="garden-gate-down" href="#garden-list"><LuChevronDown aria-hidden="true" /> 기다리는 분들 보기</a>

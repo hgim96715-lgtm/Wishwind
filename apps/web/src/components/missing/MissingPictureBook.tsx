@@ -81,7 +81,7 @@ export function MissingPictureBook() {
   const otherPeople=sections.flat();
   const nextPerson=otherPeople.length>1?()=>{const i=otherPeople.findIndex(p=>p.id===lights.selected);lights.select(otherPeople[(i+1)%otherPeople.length].id);}:undefined;
   return <div className="garden-wall" data-phase={phase} data-season={season}>
-    <div inert={!!lights.selected}><GardenHero grouped={lights.grouped} covered={!!lights.selected} weather={heroWeather}/></div>
+    <div inert={!!lights.selected}><GardenHero grouped={lights.grouped} covered={!!lights.selected} weather={heroWeather} onSelect={lights.select}/></div>
     <GardenCorner sound={sound} weather={weather} className={scrolled?"garden-corner-fixed garden-corner-hidden":"garden-corner-fixed"}/>
     <section id="garden-list" className="wall-inner" inert={!!lights.selected}>
       <div className="wall-filters"><RegionPicker value={region} choices={choices} onChange={r=>{setRegion(r);setLimits([PAGE,PAGE,PAGE,PAGE]);}}/>
