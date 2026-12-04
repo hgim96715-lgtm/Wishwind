@@ -122,17 +122,21 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
   // 정원은 사이트 낮·밤 설정 대신 보는 사람의 시각을 따름: 아침·한낮·노을·밤으로 하늘과 페이지 색이 바뀜
   useEffect(() => {
     const root = document.documentElement;
+    // 사이트 낮·밤 테마도 정원 시간대에 맞춰 둠: 메뉴·도움 상자 같은 공통 화면이 밤엔 어둡게, 낮엔 밝게 한 결로 보이게.
+    // 정원을 떠나면 원래 테마로 되돌림
+    const original = root.dataset.theme;
     const update = () => {
       const h = localHour();
       const phase = phaseFor(h, place);
       root.dataset.gardenPhase = phase;
+      root.dataset.theme = phase === "night" ? "dark" : "light";
       setClock({ phase, label: clockLabel(h) });
       setWinter(new Date().getMonth() === 11);
     };
     const f = requestAnimationFrame(update);
     const timer = setInterval(update, 60_000);
     document.addEventListener("visibilitychange", update);
-    return () => { cancelAnimationFrame(f); clearInterval(timer); document.removeEventListener("visibilitychange", update); delete root.dataset.gardenPhase; };
+    return () => { cancelAnimationFrame(f); clearInterval(timer); document.removeEventListener("visibilitychange", update); delete root.dataset.gardenPhase; if (original) root.dataset.theme = original; else delete root.dataset.theme; };
   }, [place]);
   const sky = here.weather && here.weather !== "clear" ? here.weather : undefined;
 

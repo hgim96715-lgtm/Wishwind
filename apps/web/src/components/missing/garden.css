@@ -306,3 +306,6 @@ html:has(.gp) body { overscroll-behavior-x: none; }
 .gf-edge { position: fixed; left: 0; right: 0; z-index: 45; height: 3px; pointer-events: none; }
 .gf-edge-top { top: 0; background: var(--edge-top, transparent); }
 .gf-edge-bottom { bottom: 0; background: var(--edge-bottom, transparent); }
+
+/* 정원은 시간대가 낮·밤을 정하므로 사이트 낮·밤 스위치는 숨김 (눌러도 정원 색이 바뀌지 않아 헷갈림) */
+html[data-garden-phase] .theme-switch { display: none; }
