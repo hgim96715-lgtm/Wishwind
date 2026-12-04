@@ -197,7 +197,7 @@ function HomeContentInner({ children, accountLink, top, hero }: { children: Reac
           <Link href="/help" className="group flex items-center gap-4">
             <Image src="/images/rooms/help-character.webp" alt="" width={128} height={128} unoptimized className="size-16 shrink-0 object-contain transition-transform duration-300 group-hover:-translate-y-1" />
             <span>
-              <span id="home-help-title" className="block text-lg font-bold underline-offset-4 group-hover:underline">{t.helpTitle}</span>
+              <span id="home-help-title" className="block text-lg font-bold group-hover:text-brand-fg">{t.helpTitle}</span>
               <span className="mt-0.5 block text-sm text-muted">{t.helpSub}</span>
             </span>
           </Link>

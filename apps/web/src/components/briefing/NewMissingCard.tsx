@@ -93,7 +93,7 @@ export function NewMissingCard({ missing }: { missing: MissingItem[] }) {
             </Link>
           </MissingShare>
           {missing.length > 1 && (
-            <button type="button" onClick={next} className="mt-1 text-xs font-medium text-muted underline-offset-4 hover:text-foreground hover:underline">
+            <button type="button" onClick={next} className="mt-1 text-xs font-medium text-muted hover:text-foreground">
               다른 분 보기
             </button>
           )}

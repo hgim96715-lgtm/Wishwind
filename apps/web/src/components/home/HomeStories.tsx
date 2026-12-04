@@ -46,7 +46,7 @@ export function HomeStories({ story, isNewStory, change }: { story?: CardStory; 
           <StoryFan story={story} />
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-jade-ink">{isNewStory ? "새 카드뉴스" : "카드뉴스"}</span>
-            <span className="mt-2 block font-display text-2xl font-extrabold leading-snug break-keep underline-offset-4 group-hover:underline group-focus-visible:underline">{story.title}</span>
+            <span className="mt-2 block font-display text-2xl font-extrabold leading-snug break-keep group-hover:text-brand-fg group-focus-visible:text-brand-fg">{story.title}</span>
             <span className="mt-3 block text-[15px] leading-7 text-muted break-keep">{story.summary}</span>
             <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
               {story.slides.length > 1 ? `${story.slides.length}장 넘겨 보기` : "카드뉴스 보기"} <LinkArrow />
@@ -68,7 +68,7 @@ export function HomeStories({ story, isNewStory, change }: { story?: CardStory; 
             {change.name}
           </h3>
           <p className="mt-2 text-sm text-muted break-keep">
-            <Link href={`/cases/${change.caseSlug}`} className="font-medium text-foreground underline decoration-line underline-offset-4 hover:decoration-current">
+            <Link href={`/cases/${change.caseSlug}`} className="font-semibold text-jade-ink hover:text-foreground">
               {change.caseTitle}
             </Link>
             에서 비롯됐어요.
@@ -81,7 +81,7 @@ export function HomeStories({ story, isNewStory, change }: { story?: CardStory; 
             target="_blank"
             rel="noreferrer noopener"
             aria-label={`${change.sourceTitle} 출처 보기 (새 창)`}
-            className="mt-4 inline-flex items-center gap-1 text-xs text-subtle underline-offset-2 hover:text-foreground hover:underline"
+            className="mt-4 inline-flex items-center gap-1 text-xs text-subtle hover:text-foreground"
           >
             출처 {change.sourceTitle} <LinkArrow direction="external" />
           </a>

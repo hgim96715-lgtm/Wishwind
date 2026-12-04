@@ -73,7 +73,7 @@ function EvidenceCard({ item, href, eager, big = false }: { item: CaseListItem; 
             {CATEGORY_LABEL[item.category]}
           </span>
         </span>
-        <span className={`mt-2 font-display font-extrabold leading-snug break-keep underline-offset-4 group-hover:underline ${big ? "text-lg sm:text-xl" : "line-clamp-2 text-[16px]"}`}>{item.title}</span>
+        <span className={`mt-2 font-display font-extrabold leading-snug break-keep group-hover:text-brand-fg ${big ? "text-lg sm:text-xl" : "line-clamp-2 text-[16px]"}`}>{item.title}</span>
         <span className={`mt-1.5 text-sm leading-6 text-muted ${big ? "line-clamp-3" : "line-clamp-2"}`}>{item.summary}</span>
         <span className="mt-auto flex gap-2 pt-3 text-xs text-subtle">
           <span className="truncate">{item.location ?? COUNTRY_LABEL[caseRoomCountry(item.country)]}</span>

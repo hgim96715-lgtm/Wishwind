@@ -33,7 +33,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
       </p>
       <p className="mt-2 text-sm text-subtle">
         어떤 기준으로 기록하고, 요청을 어떻게 처리하는지는{" "}
-        <Link href="/principles" className="font-medium text-foreground underline underline-offset-2">운영 원칙</Link>에 정리해 두었습니다.
+        <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">운영 원칙</Link>에 정리해 두었습니다.
       </p>
       <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-xl bg-line/50" />}>
         {searchParams.then((sp) => (

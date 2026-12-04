@@ -76,7 +76,7 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
           </h2>
           <p className="mt-1.5 text-sm text-muted">{lang === "en" ? "Pick up where the video left off." : "영상에서 본 사건을 이어서 읽어 보세요."}</p>
         </div>
-        <Link href="/reels" className="self-start shrink-0 whitespace-nowrap text-sm font-medium text-muted sm:self-auto sm:pb-1 underline-offset-4 transition-colors hover:text-foreground hover:underline">
+        <Link href="/reels" className="inline-flex min-h-9 shrink-0 items-center gap-1 self-start whitespace-nowrap rounded-full bg-surface px-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background sm:self-auto">
           {lang === "en" ? "All videos" : "영상 모두 보기"}
         </Link>
       </div>
@@ -116,7 +116,7 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
           {badge}
         </p>
         <span aria-hidden className="mt-auto font-display text-[2.6rem] font-extrabold leading-none text-foreground/25">{year ?? ""}</span>
-        <p className="mt-3 font-display text-[16px] font-extrabold leading-snug break-keep underline-offset-4 group-hover:underline">{c.title}</p>
+        <p className="mt-3 font-display text-[16px] font-extrabold leading-snug break-keep group-hover:text-brand-fg">{c.title}</p>
         {c.location && <p className="mt-1 line-clamp-1 text-[11px] text-muted">{c.location}</p>}
       </Link>
     );

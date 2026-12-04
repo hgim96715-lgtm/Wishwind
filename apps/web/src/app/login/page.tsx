@@ -50,7 +50,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
 
       <p className="mt-8 text-xs leading-6 text-subtle">
         이메일·이름·사진은 받지 않고, 계정을 구분하는 번호와 직접 정한 닉네임만 저장합니다. 자세한 내용은{" "}
-        <Link href="/privacy" className="underline underline-offset-2">
+        <Link href="/privacy" className="font-semibold text-jade-ink hover:text-foreground">
           개인정보 처리방침
         </Link>
         에서 볼 수 있습니다.

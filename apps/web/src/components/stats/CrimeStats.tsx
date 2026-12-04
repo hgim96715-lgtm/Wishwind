@@ -205,7 +205,7 @@ export function CrimeStats({ ourCases, police }: { ourCases?: ReactNode; /** 경
             <>
               출처: {tab === "trend" ? (basis === "rate" ? CRIME_SOURCE : POLICE_SOURCE) : RECIDIVISM_SOURCE}.{" "}
               {basis === "count" && tab === "trend" && police ? police.fetchedAt : CHECKED_ON} 확인.{" "}
-              <a href={SOURCE_URL[tab === "trend" ? basis : "recidivism"]} target="_blank" rel="noreferrer noopener" className="underline underline-offset-2 hover:text-foreground">
+              <a href={SOURCE_URL[tab === "trend" ? basis : "recidivism"]} target="_blank" rel="noreferrer noopener" className="font-semibold text-jade-ink hover:text-foreground">
                 원본 자료 보기
               </a>
             </>

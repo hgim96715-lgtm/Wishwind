@@ -153,7 +153,7 @@ function CaseFeedbackLinks({ slug }: { slug: string }) {
         <p className="font-display text-lg font-extrabold">기록을 함께 바로잡아 주세요</p>
         <p className="mt-1 text-sm leading-6 text-muted break-keep">
           틀린 내용이나 내려야 할 정보가 있다면 알려 주세요. 확인한 뒤 고치거나 내립니다.{" "}
-          <Link href="/principles" className="underline underline-offset-4 hover:text-foreground">운영 원칙</Link>
+          <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">운영 원칙</Link>
         </p>
       </div>
       <div className="flex shrink-0 flex-wrap gap-2">
@@ -274,7 +274,7 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
           <Image src={data.imageData} alt={data.imageAlt} width={900} height={900} unoptimized className="h-auto w-full rounded-lg object-contain" />
           {(data.imageCredit || data.imageSourceUrl) && <figcaption className="mt-3 text-xs leading-5 text-muted">
             {data.imageCredit}{data.imageCredit && data.imageSourceUrl && " · "}
-            {data.imageSourceUrl && <a href={data.imageSourceUrl} target="_blank" rel="noreferrer noopener" className="underline underline-offset-2">이미지 출처</a>}
+            {data.imageSourceUrl && <a href={data.imageSourceUrl} target="_blank" rel="noreferrer noopener" className="font-semibold text-jade-ink hover:text-foreground">이미지 출처</a>}
           </figcaption>}
         </figure>
       )}
@@ -297,7 +297,7 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
       )}
       {data.overviewLinkLabel && data.overviewLinkUrl && (
         <div className="max-w-3xl border-l-2 border-brand/60 py-2 pl-5 sm:pl-6">
-          <a href={data.overviewLinkUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex max-w-full items-start gap-1.5 text-sm font-medium leading-6 text-foreground underline decoration-line underline-offset-4 transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:text-base">
+          <a href={data.overviewLinkUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex max-w-full items-start gap-1.5 text-sm font-medium leading-6 text-foreground transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:text-base">
             <span className="min-w-0 break-words">{data.overviewLinkLabel}</span>
             <LuArrowUpRight aria-hidden className="mt-1 size-4 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             <span className="sr-only"> (새 창에서 열림)</span>
@@ -344,7 +344,7 @@ function CaseTechniques({ slug }: { slug: string }) {
           </summary>
           <p className="mt-3 text-sm leading-7 text-muted">{t.detail}</p>
           {t.link && (
-            <Link href={t.link.href} className="mt-2 inline-block text-sm font-medium text-jade-ink underline underline-offset-4">
+            <Link href={t.link.href} className="mt-2 inline-block text-sm font-medium text-jade-ink">
               {t.link.label}
             </Link>
           )}

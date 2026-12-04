@@ -20,7 +20,7 @@ export function WithdrawButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="px-2 py-2 text-xs text-subtle underline underline-offset-2 hover:text-foreground"
+        className="px-2 py-2 text-xs text-subtle hover:text-foreground"
       >
         탈퇴하기
       </button>

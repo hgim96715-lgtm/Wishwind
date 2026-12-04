@@ -73,7 +73,7 @@ function SectionHead({ id, title, sub, link }: { id: string; title: string; sub?
         {sub && <p className="mt-1.5 text-sm text-muted">{sub}</p>}
       </div>
       {link && (
-        <Link href={link.href} className="self-start whitespace-nowrap text-sm font-medium text-muted underline-offset-4 hover:text-foreground hover:underline sm:self-auto sm:pb-1">
+        <Link href={link.href} className="inline-flex min-h-9 shrink-0 items-center gap-1 self-start whitespace-nowrap rounded-full bg-surface px-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background sm:self-auto">
           {link.label}
         </Link>
       )}
@@ -168,7 +168,7 @@ function WireRow({ it }: { it: BoardItem }) {
       <a href={it.href} {...ext(it)} className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-3 px-6 py-4 transition-colors hover:bg-background/50 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:px-8">
         <span className="pt-0.5 text-sm tabular-nums text-subtle">{it.time}</span>
         <span className="min-w-0">
-          <span className="block font-semibold leading-snug break-keep underline-offset-4 group-hover:underline">{it.title}</span>
+          <span className="block font-semibold leading-snug break-keep group-hover:text-brand-fg">{it.title}</span>
           <span className="mt-1.5 flex flex-wrap gap-x-3 text-xs text-muted">
             <span style={{ color: it.kindColor }}>{it.kind}</span>
             {it.source && <span>{it.source}</span>}
@@ -199,7 +199,7 @@ function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] 
           <span className="tabular-nums text-subtle">{lead.time}</span>
           {lead.region && <span className="text-subtle">{WIRE_COUNTRY[lead.region] ?? lead.region}</span>}
         </p>
-        <h3 className="mt-4 font-display text-[clamp(1.45rem,4.2vw,2.1rem)] font-extrabold leading-[1.35] tracking-[-0.01em] break-keep decoration-2 underline-offset-[6px] group-hover:underline">
+        <h3 className="mt-4 font-display text-[clamp(1.45rem,4.2vw,2.1rem)] font-extrabold leading-[1.35] tracking-[-0.01em] break-keep group-hover:text-brand-fg">
           {lead.title}
         </h3>
         {lead.source && <p className="mt-3 text-sm text-muted">{lead.source}</p>}
@@ -248,7 +248,7 @@ function RecentCases({ cases }: { cases: Briefing["recentCases"] }) {
                     <span>{COUNTRY_LABEL[caseRoomCountry(c.country)]}</span>
                     <span className="ml-auto">{formatDate(c.createdAt)}</span>
                   </span>
-                  <span className="mt-3 block text-lg font-bold leading-snug tracking-tight break-keep underline-offset-4 group-hover:underline">{c.title}</span>
+                  <span className="mt-3 block text-lg font-bold leading-snug tracking-tight break-keep group-hover:text-brand-fg">{c.title}</span>
                   <span className="mt-2 line-clamp-3 block text-sm leading-6 text-muted">{c.summary}</span>
                 </span>
               </Link>
@@ -299,7 +299,7 @@ function PostCard({ post }: { post: BriefingPost }) {
         <details className="group mt-2">
           <summary className="cursor-pointer list-none text-sm leading-relaxed text-muted">
             <span className="group-open:hidden">
-              {post.body.slice(0, 200)}… <span className="text-foreground underline">더 읽기</span>
+              {post.body.slice(0, 200)}… <span className="font-semibold text-jade-ink">더 읽기</span>
             </span>
           </summary>
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted">{post.body}</p>

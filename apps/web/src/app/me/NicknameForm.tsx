@@ -37,7 +37,7 @@ export function NicknameForm({ initial }: { initial: string }) {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="mt-2 text-xs text-subtle underline underline-offset-2 hover:text-foreground">
+      <button type="button" onClick={() => setOpen(true)} className="mt-2 text-xs text-subtle hover:text-foreground">
         닉네임 바꾸기
       </button>
     );

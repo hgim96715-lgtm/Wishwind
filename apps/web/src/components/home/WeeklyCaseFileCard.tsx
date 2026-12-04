@@ -76,7 +76,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
               <span>{weekRangeLabel(pick.weekStart, pick.weekEnd)}</span>
             </div>
             <h2 id="weekly-title" className="mt-2 text-2xl font-bold leading-tight tracking-tight">
-              <Link href={caseHref} className="decoration-brand/40 underline-offset-4 hover:underline">
+              <Link href={caseHref} className="decoration-brand/40">
                 {pick.case.title}
               </Link>
             </h2>

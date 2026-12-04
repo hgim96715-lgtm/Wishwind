@@ -104,7 +104,7 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
               확인이 끝날 때까지 해당 내용을 먼저 비공개로 돌리는 것을 원칙으로 합니다.
             </p>
             <p className="mt-1">
-              답변을 이 페이지가 아닌 곳에서 받기를 원하시면 <a href="mailto:hgim96715@gmail.com" className="font-medium text-foreground underline underline-offset-2">메일</a>로 보내 주셔도 됩니다.
+              답변을 이 페이지가 아닌 곳에서 받기를 원하시면 <a href="mailto:hgim96715@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">메일</a>로 보내 주셔도 됩니다.
             </p>
           </div>
         )}

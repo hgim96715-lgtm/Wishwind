@@ -41,7 +41,7 @@ export default function ReelCasesPage() {
             <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background">
               <FaYoutube aria-hidden className="size-4" /> 유튜브
             </a>
-            <Link href="/cases" className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-muted underline-offset-4 hover:text-foreground hover:underline">
+            <Link href="/cases" className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background">
               사건방 전체 보기
             </Link>
           </div>

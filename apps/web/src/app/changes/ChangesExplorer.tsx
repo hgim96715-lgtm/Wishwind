@@ -33,7 +33,7 @@ export function ChangesExplorer({ items, initialCaseSlug }: { items: CaseChangeW
 
   return (
     <section className="mt-8" aria-label="사건이 바꾼 것들 둘러보기">
-      {caseSlug && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-jade-wash px-4 py-3 text-sm"><span>{items.find((item) => item.case.slug === caseSlug)?.case.title ?? "선택한 사건"}의 변화</span><Link href="/changes#case-changes" onClick={() => setCaseSlug("")} className="font-semibold text-jade-ink underline underline-offset-4">모든 이야기 보기</Link></div>}
+      {caseSlug && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-jade-wash px-4 py-3 text-sm"><span>{items.find((item) => item.case.slug === caseSlug)?.case.title ?? "선택한 사건"}의 변화</span><Link href="/changes#case-changes" onClick={() => setCaseSlug("")} className="font-semibold text-jade-ink">모든 이야기 보기</Link></div>}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <label htmlFor="change-search" className="sr-only">관심 있는 변화를 찾아보세요</label>
         <div className="relative lg:w-72 lg:shrink-0">
@@ -95,11 +95,11 @@ function ChangeEntry({ item }: { item: CaseChangeWithCase }) {
       </p>
       <h3 className="mt-1.5 font-display text-xl font-extrabold leading-snug break-keep [overflow-wrap:anywhere]">{item.name}</h3>
       <p className="mt-1.5 text-sm text-muted">
-        <Link href={`/cases/${item.case.slug}`} className="font-medium text-foreground underline decoration-line underline-offset-4 hover:decoration-current">{item.case.title}</Link>
+        <Link href={`/cases/${item.case.slug}`} className="font-semibold text-jade-ink hover:text-foreground">{item.case.title}</Link>
         에서 비롯됐어요
       </p>
       <div className="max-w-xl"><RelatedDescription text={item.description} /></div>
-      <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex items-center gap-1 text-xs text-subtle underline-offset-2 hover:text-foreground hover:underline">출처 {item.sourceTitle} <LinkArrow direction="external" /></a>
+      <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex items-center gap-1 text-xs text-subtle hover:text-foreground">출처 {item.sourceTitle} <LinkArrow direction="external" /></a>
     </li>
   );
 }

@@ -84,7 +84,7 @@ async function MyLog({ searchParams }: { searchParams: PageProps<"/me">["searchP
         <WithdrawButton />
         <p className="w-full text-xs leading-5 text-subtle">
           탈퇴하면 계정 연결 정보만 지워지고, 남긴 글은 익명 글로 남습니다. 글을 지우고 싶다면{" "}
-          <Link href="/contact" className="underline underline-offset-2">
+          <Link href="/contact" className="font-semibold text-jade-ink hover:text-foreground">
             문의하기
           </Link>
           로 알려 주세요.

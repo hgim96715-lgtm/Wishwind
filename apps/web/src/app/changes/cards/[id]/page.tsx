@@ -52,7 +52,7 @@ async function Story({ id }: { id: string }) {
 
           <div className="mt-10 rounded-2xl bg-surface p-5 text-sm">
             <p className="font-semibold">출처</p>
-            <a href={story.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-start gap-1 break-all text-jade-ink underline underline-offset-4">
+            <a href={story.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-start gap-1 break-all text-jade-ink">
               {story.sourceTitle}
               <LuArrowUpRight aria-hidden className="mt-0.5 size-4 shrink-0" />
             </a>
@@ -81,7 +81,7 @@ async function Story({ id }: { id: string }) {
                   <div className="flex justify-center py-3">
                     <StoryFan story={s} className="relative ml-10 aspect-[4/5] w-32" />
                   </div>
-                  <h3 className="mt-3 font-display text-lg font-extrabold leading-snug break-keep group-hover:underline">{s.title}</h3>
+                  <h3 className="mt-3 font-display text-lg font-extrabold leading-snug break-keep group-hover:text-brand-fg">{s.title}</h3>
                   <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-muted">{s.summary}</p>
                 </Link>
               </li>

@@ -50,7 +50,7 @@ function StoryTile({ story }: { story: CardStory }) {
         <StoryFan story={story} className="relative ml-10 aspect-[4/5] w-40 sm:w-44" />
       </div>
       <p className="mt-4 text-xs font-semibold text-jade-ink">카드뉴스 {story.slides.length}장</p>
-      <h3 className="mt-1.5 font-display text-xl font-extrabold leading-snug break-keep underline-offset-4 group-hover:underline">{story.title}</h3>
+      <h3 className="mt-1.5 font-display text-xl font-extrabold leading-snug break-keep group-hover:text-brand-fg">{story.title}</h3>
       <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted">{story.summary}</p>
     </Link>
   );

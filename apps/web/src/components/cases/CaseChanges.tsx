@@ -20,7 +20,7 @@ export function CaseChanges({ items, caseSlug }: { items: CaseChange[]; caseSlug
           </li>
         ))}
       </ul>
-      <Link href={`/changes?case=${encodeURIComponent(caseSlug)}#case-changes`} className="mt-3 inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-jade-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade">이 사건이 바꾼 것 자세히 보기 <LinkArrow /></Link>
+      <Link href={`/changes?case=${encodeURIComponent(caseSlug)}#case-changes`} className="mt-3 inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-jade-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade">이 사건이 바꾼 것 자세히 보기 <LinkArrow /></Link>
     </section>
   );
 }
