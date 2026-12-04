@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: 변형은 기기 설정이 아니라 사이트 테마(data-theme)를 따름 */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* 밝은 화면: 따뜻한 오프화이트 톤 (어두운 화면은 아래 data-theme="dark" 규칙)
    - 순백(#fff) 대신 살짝 누런 회색 배경 → 눈부심 줄이고 종이/매거진 느낌
    - 글자는 순흑 대신 짙은 갈회색 → 대비는 충분(WCAG AA 이상)하되 딱딱하지 않게 */
@@ -845,4 +848,5 @@ html:has(.home-scene) body { background-color: transparent; background-image: no
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]):has(.home-scene) { background-color: #1b2322; }
 }
+
 

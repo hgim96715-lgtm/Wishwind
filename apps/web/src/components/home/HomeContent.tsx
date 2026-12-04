@@ -121,9 +121,9 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
             </Link>
             <div className="flex flex-col gap-1.5 text-xs">
               {[
-                { label: lang === "ko" ? "긴급" : "Emergency", n: "112", color: "text-[#c0392b]" },
-                { label: lang === "ko" ? "실종" : "Missing", n: "182", color: "text-teal-600 dark:text-teal-300" },
-                { label: lang === "ko" ? "마음" : "Crisis", n: "109", color: "text-blue-600 dark:text-blue-300" },
+                { label: lang === "ko" ? "긴급" : "Emergency", n: "112", color: "text-[#b04a3a] dark:text-[#e59a86]" },
+                { label: lang === "ko" ? "실종" : "Missing", n: "182", color: "text-[#2f7468] dark:text-[#8fcfc2]" },
+                { label: lang === "ko" ? "마음" : "Crisis", n: "109", color: "text-[#3f6390] dark:text-[#9fbbe0]" },
               ].map((c) => <a key={c.n} href={`tel:${c.n}`} aria-label={`${c.label} ${c.n} 전화 걸기`} className={`flex items-center justify-between rounded-lg px-2.5 py-2 hover:bg-black/5 dark:hover:bg-white/5 ${c.color}`}><span className="font-medium">{c.label}</span><span className="font-semibold tabular-nums">{c.n}</span></a>)}
             </div>
           </div>
