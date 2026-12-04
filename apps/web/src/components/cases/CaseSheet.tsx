@@ -50,7 +50,7 @@ export function CaseSheet({
   }
 
   return (
-    <div className="home-scene fixed inset-x-0 top-0 z-[70] h-lvh overflow-y-auto overscroll-contain bg-background sm:bg-transparent" role="dialog" aria-modal="true" aria-label={title ? `${title} 사건 파일` : "사건 파일"}>
+    <div data-case-sheet className="home-scene fixed inset-x-0 top-0 z-[70] h-lvh overflow-y-auto overscroll-contain bg-background sm:bg-transparent" role="dialog" aria-modal="true" aria-label={title ? `${title} 사건 파일` : "사건 파일"}>
       <ScrollLock />
       <CaseSheetEsc href={closeHref} back={back} />
       <CaseSheetClose href={closeHref} back={back} label="사건 파일 닫기" className="fixed inset-0 hidden cursor-default bg-[#2b2218]/45 backdrop-blur-[2px] sm:block">{null}</CaseSheetClose>

@@ -10,6 +10,9 @@ import { useEffect } from "react";
 export function useCloseSheet(href: string, back: boolean) {
   const router = useRouter();
   return () => {
+    // 목록을 서버에서 다시 받아 오는 동안 기다리지 않도록 서류철을 바로 숨기고 스크롤을 풀어 줌
+    document.querySelectorAll<HTMLElement>("[data-case-sheet]").forEach((el) => { el.hidden = true; });
+    document.documentElement.style.overflow = "";
     if (back && window.history.length > 1) router.back();
     else router.push(href, { scroll: false });
   };
