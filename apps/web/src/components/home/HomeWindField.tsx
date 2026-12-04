@@ -97,16 +97,29 @@ function layout(count: number, named: boolean): Wheel[] {
   return wheels.sort((a, b) => a.layer - b.layer);
 }
 
-function readPalette(el: HTMLElement): Palette {
+/** 풍경 색은 CSS(.home-scene)에서 읽음. 스타일이 아직 안 붙었으면 테마에 맞는 기본값을 씀 */
+const FALLBACK = {
+  light: { skyTop: "#c3d2ea", skyLow: "#f7e5cf", hills: ["#b0c1de", "#d0daec", "#eef1f7"], stick: "rgba(29,36,64,0.32)", cap: "#ffffff", highlight: "#1b2240" },
+  dark: { skyTop: "#141d38", skyLow: "#39456e", hills: ["#2a375e", "#1f2a4c", "#161d37"], stick: "rgba(214,222,240,0.42)", cap: "#f4ecdd", highlight: "#f1ebe0" },
+} as const;
+
+function readPalette(el: HTMLElement): { palette: Palette; ready: boolean } {
   const css = getComputedStyle(el);
   const v = (name: string) => css.getPropertyValue(name).trim();
+  const theme = document.documentElement.dataset.theme;
+  const dark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const f = dark ? FALLBACK.dark : FALLBACK.light;
+  const ready = v("--sky-top") !== "";
   return {
-    skyTop: v("--sky-top"),
-    skyLow: v("--sky-low"),
-    hills: [v("--hill-back"), v("--hill-mid"), v("--ground")],
-    stick: v("--stick"),
-    cap: v("--pin-cap"),
-    highlight: v("--foreground"),
+    ready,
+    palette: {
+      skyTop: v("--sky-top") || f.skyTop,
+      skyLow: v("--sky-low") || f.skyLow,
+      hills: [v("--hill-back") || f.hills[0], v("--hill-mid") || f.hills[1], v("--ground") || f.hills[2]],
+      stick: v("--stick") || f.stick,
+      cap: v("--pin-cap") || f.cap,
+      highlight: v("--foreground") || f.highlight,
+    },
   };
 }
 
@@ -135,7 +148,8 @@ export function HomeWindField({ items }: { items: WindCase[] }) {
     if (!ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let palette = readPalette(box);
+    let { palette, ready } = readPalette(box);
+    const refresh = () => ({ palette, ready } = readPalette(box));
     let wheels: Wheel[] = [];
     let w = 0;
     let h = 0;
@@ -274,6 +288,8 @@ export function HomeWindField({ items }: { items: WindCase[] }) {
     };
 
     const draw = () => {
+      // 스타일시트가 늦게 붙는 경우(개발 서버·느린 네트워크) 붙은 뒤 색을 다시 읽음
+      if (!ready) refresh();
       const sky = ctx.createLinearGradient(0, 0, 0, top + band * 0.5);
       sky.addColorStop(0, palette.skyTop);
       sky.addColorStop(1, palette.skyLow);
@@ -297,7 +313,7 @@ export function HomeWindField({ items }: { items: WindCase[] }) {
     ro.observe(box);
     ro.observe(copy);
     // 화면 테마를 바꾸면 풍경 색도 바로 바꿈
-    const mo = new MutationObserver(() => { palette = readPalette(box); draw(); });
+    const mo = new MutationObserver(() => { refresh(); draw(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerdown", onMove);
