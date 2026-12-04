@@ -105,11 +105,16 @@ export function MissingPictureBook() {
       return n && n.length === 3 ? `rgb(${n.map(v => Math.round(v * 0.7)).join(",")})` : c;
     };
     metas.forEach(m => { m.content = dim(m.content); });
+    const edge = { top: html.style.getPropertyValue("--edge-top"), bottom: html.style.getPropertyValue("--edge-bottom") };
+    if (edge.top) html.style.setProperty("--edge-top", dim(edge.top));
+    html.style.setProperty("--edge-bottom", "#fbf6ea");
     return () => {
       body.position = prev.position; body.top = prev.top; body.width = prev.width;
       html.style.overflow = prev.overflow;
       html.style.backgroundColor = before.bg; html.style.backgroundImage = before.image;
       metas.forEach((m, i) => { m.content = before.metas[i]; });
+      if (edge.top) html.style.setProperty("--edge-top", edge.top);
+      if (edge.bottom) html.style.setProperty("--edge-bottom", edge.bottom);
       delete html.dataset.gardenSheet;
       window.scrollTo(0, y);
     };

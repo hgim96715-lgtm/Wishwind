@@ -153,12 +153,15 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
       root.backgroundRepeat = "no-repeat";
       root.backgroundSize = "100% 50vh";
       root.backgroundPosition = "top";
+      // iOS 26 Safari는 theme-color 대신 화면 위·아래 가장자리에 붙은 고정 요소의 바탕색으로 상태 표시줄·주소창을 칠함
+      root.setProperty("--edge-top", top);
+      root.setProperty("--edge-bottom", ground);
       // 위 상태 표시줄은 theme-color(하늘 색), 아래 주소창은 페이지 바탕(땅 색)을 보고 칠해짐
       document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); m.content = top; });
     });
     return () => cancelAnimationFrame(f);
   }, [clock, sky]);
-  useEffect(() => () => { const root = document.documentElement.style; root.backgroundColor = ""; root.backgroundImage = ""; root.backgroundRepeat = ""; root.backgroundSize = ""; root.backgroundPosition = ""; }, []);
+  useEffect(() => () => { const root = document.documentElement.style; root.backgroundColor = ""; root.backgroundImage = ""; root.backgroundRepeat = ""; root.backgroundSize = ""; root.backgroundPosition = ""; root.removeProperty("--edge-top"); root.removeProperty("--edge-bottom"); }, []);
   const snowing = winter || sky === "snow";
 
   useEffect(() => {
@@ -227,6 +230,8 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
         <image className="gf-baramong" href={winter ? "/images/winter-garden/baramong.webp" : "/images/rooms/missing-character.webp"} x="660" y="464" width="124" height="124" />
       </svg>
       <span ref={probe} className="gf-probe" aria-hidden="true" />
+      <span className="gf-edge gf-edge-top" aria-hidden="true" />
+      <span className="gf-edge gf-edge-bottom" aria-hidden="true" />
       <div className="gf-stars" aria-hidden="true" />
       {snowing && <div className="gf-snow" aria-hidden="true" />}
       {sky === "rain" && <div className="gf-rain" aria-hidden="true" />}

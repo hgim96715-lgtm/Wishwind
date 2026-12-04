@@ -299,3 +299,10 @@ html:has(.gp) body { overscroll-behavior-x: none; }
 
 /* 색을 읽어 오는 보이지 않는 표본 (GardenField가 위·아래 브라우저 테두리 색을 맞출 때 씀) */
 .gf-probe { position: absolute; width: 0; height: 0; overflow: hidden; color: var(--gf-top); background-color: var(--background); pointer-events: none; }
+
+/* 아이폰(iOS 26 Safari) 위 상태 표시줄·아래 주소창 색 맞추기용 가장자리 띠: 화면 위·아래에 붙은 얇은 고정 띠.
+   위 띠는 하늘 맨 위 색, 아래 띠는 땅(목록 바탕) 색이라 페이지와 같은 색으로 눈에 띄지 않음.
+   카드가 열리면 위는 어둡게 덮은 색, 아래는 카드 종이 색으로 바뀜 (MissingPictureBook) */
+.gf-edge { position: fixed; left: 0; right: 0; z-index: 45; height: 3px; pointer-events: none; }
+.gf-edge-top { top: 0; background: var(--edge-top, transparent); }
+.gf-edge-bottom { bottom: 0; background: var(--edge-bottom, transparent); }
