@@ -280,3 +280,7 @@
   .gf-tape { width: 42px; height: 14px; top: -7px; }
   .gf-today h2 { margin-bottom: .8rem; font-size: .95rem; }
 }
+
+/* 아이폰 Safari: 페이지 어디서든 가로로 밀리지 않게 정원 페이지에서만 문서 가로 넘침을 잘라 냄 */
+html:has(.gp), html:has(.gp) body { overflow-x: clip; }
+html:has(.gp) body { overscroll-behavior-x: none; }
