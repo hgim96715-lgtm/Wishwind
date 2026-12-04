@@ -3,14 +3,12 @@ import { LuPin } from "react-icons/lu";
 import { TimeAgo } from "@/components/common/TimeAgo";
 import type { BoardItem } from "@/components/briefing/DepartureBoard";
 // 안내판형(DepartureBoard)도 남겨 둠. 같은 items로 바꿔 끼울 수 있음
-import { HeadlineBoard } from "@/components/briefing/HeadlineBoard";
 import { CrimeStats } from "@/components/stats/CrimeStats";
 import { getPoliceCounts } from "@/lib/stats/api";
 import { getBriefing, type Briefing, type BriefingKind, type BriefingPost } from "@/lib/briefing/api";
 import { ApiUnavailableError } from "@/lib/cases/api";
 import { CATEGORY_COLOR, CATEGORY_LABEL, COUNTRY_LABEL, caseRoomCountry, caseStamp, stampOfKey } from "@/lib/cases/labels";
 import type { Country } from "@/lib/cases/types";
-import { BriefingLayout } from "@/components/briefing/BriefingLayout";
 import { NewMissingCard } from "@/components/briefing/NewMissingCard";
 
 const KIND: Record<BriefingKind, { label: string; color: string; tab: string }> = {
@@ -65,15 +63,32 @@ function boardItems(data: Briefing): BoardItem[] {
 }
 
 
+/** 홈과 같은 모양의 구역 제목 */
+function SectionHead({ id, title, sub, link }: { id: string; title: string; sub?: string; link?: { href: string; label: string } }) {
+  return (
+    <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+      <div>
+        <h2 id={id} className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h2>
+        {sub && <p className="mt-1.5 text-sm text-muted">{sub}</p>}
+      </div>
+      {link && (
+        <Link href={link.href} className="self-start whitespace-nowrap text-sm font-medium text-muted underline-offset-4 hover:text-foreground hover:underline sm:self-auto sm:pb-1">
+          {link.label}
+        </Link>
+      )}
+    </div>
+  );
+}
+
 export function BriefingSkeleton() {
   return (
-    <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_300px]" aria-busy>
+    <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_300px]" aria-busy>
       <div className="space-y-4">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-28 animate-pulse rounded-xl bg-line/50" />
+          <div key={i} className="h-28 animate-pulse rounded-2xl bg-surface" />
         ))}
       </div>
-      <div className="h-72 animate-pulse rounded-xl bg-line/50" />
+      <div className="h-72 animate-pulse rounded-2xl bg-surface" />
     </div>
   );
 }
@@ -90,26 +105,22 @@ export async function BriefingFeed() {
   // 경찰청 통계는 곁들이는 정보라 못 받아도 브리핑룸은 그대로 보여 줌 (그 기준 전환 버튼만 빠짐)
   const police = await getPoliceCounts();
   return (
-    <div className="mt-10 space-y-10">
+    <div className="mt-4 space-y-20 md:space-y-24">
       {data.notices.length > 0 && <Notices notices={data.notices} />}
       <div>
-        <BriefingLayout>
-          <div className="grid min-w-0 grid-rows-[auto_1fr]">
-            <h2 id="feed-title" className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-subtle md:min-h-[3rem]">Today&apos;s Briefing</h2>
-            <HeadlineBoard items={boardItems(data)} footer={data.news.length > 0 ? <NewsList news={data.news} /> : undefined} />
-          </div>
-          {data.missing.length > 0 && <div data-missing-column className="grid min-w-0 grid-rows-[auto_1fr]">
-            <div className="mb-3 md:min-h-[3rem]">
-              <h2 id="missing-today-title" className="text-sm font-semibold">오늘 기억해 주세요</h2>
-              <p className="mt-1 text-xs text-muted">FBI·경찰청 공개 정보를 바탕으로 합니다.</p>
+        <SectionHead id="feed-title" title="오늘의 소식" sub="국내외 사건·실종 기사와 브리핑룸 글을 모았어요." />
+        <div className={`grid gap-6 ${data.missing.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_19rem]" : ""}`}>
+          <NewsWire items={boardItems(data)} news={data.news} />
+          {data.missing.length > 0 && (
+            <div className="min-w-0 lg:sticky lg:top-6 lg:self-start">
+              <NewMissing missing={data.missing} />
             </div>
-            <NewMissing missing={data.missing} />
-          </div>}
-        </BriefingLayout>
-        <section aria-labelledby="feed-title" className="mt-6 min-w-0">
+          )}
+        </div>
+        <section aria-labelledby="feed-title" className="mt-5 min-w-0">
           {data.posts.length === 0 ? (
             data.news.length === 0 && (
-              <p className="rounded-xl border border-dashed border-line px-4 py-12 text-center text-sm text-muted">
+              <p className="rounded-2xl bg-surface px-4 py-12 text-center text-sm text-muted">
                 아직 올라온 브리핑이 없습니다. 새 소식이 생기면 이곳에 정리해 두겠습니다.
               </p>
             )
@@ -122,9 +133,9 @@ export async function BriefingFeed() {
               </ul>
               {data.posts.length > POSTS_SHOWN && (
                 <details className="group mt-4">
-                  <summary className="cursor-pointer list-none text-sm text-muted hover:text-foreground">
-                    <span className="group-open:hidden">브리핑 {data.posts.length - POSTS_SHOWN}개 더 보기 ↓</span>
-                    <span className="hidden group-open:inline">접기 ↑</span>
+                  <summary className="inline-flex min-h-10 cursor-pointer list-none items-center rounded-full bg-surface px-4 text-sm font-medium text-muted hover:text-foreground">
+                    <span className="group-open:hidden">브리핑 {data.posts.length - POSTS_SHOWN}개 더 보기</span>
+                    <span className="hidden group-open:inline">접기</span>
                   </summary>
                   <ul className="mt-4 space-y-4">
                     {data.posts.slice(POSTS_SHOWN).map((p) => (
@@ -146,14 +157,61 @@ export async function BriefingFeed() {
 
 const REGION_FLAG = { KR: "🇰🇷", US: "🇺🇸", GB: "🇬🇧", JP: "🇯🇵", CN: "🇨🇳", OTHER: "🌐" } as const;
 
+const WIRE_COUNTRY: Record<string, string> = { KR: "한국", US: "미국", GB: "영국", JP: "일본", CN: "기타", OTHER: "기타" };
+
+/** 오늘의 소식: 맨 위 한 건은 크게, 이어지는 소식은 시각 순 목록. 나머지 기사는 펼쳐 봄 */
+function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] }) {
+  if (items.length === 0) return null;
+  const [lead, ...rest] = items;
+  const ext = (it: BoardItem) => (it.external ? { target: "_blank", rel: "noreferrer noopener" } : {});
+  return (
+    <div className="min-w-0 overflow-hidden rounded-3xl bg-surface">
+      <a href={lead.href} {...ext(lead)} className="group block px-6 pb-7 pt-6 sm:px-8 sm:pt-8">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          <span className="relative flex size-2">
+            <span className="absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:hidden" style={{ backgroundColor: lead.kindColor }} />
+            <span className="relative size-2 rounded-full" style={{ backgroundColor: lead.kindColor }} />
+          </span>
+          <span className="font-semibold" style={{ color: lead.kindColor }}>{lead.kind}</span>
+          <span className="tabular-nums text-subtle">{lead.time}</span>
+          {lead.region && <span className="text-subtle">{WIRE_COUNTRY[lead.region] ?? lead.region}</span>}
+        </p>
+        <h3 className="mt-4 text-[clamp(1.45rem,4.2vw,2.15rem)] font-extrabold leading-[1.28] tracking-[-0.025em] break-keep decoration-2 underline-offset-[6px] group-hover:underline">
+          {lead.title}
+        </h3>
+        {lead.source && <p className="mt-3 text-sm text-muted">{lead.source}</p>}
+      </a>
+      {rest.length > 0 && (
+        <ol className="border-t border-line">
+          {rest.slice(0, 6).map((it) => (
+            <li key={it.id} className="border-b border-line last:border-b-0">
+              <a href={it.href} {...ext(it)} className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-3 px-6 py-4 transition-colors hover:bg-background/50 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:px-8">
+                <span className="pt-0.5 text-sm tabular-nums text-subtle">{it.time}</span>
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-snug break-keep underline-offset-4 group-hover:underline">{it.title}</span>
+                  <span className="mt-1.5 flex flex-wrap gap-x-3 text-xs text-muted">
+                    <span style={{ color: it.kindColor }}>{it.kind}</span>
+                    {it.source && <span>{it.source}</span>}
+                    {it.region && <span>{WIRE_COUNTRY[it.region] ?? it.region}</span>}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )}
+      {news.length > 0 && <NewsList news={news} />}
+    </div>
+  );
+}
+
 /** 헤드라인판 아래 한 줄. 펼치면 새 소식 전체 목록 (기사 본문은 옮기지 않고 제목·언론사·원문 링크만) */
 function NewsList({ news }: { news: Briefing["news"] }) {
   return (
-    <details className="group border-t border-line px-5 py-2.5">
-      <summary className="flex cursor-pointer list-none items-center gap-2 text-sm text-muted hover:text-foreground">
-        <span className="font-mono text-[11px] tracking-wider text-jade-ink-soft">NEWS</span>
-        <span className="group-open:hidden">새 소식 전체 보기 ({news.length}건) ↓</span>
-        <span className="hidden group-open:inline">접기 ↑</span>
+    <details className="group border-t border-line px-6 py-4 sm:px-8">
+      <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-muted hover:text-foreground">
+        <span className="group-open:hidden">새 소식 {news.length}건 모두 보기</span>
+        <span className="hidden group-open:inline">접기</span>
       </summary>
       <ul className="mt-1 divide-y divide-line/70">
         {news.map((n) => (
@@ -197,39 +255,37 @@ function RecentCases({ cases }: { cases: Briefing["recentCases"] }) {
   if (cases.length === 0) return null;
   return (
     <section aria-labelledby="recent-title">
-      <div className="mb-4 flex items-baseline justify-between">
-        <h2 id="recent-title" className="text-lg font-semibold">
-          최근 들어온 사건 파일
-        </h2>
-        <Link href="/cases" className="text-sm text-brand-fg transition-opacity hover:opacity-70">
-          사건방 전체 보기
-        </Link>
-      </div>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {cases.slice(0, 3).map((c) => (
-          <li key={c.slug}>
-            <Link
-              href={`/cases/${c.slug}`}
-              className="block h-full rounded-xl border border-line bg-surface p-4 transition-colors hover:border-foreground/30"
-            >
-              <div className="flex items-center gap-2 text-xs">
-                <span className="font-medium" style={{ color: CATEGORY_COLOR[c.category] }}>
+      <SectionHead id="recent-title" title="최근 들어온 사건 파일" sub="사건방에 새로 정리된 사건이에요." link={{ href: "/cases", label: "사건방 전체 보기" }} />
+      <ul className="grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {cases.slice(0, 3).map((c) => {
+          const color = CATEGORY_COLOR[c.category];
+          const stamp = caseStamp(c);
+          return (
+            <li key={c.slug}>
+              {/* 서류철 모양: 위 탭에 사건 종류, 안쪽에 제목과 요약 */}
+              <Link href={`/cases/${c.slug}`} className="group flex h-full flex-col outline-none">
+                <span
+                  className="relative z-10 ml-4 inline-flex w-fit items-center gap-1.5 rounded-t-xl px-3.5 pb-1.5 pt-2 text-xs font-semibold"
+                  style={{ backgroundColor: `color-mix(in srgb, ${color} 22%, var(--surface))`, color }}
+                >
                   {CATEGORY_LABEL[c.category]}
                 </span>
                 <span
-                  className="rounded-full border px-1.5 py-px text-[11px]"
-                  style={{ color: caseStamp(c).color, borderColor: `${caseStamp(c).color}55` }}
+                  className="flex flex-1 flex-col rounded-2xl border-t-[3px] bg-surface p-5 transition-transform duration-300 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-foreground motion-reduce:transition-none"
+                  style={{ borderTopColor: `color-mix(in srgb, ${color} 22%, var(--surface))` }}
                 >
-                  {caseStamp(c).label}
+                  <span className="flex items-center gap-2 text-xs text-subtle">
+                    <span className="rounded-full border px-2 py-px font-semibold" style={{ color: stamp.color, borderColor: `${stamp.color}66` }}>{stamp.label}</span>
+                    <span>{COUNTRY_LABEL[caseRoomCountry(c.country)]}</span>
+                    <span className="ml-auto">{formatDate(c.createdAt)}</span>
+                  </span>
+                  <span className="mt-3 block text-lg font-bold leading-snug tracking-tight break-keep underline-offset-4 group-hover:underline">{c.title}</span>
+                  <span className="mt-2 line-clamp-3 block text-sm leading-6 text-muted">{c.summary}</span>
                 </span>
-                <span className="ml-auto text-subtle">{COUNTRY_LABEL[caseRoomCountry(c.country)]}</span>
-              </div>
-              <p className="mt-2 font-semibold leading-snug">{c.title}</p>
-              <p className="mt-1 line-clamp-2 text-sm text-muted">{c.summary}</p>
-              <p className="mt-2 text-xs text-subtle">등록 {formatDate(c.createdAt)}</p>
-            </Link>
-          </li>
-        ))}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -237,7 +293,7 @@ function RecentCases({ cases }: { cases: Briefing["recentCases"] }) {
 
 function Notices({ notices }: { notices: BriefingPost[] }) {
   return (
-    <section aria-label="공지사항" className="rounded-xl border border-steel/30 bg-steel/5 p-5">
+    <section aria-label="공지사항" className="rounded-2xl bg-surface p-5">
       <ul className="space-y-3">
         {notices.map((n) => (
           <li key={n.id}>
@@ -262,17 +318,14 @@ function PostCard({ post }: { post: BriefingPost }) {
   const kind = KIND[post.kind];
   const long = post.body.length > 220;
   return (
-    <li id={`post-${post.id}`} className="relative scroll-mt-24 overflow-hidden rounded-xl border border-line bg-surface p-5 pl-6 shadow-[0_1px_0_rgb(47_44_40/0.04)]">
-      <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ backgroundColor: kind.color }} />
+    <li id={`post-${post.id}`} className="scroll-mt-24 rounded-2xl bg-surface p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-mono font-semibold tracking-wider" style={{ color: kind.color }}>
-          {kind.tab}
-        </span>
-        <span className="text-muted">{kind.label}</span>
+        <span aria-hidden className="size-2 rounded-full" style={{ backgroundColor: kind.color }} />
+        <span className="font-semibold" style={{ color: kind.color }}>{kind.label}</span>
         {post.isPinned && <LuPin aria-label="고정" className="size-3.5 text-subtle" />}
         <span className="ml-auto text-subtle">{formatDate(post.publishedAt)}</span>
       </div>
-      <h3 className="mt-2 text-lg font-semibold leading-snug">{post.title}</h3>
+      <h3 className="mt-2.5 text-lg font-bold leading-snug break-keep">{post.title}</h3>
       {long ? (
         <details className="group mt-2">
           <summary className="cursor-pointer list-none text-sm leading-relaxed text-muted">
@@ -287,7 +340,7 @@ function PostCard({ post }: { post: BriefingPost }) {
       )}
       {post.case && (
         <Link href={`/cases/${post.case.slug}`} className="mt-3 inline-block text-sm text-brand-fg transition-opacity hover:opacity-70">
-          📁 {post.case.title} 사건 파일 보기
+          {post.case.title} 사건 파일 보기
         </Link>
       )}
     </li>

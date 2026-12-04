@@ -56,8 +56,8 @@ function Ticker({ items, paused, still }: { items: BoardItem[]; paused: boolean;
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
-      <span className="flex shrink-0 items-center bg-brand px-2.5 font-mono font-semibold tracking-wider text-white">
-        속보
+      <span className="flex shrink-0 items-center bg-foreground px-3 font-semibold text-background">
+        이어서
       </span>
       <div className={`min-w-0 flex-1 py-2 ${still ? "overflow-x-auto" : "overflow-hidden"}`}>
         <div ref={track} className="flex w-max pl-3 text-muted will-change-transform">
@@ -114,7 +114,7 @@ export function HeadlineBoard({ items, footer }: { items: BoardItem[]; footer?: 
   return (
     <section
       aria-label="헤드라인"
-      className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_0_rgb(47_44_40/0.04)]"
+      className="flex h-full flex-col overflow-hidden rounded-2xl bg-surface"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
@@ -122,20 +122,19 @@ export function HeadlineBoard({ items, footer }: { items: BoardItem[]; footer?: 
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovered(false);
       }}
     >
-      <div className="px-5 pb-4 pt-4">
-        <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-subtle">
+      <div className="flex-1 px-5 pb-4 pt-5 sm:px-6">
+        <div className="flex items-center gap-2 text-xs text-subtle">
           <span className="relative flex size-2">
-            {running && !reduced && <span className="absolute inset-0 animate-ping rounded-full bg-[#c4473b]/50" />}
-            <span className="relative size-2 rounded-full bg-[#c4473b]" />
+            {running && !reduced && <span className="absolute inset-0 animate-ping rounded-full bg-[#e0805c]/50" />}
+            <span className="relative size-2 rounded-full bg-[#e0805c]" />
           </span>
-          <span className="font-semibold text-[#c4473b]">LIVE</span>
-          <span>새 소식</span>
+          <span className="font-semibold text-foreground">방금 들어온 소식</span>
           <span className="ml-auto tabular-nums" suppressHydrationWarning>
             {clock && `KST ${clock}`}
           </span>
         </div>
 
-        <div className="relative mt-3 min-h-[5.5rem] overflow-hidden sm:min-h-[5rem]">
+        <div className="relative mt-4 min-h-[7rem] overflow-hidden sm:min-h-[6.5rem]">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={item.id}
@@ -167,7 +166,7 @@ export function HeadlineBoard({ items, footer }: { items: BoardItem[]; footer?: 
               </p>
               <ItemLink
                 item={item}
-                className="mt-1.5 line-clamp-2 font-serif text-lg font-bold leading-snug text-foreground transition-opacity hover:opacity-70 sm:text-xl"
+                className="mt-2 line-clamp-3 text-xl font-bold leading-snug tracking-tight text-foreground break-keep transition-opacity hover:opacity-70 sm:text-2xl"
               >
                 {item.title}
               </ItemLink>
@@ -175,7 +174,7 @@ export function HeadlineBoard({ items, footer }: { items: BoardItem[]; footer?: 
           </AnimatePresence>
         </div>
 
-        <div className="mt-3 flex items-center gap-1 text-subtle">
+        <div className="mt-4 flex items-center gap-1 text-subtle">
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
@@ -207,7 +206,7 @@ export function HeadlineBoard({ items, footer }: { items: BoardItem[]; footer?: 
               </span>
             ))}
           </div>
-          <span className="ml-2 font-mono text-[11px] tabular-nums">
+          <span className="ml-2 text-xs tabular-nums">
             {at + 1}/{count}
           </span>
         </div>

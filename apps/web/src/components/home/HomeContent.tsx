@@ -149,10 +149,10 @@ export function SiteMenu({ accountLink }: { accountLink?: React.ReactNode }) {
   );
 }
 
-export function HomeMobileHeader({ accountLink }: { accountLink?: React.ReactNode }) {
+export function HomeMobileHeader({ accountLink, overlay = false }: { accountLink?: React.ReactNode; overlay?: boolean }) {
   return (
-    // 언덕 그림 위에 겹쳐 놓는 머리 (md 미만)
-    <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-6 pt-5 max-[319px]:gap-1 md:hidden">
+    // 모바일 머리 (md 미만). overlay면 홈·브리핑룸처럼 풍경 그림 위에 겹쳐 놓음
+    <div className={`flex items-center justify-between gap-4 max-[319px]:gap-1 md:hidden ${overlay ? "absolute inset-x-0 top-0 z-20 px-6 pt-5" : "mb-6"}`}>
       <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={120} height={40} priority className="brand-logo home-brand-logo h-[2.375rem] w-auto max-[319px]:h-7 max-[239px]:h-5" /></Link>
       <div className="flex shrink-0 items-center gap-2 max-[319px]:gap-1">
         <ThemeToggle />
@@ -181,7 +181,7 @@ function HomeContentInner({ children, accountLink, top, hero }: { children: Reac
           <ThemeToggle />
           <SiteMenu accountLink={accountLink} />
         </div>
-        <HomeMobileHeader accountLink={accountLink} />
+        <HomeMobileHeader accountLink={accountLink} overlay />
 
         {/* 첫 화면: 사건 하나가 바람개비 하나인 언덕 */}
         {hero}

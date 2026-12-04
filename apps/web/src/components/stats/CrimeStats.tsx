@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { LuArrowRight, LuChartLine, LuTrendingDown, LuTrendingUp } from "react-icons/lu";
+import { LuArrowRight, LuTrendingDown, LuTrendingUp } from "react-icons/lu";
 import { StatsChart } from "@/components/stats/StatsChart";
 import {
   CHECKED_ON,
@@ -24,8 +24,11 @@ const SOURCE_URL = {
   recidivism: "https://www.index.go.kr/unity/potal/indicator/IndexInfo.do?cdNo=2&clasCd=10&idxCd=F0235",
 } as const;
 
+const seg = (on: boolean) =>
+  `whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors ${on ? "bg-foreground font-semibold text-background" : "text-muted hover:text-foreground"}`;
+
 const chip = (on: boolean) =>
-  `rounded-full border px-3 py-1.5 text-sm transition-colors ${on ? "border-foreground bg-foreground font-semibold text-surface" : "border-line bg-surface hover:border-foreground/40"}`;
+  `rounded-full border px-3 py-1.5 text-sm transition-colors ${on ? "border-foreground bg-foreground font-semibold text-background" : "border-line bg-transparent hover:border-foreground/40"}`;
 
 /** 글자 화살표(→) 대신 쓰는 아이콘. 글자 높이에 맞춰 줄 안에 들어감 */
 function Arrow() {
@@ -60,39 +63,36 @@ export function CrimeStats({ ourCases, police }: { ourCases?: ReactNode; /** 경
   const recLast = rec.points[rec.points.length - 1];
 
   return (
-    <section aria-labelledby="numbers-title" className="mt-14">
-      <h2 id="numbers-title" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-subtle">
-        <LuChartLine aria-hidden className="size-4 text-brand-fg" />
-        숫자로 보기
-      </h2>
-      <p className="mt-1 text-sm text-muted">공식 통계로 범죄가 늘었는지 줄었는지, 다시 죄를 짓는 사람이 얼마나 되는지 봅니다.</p>
+    <section aria-labelledby="numbers-title">
+      <h2 id="numbers-title" className="text-2xl font-bold tracking-tight md:text-3xl">숫자로 보기</h2>
+      <p className="mt-1.5 text-sm text-muted">공식 통계로 범죄가 늘었는지 줄었는지, 다시 죄를 짓는 사람이 얼마나 되는지 봅니다.</p>
 
-      <div role="tablist" aria-label="통계 종류" className="mt-4 flex gap-2">
-        <button type="button" role="tab" aria-selected={tab === "trend"} onClick={() => setTab("trend")} className={chip(tab === "trend")}>
+      <div role="tablist" aria-label="통계 종류" className="mt-5 inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1">
+        <button type="button" role="tab" aria-selected={tab === "trend"} onClick={() => setTab("trend")} className={seg(tab === "trend")}>
           범죄 추이
         </button>
-        <button type="button" role="tab" aria-selected={tab === "recidivism"} onClick={() => setTab("recidivism")} className={chip(tab === "recidivism")}>
+        <button type="button" role="tab" aria-selected={tab === "recidivism"} onClick={() => setTab("recidivism")} className={seg(tab === "recidivism")}>
           재범
         </button>
         {ourCases && (
-          <button type="button" role="tab" aria-selected={tab === "ours"} onClick={() => setTab("ours")} className={chip(tab === "ours")}>
+          <button type="button" role="tab" aria-selected={tab === "ours"} onClick={() => setTab("ours")} className={seg(tab === "ours")}>
             우리 사건 기록
           </button>
         )}
       </div>
 
-      <div className="mt-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+      <div className="mt-4 rounded-2xl bg-surface p-5 sm:p-7">
         {tab === "trend" ? (
           <>
             {policeData.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-b border-line pb-4">
+            <div className="flex flex-wrap gap-x-5 gap-y-2 border-b border-line pb-4">
               {(
                 [
                   ["rate", "인구 10만 명당 (2013~2024)"],
                   ["count", `경찰청 발생 건수 (${policeData[0].points[0][0]}~${policeData[0].points[policeData[0].points.length - 1][0]})`],
                 ] as const
               ).map(([id, text]) => (
-                <button key={id} type="button" aria-pressed={basis === id} onClick={() => { setBasis(id); setCrimeId(id === "rate" ? "all" : "murder"); }} className={`rounded-md border px-3 py-1.5 text-xs transition-colors ${basis === id ? "border-brand-fg font-semibold text-brand-fg" : "border-line text-muted hover:border-foreground/40"}`}>
+                <button key={id} type="button" aria-pressed={basis === id} onClick={() => { setBasis(id); setCrimeId(id === "rate" ? "all" : "murder"); }} className={`border-b-2 pb-1 text-xs transition-colors ${basis === id ? "border-foreground font-semibold text-foreground" : "border-transparent text-muted hover:text-foreground"}`}>
                   {text}
                 </button>
               ))}
@@ -105,20 +105,25 @@ export function CrimeStats({ ourCases, police }: { ourCases?: ReactNode; /** 경
                 </button>
               ))}
             </div>
-            <p className="mt-4 text-lg font-semibold leading-snug">
-              {crime.label}: {crimeChange.first[0]}년 {fmt(crimeChange.first[1])}건<Arrow />{crimeChange.last[0]}년 {fmt(crimeChange.last[1])}건{" "}
-              <span className={crimeChange.pct <= 0 ? "text-jade-ink" : "text-clay-ink"}>({pctText(crimeChange.pct)})</span>
-            </p>
-            <p className="text-xs text-subtle">{basis === "rate" ? "인구 10만 명당 발생건수 (검찰 집계)" : "발생 건수 (경찰 집계, 인구로 나누지 않음)"}</p>
-            <div className="mt-3">
+            <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:items-center lg:gap-10">
+            <div>
+              <p className="text-sm font-semibold">{crime.label}</p>
+              <p className={`mt-1 text-[clamp(3rem,10vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums ${crimeChange.pct <= 0 ? "text-jade-ink" : "text-clay-ink"}`}>{pctText(crimeChange.pct)}</p>
+              <p className="mt-3 text-sm leading-6 text-muted">
+                {crimeChange.first[0]}년 {fmt(crimeChange.first[1])}건<Arrow />{crimeChange.last[0]}년 {fmt(crimeChange.last[1])}건
+              </p>
+              <p className="mt-1 text-xs text-subtle">{basis === "rate" ? "인구 10만 명당 발생건수 (검찰 집계)" : "발생 건수 (경찰 집계, 인구로 나누지 않음)"}</p>
+            </div>
+            <div>
               <StatsChart
                 series={[{ id: crime.id, label: crime.label, color: "var(--color-brand-fg)", points: crime.points }]}
                                 label={`${crime.label} ${basis === "rate" ? "인구 10만 명당 발생건수" : "발생 건수"} 추이`}
               />
             </div>
+            </div>
             {basis === "rate" && CRIME_NOTES[crime.id] && <p className="mt-2 text-sm leading-6 text-muted">{CRIME_NOTES[crime.id]}</p>}
 
-            <div className="mt-5 overflow-x-auto">
+            <div className="mt-8 overflow-x-auto">
               <table className="w-full min-w-[22rem] text-sm">
                 <caption className="pb-2 text-left text-xs text-subtle">
                   {dataset[0].points[0][0]}년<Arrow />{dataset[0].points[dataset[0].points.length - 1][0]}년, 한눈에
@@ -158,7 +163,11 @@ export function CrimeStats({ ourCases, police }: { ourCases?: ReactNode; /** 경
                 </button>
               ))}
             </div>
-            <p className="mt-4 text-lg font-semibold leading-snug">
+            <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:items-center lg:gap-10">
+            <div>
+            <p className="text-sm font-semibold">{rec.label}</p>
+            <p className="mt-1 text-[clamp(3rem,10vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums text-clay-ink">{fmt(recLast[1])}%</p>
+            <p className="mt-3 text-sm leading-6 text-muted">
               {rec.id === "release"
                 ? `출소자 ${fmt(recLast[1])}%가 3년 안에 다시 교도소에 들어갔습니다 (${recLast[0]}년).`
                 : (
@@ -167,12 +176,14 @@ export function CrimeStats({ ourCases, police }: { ourCases?: ReactNode; /** 경
                     </>
                   )}
             </p>
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-1 text-xs leading-5 text-subtle">
               {rec.id === "release" ? `나머지 ${fmt(100 - recLast[1])}%는 3년 안에 돌아오지 않았습니다. ` : ""}
               {rec.help}.
             </p>
-            <div className="mt-3">
+            </div>
+            <div>
               <StatsChart series={[{ id: rec.id, label: rec.label, color: "var(--color-brand-fg)", points: rec.points }]} suffix="%" label={`${rec.label} 추이`} />
+            </div>
             </div>
             <p className="mt-4 text-xs leading-5 text-subtle">
               다시 교도소 등에 들어간 경우만 세므로 실제로 다시 죄를 지은 사람 전체와 같지 않습니다. 뉴스에 나오는 전과가 아주 많은 사람의 사례는 눈에 띄는 경우이고, 이 평균을 대표하지 않습니다.

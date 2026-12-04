@@ -39,75 +39,66 @@ export function NewMissingCard({ missing }: { missing: MissingItem[] }) {
   const dateText = formatMissingDate(person.missingDate);
 
   return (
-    <section
-      aria-labelledby="missing-today-title"
-      className="relative flex h-full min-w-0 flex-col items-center justify-center overflow-hidden rounded-xl border border-jade/30 bg-jade/5 px-5 py-5 text-center"
-    >
-      <span aria-hidden="true" className="absolute inset-x-5 top-0 h-px bg-jade/40" />
-      <div aria-live="polite" className="flex w-full max-w-xs items-center justify-center gap-4 text-left">
-        <div className="shrink-0">
+    <section aria-labelledby="missing-today-title" className="relative min-w-0 overflow-hidden rounded-3xl bg-surface">
+      {/* 위: 연한 정원빛 바탕에 사진을 폴라로이드처럼 붙여 둠 (작은 원본 사진도 흐려 보이지 않는 크기) */}
+      <div className="relative flex items-end justify-center overflow-hidden bg-[linear-gradient(180deg,var(--jade-wash),transparent)] px-6 pb-2 pt-12">
+        <p id="missing-today-title" className="absolute left-5 top-4 flex items-center gap-2 text-xs font-semibold">
+          <span aria-hidden className="size-2 rounded-full bg-[#4fae9f]" />
+          오늘 기억해 주세요
+        </p>
+        <svg aria-hidden viewBox="0 0 40 40" className="absolute right-6 top-10 size-9 opacity-80">
+          {["#e0805c", "#4fae9f", "#e3b04f", "#6f97cf"].map((c, i) => (
+            <path key={c} d="M20 20 L20 3 L32 8 Z" fill={c} transform={`rotate(${i * 90} 20 20)`} />
+          ))}
+        </svg>
+        <div aria-live="polite" className="-rotate-2 rounded-sm bg-[#fbf8f1] p-2 pb-6 shadow-[0_14px_28px_-12px_rgb(10_14_32/0.5)]">
           {person.thumbUrl && failedImage !== person.id ? (
-            <div
-              className="relative overflow-hidden rounded-lg border border-jade/25 bg-surface shadow-sm"
-              style={{ width: 84, height: 104 }}
-            >
+            <div className="relative overflow-hidden bg-[#e9e4da]" style={{ width: 120, height: 150 }}>
               <Image
                 src={person.thumbUrl}
                 alt={`${person.name}님 사진`}
                 fill
-                sizes="84px"
+                sizes="120px"
                 className="object-cover object-center"
                 unoptimized
                 onError={() => setFailedImage(person.id)}
               />
             </div>
           ) : (
-            <div
-              className="flex items-center justify-center rounded-lg border border-jade/25 bg-surface text-muted"
-              style={{ width: 84, height: 104 }}
-            >
-              <span className="px-1 text-center text-xs">이미지 없음</span>
+            <div className="flex items-center justify-center bg-[#e9e4da] text-[#6b655d]" style={{ width: 120, height: 150 }}>
+              <span className="px-1 text-center text-xs">사진 없음</span>
             </div>
-          )}
-        </div>
-        <div className="flex min-w-0 flex-col justify-center gap-1">
-          <p className="break-words text-lg font-semibold leading-snug text-foreground [overflow-wrap:anywhere]">{person.name}</p>
-          {person.ageAtMissing != null && (
-            <p className="text-sm text-muted">실종 당시 {person.ageAtMissing}세</p>
-          )}
-          <p className="break-words text-sm leading-5 text-muted [overflow-wrap:anywhere]">{regionText}</p>
-          {dateText && (
-            <p className="text-xs text-subtle">{dateText} 실종</p>
           )}
         </div>
       </div>
 
-      <div className="mt-4 w-full">
-        <MissingShare
-          key={person.id}
-          tone="site"
-          person={{ id: person.id, name: person.name, source: person.source, missingDate: person.missingDate, place: regionText }}
-        >
-          <Link
-            href={`/missing?person=${encodeURIComponent(person.id)}`}
-            className="inline-flex min-h-10 items-center justify-center rounded-md border border-jade/30 bg-surface px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line/30"
+      <div className="px-6 pb-6 pt-4 text-center">
+        <p className="break-words text-2xl font-extrabold tracking-tight [overflow-wrap:anywhere]">{person.name}</p>
+        <p className="mt-1.5 text-sm leading-6 text-muted break-keep">
+          {[person.ageAtMissing != null ? `실종 당시 ${person.ageAtMissing}세` : null, regionText].filter(Boolean).join(", ")}
+        </p>
+        {dateText && <p className="mt-0.5 text-sm text-muted">{dateText} 실종</p>}
+
+        <div className="mt-5 flex flex-col items-center gap-2">
+          <MissingShare
+            key={person.id}
+            tone="site"
+            person={{ id: person.id, name: person.name, source: person.source, missingDate: person.missingDate, place: regionText }}
           >
-            자세히 보고 응원 남기기
-          </Link>
-          {missing.length > 1 && (
-            <button
-              type="button"
-              onClick={next}
-              className="inline-flex min-h-10 items-center justify-center gap-1 rounded-md border border-jade/30 bg-surface px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line/30"
+            <Link
+              href={`/missing?person=${encodeURIComponent(person.id)}`}
+              className="inline-flex min-h-10 items-center justify-center rounded-full bg-background px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line"
             >
+              응원 남기기
+            </Link>
+          </MissingShare>
+          {missing.length > 1 && (
+            <button type="button" onClick={next} className="mt-1 text-xs font-medium text-muted underline-offset-4 hover:text-foreground hover:underline">
               다른 분 보기
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                <path d="M3 3v5h5" />
-              </svg>
             </button>
           )}
-        </MissingShare>
+        </div>
+        <p className="mt-4 text-[11px] text-subtle">FBI·경찰청 공개 정보를 바탕으로 합니다.</p>
       </div>
     </section>
   );
