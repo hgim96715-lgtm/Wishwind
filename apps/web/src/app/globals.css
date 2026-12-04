@@ -831,3 +831,9 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   0% { transform: scale(0.6); opacity: 0.45; }
   100% { transform: scale(1.6); opacity: 0; }
 }
+
+/* 종이 기록 카드: 밤에는 눈부시지 않게 살짝 어둡게 */
+:root[data-theme="dark"] .record-card { filter: brightness(0.82) saturate(0.95); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .record-card { filter: brightness(0.82) saturate(0.95); }
+}

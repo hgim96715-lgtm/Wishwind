@@ -279,7 +279,7 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
         </figure>
       )}
       {/* 카드뉴스처럼 모눈 종이에 적어 테이프로 붙인 기록 카드 (밤에도 종이색 그대로) */}
-      <figure className="relative max-w-xl -rotate-[0.6deg] rounded-[4px] bg-[#f6efe0] px-6 pb-5 pt-7 text-[#3d3428] shadow-[0_18px_36px_-20px_rgb(30_20_10/0.6)] [background-image:linear-gradient(rgb(120_100_70/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.08)_1px,transparent_1px)] [background-size:22px_22px] motion-reduce:rotate-0 sm:px-8">
+      <figure className="record-card relative max-w-xl -rotate-[0.6deg] rounded-[4px] bg-[#f6efe0] px-6 pb-5 pt-7 text-[#3d3428] shadow-[0_18px_36px_-20px_rgb(30_20_10/0.6)] [background-image:linear-gradient(rgb(120_100_70/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.08)_1px,transparent_1px)] [background-size:22px_22px] motion-reduce:rotate-0 sm:px-8">
         <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-[1.5deg] rounded-[2px] bg-[#dccaa5]/85" />
         <figcaption className="font-display text-sm font-extrabold text-[#7a6a52]">사건 기록 카드</figcaption>
         <dl className="mt-2 divide-y divide-dashed divide-[#cdbf9f] text-[15px]">
