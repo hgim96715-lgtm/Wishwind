@@ -10,19 +10,21 @@
   min-height: clamp(560px, 88svh, 760px);
   background: linear-gradient(180deg, var(--sky-top), var(--sky-low) 62%);
   touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
 }
-.gf-land { position: absolute; inset: auto 0 0; width: 100%; height: 78%; z-index: -1; }
-.gf-paths path { stroke-width: 18; opacity: .26; }
+.gf-land, .gf-snow, .gf-stars { pointer-events: none; }
+.gf-land { position: absolute; display: block; inset: auto 0 0; width: 100%; height: 78%; z-index: -1; }
 .gf[data-winter] { --hill-back: #c3d2c3; --hill-mid: #dbe3d5; --ground: #f4f0e6; }
-:root[data-theme="dark"] .gf[data-winter] { --hill-back: #313d38; --hill-mid: #3b4742; --ground: #48534e; }
+:root[data-garden-phase="night"] .gf[data-winter] { --hill-back: #313d38; --hill-mid: #3b4742; --ground: #48534e; }
 .gf-rotor { transform-box: fill-box; transform-origin: center; }
 .gf-lamp { fill: #000; opacity: .08; }
-:root[data-theme="dark"] .gf-lamp { fill: #f4c46a; opacity: .22; filter: blur(3px); }
+:root[data-garden-phase="night"] .gf-lamp { fill: #f4c46a; opacity: .22; filter: blur(3px); }
 .gf-snowcap path { stroke: #fbfaf5; stroke-width: 9; opacity: .85; }
-:root[data-theme="dark"] .gf-snowcap path { stroke: #d9dfe0; opacity: .55; }
+:root[data-garden-phase="night"] .gf-snowcap path { stroke: #d9dfe0; opacity: .55; }
 
 .gf-snow {
-  position: absolute; inset: -30% 0 0; z-index: 0; pointer-events: none; opacity: .8;
+  position: absolute; inset: -30% 0 0; z-index: 0; opacity: .8;
   background-image:
     radial-gradient(2.6px 2.6px at 24px 30px, #fff 50%, transparent 51%),
     radial-gradient(2px 2px at 96px 128px, #fff 50%, transparent 51%),
@@ -44,7 +46,9 @@
 @media (min-width: 768px) { .gf-copy h1 { margin-top: 3rem; } }
 .gf-lead { margin: .9rem 0 0; max-width: 27rem; font-size: 15px; line-height: 1.8; color: var(--muted); word-break: keep-all; }
 .gf-lead b { color: var(--foreground); font-weight: 700; }
-.gf-hint { display: inline-flex; align-items: center; gap: .35rem; margin: 1rem 0 0; padding: .3rem .75rem; border-radius: 2rem; font-size: 12.5px; color: var(--muted); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.gf-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; }
+.gf-clock, .gf-hint { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border-radius: 2rem; font-size: 12.5px; color: var(--muted); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.gf-clock { font-variant-numeric: tabular-nums; }
 @media (hover: none) { .gf-hint { display: none; } }
 
 /* 오늘 다시 기억할 세 분: 언덕에 꽂아 둔 폴라로이드 */
@@ -54,7 +58,7 @@
 .gf-today ul { display: flex; justify-content: center; gap: clamp(.55rem, 2vw, 1.1rem); margin: 0; padding: 0; list-style: none; }
 .gf-today li { width: clamp(98px, 27vw, 150px); }
 .gf-today li:nth-child(1) { rotate: -3deg; }
-.gf-today li:nth-child(2) { rotate: 2deg; translate: 0 10px; }
+.gf-today li:nth-child(2) { rotate: 2deg; }
 .gf-today li:nth-child(3) { rotate: -1deg; }
 .gf-today button {
   position: relative; display: flex; flex-direction: column; width: 100%;
@@ -71,16 +75,12 @@
 .gf-tape { position: absolute; left: 50%; top: -9px; width: 54px; height: 17px; translate: -50% 0; rotate: -4deg; background: #f1d9a0d9; }
 .gf-today li:nth-child(2) .gf-tape { background: #bcd3c4d9; rotate: 3deg; }
 .gf-today li:nth-child(3) .gf-tape { background: #e7b7a4d9; }
-:root[data-theme="dark"] .gf-today button { filter: brightness(.88); }
+:root[data-garden-phase="night"] .gf-today button { filter: brightness(.88); }
 
-.gf-baramong {
-  position: absolute; z-index: 1; left: 4%; bottom: 3%;
-  width: clamp(88px, 11vw, 150px); height: auto;
-  filter: drop-shadow(0 10px 12px rgb(20 30 24 / .22));
-  transform-origin: 50% 100%; animation: gf-sway 6s ease-in-out infinite;
-}
+.gf-baramong { transform-box: fill-box; transform-origin: 50% 100%; animation: gf-sway 6s ease-in-out infinite; }
+.gf-baramong-shadow { fill: #000; opacity: .1; }
+:root[data-garden-phase="night"] .gf-baramong { filter: brightness(.85); }
 @keyframes gf-sway { 50% { rotate: 2deg; translate: 0 -3px; } }
-@media (max-width: 767px) { .gf-baramong { left: auto; right: 4%; bottom: 2%; width: 84px; } }
 
 /* ---------- 목록 ---------- */
 .gp-inner { position: relative; max-width: 64rem; margin: 0 auto; padding: 2.2rem 1.5rem 4rem; scroll-margin-top: 4rem; }
@@ -131,7 +131,7 @@
 @media (hover: hover) {
   .gp-grid > .gp-card:hover { transform: translateY(-5px); rotate: 0deg; box-shadow: 0 20px 32px -16px rgb(60 48 30 / .55), 0 1px 3px rgb(60 48 30 / .12); }
 }
-:root[data-theme="dark"] .gp-card { filter: brightness(.86); }
+:root[data-garden-phase="night"] .gp-card { filter: brightness(.86); }
 .gp-tape { position: absolute; z-index: 1; left: 50%; top: -9px; width: 58px; height: 18px; translate: -50% 0; rotate: -3deg; background: color-mix(in srgb, var(--tone) 62%, #fff); opacity: .9; }
 .gp-grid > .gp-card:nth-child(even) .gp-tape { rotate: 2.5deg; }
 
@@ -147,11 +147,12 @@
 .gp-cap p { margin: .25rem 0 0; font-size: .78rem; line-height: 1.45; color: #6f6551; }
 .gp-place { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-.gp-actions { display: flex; gap: .35rem; margin-top: auto; padding-top: .7rem; }
-.gp-actions button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .25rem; min-height: 38px; border-radius: 2rem; font-size: .78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.gp-remember { border: 1px solid #ecd9a8; background: #fff3d6; color: #6b5226; }
+.gp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin-top: auto; padding-top: .7rem; }
+.gp-actions button { min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: .25rem; min-height: 38px; border-radius: 2rem; font-size: .78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.gp-remember { border: 1px solid #e6d3a3; background: #fff3d6; color: #5a4522; }
+.gp-remember svg { width: 17px; height: 20px; flex: none; }
 .gp-remember[aria-pressed="true"] { background: #f7e3a8; border-color: #dcbc6c; }
-.gp-detail { border: 1px solid color-mix(in srgb, var(--tone) 55%, #cdbf9f); background: color-mix(in srgb, var(--tone) 18%, #fffaf0); color: #3f3a2e; }
+.gp-detail { border: 1px solid #b9cbb6; background: #e6efe1; color: #2f4d3c; }
 .gp-actions button:focus-visible { outline: 3px solid #e2b35c; outline-offset: 2px; }
 .gp-rotor { transform-box: fill-box; transform-origin: center; }
 .gp-remember[aria-pressed="true"] .gp-rotor { animation: gp-spin 1.1s cubic-bezier(.2, .8, .2, 1), gp-turn 8s linear 1.1s infinite; }
@@ -196,3 +197,43 @@
   .gf-snow, .gf-baramong, .gp-remember[aria-pressed="true"] .gp-rotor, .gp-notice, .region-panel { animation: none; }
   .gf-today button, .gp-card { transition: none; }
 }
+
+/* ---------- 시간대: 보는 사람의 시각에 따라 정원 전체 색이 바뀜 (사이트 낮·밤 설정보다 우선) ---------- */
+:root[data-garden-phase="morning"] .home-scene.home-scene {
+  --sky-top: #f1d4c4; --sky-low: #f9eedc; --hill-back: #b7c7a7; --hill-mid: #d6dcb8; --ground: #f5eddc;
+  --pole: #8a7a60; --pin-cap: #fff8e9; --background: var(--ground); --foreground: #3d3428; --surface: #fcf5e8; --line: #e0d2b8; --muted: #6b604f; --brand-fg: #a5553a;
+}
+:root[data-garden-phase="day"] .home-scene.home-scene {
+  --sky-top: #c9dcda; --sky-low: #f3e8cf; --hill-back: #a9bf9d; --hill-mid: #c9d3ab; --ground: #f1e9d6;
+  --pole: #8a7a60; --pin-cap: #fff8e9; --background: var(--ground); --foreground: #3d3428; --surface: #fbf5e8; --line: #ddd0b6; --muted: #6b604f; --brand-fg: #a5553a;
+}
+:root[data-garden-phase="sunset"] .home-scene.home-scene {
+  --sky-top: #a495b5; --sky-low: #f1c39b; --hill-back: #a9a585; --hill-mid: #c8bd97; --ground: #f1e3cd;
+  --pole: #84705a; --pin-cap: #fff3e0; --background: var(--ground); --foreground: #3d3026; --surface: #faf0e2; --line: #e0ccae; --muted: #6e5c4b; --brand-fg: #a5553a;
+}
+:root[data-garden-phase="night"] .home-scene.home-scene {
+  --sky-top: #161d26; --sky-low: #33403f; --hill-back: #2e3934; --hill-mid: #262f2b; --ground: #1e2220;
+  --pole: #8c8672; --pin-cap: #ece3d0; --background: var(--ground); --foreground: #ece3d0; --surface: #282d29; --line: #3a413b; --muted: #b5ac98; --subtle: #857e6d; --brand-fg: #e3a072;
+}
+:root[data-garden-phase="night"]:has(.home-scene) { background: #161d26; }
+:root[data-garden-phase="sunset"] .gf[data-winter] { --hill-back: #c4bdb0; --hill-mid: #e2d5c6; --ground: #f5e9da; }
+:root[data-garden-phase="morning"] .gf[data-winter] { --hill-back: #c8d3c2; --hill-mid: #e2e6d8; --ground: #f7f1e6; }
+:root[data-garden-phase="night"] .home-scene::after { opacity: .5; }
+
+/* 밤하늘 별: 작게 반짝임 */
+.gf-stars { position: absolute; inset: 0 0 45%; z-index: -1; opacity: 0; transition: opacity 1.2s;
+  background-image:
+    radial-gradient(1.4px 1.4px at 40px 50px, #fff6dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 150px 120px, #fff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 260px 30px, #ffe9b8 50%, transparent 51%),
+    radial-gradient(1px 1px at 330px 160px, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 90px 190px, #fff 50%, transparent 51%);
+  background-size: 380px 220px; }
+:root[data-garden-phase="night"] .gf-stars { opacity: .85; animation: gf-twinkle 5s ease-in-out infinite alternate; }
+@keyframes gf-twinkle { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { :root[data-garden-phase="night"] .gf-stars { animation: none; } }
+
+/* 로고: 정원 시간대에 맞춰 밤엔 밝은 글씨 로고 */
+:root[data-garden-phase] .brand-logo.brand-logo.brand-logo { content: normal; }
+:root[data-garden-phase="night"] .brand-logo.brand-logo.brand-logo { content: url("/wishwind-logo-dark.png"); }
+:root[data-garden-phase="night"] .brand-logo.brand-logo.home-brand-logo.home-brand-logo { content: url("/wishwind-logo-dark-480.webp"); }

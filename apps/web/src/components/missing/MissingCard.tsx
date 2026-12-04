@@ -2,7 +2,8 @@
 
 import { motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LuMapPin, LuX, LuWind, LuChevronDown } from "react-icons/lu";
+import { LuMapPin, LuX, LuChevronDown, LuArrowUpRight, LuPhone } from "react-icons/lu";
+import "./missing-card.css";
 import { formatMissingDate } from "@/lib/missing/regions";
 import type { MissingDetail } from "@/lib/missing/types";
 import { MissingShare } from "./MissingShare";
@@ -17,12 +18,12 @@ export function MissingCard({id,regionLabel,onClose,onViewed,onLighting,onSuppor
     const key=(e:KeyboardEvent)=>{if(e.key==="Escape")onClose();if(e.key!=="Tab")return;const nodes=closeRef.current?.closest('[role="dialog"]')?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],summary');if(!nodes?.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}};
     window.addEventListener("keydown",key);return()=>{window.removeEventListener("keydown",key);previous?.focus();};
   },[onClose]);
-  return <motion.div role="dialog" aria-modal="true" aria-label="실종자 정보" initial={{y:28,opacity:0}} animate={{y:0,opacity:1}} exit={{y:28,opacity:0}} transition={{duration:.2}} className="garden-person-dialog fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-[32px] border-0 md:rounded-[32px] md:border-[3px] md:border-[#e2cf9f] bg-[#efe0c0] bg-[radial-gradient(circle_at_20%_10%,#f3e6c8_0,transparent_55%),radial-gradient(circle_at_85%_90%,#e6d3a8_0,transparent_50%)] px-5 pb-[max(16px,env(safe-area-inset-bottom))] text-[#4a3522] shadow-[0_-10px_50px_#6b4f2a40] md:w-[min(92vw,800px)] md:px-8">
-    <div className="pb-5 pt-3" style={{touchAction:"none"}} onPointerDown={e=>{dragY.current=e.clientY;e.currentTarget.setPointerCapture(e.pointerId);}} onPointerUp={e=>{if(dragY.current!==null&&e.clientY-dragY.current>90)onClose();dragY.current=null;}} onPointerCancel={()=>{dragY.current=null;}}><div className="mx-auto h-1.5 w-14 rounded-full bg-[#dcc89c]" /></div>
-    <button ref={closeRef} type="button" aria-label="닫기" onClick={onClose} className="absolute right-3 top-3 rounded-full p-2 text-[#8c806d] hover:bg-[#f3e4c0]"><LuX size={20}/></button>
+  return <motion.div role="dialog" aria-modal="true" aria-label="실종자 정보" initial={{y:28,opacity:0}} animate={{y:0,opacity:1}} exit={{y:28,opacity:0}} transition={{duration:.2}} className="garden-person-dialog mc-sheet fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[88dvh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] px-5 pb-[max(18px,env(safe-area-inset-bottom))] md:bottom-6 md:w-[min(92vw,760px)] md:rounded-[28px] md:px-9">
+    <div className="pb-5 pt-3" style={{touchAction:"none"}} onPointerDown={e=>{dragY.current=e.clientY;e.currentTarget.setPointerCapture(e.pointerId);}} onPointerUp={e=>{if(dragY.current!==null&&e.clientY-dragY.current>90)onClose();dragY.current=null;}} onPointerCancel={()=>{dragY.current=null;}}><div className="mx-auto h-1.5 w-12 rounded-full bg-[#d9ccb0]" /></div>
+    <button ref={closeRef} type="button" aria-label="닫기" onClick={onClose} className="absolute right-3 top-3 grid size-11 place-items-center rounded-full text-[#8c806d] hover:bg-[#efe6d2]"><LuX size={20}/></button>
     {load.state==="loading"&&<p role="status" className="py-12 text-center text-sm">이야기를 불러오는 중…</p>}
     {load.state==="error"&&<p role="alert" className="py-12 text-center text-sm">{load.message}</p>}
-    {load.state==="ready"&&<><CardBody data={load.data} regionLabel={regionLabel} onLighting={onLighting} onSupported={onSupported}/>{onNext&&<div className="mt-3 flex justify-center"><button type="button" onClick={onNext} className="min-h-11 rounded-full border-2 border-[#cbb88b] bg-[#fbf1d9] px-5 text-xs font-semibold text-[#5a3d22] hover:bg-[#f3e4c0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a3d22]">다른 분도 함께 기억하기 →</button></div>}</>}
+    {load.state==="ready"&&<><CardBody data={load.data} regionLabel={regionLabel} onLighting={onLighting} onSupported={onSupported}/>{onNext&&<div className="mt-3 flex justify-center"><button type="button" onClick={onNext} className="mc-next">다른 분도 함께 기억하기 <span aria-hidden="true">→</span></button></div>}</>}
   </motion.div>;
 }
 function CardBody({data,regionLabel,onLighting,onSupported}:{data:MissingDetail;regionLabel:string;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void}){
@@ -44,18 +45,39 @@ function CardBody({data,regionLabel,onLighting,onSupported}:{data:MissingDetail;
     finally{pending.current=false;if(alive.current)setBusy(false);}
   };
   const translate=async()=>{setTranslating(true);setTranslationError("");try{const r=await fetch(`/missing/person/${data.id}/translation`),body=await r.json();if(!r.ok||!body.descriptionKo)throw new Error();setTranslation(body.descriptionKo);}catch{setTranslationError("번역하지 못했음. 원문을 확인할 수 있음.");}finally{setTranslating(false);}};
+  const age=data.ageNow!==null?`추정 ${data.ageNow}세`:data.ageAtMissing!==null?`당시 ${data.ageAtMissing}세`:"";
   return <>
-    <div className="grid grid-cols-[100px_1fr] gap-x-4 gap-y-4 md:grid-cols-[152px_1fr] md:gap-x-6">
-      <div className="relative row-span-1 h-28 w-25 -rotate-2 rounded-[22px] border-[5px] border-white bg-[#f4ede0] shadow-[0_6px_16px_#7a5a2a33] md:h-40 md:w-38"><span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-5 w-14 -translate-x-1/2 rotate-3 rounded-sm bg-[#f4cf7a]/80"/><div className="h-full w-full overflow-hidden rounded-[16px]">
-        {data.photoUrl?/* eslint-disable-next-line @next/next/no-img-element */<img src={data.photoUrl} alt={`${data.name}님 사진`} referrerPolicy="no-referrer" className="h-full w-full object-cover" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>:<div className="grid h-full place-items-center text-xs text-[#9c8d76]">사진 없음</div>}
-      </div></div>
-      <div className="min-w-0 pr-5"><h2 className="text-2xl font-bold leading-tight text-[#5a3d22] md:text-3xl">{data.name}</h2><p className="mt-2 text-xs leading-5 text-[#8a6f4e] md:text-sm">{formatMissingDate(data.missingDate)} 실종{data.ageNow!==null?` · 추정 ${data.ageNow}세`:data.ageAtMissing!==null?` · 당시 ${data.ageAtMissing}세`:""}</p><p className="mt-1 flex items-start gap-1.5 text-xs leading-5 text-[#8C7A65] md:text-sm"><LuMapPin className="mt-0.5 shrink-0"/>{data.lastSeenPlace||regionLabel}</p></div>
-      <div className="col-span-2 grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_260px]">
-        <section className="rounded-3xl border-2 border-dashed border-[#e0cc9e] bg-[#e9d8b0] p-4"><h3 className="text-sm font-semibold">인상착의</h3><p id="garden-appearance" className={`mt-1 whitespace-pre-line text-xs leading-5 text-[#786650] ${appearanceExpanded?"":"line-clamp-5"}`}>{data.appearance||"공개된 인상착의 정보가 없음"}</p>{data.appearance&&data.appearance.length>100&&<button type="button" aria-expanded={appearanceExpanded} aria-controls="garden-appearance" onClick={()=>setAppearanceExpanded(v=>!v)} className="garden-appearance-toggle mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors" >{appearanceExpanded?"간략히 보기":"전체 보기"}<LuChevronDown aria-hidden="true" className={appearanceExpanded?"rotate-180":""}/></button>}</section>
-        <div className="flex flex-col gap-2"><MissingShare person={{id:data.id,name:data.name,source:data.source,missingDate:data.missingDate,place:data.lastSeenPlace||regionLabel,tipLabel:data.tip.label}}/><a href={data.tip.url} target="_blank" rel="noreferrer" className="flex min-h-11 items-center justify-center rounded-full border-2 border-[#d98f2e] bg-[#f2aa4c] px-4 py-2 text-sm font-bold text-white shadow-[0_3px_0_#c8801f] hover:bg-[#ec9f3d]">{data.source === "SAFE182" ? "경찰청에서 제보 안내 보기" : data.tip.label}</a>{data.source === "SAFE182" && <a href="tel:182" className="flex min-h-11 items-center justify-center rounded-full border-2 border-[#c99049] bg-[#fffaf0] px-4 py-2 text-sm font-bold text-[#79522e] hover:bg-[#f5e8cc]">182 전화하기</a>}<button type="button" onClick={()=>void light()} disabled={!ready||lit||busy} aria-pressed={lit} className="flex min-h-11 items-center justify-center gap-1 rounded-full border-2 border-[#9cc48d] bg-[#eef6e6] px-3 py-2 text-xs font-semibold text-[#4f7a43] transition-colors hover:bg-[#e2f0d7] disabled:cursor-default disabled:opacity-80"><LuWind className="shrink-0"/>{busy?"바람 보내는 중…":lit?"바람을 보냈어요":"바람 보내기"} · {count}</button>{error&&<p role="alert" className="text-[11px] text-[#a05b3e]">{error}</p>}{supportMessage&&<p role="status" className="text-xs leading-5 text-[#55734f]">{supportMessage}</p>}</div>
+    <div className="mc-head">
+      <figure className="mc-polaroid">
+        <span aria-hidden="true" className="mc-tape"/>
+        <div className="mc-photo">{data.photoUrl?/* eslint-disable-next-line @next/next/no-img-element */<img src={data.photoUrl} alt={`${data.name}님 사진`} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>:<span>공개된 사진이 없어요</span>}</div>
+      </figure>
+      <div className="min-w-0 pr-8">
+        <h2 className="font-display mc-name">{data.name}</h2>
+        <p className="mc-line">{formatMissingDate(data.missingDate)} 실종</p>
+        {age&&<p className="mc-line">{age}</p>}
+        <p className="mc-line mc-place"><LuMapPin aria-hidden="true"/>{data.lastSeenPlace||regionLabel}</p>
       </div>
     </div>
-    {data.description&&<details className="mt-3 rounded-2xl border-2 border-dashed border-[#e6d5aa] bg-[#fbf1d9] px-3 py-2 text-xs text-[#8a6f4e]"><summary className="cursor-pointer">사연·기록 더 보기</summary><p className="mt-2 whitespace-pre-line leading-6">{translation||data.description}</p>{data.source==="FBI"&&!translation&&<button type="button" disabled={translating} onClick={()=>void translate()} className="mt-2">{translating?"번역 중…":"한국어로 번역"}</button>}{translation&&<p className="mt-2">AI 번역 · 정확한 내용은 출처 원문 확인</p>}{translationError&&<p role="status">{translationError}</p>}</details>}
-    <p className="mt-4 border-t-2 border-dotted border-[#e3d1a4] pt-3 text-center text-[11px] leading-5 text-[#a08a64]">자료 출처: <a href={data.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold text-[#6b5638]">{data.sourceLabel}</a> · 지금까지 {count}명이 바람을 보냈습니다</p>
+    <div className="mc-body">
+      <section className="mc-note">
+        <h3 className="font-display">인상착의</h3>
+        <p id="garden-appearance" className={appearanceExpanded?"":"line-clamp-5"}>{data.appearance||"공개된 인상착의 정보가 없어요."}</p>
+        {data.appearance&&data.appearance.length>100&&<button type="button" aria-expanded={appearanceExpanded} aria-controls="garden-appearance" onClick={()=>setAppearanceExpanded(v=>!v)} className="mc-more">{appearanceExpanded?"접기":"전체 보기"}<LuChevronDown aria-hidden="true" className={appearanceExpanded?"rotate-180":""}/></button>}
+        {data.description&&<details className="mc-story"><summary>사연·기록 더 보기</summary><p>{translation||data.description}</p>{data.source==="FBI"&&!translation&&<button type="button" disabled={translating} onClick={()=>void translate()} className="mc-more">{translating?"번역 중…":"한국어로 번역"}</button>}{translation&&<small>AI 번역이라 정확한 내용은 출처 원문을 확인해 주세요.</small>}{translationError&&<small role="status">{translationError}</small>}</details>}
+      </section>
+      <div className="mc-actions">
+        <p className="mc-ask font-display">혹시 본 적이 있다면</p>
+        <a href={data.tip.url} target="_blank" rel="noreferrer" className="mc-primary">{data.source === "SAFE182" ? "경찰청 제보 안내 보기" : data.tip.label}<LuArrowUpRight aria-hidden="true"/></a>
+        <div className={data.source === "SAFE182" ? "mc-pair" : ""}>
+          {data.source === "SAFE182" && <a href="tel:182" className="mc-soft"><LuPhone aria-hidden="true"/>182 전화</a>}
+          <button type="button" onClick={()=>void light()} disabled={!ready||lit||busy} aria-pressed={lit} className="mc-soft mc-wind"><span className="mc-pin" aria-hidden="true"><svg viewBox="0 0 40 40"><g>{["#d98a6c","#e6bd62","#7fae94","#8fa8c4"].map((f,i)=><path key={f} d="M20 20 5 15 11 4Z" transform={`rotate(${i*90} 20 20)`} fill={f}/>)}</g><circle cx="20" cy="20" r="2.4" fill="#fff4d2"/></svg></span>{busy?"보내는 중…":lit?"바람 보냄":"바람 보내기"}<small>{count}</small></button>
+        </div>
+        <MissingShare person={{id:data.id,name:data.name,source:data.source,missingDate:data.missingDate,place:data.lastSeenPlace||regionLabel,tipLabel:data.tip.label}}/>
+        {error&&<p role="alert" className="mc-msg mc-err">{error}</p>}
+        {supportMessage&&<p role="status" className="mc-msg">{supportMessage}</p>}
+      </div>
+    </div>
+    <p className="mc-source">자료 출처 <a href={data.sourceUrl} target="_blank" rel="noreferrer">{data.sourceLabel}</a>, 지금까지 {count}명이 바람을 보냈어요</p>
   </>;
 }

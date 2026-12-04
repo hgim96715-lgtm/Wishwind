@@ -28,7 +28,7 @@ export function ThemeColorSync() {
     apply();
     const t = window.setTimeout(apply, 300);
     const mo = new MutationObserver(apply);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-garden-phase"] });
     return () => { mo.disconnect(); window.clearTimeout(t); };
   }, [pathname]);
   return null;

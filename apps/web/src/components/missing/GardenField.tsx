@@ -1,16 +1,40 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LuWind } from "react-icons/lu";
 import { HomeLogo } from "@/components/common/HomeLogo";
 import { regionLabel } from "@/lib/missing/regions";
+import { DEV_GARDEN_TIME_KEY } from "./dev-garden-time";
+import { phaseAt, type GardenPhase } from "./garden/expo-environment";
 import type { MissingSummary } from "@/lib/missing/types";
 
 /** 같은 값이면 늘 같은 배치가 나오는 작은 난수 (서버·클라이언트 어긋남 없음) */
 function seeded(seed: number) {
   let s = seed;
   return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+}
+
+/** 보는 사람 기기의 지금 시각(소수 시간). ?time=19 로 미리 보기, 개발 모드에선 DEV 메뉴 시각 */
+function localHour() {
+  const forced = Number(new URLSearchParams(location.search).get("time") ?? NaN);
+  if (Number.isFinite(forced)) return forced;
+  if (process.env.NODE_ENV === "development") {
+    try { const dev = Number(localStorage.getItem(DEV_GARDEN_TIME_KEY) ?? NaN); if (Number.isFinite(dev)) return dev; } catch { /* 실제 시각 사용 */ }
+  }
+  const now = new Date();
+  return now.getHours() + now.getMinutes() / 60;
+}
+
+const PHASE_LINE: Record<GardenPhase, string> = {
+  morning: "정원에 아침이 왔어요",
+  day: "정원은 지금 한낮이에요",
+  sunset: "정원에 노을이 지고 있어요",
+  night: "정원에도 밤이 왔어요",
+};
+
+function clockLabel(h: number) {
+  const hh = Math.floor(((h % 24) + 24) % 24), mm = Math.floor((h % 1) * 60);
+  return `${hh < 12 ? "오전" : "오후"} ${hh % 12 || 12}:${String(mm).padStart(2, "0")}`;
 }
 
 const BLADES = ["#d98a6c", "#e6bd62", "#7fae94", "#8fa8c4"];
@@ -32,6 +56,8 @@ function makeField(): Wheel[] {
     for (let i = 0; i < row.n; i++) {
       const slot = 1440 / row.n;
       const x = slot * i + slot * (0.2 + rand() * 0.6);
+      // 바라몽이 서는 자리(앞줄 오른쪽)는 비워 둠: 폰에서도 보이는 범위 안
+      if (row.y >= 440 && x > 760 && x < 960) continue;
       out.push({ x, y: row.y + (rand() - 0.5) * 18, s: row.s * (0.85 + rand() * 0.3), turn: rand() * 90, tone: Math.floor(rand() * 4) });
     }
   });
@@ -65,10 +91,22 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
   const field = useMemo(() => makeField(), []);
   const box = useRef<HTMLElement>(null);
   const [winter, setWinter] = useState(false);
+  const [clock, setClock] = useState<{ phase: GardenPhase; label: string } | null>(null);
 
+  // 정원은 사이트 낮·밤 설정 대신 보는 사람의 시각을 따름: 아침·한낮·노을·밤으로 하늘과 페이지 색이 바뀜
   useEffect(() => {
-    const f = requestAnimationFrame(() => setWinter(new Date().getMonth() === 11));
-    return () => cancelAnimationFrame(f);
+    const root = document.documentElement;
+    const update = () => {
+      const h = localHour();
+      const phase = phaseAt(h);
+      root.dataset.gardenPhase = phase;
+      setClock({ phase, label: clockLabel(h) });
+      setWinter(new Date().getMonth() === 11);
+    };
+    const f = requestAnimationFrame(update);
+    const timer = setInterval(update, 60_000);
+    document.addEventListener("visibilitychange", update);
+    return () => { cancelAnimationFrame(f); clearInterval(timer); document.removeEventListener("visibilitychange", update); delete root.dataset.gardenPhase; };
   }, []);
 
   useEffect(() => {
@@ -133,7 +171,10 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
         </g>}
         </g>
         {field.map((w, i) => <Pinwheel key={i} w={w} index={i} />)}
+        <ellipse cx="862" cy="588" rx="46" ry="8" className="gf-baramong-shadow" />
+        <image className="gf-baramong" href={winter ? "/images/winter-garden/baramong.webp" : "/images/rooms/missing-character.webp"} x="800" y="464" width="124" height="124" />
       </svg>
+      <div className="gf-stars" aria-hidden="true" />
       {winter && <div className="gf-snow" aria-hidden="true" />}
 
       <div className="gf-inner">
@@ -144,7 +185,10 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
             {total > 0 ? <>지금 <b>{total.toLocaleString("ko-KR")}분</b>이 집으로 돌아오기를 기다리고 있어요.</> : "집으로 돌아오기를 기다리는 분들을 함께 기억하는 곳이에요."}
             {" "}얼굴을 한 번 더 보고, 기억해 주세요.
           </p>
-          <p className="gf-hint"><LuWind aria-hidden="true" /> 들판을 쓸면 바람개비가 돌아요</p>
+          <p className="gf-meta">
+            {clock && <span className="gf-clock">{clock.label} · {PHASE_LINE[clock.phase]}</span>}
+            <span className="gf-hint"><LuWind aria-hidden="true" /> 들판을 쓸면 바람개비가 돌아요</span>
+          </p>
         </div>
 
         {today.length > 0 && (
@@ -167,15 +211,6 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
         )}
       </div>
 
-      <Image
-        src={winter ? "/images/winter-garden/baramong.webp" : "/images/rooms/missing-character.webp"}
-        alt=""
-        width={256}
-        height={256}
-        unoptimized
-        priority
-        className="gf-baramong"
-      />
     </section>
   );
 }

@@ -135,7 +135,7 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
       aria-controls={panelId}
       aria-label={shares ? `공유하기, 지금까지 ${fmt(shares)}명이 공유함` : "공유하기"}
       onClick={() => setOpen((v) => !v)}
-      className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border-2 border-[#2f6f66] bg-[#3f8a7f] px-4 py-2 text-sm font-bold text-white shadow-[0_3px_0_#2f6f66] transition-colors hover:bg-[#367d72] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f6f66]"
+      className="mc-soft w-full"
     >
       {open ? <LuX aria-hidden className="size-4" /> : <LuShare2 aria-hidden className="size-4" />}
       {open ? "닫기" : `공유하기${count}`}
