@@ -118,7 +118,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <HelpBar accountLink={<Suspense fallback={null}><AccountLink /></Suspense>} />
         </Suspense>
         {children}
-        <ThemeColorSync />
+        <Suspense fallback={null}>
+          <ThemeColorSync />
+        </Suspense>
         <Suspense fallback={null}>
           <PageViewTracker />
         </Suspense>

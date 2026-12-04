@@ -5,6 +5,7 @@ import { LuArrowLeft, LuArrowUpRight } from "react-icons/lu";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { HomeLogo } from "@/components/common/HomeLogo";
 import { CardStorySlides } from "@/components/card-stories/CardStorySlides";
+import { StoryReading } from "@/components/card-stories/StoryReading";
 import { StoryFan } from "@/components/home/HomeStories";
 import { publishedStories, publishedStory } from "@/lib/card-stories";
 
@@ -45,10 +46,7 @@ async function Story({ id }: { id: string }) {
           <h1 className="mt-2 font-display text-[clamp(1.75rem,5vw,2.6rem)] font-extrabold leading-[1.25] break-keep">{story.title}</h1>
           <p className="mt-4 text-[17px] leading-8 text-muted break-keep">{story.summary}</p>
 
-          <div className="mt-10 border-t border-line pt-8">
-            <h2 className="font-display text-xl font-extrabold">글로 함께 읽기</h2>
-            <p className="mt-4 whitespace-pre-line text-[16px] leading-8">{story.body}</p>
-          </div>
+          <StoryReading body={story.body} />
 
           <div className="mt-10 rounded-2xl bg-surface p-5 text-sm">
             <p className="font-semibold">출처</p>
