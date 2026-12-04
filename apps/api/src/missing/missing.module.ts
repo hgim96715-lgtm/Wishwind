@@ -10,6 +10,7 @@ import { MissingRepository } from './missing.repository.js';
 import { MissingService } from './missing.service.js';
 import { Safe182Client } from './safe182.client.js';
 import { MissingTranslator } from './missing-translator.js';
+import { MissingPhotoStorageService } from './missing-photo-storage.service.js';
 
 @Module({
   imports: [CaseNotesModule],
@@ -21,9 +22,10 @@ import { MissingTranslator } from './missing-translator.js';
     FbiMissingClient,
     Safe182Client,
     MissingTranslator,
+    MissingPhotoStorageService,
     CloudsService,
     CloudsRepository,
   ],
-  exports: [MissingSyncService],
+  exports: [MissingSyncService, MissingPhotoStorageService],
 })
 export class MissingModule {}

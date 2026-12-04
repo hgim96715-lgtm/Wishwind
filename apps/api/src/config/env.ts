@@ -23,6 +23,11 @@ export const envSchema = z
     DATA_GO_KR_KEY: optional(z.string().min(1)),
     SAFE182_ESNTL_ID: optional(z.string().min(1)),
     SAFE182_AUTH_KEY: optional(z.string().min(1)),
+    R2_ACCOUNT_ID: optional(z.string().regex(/^[a-f0-9]{32}$/)),
+    R2_BUCKET: optional(z.string().min(3)),
+    R2_REEL_BUCKET: optional(z.string().min(3)),
+    R2_ACCESS_KEY_ID: optional(z.string().min(1)),
+    R2_SECRET_ACCESS_KEY: optional(z.string().min(1)),
 
     NEWS_SYNC_ENABLED: z.stringbool().default(true),
     /** 예약 작업이 새 사건 파일을 넣는 폴더. API가 10분마다 비공개 초안으로 가져옴 */
@@ -83,6 +88,13 @@ export const envSchema = z
   .refine((e) => !!e.SAFE182_ESNTL_ID === !!e.SAFE182_AUTH_KEY, {
     path: ['SAFE182_AUTH_KEY'],
     message: 'SAFE182_ESNTL_ID와 SAFE182_AUTH_KEY는 둘 다 넣거나 둘 다 비워야 합니다',
+  })
+  .refine((e) => {
+    const values = [e.R2_ACCOUNT_ID, e.R2_BUCKET, e.R2_ACCESS_KEY_ID, e.R2_SECRET_ACCESS_KEY];
+    return values.every(Boolean) || values.every((value) => !value);
+  }, {
+    path: ['R2_ACCOUNT_ID'],
+    message: 'R2 설정은 계정 ID, 버킷, 액세스 키와 비밀 키를 모두 입력해야 합니다',
   });
 
 export type Env = z.infer<typeof envSchema>;

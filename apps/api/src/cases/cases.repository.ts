@@ -166,7 +166,7 @@ export class CasesRepository {
       select: { id: true, caseSlug: true, updatedAt: true },
     });
     const images = await this.prisma.instagramPost.findMany({
-      where: { id: { in: posts.map((p) => p.id) }, thumbnailData: { not: null } },
+      where: { id: { in: posts.map((p) => p.id) }, OR: [{ thumbnailData: { not: null } }, { thumbnailKey: { not: null } }] },
       select: { id: true },
     });
     const imageIds = new Set(images.map((p) => p.id));
@@ -191,12 +191,12 @@ export class CasesRepository {
   /** 공개된 사건에 연결된 릴스의 이미지. 비공개 사건 이미지는 내보내지 않음 */
   async findReelThumbnail(id: string) {
     const post = await this.prisma.instagramPost.findFirst({
-      where: { id, kind: 'REEL', caseSlug: { not: null }, thumbnailData: { not: null } },
-      select: { caseSlug: true, thumbnailData: true },
+      where: { id, kind: 'REEL', caseSlug: { not: null }, OR: [{ thumbnailData: { not: null } }, { thumbnailKey: { not: null } }] },
+      select: { caseSlug: true, thumbnailData: true, thumbnailKey: true },
     });
-    if (!post?.caseSlug || !post.thumbnailData) return null;
+    if (!post?.caseSlug || (!post.thumbnailData && !post.thumbnailKey)) return null;
     const visible = await this.prisma.case.findFirst({ where: { slug: post.caseSlug, isPublished: true }, select: { id: true } });
-    return visible ? post.thumbnailData : null;
+    return visible ? (post.thumbnailKey ? { key: post.thumbnailKey, fallback: post.thumbnailData } : post.thumbnailData) : null;
   }
 
   /** 공개 사건의 '바뀐 것' 전체 (홈 '알고 계셨나요?'·/changes). 많아야 수백 개라 한 번에 보냄 */

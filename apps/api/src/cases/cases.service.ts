@@ -4,10 +4,11 @@ import { CasesRepository } from './cases.repository.js';
 import { toCaseDetail, toCaseListItem, toCasePage } from './cases.mapper.js';
 import { draftsVisible } from './draft-preview.js';
 import { photoCountries } from './public-suspect.js';
+import { ReelStorageService } from '../storage/reel-storage.service.js';
 
 @Injectable()
 export class CasesService {
-  constructor(private readonly repo: CasesRepository) {}
+  constructor(private readonly repo: CasesRepository, private readonly reelStorage: ReelStorageService) {}
 
   async list(query: ListCasesQuery) {
     const preview = draftsVisible();
@@ -41,7 +42,12 @@ export class CasesService {
   async reelThumbnail(id: string) {
     const image = await this.repo.findReelThumbnail(id);
     if (!image) throw new NotFoundException('이미지를 찾을 수 없습니다.');
-    return Buffer.from(image.slice('data:image/webp;base64,'.length), 'base64');
+    if (typeof image === 'string') return Buffer.from(image.slice('data:image/webp;base64,'.length), 'base64');
+    try { return await this.reelStorage.read(image.key); }
+    catch (error) {
+      if (image.fallback) return Buffer.from(image.fallback.slice('data:image/webp;base64,'.length), 'base64');
+      throw error;
+    }
   }
 
   /** 다큐·방송·영화로 다뤄진 사건 중 오늘의 한 건 (없으면 빈 목록) */

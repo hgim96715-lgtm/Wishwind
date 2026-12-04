@@ -16,15 +16,15 @@ export class AdminInstagramRepository {
   }
 
   images(ids: string[]) {
-    return this.prisma.instagramPost.findMany({ where: { id: { in: ids }, thumbnailData: { not: null } }, select: { id: true } });
+    return this.prisma.instagramPost.findMany({ where: { id: { in: ids }, OR: [{ thumbnailData: { not: null } }, { thumbnailKey: { not: null } }] }, select: { id: true } });
   }
 
-  create(input: InstagramPostInput) {
-    return this.prisma.instagramPost.create({ data: toInstagramPostData(input) });
+  create(input: InstagramPostInput, thumbnailKey?: string | null) {
+    return this.prisma.instagramPost.create({ data: { ...toInstagramPostData(input), ...(thumbnailKey !== undefined ? { thumbnailData: null, thumbnailKey } : {}) } });
   }
 
-  update(id: string, input: InstagramPostInput) {
-    return this.prisma.instagramPost.update({ where: { id }, data: toInstagramPostData(input) });
+  update(id: string, input: InstagramPostInput, thumbnailKey?: string | null) {
+    return this.prisma.instagramPost.update({ where: { id }, data: { ...toInstagramPostData(input), ...(thumbnailKey !== undefined ? { thumbnailData: null, thumbnailKey } : {}) } });
   }
 
   remove(id: string) {

@@ -1,10 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { InstagramPostInput } from './admin-instagram.dto.js';
 import { AdminInstagramRepository } from './admin-instagram.repository.js';
+import { ReelStorageService } from '../../storage/reel-storage.service.js';
 
 @Injectable()
 export class AdminInstagramService {
-  constructor(private readonly repo: AdminInstagramRepository) {}
+  constructor(private readonly repo: AdminInstagramRepository, private readonly reelStorage: ReelStorageService) {}
 
   async list() {
     const [posts, featured] = await Promise.all([this.repo.posts(), this.repo.featured()]);
@@ -17,13 +18,23 @@ export class AdminInstagramService {
   }
 
   async create(input: InstagramPostInput) {
-    await this.repo.create(input);
+    const key = await this.uploadThumbnail(input.thumbnailData);
+    try { await this.repo.create(input, key); }
+    catch (error) { if (key) await this.reelStorage.delete(key).catch(() => undefined); throw error; }
     return { ok: true };
   }
 
   async update(id: string, input: InstagramPostInput) {
-    await this.repo.update(id, input);
+    const key = await this.uploadThumbnail(input.thumbnailData);
+    try { await this.repo.update(id, input, key); }
+    catch (error) { if (key) await this.reelStorage.delete(key).catch(() => undefined); throw error; }
     return { ok: true };
+  }
+
+  private uploadThumbnail(data: string | null | undefined) {
+    if (data === undefined) return Promise.resolve(undefined);
+    if (data === null) return Promise.resolve(null);
+    return this.reelStorage.put(Buffer.from(data.slice('data:image/webp;base64,'.length), 'base64'));
   }
 
   async remove(id: string) {
