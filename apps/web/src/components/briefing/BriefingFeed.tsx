@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LuPin } from "react-icons/lu";
-import { TimeAgo } from "@/components/common/TimeAgo";
 import type { BoardItem } from "@/components/briefing/DepartureBoard";
 // 안내판형(DepartureBoard)도 남겨 둠. 같은 items로 바꿔 끼울 수 있음
 import { CrimeStats } from "@/components/stats/CrimeStats";
@@ -9,6 +8,7 @@ import { getBriefing, type Briefing, type BriefingKind, type BriefingPost } from
 import { ApiUnavailableError } from "@/lib/cases/api";
 import { CATEGORY_COLOR, CATEGORY_LABEL, COUNTRY_LABEL, caseRoomCountry, caseStamp, stampOfKey } from "@/lib/cases/labels";
 import type { Country } from "@/lib/cases/types";
+import { MoreToggle } from "@/components/briefing/MoreToggle";
 import { NewMissingCard } from "@/components/briefing/NewMissingCard";
 
 const KIND: Record<BriefingKind, { label: string; color: string; tab: string }> = {
@@ -27,21 +27,22 @@ const BOARD_MAX = 10;
 const POSTS_SHOWN = 3;
 
 /** 새 소식과 브리핑 글을 최근 순으로 섞어 안내판에 올릴 10개를 고름 */
+function newsItem(n: Briefing["news"][number]): BoardItem {
+  return {
+    id: `news-${n.id}`,
+    time: formatTime(n.publishedAt),
+    kind: KIND.NEWS.label,
+    kindColor: KIND.NEWS.color,
+    title: n.titleKo ?? n.title,
+    region: n.region,
+    source: n.publisher,
+    href: n.url,
+    external: true,
+  };
+}
+
 function boardItems(data: Briefing): BoardItem[] {
-  const news = data.news.map((n) => ({
-    at: n.publishedAt,
-    item: {
-      id: `news-${n.id}`,
-      time: formatTime(n.publishedAt),
-      kind: KIND.NEWS.label,
-      kindColor: KIND.NEWS.color,
-      title: n.titleKo ?? n.title,
-      region: n.region,
-      source: n.publisher,
-      href: n.url,
-      external: true,
-    },
-  }));
+  const news = data.news.map((n) => ({ at: n.publishedAt, item: newsItem(n) }));
   const posts = data.posts.map((p) => ({
     at: p.publishedAt,
     item: {
@@ -155,15 +156,37 @@ export async function BriefingFeed() {
 }
 
 
-const REGION_FLAG = { KR: "🇰🇷", US: "🇺🇸", GB: "🇬🇧", JP: "🇯🇵", CN: "🇨🇳", OTHER: "🌐" } as const;
 
 const WIRE_COUNTRY: Record<string, string> = { KR: "한국", US: "미국", GB: "영국", JP: "일본", CN: "기타", OTHER: "기타" };
+
+const VISIBLE = 3;
+const ext = (it: BoardItem) => (it.external ? { target: "_blank", rel: "noreferrer noopener" } : {});
+
+function WireRow({ it }: { it: BoardItem }) {
+  return (
+    <li className="border-b border-line last:border-b-0">
+      <a href={it.href} {...ext(it)} className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-3 px-6 py-4 transition-colors hover:bg-background/50 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:px-8">
+        <span className="pt-0.5 text-sm tabular-nums text-subtle">{it.time}</span>
+        <span className="min-w-0">
+          <span className="block font-semibold leading-snug break-keep underline-offset-4 group-hover:underline">{it.title}</span>
+          <span className="mt-1.5 flex flex-wrap gap-x-3 text-xs text-muted">
+            <span style={{ color: it.kindColor }}>{it.kind}</span>
+            {it.source && <span>{it.source}</span>}
+            {it.region && <span>{WIRE_COUNTRY[it.region] ?? it.region}</span>}
+          </span>
+        </span>
+      </a>
+    </li>
+  );
+}
 
 /** 오늘의 소식: 맨 위 한 건은 크게, 이어지는 소식은 시각 순 목록. 나머지 기사는 펼쳐 봄 */
 function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] }) {
   if (items.length === 0) return null;
   const [lead, ...rest] = items;
-  const ext = (it: BoardItem) => (it.external ? { target: "_blank", rel: "noreferrer noopener" } : {});
+  // 처음엔 세 건만 보이고, 나머지 소식과 판에 오르지 않은 기사는 '더 보기'로 펼침
+  const onBoard = new Set(items.map((i) => i.href));
+  const more = [...rest.slice(VISIBLE), ...news.filter((n) => !onBoard.has(n.url)).map(newsItem)];
   return (
     <div className="min-w-0 overflow-hidden rounded-3xl bg-surface">
       <a href={lead.href} {...ext(lead)} className="group block px-6 pb-7 pt-6 sm:px-8 sm:pt-8">
@@ -183,71 +206,17 @@ function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] 
       </a>
       {rest.length > 0 && (
         <ol className="border-t border-line">
-          {rest.slice(0, 6).map((it) => (
-            <li key={it.id} className="border-b border-line last:border-b-0">
-              <a href={it.href} {...ext(it)} className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-3 px-6 py-4 transition-colors hover:bg-background/50 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:px-8">
-                <span className="pt-0.5 text-sm tabular-nums text-subtle">{it.time}</span>
-                <span className="min-w-0">
-                  <span className="block font-semibold leading-snug break-keep underline-offset-4 group-hover:underline">{it.title}</span>
-                  <span className="mt-1.5 flex flex-wrap gap-x-3 text-xs text-muted">
-                    <span style={{ color: it.kindColor }}>{it.kind}</span>
-                    {it.source && <span>{it.source}</span>}
-                    {it.region && <span>{WIRE_COUNTRY[it.region] ?? it.region}</span>}
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
+          {rest.slice(0, VISIBLE).map((it) => <WireRow key={it.id} it={it} />)}
         </ol>
       )}
-      {news.length > 0 && <NewsList news={news} />}
+      {more.length > 0 && (
+        <MoreToggle count={more.length}>
+          <ol className="border-t border-line">
+            {more.map((it) => <WireRow key={it.id} it={it} />)}
+          </ol>
+        </MoreToggle>
+      )}
     </div>
-  );
-}
-
-/** 헤드라인판 아래 한 줄. 펼치면 새 소식 전체 목록 (기사 본문은 옮기지 않고 제목·언론사·원문 링크만) */
-function NewsList({ news }: { news: Briefing["news"] }) {
-  return (
-    <details className="group border-t border-line px-6 py-4 sm:px-8">
-      <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-muted hover:text-foreground">
-        <span className="group-open:hidden">새 소식 {news.length}건 모두 보기</span>
-        <span className="hidden group-open:inline">접기</span>
-      </summary>
-      <ul className="mt-1 divide-y divide-line/70">
-        {news.map((n) => (
-          <NewsItem key={n.id} n={n} />
-        ))}
-      </ul>
-      <p className="mt-1 text-[11px] text-subtle">기사 내용은 각 언론사 원문에서 확인해 주세요.</p>
-    </details>
-  );
-}
-
-function NewsItem({ n }: { n: Briefing["news"][number] }) {
-  return (
-    <li className="py-2.5">
-      <a href={n.url} target="_blank" rel="noreferrer noopener" className="font-medium leading-snug transition-opacity hover:opacity-70">
-        {n.region !== "KR" && <span className="mr-1">{REGION_FLAG[n.region]}</span>}
-        {n.titleKo ?? n.title}
-      </a>
-      <p className="mt-0.5 text-xs text-subtle">
-        {n.publisher}
-        {n.publishedAt && (
-          <>
-            {" · "}
-            <TimeAgo iso={n.publishedAt} />
-          </>
-        )}
-        {n.case && (
-          <>
-            {" · "}
-            <Link href={`/cases/${n.case.slug}`} className="text-brand-fg transition-opacity hover:opacity-70">
-              {n.case.title} 사건 파일
-            </Link>
-          </>
-        )}
-      </p>
-    </li>
   );
 }
 
