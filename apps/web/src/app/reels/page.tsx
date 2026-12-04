@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { LuArrowRight } from "react-icons/lu";
-import { HomeLogo } from "@/components/common/HomeLogo";
+import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
-import { ReelCaseCard } from "@/components/home/ReelCasesDisplay";
+import { HomeLangProvider } from "@/components/home/HomeLangContext";
+import { HomeReelCard } from "@/components/home/ReelCasesDisplay";
+import { SceneBanner } from "@/components/scene/SceneBanner";
 import { getReelCases } from "@/lib/cases/api";
+import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "영상으로 다룬 사건",
@@ -16,21 +17,45 @@ export const metadata: Metadata = {
 
 export default function ReelCasesPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
-      <MobileSiteHeader />
-      <div className="hidden md:block"><HomeLogo /></div>
-      <div className="mt-2 flex items-center gap-4 md:mt-10">
-        <Image src="/images/rooms/video-character.webp" alt="" width={256} height={256} priority className="size-16 shrink-0 object-contain sm:size-20" />
-        <h1 className="text-3xl font-semibold tracking-tight">영상으로 다룬 사건</h1>
-      </div>
-      <p className="mt-3 text-sm leading-6 text-muted">위시윈드 영상에서 다룬 사건들을 최근 게시한 순서로 모았습니다.</p>
-      <Suspense fallback={<p className="mt-8 text-sm text-muted">사건을 불러오는 중입니다…</p>}>
-        <ReelCaseList />
-      </Suspense>
-      <div className="mt-10 border-t border-line pt-6">
-        <Link href="/cases" className="inline-flex items-center gap-2 font-medium text-brand-fg hover:underline">사건방 전체 보기 <LuArrowRight aria-hidden className="size-4" /></Link>
-      </div>
-    </main>
+    <div className="home-scene flex flex-1 flex-col">
+      <main className="relative mx-auto w-full max-w-5xl flex-1 px-6 pb-20">
+        <MobileSiteHeader overlay />
+        <SceneBanner
+          title="영상으로 다룬 사건"
+          description="인스타그램과 유튜브에서 이야기한 사건을 최근 영상 순서로 모았습니다. 영상에서 다 담지 못한 기록을 이어서 읽어 보세요."
+          character="video"
+        />
+        <Suspense fallback={<ReelGridSkeleton />}>
+          <ReelCaseList />
+        </Suspense>
+
+        <section className="mt-20 flex flex-col gap-5 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-display text-xl font-extrabold">새 영상은 채널에서 먼저 올라와요</h2>
+            <p className="mt-1.5 text-sm text-muted">수채화 카드뉴스와 짧은 영상으로 지난 사건을 다시 이야기합니다.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90">
+              <FaInstagram aria-hidden className="size-4" /> 인스타그램
+            </a>
+            <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background">
+              <FaYoutube aria-hidden className="size-4" /> 유튜브
+            </a>
+            <Link href="/cases" className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-muted underline-offset-4 hover:text-foreground hover:underline">
+              사건방 전체 보기
+            </Link>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function ReelGridSkeleton() {
+  return (
+    <ul aria-hidden className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
+      {Array.from({ length: 8 }, (_, i) => <li key={i} className="aspect-[3/4] animate-pulse rounded-2xl bg-surface" />)}
+    </ul>
   );
 }
 
@@ -39,12 +64,19 @@ async function ReelCaseList() {
   try {
     items = await getReelCases(true);
   } catch {
-    return <p className="mt-8 text-sm text-muted">사건 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>;
+    return <p className="mt-6 rounded-2xl bg-surface px-6 py-10 text-center text-sm text-muted">사건 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>;
   }
-  if (items.length === 0) return <p className="mt-8 text-sm text-muted">아직 릴스에 연결된 사건이 없습니다.</p>;
+  if (items.length === 0) return <p className="mt-6 rounded-2xl bg-surface px-6 py-10 text-center text-sm text-muted">아직 영상에 연결된 사건이 없습니다.</p>;
   return (
-    <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-      {items.map((c) => <li key={c.slug} className="min-w-0"><ReelCaseCard c={c} /></li>)}
-    </ul>
+    <HomeLangProvider>
+      <p className="mt-4 text-sm text-muted">모두 {items.length}건</p>
+      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
+        {items.map((c, i) => (
+          <li key={c.slug} className="min-w-0">
+            <HomeReelCard c={c} eager={i < 8} highPriority={i === 0} latest={i === 0} />
+          </li>
+        ))}
+      </ul>
+    </HomeLangProvider>
   );
 }

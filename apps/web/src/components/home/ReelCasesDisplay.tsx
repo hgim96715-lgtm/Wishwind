@@ -95,73 +95,51 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
   );
 }
 
-/** 홈 전용: 세로 영상 모양 카드. 그림 위에 제목을 얹음 */
-function HomeReelCard({ c, eager, highPriority, latest }: { c: ReelItem; eager: boolean; highPriority: boolean; latest: boolean }) {
+/** 세로 영상 모양 카드. 이미지가 있으면 그림 위에 제목, 없으면 줄 친 종이 카드에 연도와 제목 */
+export function HomeReelCard({ c, eager = false, highPriority = false, latest = false }: { c: ReelItem; eager?: boolean; highPriority?: boolean; latest?: boolean }) {
   const { lang } = useLang();
   const showUnsolved = c.category === "OTHER" && c.status === "UNSOLVED";
   const color = showUnsolved ? CASE_STAMP.UNSOLVED.color : (CATEGORY_COLOR[c.category] ?? "#888");
   const label = showUnsolved ? CASE_STAMP.UNSOLVED.label : CATEGORY_LABEL[c.category];
   const year = occurredYear(c.occurredAt);
+  const badge = latest && <span className="ml-auto rounded-full bg-current/10 px-2 py-0.5 font-medium">{lang === "en" ? "Latest" : "최근 영상"}</span>;
+
+  if (!c.thumbnailUrl) {
+    return (
+      <Link
+        href={`/cases/${c.slug}`}
+        className="group relative flex aspect-[3/4] flex-col overflow-hidden rounded-2xl bg-surface p-4 outline-none transition-transform duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-foreground motion-reduce:transition-none [background-image:repeating-linear-gradient(180deg,transparent_0_23px,var(--line)_23px_24px)]"
+      >
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-muted">
+          <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: color }} />
+          {label}
+          {badge}
+        </p>
+        <span aria-hidden className="mt-auto font-display text-[2.6rem] font-extrabold leading-none text-foreground/25">{year ?? ""}</span>
+        <p className="mt-3 font-display text-[16px] font-extrabold leading-snug break-keep underline-offset-4 group-hover:underline">{c.title}</p>
+        {c.location && <p className="mt-1 line-clamp-1 text-[11px] text-muted">{c.location}</p>}
+      </Link>
+    );
+  }
+
   return (
     <Link
       href={`/cases/${c.slug}`}
       className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-surface outline-none focus-visible:ring-2 focus-visible:ring-foreground"
     >
       <div aria-hidden className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none">
-        {c.thumbnailUrl ? (
-          <ReelThumbnail key={c.thumbnailUrl} url={c.thumbnailUrl} category={c.category} eager={eager} highPriority={highPriority} />
-        ) : (
-          <div className="h-full w-full" style={{ background: `linear-gradient(160deg, ${color}55, ${color}18)` }} />
-        )}
+        <ReelThumbnail key={c.thumbnailUrl} url={c.thumbnailUrl} category={c.category} eager={eager} highPriority={highPriority} />
       </div>
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0d1226]/90 via-[#0d1226]/25 to-transparent" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1f1a14]/90 via-[#1f1a14]/25 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-3.5 text-[#f6f1e7]">
         <p className="flex items-center gap-1.5 text-[11px] font-semibold">
           <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: color }} />
           {label}
-          {latest && <span className="ml-auto rounded-full bg-[#f6f1e7]/15 px-2 py-0.5 font-medium">{lang === "en" ? "Latest" : "최근 영상"}</span>}
+          {badge}
         </p>
-        <p className="mt-1.5 text-[15px] font-bold leading-snug break-keep [overflow-wrap:anywhere]">{c.title}</p>
-        {(year || c.location) && <p className="mt-1 line-clamp-1 text-[11px] text-[#f6f1e7]/70">{[year, c.location].filter(Boolean).join(", ")}</p>}
+        <p className="mt-1.5 font-display text-[16px] font-extrabold leading-snug break-keep [overflow-wrap:anywhere]">{c.title}</p>
+        {(year || c.location) && <p className="mt-1 line-clamp-1 text-[11px] text-[#f6f1e7]/75">{[year, c.location].filter(Boolean).join(", ")}</p>}
       </div>
     </Link>
-  );
-}
-
-/** 홈과 전체 목록에서 같은 사건 카드 디자인을 사용함 */
-export function ReelCaseCard({ c, eager = false, highPriority = false, featured = false }: { c: ReelItem; eager?: boolean; highPriority?: boolean; featured?: boolean }) {
-  const { lang } = useLang();
-  // 범죄 유형을 확정할 수 없는 미해결 사건은 기타 대신 사건 상태를 보여 줌.
-  const showUnsolved = c.category === "OTHER" && c.status === "UNSOLVED";
-  const badgeColor = showUnsolved ? CASE_STAMP.UNSOLVED.color : (CATEGORY_COLOR[c.category] ?? "#888");
-  const badgeLabel = showUnsolved ? CASE_STAMP.UNSOLVED.label : CATEGORY_LABEL[c.category];
-  return (
-  <Link
-    href={`/cases/${c.slug}`}
-    className="group flex h-full w-full flex-col rounded-xl border border-line bg-surface p-3 outline-none transition-colors hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-brand-fg"
-  >
-    {/* 사건별 실제 이미지가 없어 기존 아카이브 그림을 폴라로이드 틀에 담음 */}
-    <div className="relative mt-2 mb-4 px-1 pt-1" aria-hidden="true">
-      <div className="absolute left-1/2 top-0 z-10 h-3 w-12 -translate-x-1/2 rounded-sm bg-[#d7c9ad]/90 shadow-sm" />
-      <div className="rounded-sm bg-[#eee6d5] p-1.5 pb-4 shadow-[0_3px_12px_rgba(0,0,0,0.28)]">
-        <div className="aspect-[4/3] overflow-hidden bg-[#e2d8c5]">
-          <ReelThumbnail key={c.thumbnailUrl ?? "placeholder"} url={c.thumbnailUrl} category={c.category} eager={eager} highPriority={highPriority} />
-        </div>
-      </div>
-    </div>
-    <div className="flex flex-1 flex-col items-start">
-      <span
-        className="inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold"
-        style={{ color: badgeColor, background: `${badgeColor}18` }}
-      >
-        {badgeLabel}
-      </span>
-      {featured && <span className="mt-2 text-[11px] font-semibold text-brand-fg">{lang === "en" ? "Latest video" : "최근 영상"}</span>}
-      <p className="mt-2 w-full text-sm font-semibold leading-snug [overflow-wrap:anywhere]">{c.title}</p>
-      <p className="mt-1 w-full text-xs leading-relaxed text-muted [overflow-wrap:anywhere]">
-        {[occurredYear(c.occurredAt), c.location].filter(Boolean).join(" · ")}
-      </p>
-    </div>
-  </Link>
   );
 }
