@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { LuFlag, LuHeart, LuLock, LuNotebookPen, LuSearch, LuTrash2 } from "react-icons/lu";
+import { LuChevronDown, LuFlag, LuHeart, LuLock, LuNotebookPen, LuPencilLine, LuSearch, LuTrash2 } from "react-icons/lu";
+import "./case-paper.css";
 import type {
   CaseNoteAnswer,
   CaseNoteSaveResult,
@@ -95,7 +96,10 @@ function NoteForm({
   onSubmit,
   onDelete,
   allowUncertain = false,
+  openLabel,
 }: {
+  /** 있으면 처음엔 이 이름의 버튼만 보이고, 누르면 쓰는 칸이 펼쳐짐 (글이 길어 보이지 않게) */
+  openLabel?: string;
   label: string;
   /** 쓰는 칸 위의 안내 한 줄 */
   guide?: string;
@@ -109,6 +113,7 @@ function NoteForm({
   allowUncertain?: boolean;
 }) {
   const [body, setBody] = useState(initial);
+  const [open, setOpen] = useState(!openLabel || !!initial);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -125,6 +130,15 @@ function NoteForm({
     }
   };
 
+  if (!open) {
+    return (
+      <button type="button" className="cq-open" onClick={() => setOpen(true)}>
+        <LuPencilLine aria-hidden className="size-4" />
+        {openLabel}
+      </button>
+    );
+  }
+
   return (
     <form onSubmit={submit} className="mt-3">
       <label className="text-sm font-semibold">
@@ -134,6 +148,7 @@ function NoteForm({
           value={body}
           maxLength={max}
           rows={3}
+          autoFocus={!!openLabel && !initial}
           placeholder={placeholder}
           onChange={(e) => setBody(e.target.value)}
           className="mt-2 w-full resize-y rounded-lg border border-line bg-background p-3 text-base font-normal leading-6 outline-none focus-visible:ring-4 focus-visible:ring-brand/25"
@@ -169,7 +184,7 @@ function NoteForm({
         <button
           type="submit"
           disabled={pending || body.trim().length === 0}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-brand px-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           <LuNotebookPen aria-hidden className="size-4" />
           {pending ? "검토 중입니다" : submitLabel}
@@ -266,29 +281,23 @@ export function CaseNotes({
           const others = note?.answers.filter((a) => !a.isMine) ?? [];
           const hiddenCount = note && !note.unlocked ? Math.max(0, note.answerCount - others.length) : 0;
           return (
-            <li
-              key={q.id}
-              className="rounded-xl border-2 border-dashed border-brand/35 bg-brand/5 p-4"
-            >
-              <p className="font-semibold">
-                <span className="mr-1.5 font-mono text-brand-fg">Q.</span>
-                {q.question}
+            <li key={q.id} className="cq-card">
+              <span className="cq-tape" aria-hidden="true" />
+              <p className="cq-q">
+                <span className="cq-mark" aria-hidden="true">Q</span>
+                <span>{q.question}</span>
               </p>
-              {q.description && <p className="mt-1 text-sm leading-6 text-muted">{q.description}</p>}
-              {q.isResolved && q.answer && (
-                <p className="mt-2 text-sm leading-6">
-                  <span className="mr-1.5 font-mono font-semibold text-jade-ink-soft">A.</span>
-                  {q.answer}
-                </p>
-              )}
+              {q.description && <p className="cq-desc">{q.description}</p>}
+              {q.isResolved && q.answer && <p className="cq-answer"><b>A.</b> {q.answer}</p>}
               {note && (
-                <div className="mt-3 border-t border-brand/25 pt-1">
+                <div className="pt-1">
                   {note.mine && STATUS_NOTICE[note.mine.status] && (
                     <p className="mt-2 text-sm text-brand-fg">{STATUS_NOTICE[note.mine.status]}</p>
                   )}
                   {note.mine?.status !== "HIDDEN" && (
                     <NoteForm
                       key={note.mine?.body ?? "new"}
+                      openLabel={note.answerCount > 0 ? `내 생각 남기고 ${note.answerCount.toLocaleString("ko-KR")}명의 노트 보기` : "내 생각 적어 보기"}
                       label={note.mine ? "내 수사 노트" : "내 생각 남기기 (선택)"}
                       guide="자료를 바탕으로 생각을 남겨 주세요. 판단을 유보해도 괜찮습니다."
                       allowUncertain={!note.mine}
@@ -330,7 +339,7 @@ export function CaseNotes({
                     </ul>
                   )}
                   {!note.unlocked && note.answerCount > 0 && (
-                    <p className="mt-3 flex items-start gap-1.5 rounded-lg border border-dashed border-line px-3 py-2 text-xs leading-5 text-muted">
+                    <p className="cq-lock">
                       <LuLock aria-hidden className="mt-0.5 size-3.5 shrink-0" />
                       <span>
                         다른 사람의 의견을 보기 전에, 곰곰이 한번 생각해 보세요. 내 노트를 남기면
@@ -351,11 +360,14 @@ export function CaseNotes({
       </ul>
 
       {notes?.canAsk && (
-        <section aria-label="수사관들의 질문" className="rounded-xl border border-line bg-surface p-4">
-          <h3 className="flex items-center gap-1.5 font-semibold">
+        <details className="cq-more">
+          <summary>
             <LuSearch aria-hidden className="size-4 text-brand-fg" />
             수사관들의 질문
-          </h3>
+            {notes.userQuestions.length > 0 && <small>{notes.userQuestions.length.toLocaleString("ko-KR")}개</small>}
+            <LuChevronDown aria-hidden className="cq-caret size-4 text-muted" />
+          </summary>
+          <div className="cq-more-body">
           {notes.userQuestions.length > 0 && (
             <ul className="mt-3 space-y-2">
               {notes.userQuestions.map((q) => (
@@ -388,6 +400,7 @@ export function CaseNotes({
               )}
               <NoteForm
                 key={notes.myQuestion?.body ?? "new-question"}
+                openLabel="궁금한 점 남기기"
                 label="궁금한 점 추가하기"
                 placeholder="이 사건에서 더 밝혀졌으면 하는 점을 질문으로 남겨 주세요."
                 submitLabel="질문 남기기"
@@ -397,7 +410,8 @@ export function CaseNotes({
               />
             </>
           )}
-        </section>
+          </div>
+        </details>
       )}
     </div>
   );

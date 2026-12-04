@@ -13,6 +13,7 @@ import {
 } from "react-icons/lu";
 import { formatCaseDate } from "@/lib/cases/labels";
 import { RelatedDescription } from "./RelatedDescription";
+import "./case-paper.css";
 import type { CaseDetail, RelatedContent, RelatedKind, SourceType } from "@/lib/cases/types";
 
 const KIND: Partial<Record<RelatedKind, { label: string; icon: IconType }>> = {
@@ -37,6 +38,18 @@ const GROUPS: { title: string; kinds: RelatedKind[] }[] = [
 ];
 
 const OFFICIAL: SourceType[] = ["COURT", "GOVERNMENT"];
+
+/** 표(티켓) 색: 종류마다 다른 수채 물감 */
+const KIND_TONE: Partial<Record<RelatedKind, string>> = {
+  DOCUMENTARY: "#7fa48b",
+  TV_PROGRAM: "#d0a052",
+  MOVIE: "#c47a5e",
+  SERIES: "#b9785f",
+  YOUTUBE: "#c4624f",
+  PODCAST: "#8d84b4",
+  BOOK: "#6f93b2",
+  INSTAGRAM_REEL: "#c77d93",
+};
 
 /** 책은 제목으로 국내 서점 검색 결과를 바로 열 수 있게 함 (서점 상품 주소를 외우지 않아도 됨) */
 const BOOKSTORES = [
@@ -82,18 +95,18 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
       <p className="max-w-2xl text-sm leading-6 text-muted">이 사건을 더 깊이 살펴볼 수 있는 영상과 자료를 모았습니다.</p>
       {wishwindVideos.length > 0 && (
         <Section title="위시윈드가 만든 영상">
-          <ul className="grid gap-3">
+          <ul className="rc-list">
             {wishwindVideos.map((item) => <li key={item.id}><ContentCard item={item} /></li>)}
           </ul>
         </Section>
       )}
-      {otherReels.length > 0 && <Section title="인스타그램 릴스"><ul className="grid gap-3">{otherReels.map((item) => <li key={item.id}><ContentCard item={item} /></li>)}</ul></Section>}
+      {otherReels.length > 0 && <Section title="인스타그램 릴스"><ul className="rc-list">{otherReels.map((item) => <li key={item.id}><ContentCard item={item} /></li>)}</ul></Section>}
       {GROUPS.map(({ title, kinds }) => {
         const items = related.filter((r) => kinds.includes(r.kind) && !wishwindVideos.includes(r));
         if (items.length === 0) return null;
         return (
-          <Section key={title} title={title}>
-            <ul className="grid gap-3">
+          <Section key={title} title={title} count={items.length}>
+            <ul className="rc-list">
               {items.map((item) => (
                 <li key={item.id} className="flex flex-col gap-1.5">
                   <ContentCard item={item} />
@@ -121,21 +134,15 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
         </Section>
       )}
 
-      <p className="rounded-lg border border-line bg-background/50 px-4 py-3 text-xs leading-5 text-muted">
-        외부 사이트로 연결됩니다. 영화·시리즈의 각색 내용은 실제 사건과 다를 수 있습니다.
-      </p>
+      <p className="rc-foot">모두 바깥 사이트로 연결됩니다. 영화·시리즈는 각색이 있어 실제 사건과 다를 수 있습니다.</p>
     </div>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, count, children }: { title: string; count?: number; children: React.ReactNode }) {
   return (
     <section aria-label={title}>
-      <div className="mb-3 flex items-center gap-2.5">
-        <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-        <span aria-hidden className="h-px flex-1 bg-line" />
-      </div>
+      <h3 className="rc-group-title">{title}{count ? <small>{count}</small> : null}</h3>
       {children}
     </section>
   );
@@ -147,24 +154,24 @@ function ContentCard({ item }: { item: RelatedContent }) {
   const year = item.releaseYear;
   const platform = item.platform?.trim();
   const showPlatform = platform && platform.toLocaleLowerCase() !== label.toLocaleLowerCase();
+  const go = isInfoOnly(item.url) ? "정보 페이지 보기" : item.kind === "INSTAGRAM_REEL" ? "인스타그램에서 보기" : item.kind === "YOUTUBE" ? "유튜브에서 보기" : item.kind === "BOOK" ? "책 정보 보기" : "보러 가기";
   return (
-    <article className="group relative flex h-full min-w-0 gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand/50 hover:bg-background/60 sm:gap-4 sm:p-5">
-      <span aria-hidden className="absolute inset-y-4 left-0 w-0.5 rounded-r-full bg-brand/60" />
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand/10 text-brand-fg sm:size-11">
-        <Icon aria-hidden className="size-5" />
-      </span>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-5 text-muted">
-          <span className="font-semibold text-brand-fg">{label}</span>
-          {showPlatform && <><span aria-hidden>·</span><span>{platform}</span></>}
-          {year && <><span aria-hidden>·</span><span>{year}</span></>}
-          {isInfoOnly(item.url) && <span className="rounded-md border border-line px-1.5 text-[11px]">정보 페이지</span>}
-          {item.isDramatized && <span className="rounded-md border border-line px-1.5 text-[11px]">각색</span>}
+    <article className="rc-ticket" style={{ "--k": KIND_TONE[item.kind] ?? "#c9a46a" } as React.CSSProperties}>
+      <div className="rc-stub" aria-hidden="true">
+        <Icon />
+        <span className="rc-kind">{label}</span>
+        {year && <span className="rc-year">{year}</span>}
+      </div>
+      <div className="rc-body">
+        <div className="rc-meta">
+          {showPlatform && <span>{platform}</span>}
+          {item.creator && !(platform && item.creator.includes(platform)) && <span>{item.creator}</span>}
+          {isInfoOnly(item.url) && <span className="rc-tag">정보 페이지</span>}
+          {item.isDramatized && <span className="rc-tag">각색</span>}
         </div>
-        <h4 className="mt-1 break-words text-base font-semibold leading-6 text-foreground [overflow-wrap:anywhere]">{item.title}</h4>
-        {item.creator && <p className="mt-1 text-xs text-muted">{item.creator}</p>}
+        <h4 className="rc-title">{item.title}</h4>
         {item.note && <RelatedDescription text={item.note} />}
-        <a href={item.url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-fg after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{isInfoOnly(item.url) ? "정보 페이지 보기" : item.kind === "INSTAGRAM_REEL" ? "인스타그램에서 릴스 보기" : item.kind === "YOUTUBE" ? "유튜브에서 영상 보기" : "콘텐츠 보기"}<LuExternalLink aria-hidden className="size-3.5" /></a>
+        <a href={item.url} target="_blank" rel="noreferrer noopener" className="rc-go" aria-label={`${item.title} ${go} (새 창)`}>{go}<LuExternalLink aria-hidden className="size-3.5" /></a>
       </div>
     </article>
   );
