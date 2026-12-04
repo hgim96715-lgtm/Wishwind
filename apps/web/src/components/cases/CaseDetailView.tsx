@@ -97,7 +97,7 @@ export async function CaseDetailView({ slug }: { slug: string }) {
           <span>{CATEGORY_LABEL[data.category]}</span>
           <span>{COUNTRY_LABEL[caseRoomCountry(data.country)]}</span>
         </div>
-        <h1 className="mt-4 text-[clamp(1.85rem,5.5vw,2.75rem)] font-extrabold leading-[1.15] tracking-[-0.035em] break-keep">{data.title}</h1>
+        <h1 className="mt-4 font-display text-[clamp(1.85rem,5.5vw,2.7rem)] font-extrabold leading-[1.25] tracking-[-0.02em] break-keep">{data.title}</h1>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-subtle">
           <span>{formatCaseDate(data.occurredAt, data.occurredAtPrecision)}</span>
           {data.location && <span>{data.location}</span>}

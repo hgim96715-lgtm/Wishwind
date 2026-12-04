@@ -25,7 +25,7 @@ export function CasesHero() {
 
         <div className="relative mx-auto max-w-5xl px-6 pb-40 pt-24 md:pb-44 md:pt-14">
           <div className="hidden md:block"><HomeLogo /></div>
-          <h1 className="text-[clamp(2.5rem,10vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.045em] md:mt-12">사건방</h1>
+          <h1 className="font-display text-[clamp(2.5rem,10vw,4.3rem)] font-extrabold leading-[1.15] tracking-[-0.02em] md:mt-12">사건방</h1>
           <p className="mt-4 max-w-[28rem] text-[15px] leading-7 text-muted break-keep md:text-[17px] md:leading-8">
             끝난 사건과 미제 사건의 기록을 벽에 붙여 두었습니다. 사진 한 장씩 펼쳐 보며 무슨 일이 있었는지 함께 기억해 주세요.
           </p>

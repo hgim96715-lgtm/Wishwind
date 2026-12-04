@@ -64,7 +64,7 @@ export function CrimeStats({ ourCases, police }: { ourCases?: ReactNode; /** 경
 
   return (
     <section aria-labelledby="numbers-title">
-      <h2 id="numbers-title" className="text-2xl font-bold tracking-tight md:text-3xl">숫자로 보기</h2>
+      <h2 id="numbers-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">숫자로 보기</h2>
       <p className="mt-1.5 text-sm text-muted">공식 통계로 범죄가 늘었는지 줄었는지, 다시 죄를 짓는 사람이 얼마나 되는지 봅니다.</p>
 
       <div role="tablist" aria-label="통계 종류" className="mt-5 inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1">

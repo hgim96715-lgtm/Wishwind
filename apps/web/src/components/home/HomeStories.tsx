@@ -46,7 +46,7 @@ export function HomeStories({ story, isNewStory, change }: { story?: CardStory; 
           <StoryFan story={story} />
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-jade-ink">{isNewStory ? "새 카드뉴스" : "카드뉴스"}</span>
-            <span className="mt-2 block text-2xl font-bold leading-snug tracking-tight break-keep underline-offset-4 group-hover:underline group-focus-visible:underline">{story.title}</span>
+            <span className="mt-2 block font-display text-2xl font-extrabold leading-snug break-keep underline-offset-4 group-hover:underline group-focus-visible:underline">{story.title}</span>
             <span className="mt-3 block text-[15px] leading-7 text-muted break-keep">{story.summary}</span>
             <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
               {story.slides.length > 1 ? `${story.slides.length}장 넘겨 보기` : "카드뉴스 보기"} <LinkArrow />

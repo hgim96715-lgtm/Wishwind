@@ -69,7 +69,7 @@ function SectionHead({ id, title, sub, link }: { id: string; title: string; sub?
   return (
     <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
       <div>
-        <h2 id={id} className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h2>
+        <h2 id={id} className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{title}</h2>
         {sub && <p className="mt-1.5 text-sm text-muted">{sub}</p>}
       </div>
       {link && (
@@ -199,7 +199,7 @@ function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] 
           <span className="tabular-nums text-subtle">{lead.time}</span>
           {lead.region && <span className="text-subtle">{WIRE_COUNTRY[lead.region] ?? lead.region}</span>}
         </p>
-        <h3 className="mt-4 text-[clamp(1.45rem,4.2vw,2.15rem)] font-extrabold leading-[1.28] tracking-[-0.025em] break-keep decoration-2 underline-offset-[6px] group-hover:underline">
+        <h3 className="mt-4 font-display text-[clamp(1.45rem,4.2vw,2.1rem)] font-extrabold leading-[1.35] tracking-[-0.01em] break-keep decoration-2 underline-offset-[6px] group-hover:underline">
           {lead.title}
         </h3>
         {lead.source && <p className="mt-3 text-sm text-muted">{lead.source}</p>}

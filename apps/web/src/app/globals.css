@@ -129,6 +129,8 @@
   --font-sans: "Pretendard Variable", Pretendard, var(--font-geist-sans), "Apple SD Gothic Neo",
     "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* 제목용 명조: 카드뉴스·실종자들의 정원과 같은 글꼴 */
+  --font-display: "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
 }
 
 /* 수첩/코르크보드 같은 은은한 점 패턴 → 추리 노트 느낌.
@@ -735,66 +737,81 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   }
 }
 
-/* ── 홈: 바람개비 언덕 ──────────────────────────────
-   홈 전체를 하나의 풍경으로 묶음. 밝은 화면은 해 뜰 녘, 어두운 화면은 해 질 녘.
-   이 범위 안에서는 공용 토큰(--background·--surface 등)을 풍경 색으로 바꿔
-   이번 주 사건 파일·영상 카드·바라몽 이야기도 같은 색 안에 놓이게 함 */
+/* ── 장면 색: 빈티지 수채화 일러스트 (인스타 카드뉴스·실종자들의 정원과 같은 결) ──
+   낮: 크림 종이 위의 연한 하늘색·세이지 언덕. 밤: 안개 낀 밤에 등불을 든 듯한 짙은 청회색·호박빛.
+   이 범위 안에서는 공용 토큰을 장면 색으로 바꿔, 안에 들어간 카드들도 같은 색 안에 놓이게 함 */
 .home-scene {
-  --sky-top: #c3d2ea;
-  --sky-low: #f7e5cf;
-  --hill-back: #b0c1de;
-  --hill-mid: #d0daec;
-  --ground: #eef1f7;
-  --pole: #8c94ab;
-  --pin-cap: #ffffff;
+  --sky-top: #c9dcda;
+  --sky-low: #f3e8cf;
+  --hill-back: #a9bf9d;
+  --hill-mid: #c9d3ab;
+  --ground: #f1e9d6;
+  --pole: #8a7a60;
+  --pin-cap: #fff8e9;
   --background: var(--ground);
-  --foreground: #1b2240;
-  --surface: #ffffff;
-  --line: #d8deeb;
-  --muted: #545f80;
-  --subtle: #8b93ad;
+  --foreground: #3d3428;
+  --surface: #fbf5e8;
+  --line: #ddd0b6;
+  --muted: #6b604f;
+  --subtle: #9a8e78;
   --dots: transparent;
-  --brand-fg: #b4583a;
-  --jade-ink: #23685d;
-  --clay-wash: #fbebe4;
-  --jade-wash: #e2f0ec;
+  --brand-fg: #a5553a;
+  --jade-ink: #3f6a54;
+  --clay-wash: #f6e4d8;
+  --jade-wash: #e3ecdc;
+  --tape: #d9c7a3;
   background-color: var(--ground);
   color: var(--foreground);
 }
+/* 종이 결: 그림·카드까지 화면 전체에 같은 결이 얹히도록 맨 위에 덮음 (누르기는 통과) */
+.home-scene::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .27 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 220px;
+  opacity: 0.9;
+}
+:root[data-theme="dark"] .home-scene::after { opacity: 0.55; mix-blend-mode: screen; }
+.home-scene .home-scene::after { display: none; }
 :root[data-theme="dark"] .home-scene {
-  --sky-top: #141d38;
-  --sky-low: #39456e;
-  --hill-back: #2a375e;
-  --hill-mid: #1f2a4c;
-  --ground: #161d37;
-  --pole: #8d96b3;
-  --pin-cap: #f4ecdd;
-  --foreground: #f1ebe0;
-  --surface: #1f2849;
-  --line: #2e3a62;
-  --muted: #aeb6cd;
-  --subtle: #78829f;
-  --brand-fg: #ee9a7a;
-  --jade-ink: #86d3c1;
-  --clay-wash: #3a2a33;
-  --jade-wash: #1d3140;
+  --sky-top: #1b2322;
+  --sky-low: #3a4541;
+  --hill-back: #2e3934;
+  --hill-mid: #262f2b;
+  --ground: #1e2220;
+  --pole: #8c8672;
+  --pin-cap: #ece3d0;
+  --foreground: #ece3d0;
+  --surface: #282d29;
+  --line: #3a413b;
+  --muted: #b5ac98;
+  --subtle: #857e6d;
+  --brand-fg: #e3a072;
+  --jade-ink: #9cc9ae;
+  --clay-wash: #3a2c24;
+  --jade-wash: #24332b;
+  --tape: #8f8166;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .home-scene {
-    --sky-top: #141d38;
-    --sky-low: #39456e;
-    --hill-back: #2a375e;
-    --hill-mid: #1f2a4c;
-    --ground: #161d37;
-    --pole: #8d96b3;
-    --pin-cap: #f4ecdd;
-    --foreground: #f1ebe0;
-    --surface: #1f2849;
-    --line: #2e3a62;
-    --muted: #aeb6cd;
-    --subtle: #78829f;
-    --brand-fg: #ee9a7a;
-    --jade-ink: #86d3c1;
+    --sky-top: #1b2322;
+    --sky-low: #3a4541;
+    --hill-back: #2e3934;
+    --hill-mid: #262f2b;
+    --ground: #1e2220;
+    --pole: #8c8672;
+    --pin-cap: #ece3d0;
+    --foreground: #ece3d0;
+    --surface: #282d29;
+    --line: #3a413b;
+    --muted: #b5ac98;
+    --subtle: #857e6d;
+    --brand-fg: #e3a072;
+    --jade-ink: #9cc9ae;
+    --tape: #8f8166;
   }
 }
 
@@ -807,3 +824,4 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
 @media (prefers-reduced-motion: reduce) {
   .tape-track { animation: none; }
 }
+

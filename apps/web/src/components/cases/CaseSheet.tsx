@@ -51,7 +51,7 @@ export function CaseSheet({
     <div className="home-scene fixed inset-0 z-40 overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-label={title ? `${title} 사건 파일` : "사건 파일"}>
       <ScrollLock />
       <EscNavigator closeHref={closeHref} />
-      <Link href={closeHref} scroll={false} aria-label="사건 파일 닫기" className="fixed inset-0 hidden bg-[#070a16]/65 backdrop-blur-[3px] sm:block" />
+      <Link href={closeHref} scroll={false} aria-label="사건 파일 닫기" className="fixed inset-0 hidden bg-[#2b2218]/45 backdrop-blur-[2px] sm:block" />
       <div
         className="relative ml-auto min-h-full w-full bg-background sm:w-[min(50rem,94vw)] sm:shadow-[-24px_0_60px_rgb(0_0_0/0.35)]"
         style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}

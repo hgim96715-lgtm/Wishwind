@@ -73,7 +73,7 @@ export function NewMissingCard({ missing }: { missing: MissingItem[] }) {
       </div>
 
       <div className="px-6 pb-6 pt-4 text-center">
-        <p className="break-words text-2xl font-extrabold tracking-tight [overflow-wrap:anywhere]">{person.name}</p>
+        <p className="break-words font-display text-2xl font-extrabold [overflow-wrap:anywhere]">{person.name}</p>
         <p className="mt-1.5 text-sm leading-6 text-muted break-keep">
           {[person.ageAtMissing != null ? `실종 당시 ${person.ageAtMissing}세` : null, regionText].filter(Boolean).join(", ")}
         </p>

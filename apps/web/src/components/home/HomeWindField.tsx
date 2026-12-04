@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/home/HomeLangContext";
 
 /** 날개 4색 = 사건방·실종자들의 정원·바람(노랑)·브리핑룸 */
-const BLADES = ["#e0805c", "#4fae9f", "#e3b04f", "#6f97cf"];
+const BLADES = ["#c9785a", "#76a487", "#d3a654", "#7f99b2"];
 /** 날개 접힌 쪽 그늘 */
-const SHADE = ["#b9603f", "#358a7d", "#bf8f34", "#5076ad"];
+const SHADE = ["#a75e44", "#5b8a6d", "#b38a3e", "#647e98"];
 
 const COPY = {
   ko: {
@@ -34,8 +34,8 @@ interface Palette {
 
 /** 풍경 색은 CSS(.home-scene)에서 읽음. 스타일이 아직 안 붙었으면 테마에 맞는 기본값을 씀 */
 const FALLBACK: Record<"light" | "dark", Palette> = {
-  light: { skyTop: "#c3d2ea", skyLow: "#f7e5cf", hills: ["#b0c1de", "#d0daec", "#eef1f7"], stick: "#8c94ab", cap: "#ffffff" },
-  dark: { skyTop: "#141d38", skyLow: "#39456e", hills: ["#2a375e", "#1f2a4c", "#161d37"], stick: "#8d96b3", cap: "#f4ecdd" },
+  light: { skyTop: "#c9dcda", skyLow: "#f3e8cf", hills: ["#a9bf9d", "#c9d3ab", "#f1e9d6"], stick: "#8a7a60", cap: "#fff8e9" },
+  dark: { skyTop: "#1b2322", skyLow: "#3a4541", hills: ["#2e3934", "#262f2b", "#1e2220"], stick: "#8c8672", cap: "#ece3d0" },
 };
 
 function readPalette(el: HTMLElement): { palette: Palette; ready: boolean } {
@@ -213,6 +213,15 @@ export function HomeWindField() {
       ctx.fillRect(0, 0, w, h);
       for (let layer = 0; layer < 3; layer++) {
         ctx.fillStyle = palette.hills[layer];
+        // 수채화처럼 가장자리가 번진 한 겹을 먼저 옅게 깔고
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w + 6; x += 6) ctx.lineTo(x, top + hillAt(layer, x / w) * band - 5 - 3 * Math.sin(x * 0.031 + layer));
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
         ctx.beginPath();
         ctx.moveTo(0, h);
         for (let x = 0; x <= w + 6; x += 6) ctx.lineTo(x, top + hillAt(layer, x / w) * band);
@@ -300,7 +309,7 @@ export function HomeWindField() {
 
         <div ref={text} className="pointer-events-none relative mx-auto max-w-5xl px-6 pt-24 md:pt-16">
           <Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={480} height={160} className="brand-logo home-brand-logo mb-12 hidden h-12 w-auto md:block" />
-          <h1 className="text-[clamp(2.1rem,8.6vw,4.25rem)] font-extrabold leading-[1.08] tracking-[-0.04em] break-keep">
+          <h1 className="font-display text-[clamp(2.1rem,8.4vw,4.1rem)] font-extrabold leading-[1.22] tracking-[-0.02em] break-keep">
             {t.lines.map((l) => <span key={l} className="block">{l}</span>)}
           </h1>
           <p className="mt-5 max-w-[28rem] text-[15px] leading-7 text-muted md:text-[17px] md:leading-8">{t.body}</p>

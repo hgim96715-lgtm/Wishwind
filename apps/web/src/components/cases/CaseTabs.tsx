@@ -79,7 +79,7 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
           hidden={i !== active}
           className="pt-7"
         >
-          <h2 className="mb-5 text-xl font-bold tracking-tight">{tab.label}</h2>
+          <h2 className="mb-5 font-display text-xl font-extrabold">{tab.label}</h2>
           {tab.panel}
         </div>
       ))}

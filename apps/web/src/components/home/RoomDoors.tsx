@@ -42,7 +42,7 @@ export function RoomDoors({ lang = "ko" }: { lang?: "ko" | "en" }) {
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
                   <Blade color={room.accent} />
-                  <span className="text-xl font-bold tracking-tight md:text-2xl">{room.title}</span>
+                  <span className="font-display text-xl font-extrabold md:text-2xl">{room.title}</span>
                 </span>
                 <span className="mt-2 block max-w-[22rem] text-sm leading-6 text-muted break-keep">{room.description}</span>
               </span>

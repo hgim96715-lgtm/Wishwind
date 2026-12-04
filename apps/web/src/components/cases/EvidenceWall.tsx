@@ -46,7 +46,7 @@ function Side({ item, eager }: { item: CaseListItem; eager: boolean }) {
   }
   return (
     <span className="flex h-full flex-col border-r border-line pr-3">
-      <span className="text-[1.45rem] font-black leading-none tracking-[-0.05em] tabular-nums text-foreground/80 sm:text-[1.9rem]">{y ?? "—"}</span>
+      <span className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-foreground/80 sm:text-[1.85rem]">{y ?? "—"}</span>
       <span className="mt-1 text-[11px] text-subtle">{y ? "년" : "연도 미상"}</span>
     </span>
   );
@@ -59,8 +59,9 @@ function EvidenceCard({ item, href, eager, big = false }: { item: CaseListItem; 
     <Link
       href={href}
       scroll={false}
-      className="group flex h-full gap-4 rounded-2xl bg-surface p-4 outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-22px_rgb(5_8_20/0.7)] focus-visible:ring-2 focus-visible:ring-foreground motion-reduce:transition-none sm:p-5"
+      className="group relative flex h-full gap-4 rounded-2xl bg-surface p-4 outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-22px_rgb(5_8_20/0.7)] focus-visible:ring-2 focus-visible:ring-foreground motion-reduce:transition-none sm:p-5"
     >
+      {big && <span aria-hidden className="absolute -top-2 left-6 h-4 w-14 -rotate-3 rounded-[2px] bg-[var(--tape)] opacity-80" />}
       <span className="w-16 shrink-0 sm:w-20">
         <Side item={item} eager={eager} />
       </span>
@@ -72,7 +73,7 @@ function EvidenceCard({ item, href, eager, big = false }: { item: CaseListItem; 
             {CATEGORY_LABEL[item.category]}
           </span>
         </span>
-        <span className={`mt-2 font-bold leading-snug tracking-tight break-keep underline-offset-4 group-hover:underline ${big ? "text-lg sm:text-xl" : "line-clamp-2 text-[16px]"}`}>{item.title}</span>
+        <span className={`mt-2 font-display font-extrabold leading-snug break-keep underline-offset-4 group-hover:underline ${big ? "text-lg sm:text-xl" : "line-clamp-2 text-[16px]"}`}>{item.title}</span>
         <span className={`mt-1.5 text-sm leading-6 text-muted ${big ? "line-clamp-3" : "line-clamp-2"}`}>{item.summary}</span>
         <span className="mt-auto flex gap-2 pt-3 text-xs text-subtle">
           <span className="truncate">{item.location ?? COUNTRY_LABEL[caseRoomCountry(item.country)]}</span>
@@ -122,7 +123,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
     <div>
       {picks.length > 0 && (
         <section aria-labelledby="picks-title" className="mb-16">
-          <h2 id="picks-title" className="text-2xl font-bold tracking-tight md:text-3xl">오늘 펼쳐 볼 사건</h2>
+          <h2 id="picks-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">오늘 펼쳐 볼 사건</h2>
           <p className="mt-1.5 text-sm text-muted">{mediaItems[0] ? `「${mediaItems[0].media[0]?.title}」로 알려진 사건부터 꺼내 두었어요.` : "날마다 미제 사건을 먼저 골라 꺼내 둡니다."}</p>
           <ul className="mt-6 grid gap-3 lg:grid-cols-3 lg:gap-4">
             {picks.map((item) => (
@@ -136,7 +137,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
 
       <section aria-labelledby="wall-title">
         <div className="flex flex-col gap-1">
-          <h2 id="wall-title" className="text-2xl font-bold tracking-tight md:text-3xl">{filtered ? "찾은 사건" : "모든 사건 기록"}</h2>
+          <h2 id="wall-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{filtered ? "찾은 사건" : "모든 사건 기록"}</h2>
           <p className="text-sm text-muted">기록된 사건 {items.length}건, 그중 미제 {unsolved}건. 카드를 눌러 사건 파일을 펼쳐 보세요.</p>
         </div>
 
