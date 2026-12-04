@@ -5,7 +5,7 @@ import { ScrollLock } from "./ScrollLock";
 
 /**
  * 사건 파일 서류철 틀.
- * drawer: 사건 벽 위에 오른쪽에서 열림 (휴대폰은 화면 전체). 서류철 전체가 한 번에 스크롤됨
+ * drawer: 사건 벽 위 가운데에 서류철 한 장으로 열림 (휴대폰은 화면 전체). 서류철 전체가 한 번에 스크롤됨
  * page: 사건 주소를 직접 열었을 때의 보통 페이지
  */
 export function CaseSheet({
@@ -53,7 +53,7 @@ export function CaseSheet({
       <EscNavigator closeHref={closeHref} />
       <Link href={closeHref} scroll={false} aria-label="사건 파일 닫기" className="fixed inset-0 hidden bg-[#2b2218]/45 backdrop-blur-[2px] sm:block" />
       <div
-        className="relative ml-auto min-h-full w-full bg-background sm:w-[min(50rem,94vw)] sm:shadow-[-24px_0_60px_rgb(0_0_0/0.35)]"
+        className="relative mx-auto min-h-full w-full bg-background sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>div:first-child]:sm:rounded-t-3xl"
         style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}
       >
         {bar}
