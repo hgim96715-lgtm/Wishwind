@@ -1,0 +1,578 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "busan-newlywed-couple-disappearance",
+      "content": {
+        "title": "부산 신혼부부 실종 사건",
+        "summary": "2016년 5월 부산 수영구의 한 아파트에서 결혼 6개월 차 신혼부부가 각자 귀가하는 모습만 CCTV에 남긴 채 사라진 사건으로, 아직 두 사람의 행방을 찾지 못했습니다.",
+        "overview": "2015년 11월 결혼한 30대 부부는 부산 수영구 광안리 인근 아파트 15층에서 신혼살림을 꾸렸습니다. 아내는 2016년 5월 27일 밤 장을 본 뒤 귀가했고, 남편은 다음 날인 28일 새벽 가게 일을 마치고 집으로 들어가는 모습이 엘리베이터 CCTV에 찍혔습니다.\n\n아파트 곳곳에는 CCTV 22대가 있었지만, 두 사람이 집을 나서는 장면은 어디에도 남아 있지 않았습니다. 집에서는 침입이나 다툼의 흔적, 혈흔이 발견되지 않았고, 부부가 아끼던 반려견과 승용차도 그대로 있었습니다.\n\n실종 직후 부부의 휴대전화로 지인과 동료에게 한동안 연락이 어렵다는 문자가 보내졌고, 두 사람의 휴대전화는 서로 다른 곳에서 꺼졌습니다. 남편의 아버지가 연락이 닿지 않자 5월 31일 경찰에 신고했습니다.\n\n경찰은 실종 직전 입국했다가 예정보다 일찍 출국한 남편의 전 연인을 중요 참고인으로 보고 출석을 요구했고, 협박 혐의로 인터폴 적색수배를 요청했습니다. 이 여성은 2017년 8월 노르웨이에서 체포됐지만, 경찰은 그가 실종과 연관됐다는 증거는 확보하지 못했다고 밝혔습니다. 부부의 생사는 지금도 확인되지 않았습니다.",
+        "victimCountNote": "실종 2명",
+        "country": "KR",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "부산 수영구",
+        "occurredAt": "2016-05-28",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "2015-11-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "결혼 후 수영구 아파트에서 신혼 생활 시작"
+          },
+          {
+            "occurredAt": "2016-05-27",
+            "occurredAtPrecision": "DAY",
+            "title": "아내 귀가 모습이 엘리베이터 CCTV에 찍힘",
+            "description": "밤 11시 무렵 장을 본 봉투를 들고 15층 집으로 올라가는 모습이 마지막으로 남았습니다."
+          },
+          {
+            "occurredAt": "2016-05-28",
+            "occurredAtPrecision": "DAY",
+            "title": "남편 귀가 모습이 CCTV에 찍힌 뒤 연락 끊김",
+            "description": "새벽 3시 무렵 가게 일을 마치고 귀가한 모습 이후로 두 사람이 집을 나서는 장면은 확인되지 않았습니다."
+          },
+          {
+            "occurredAt": "2016-05-31",
+            "occurredAtPrecision": "DAY",
+            "title": "남편의 아버지가 실종 신고",
+            "description": "여러 차례 전화를 걸어도 연락이 닿지 않자 경찰에 신고했습니다."
+          },
+          {
+            "occurredAt": "2017-02-04",
+            "occurredAtPrecision": "DAY",
+            "title": "SBS '그것이 알고 싶다' 방송",
+            "description": "흔적 없이 사라진 부부의 행방을 추적한 방송으로 사건이 널리 알려졌습니다."
+          },
+          {
+            "occurredAt": "2017-08-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "남편의 전 연인, 노르웨이에서 체포",
+            "description": "협박 혐의로 적색수배된 상태였으며, 경찰은 실종과의 연관성을 뒷받침할 증거는 없다고 밝혔습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "남편 전 씨",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "음악을 하다가 음식점을 운영한 30대 자영업자입니다."
+          },
+          {
+            "alias": "아내 최 씨",
+            "gender": "FEMALE",
+            "status": "MISSING",
+            "description": "극단에서 활동한 30대 연극배우입니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "성인 실종 신고가 들어왔을 때, 스스로 떠났다고 판단하기 전에 무엇을 먼저 확인해야 할까요?"
+          },
+          {
+            "question": "CCTV가 촘촘한 곳에서도 사람이 흔적 없이 사라졌다면, 영상 외에 어떤 단서를 다시 살펴야 할까요?"
+          },
+          {
+            "question": "해외에 있는 참고인 조사가 늦어질 때 수사를 이어 가려면 어떤 국제 공조가 필요할까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "CCTV 22대 어디에도 집을 나서는 모습이 없음",
+            "description": "부부가 각자 귀가하는 장면만 찍혔고, 아파트를 빠져나가는 장면은 확인되지 않았습니다."
+          },
+          {
+            "title": "반려견과 승용차를 두고 사라짐",
+            "description": "집 안에 침입이나 다툼, 혈흔의 흔적은 없었고 평소 아끼던 반려견과 차량이 그대로 남아 있었습니다."
+          },
+          {
+            "title": "실종 직후 보내진 문자와 서로 다른 곳에서 꺼진 휴대전화",
+            "description": "지인들에게 한동안 연락이 어렵다는 문자가 보내졌고, 남편의 휴대전화는 부산 기장군에서, 아내의 휴대전화는 서울 강동구 부근에서 꺼진 것으로 알려졌습니다."
+          },
+          {
+            "title": "실종 무렵 한국에 머물다 출국한 남편의 전 연인",
+            "description": "경찰은 그를 중요 참고인으로 보고 조사하려 했으나, 실종과 관련된 증거는 확보하지 못했다고 밝혔습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.khan.co.kr/article/201711080943001",
+          "title": "작년 부산 30대 신혼부부 실종사건 용의자 노르웨이서 검거",
+          "publisher": "경향신문",
+          "type": "NEWS",
+          "publishedAt": "2017-11-08",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.ajunews.com/view/20171109013915456",
+          "title": "검거된 부산신혼부부실종사건 용의자, 노르웨이서 송환에 3년",
+          "publisher": "아주경제",
+          "type": "NEWS",
+          "publishedAt": "2017-11-09",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.sidae.com/article/2017110909108055237",
+          "title": "부산 신혼부부 실종사건 30대 여성, 용의자 아닌 중요 참고인",
+          "publisher": "머니S",
+          "type": "NEWS",
+          "publishedAt": "2017-11-09",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.sidae.com/article/2016082914578019725",
+          "title": "부산 30대 부부 실종",
+          "publisher": "머니S",
+          "type": "NEWS",
+          "publishedAt": "2016-08-29",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.hankyung.com/amp/201702065341H",
+          "title": "'그것이 알고싶다' 부산 신혼부부는 어디에 '흔적없는 증발'",
+          "publisher": "한국경제",
+          "type": "NEWS",
+          "publishedAt": "2017-02-06",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://v.daum.net/v/20260201140124654",
+          "title": "집에서 감쪽같이 사라진 신혼부부의 기묘한 행적 [정락인의 사건 속으로]",
+          "publisher": "시사저널",
+          "type": "NEWS",
+          "publishedAt": "2026-02-01",
+          "accessedAt": "2026-12-04"
+        }
+      ],
+      "related": [
+        {
+          "kind": "TV_PROGRAM",
+          "title": "그것이 알고 싶다 - 흔적 없는 증발, 부산 신혼부부 실종사건",
+          "platform": "SBS",
+          "creator": "SBS 그것이 알고 싶다",
+          "url": "https://programs.sbs.co.kr/programTemplate/amp/vod/unansweredquestions/22000215101",
+          "releaseYear": 2017
+        }
+      ]
+    },
+    {
+      "slug": "sinjeong-dong-rabbit-sticker-kidnapping-attempt",
+      "content": {
+        "title": "신정동 '엽기토끼' 납치 미수 사건",
+        "summary": "2006년 5월 서울 양천구 신정동에서 납치됐다가 스스로 빠져나온 여성의 증언으로 알려진 사건입니다. 2005년 신정동 연쇄살인의 진범은 2025년에 특정됐지만, 당시 수감 중이었던 것으로 확인되면서 이 사건의 범인은 여전히 밝혀지지 않았습니다.",
+        "overview": "2005년 서울 양천구 신정동에서는 6월과 11월 두 차례에 걸쳐 여성이 살해된 채 주택가에 버려지는 사건이 일어났습니다. 범인을 찾지 못한 채 사건은 2013년 미제로 분류됐습니다.\n\n그보다 몇 달 뒤인 2006년 5월, 같은 신정동에서 한 여성이 납치됐다가 가까스로 탈출했습니다. 생존자는 범인이 숨어 있던 윗집 신발장에 '엽기토끼' 스티커가 붙어 있었다고 기억했고, 2015년 SBS '그것이 알고 싶다'가 이 사건과 2005년 연쇄살인을 함께 다루면서 '엽기토끼 사건'이라는 이름이 널리 퍼졌습니다.\n\n서울경찰청은 2025년 11월, 2005년 두 살인 사건의 진범을 당시 신정동의 한 건물 관리인이었던 60대 남성으로 특정했다고 발표했습니다. 현장 증거물에서 다시 검출한 DNA가 병원에 보관돼 있던 그의 조직과 일치했지만, 그는 2015년 암으로 숨져 처벌할 수 없게 됐습니다.\n\n경찰은 그가 2006년 2월 다른 범행 현장에서 체포돼 수감 중이었기 때문에, 2006년 5월의 납치 미수 사건과는 관련이 없다고 밝혔습니다. 오랫동안 한 사람의 범행으로 여겨졌던 두 사건이 별개로 확인되면서, '엽기토끼' 납치 미수 사건의 범인은 지금도 찾지 못하고 있습니다.",
+        "victimCountNote": "납치 미수 피해 1명",
+        "country": "KR",
+        "category": "KIDNAPPING",
+        "status": "UNSOLVED",
+        "location": "서울 양천구 신정동",
+        "occurredAt": "2006-05-01",
+        "occurredAtPrecision": "MONTH",
+        "timeline": [
+          {
+            "occurredAt": "2005-06-06",
+            "occurredAtPrecision": "DAY",
+            "title": "신정동 연쇄살인 첫 번째 사건",
+            "description": "20대 여성이 살해돼 양천구의 한 초등학교 인근에 버려졌습니다."
+          },
+          {
+            "occurredAt": "2005-11-20",
+            "occurredAtPrecision": "DAY",
+            "title": "신정동 연쇄살인 두 번째 사건",
+            "description": "40대 여성이 살해돼 신정동의 노상 주차장에 버려졌습니다."
+          },
+          {
+            "occurredAt": "2006-02-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "연쇄살인 진범, 다른 범행으로 현행범 체포",
+            "description": "훗날 2005년 사건의 진범으로 특정된 남성은 이때부터 수감돼 있었습니다."
+          },
+          {
+            "occurredAt": "2006-05-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "신정동 납치 미수 사건 발생",
+            "description": "납치됐던 여성이 스스로 빠져나왔고, 범인이 숨었던 집 신발장의 '엽기토끼' 스티커를 기억했습니다."
+          },
+          {
+            "occurredAt": "2015-10-17",
+            "occurredAtPrecision": "DAY",
+            "title": "SBS '그것이 알고 싶다' 방송",
+            "description": "2005년 연쇄살인과 2006년 납치 미수를 같은 범인의 소행으로 추정해 다루면서 '엽기토끼 사건'으로 알려졌습니다."
+          },
+          {
+            "occurredAt": "2025-11-21",
+            "occurredAtPrecision": "DAY",
+            "title": "경찰, 2005년 연쇄살인 진범 특정 발표",
+            "description": "진범은 이미 2015년에 숨졌으며, 2006년 납치 미수 사건과는 관련이 없다고 밝혔습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "납치 미수 생존자 박 씨",
+            "gender": "FEMALE",
+            "status": "FOUND_ALIVE",
+            "description": "범인에게 끌려갔다가 스스로 빠져나와 목숨을 건졌습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "같은 동네, 비슷한 시기에 일어난 사건을 한 범인의 소행으로 묶을 때 무엇을 조심해야 할까요?"
+          },
+          {
+            "question": "생존자의 기억 말고, 20년 전 사건에서 지금 다시 살펴볼 수 있는 단서는 무엇일까요?"
+          },
+          {
+            "question": "위험에서 벗어난 생존자가 망설이지 않고 신고하고 보호받으려면 무엇이 필요할까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "범인이 숨었던 집 신발장의 '엽기토끼' 스티커",
+            "description": "생존자의 증언으로 알려진 단서로, 사건의 이름이 되었습니다."
+          },
+          {
+            "title": "2005년 연쇄살인과 같은 동네, 몇 달 차이",
+            "description": "장소와 시기가 가까워 오랫동안 같은 범인의 범행으로 여겨졌지만, 경찰은 2025년 두 사건이 별개라고 밝혔습니다."
+          },
+          {
+            "title": "연쇄살인 진범은 당시 수감 중",
+            "description": "2005년 사건의 진범은 2006년 2월부터 수감돼 있었기 때문에 같은 해 5월의 납치 미수를 저지를 수 없었습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hankyung.com/article/202511217102i",
+          "title": "신정동 연쇄살인 20년 만에 진범 특정",
+          "publisher": "한국경제",
+          "type": "NEWS",
+          "publishedAt": "2025-11-21",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.dailian.co.kr/news/view/1576677/",
+          "title": "'엽기토끼 살인'과 엮였던 '신정동 연쇄 살인범'…이미 죽었다",
+          "publisher": "데일리안",
+          "type": "NEWS",
+          "publishedAt": "2025-11-21",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.dailian.co.kr/news/view/1588724/",
+          "title": "\"지하실로 끌고 가\" 신정동 연쇄 살인사건, 생존자 입 열었다",
+          "publisher": "데일리안",
+          "type": "NEWS",
+          "publishedAt": "2025-12-20",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.huffingtonpost.kr/article/239661",
+          "title": "신정동 연쇄살인 진범 특정, 엽기토끼 사건과는 무관",
+          "publisher": "허프포스트코리아",
+          "type": "NEWS",
+          "publishedAt": "2025-11-21",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.ytn.co.kr/_ln/0103_202001190535012497",
+          "title": "2005년, 골목에서 20대 여성 시신 발견…자루·노끈으로 결박",
+          "publisher": "YTN",
+          "type": "BROADCAST",
+          "publishedAt": "2020-01-19",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.insight.co.kr/news/530061",
+          "title": "'엽기토끼 사건'으로 알려졌던 신정동 연쇄살인범, 20년 만에 '특정'됐다",
+          "publisher": "인사이트",
+          "type": "NEWS",
+          "accessedAt": "2026-12-04"
+        }
+      ],
+      "related": [
+        {
+          "kind": "TV_PROGRAM",
+          "title": "그것이 알고 싶다 1468회 - B2, 괴물을 보았다: 2005 신정동 연쇄살인 사건의 전말",
+          "platform": "SBS",
+          "creator": "SBS 그것이 알고 싶다",
+          "url": "https://programs.sbs.co.kr/programTemplate/amp/vod/unansweredquestions/22000624357",
+          "releaseYear": 2025
+        }
+      ]
+    },
+    {
+      "slug": "deux-kim-sung-jae-death",
+      "content": {
+        "title": "듀스 김성재 변사 사건",
+        "summary": "1995년 11월 그룹 듀스 출신 가수 김성재가 솔로 데뷔 무대 다음 날 서울의 한 호텔에서 숨진 채 발견된 사건으로, 살인 혐의로 기소된 사람은 무죄가 확정됐고 사망 경위는 지금도 밝혀지지 않았습니다.",
+        "overview": "김성재는 1993년 이현도와 함께 듀스로 데뷔해 1990년대 대중음악을 대표하는 가수로 사랑받았습니다. 1995년 팀이 해체된 뒤 솔로 가수로 나선 그는 11월 19일 방송에서 첫 솔로곡 '말하자면'의 무대를 선보였습니다.\n\n다음 날인 11월 20일 새벽, 김성재는 서울 서대문구 홍은동의 한 호텔 객실에서 숨진 채 발견됐습니다. 당시 23세였습니다. 부검 결과 오른팔에서 주삿바늘 자국 28개가 확인됐고, 몸에서는 동물마취제 '졸레틸'이 검출됐습니다.\n\n당시 여자친구가 살인 혐의로 기소돼 1심에서 무기징역을 선고받았지만, 항소심은 무죄를 선고했고 1998년 대법원에서 무죄가 확정됐습니다. 항소심은 검출된 약물의 양이 건강한 청년을 숨지게 할 정도라고 보기 어렵다는 점 등을 무죄 이유로 들었습니다.\n\n2019년 SBS '그것이 알고 싶다'가 이 사건을 다시 다루려 했지만, 무죄가 확정된 당사자가 낸 방송금지 가처분을 법원이 두 차례 받아들여 방송되지 못했습니다. 유족은 지금도 진실이 밝혀지기를 바라고 있습니다.",
+        "victimCountNote": "사망 1명",
+        "country": "KR",
+        "category": "OTHER",
+        "status": "UNSOLVED",
+        "location": "서울 서대문구 홍은동",
+        "occurredAt": "1995-11-20",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1995-11-19",
+            "occurredAtPrecision": "DAY",
+            "title": "솔로 데뷔 무대",
+            "description": "첫 솔로곡 '말하자면'으로 방송 무대에 올랐습니다."
+          },
+          {
+            "occurredAt": "1995-11-20",
+            "occurredAtPrecision": "DAY",
+            "title": "호텔 객실에서 숨진 채 발견",
+            "description": "부검에서 오른팔의 주삿바늘 자국 28개와 동물마취제 성분이 확인됐습니다."
+          },
+          {
+            "occurredAt": "1996-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "1심 무기징역, 항소심 무죄",
+            "description": "살인 혐의로 기소된 당시 여자친구에게 1심은 무기징역을, 항소심은 무죄를 선고했습니다."
+          },
+          {
+            "occurredAt": "1998-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "대법원 무죄 확정"
+          },
+          {
+            "occurredAt": "2019-08-02",
+            "occurredAtPrecision": "DAY",
+            "title": "'그것이 알고 싶다' 방송금지 가처분 인용",
+            "description": "법원이 방송금지 가처분을 받아들여 예정됐던 방송이 나가지 못했습니다."
+          },
+          {
+            "occurredAt": "2019-12-20",
+            "occurredAtPrecision": "DAY",
+            "title": "두 번째 방송금지 가처분 인용",
+            "description": "다시 구성한 방송도 같은 재판부의 결정으로 방송되지 못했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "김성재",
+            "age": 23,
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "그룹 듀스 출신 가수로, 숨지기 하루 전 솔로 데뷔 무대를 가졌습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "alias": "당시 여자친구",
+            "status": "ACQUITTED",
+            "charges": "살인",
+            "description": "살인 혐의로 기소됐지만 대법원에서 무죄가 확정됐습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "type": "LIFE",
+                "verdict": "살인 혐의를 유죄로 인정했습니다.",
+                "penalty": "무기징역",
+                "isFinal": false
+              },
+              {
+                "courtLevel": "APPEAL",
+                "type": "ACQUITTAL",
+                "verdict": "1심 판결을 깨고 무죄를 선고했습니다.",
+                "penalty": "무죄",
+                "isFinal": false
+              },
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "대법원",
+                "type": "ACQUITTAL",
+                "verdict": "무죄를 확정했습니다.",
+                "penalty": "무죄",
+                "isFinal": true
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "약물이 관련된 변사 사건에서 초기 감식과 부검이 놓치지 말아야 할 것은 무엇일까요?"
+          },
+          {
+            "question": "새로운 과학 지식이 나왔을 때, 오래된 변사 사건의 사인을 다시 살펴볼 수 있는 길은 무엇일까요?"
+          },
+          {
+            "question": "무죄가 확정된 사건을 다시 다룰 때, 진실을 묻는 일과 개인의 명예를 지키는 일은 어떻게 함께 갈 수 있을까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "오른팔의 주삿바늘 자국 28개",
+            "description": "부검에서 확인된 흔적으로, 누가 어떻게 주사했는지는 밝혀지지 않았습니다."
+          },
+          {
+            "title": "동물마취제 '졸레틸' 검출",
+            "description": "일반인이 구하기 어려운 동물용 마취제가 검출돼 사망 경위를 둘러싼 의문이 이어졌습니다."
+          },
+          {
+            "title": "두 차례 막힌 재조명 방송",
+            "description": "법원은 당사자가 공적 인물이 아니고 이미 무죄가 확정됐다는 점 등을 들어 방송금지 가처분을 받아들였습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://mobile.newsis.com/view/NISX20210416_0001409462",
+          "title": "김성재 전 여자친구의 손해배상 소송 2심",
+          "publisher": "뉴시스",
+          "type": "NEWS_AGENCY",
+          "publishedAt": "2021-04-16",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://mobile.newsis.com/view/NISX20190803_0000730961",
+          "title": "'그것이 알고 싶다' 김성재 편 방송금지 결정",
+          "publisher": "뉴시스",
+          "type": "NEWS_AGENCY",
+          "publishedAt": "2019-08-03",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.ytn.co.kr/_ln/0103_202511201526019573",
+          "title": "고 김성재 사망 30년",
+          "publisher": "YTN",
+          "type": "BROADCAST",
+          "publishedAt": "2025-11-20",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.tenasia.co.kr/article/2019122373304",
+          "title": "'그것이 알고 싶다' 김성재 편 두 번째 방송금지",
+          "publisher": "텐아시아",
+          "type": "NEWS",
+          "publishedAt": "2019-12-23",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://v.daum.net/v/20241120070306728",
+          "title": "'듀스' 김성재 호텔서 숨진 채 발견… 30년째 미제로 남아[오늘의역사]",
+          "publisher": "머니S",
+          "type": "NEWS",
+          "publishedAt": "2024-11-20",
+          "accessedAt": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "slug": "flight-19-bermuda-triangle-disappearance",
+      "content": {
+        "title": "버뮤다 삼각지대 '플라이트 19' 실종 사건",
+        "summary": "1945년 12월 5일 미국 플로리다에서 훈련 비행에 나선 해군 뇌격기 5대와 14명이 돌아오지 못했고, 이들을 찾으러 나간 수색기와 13명도 함께 사라진 사건입니다. 기체와 탑승자는 지금까지 발견되지 않았습니다.",
+        "overview": "1945년 12월 5일 오후 2시 10분, 미 해군 TBM 어벤저 뇌격기 5대가 플로리다주 포트로더데일 해군 비행장에서 바하마 일대를 도는 항법·폭격 훈련 비행에 나섰습니다. 비행대는 '플라이트 19'로 불렸고, 교관인 찰스 테일러 중위가 이끌었습니다. 해군과 해병대 소속 14명이 타고 있었습니다.\n\n비행 도중 테일러 중위는 위치를 잃었다는 교신을 보냈고, 지상과의 교신은 점점 알아듣기 어려워졌습니다. 마지막으로 흐릿한 교신이 들어온 것은 오후 6시 20분 무렵이었습니다.\n\n그날 밤 바나나강 해군 비행장에서 13명을 태운 PBM 머리너 수색기가 출발했지만, 오후 7시 30분 교신을 끝으로 연락이 끊겼습니다. 근처를 지나던 유조선은 오후 7시 50분 무렵 바다 위로 치솟는 불길을 보았다고 보고했습니다.\n\n해군은 역사상 손꼽히는 규모의 해상·항공 수색을 닷새가량 벌였지만 확인된 잔해는 찾지 못했습니다. 조사위원회는 처음에 비행대장의 혼란을 원인으로 지목했지만, 그의 어머니가 기록 정정을 요청한 뒤 사고 원인은 '알 수 없음'으로 바뀌었습니다. 이 사건은 이후 '버뮤다 삼각지대' 전설을 키운 대표적인 이야기가 되었습니다.",
+        "victimCountNote": "실종 27명 (훈련기 14명 · 수색기 13명)",
+        "country": "US",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "미국 플로리다 동쪽 대서양 (바하마 일대)",
+        "occurredAt": "1945-12-05",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1945-12-05",
+            "occurredAtPrecision": "DAY",
+            "title": "오후 2시 10분, 뇌격기 5대 이륙",
+            "description": "포트로더데일 해군 비행장에서 바하마 일대를 도는 훈련 비행을 시작했습니다."
+          },
+          {
+            "occurredAt": "1945-12-05",
+            "occurredAtPrecision": "DAY",
+            "title": "오후 6시 20분 무렵, 마지막 교신",
+            "description": "위치를 잃은 채 방향을 바꾸던 비행대의 흐릿한 교신이 마지막으로 들어왔습니다."
+          },
+          {
+            "occurredAt": "1945-12-05",
+            "occurredAtPrecision": "DAY",
+            "title": "수색기 출발 후 연락 두절",
+            "description": "13명이 탄 PBM 머리너 수색기가 오후 7시 30분 교신을 끝으로 사라졌고, 20분 뒤 인근 유조선이 바다 위 불길을 목격했습니다."
+          },
+          {
+            "occurredAt": "1945-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "대규모 수색 시작",
+            "description": "항공기와 함정, 해안경비대가 닷새가량 수색했지만 확인된 흔적을 찾지 못했습니다."
+          },
+          {
+            "occurredAt": null,
+            "occurredAtPrecision": "UNKNOWN",
+            "title": "사고 원인을 '알 수 없음'으로 정정",
+            "description": "비행대장의 어머니가 기록 정정을 요청한 뒤, 해군은 비행대장의 책임을 거두고 원인을 알 수 없다고 결론지었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "플라이트 19 탑승자 14명",
+            "gender": "UNKNOWN",
+            "status": "MISSING",
+            "description": "비행대장 찰스 테일러 중위를 포함한 해군 6명과 해병대 8명입니다."
+          },
+          {
+            "alias": "수색기 탑승자 13명",
+            "gender": "UNKNOWN",
+            "status": "MISSING",
+            "description": "플라이트 19를 찾기 위해 출발한 PBM 머리너 수색기의 조종사 3명과 승무원 10명입니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "비행 중 위치를 잃은 조종사를 지상에서 도우려면 어떤 체계가 갖춰져 있어야 할까요?"
+          },
+          {
+            "question": "흔적이 남지 않은 실종 사건이 초자연적인 이야기로 번지지 않으려면 무엇이 필요할까요?"
+          },
+          {
+            "question": "가족의 요청으로 사고 조사 결론이 바뀐 일은 사고 조사에 어떤 의미를 남길까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "위치를 잃었다는 교신",
+            "description": "비행대장은 비행 도중 위치를 확신하지 못했고, 비행대는 여러 차례 방향을 바꾼 것으로 기록돼 있습니다."
+          },
+          {
+            "title": "수색기의 폭발로 보이는 불길",
+            "description": "인근 유조선이 불길을 보았고 근처 함정의 레이더에서도 수색기가 같은 위치에서 사라졌습니다."
+          },
+          {
+            "title": "끝내 발견되지 않은 기체",
+            "description": "닷새가량의 대규모 수색에도 다섯 대의 뇌격기와 탑승자의 흔적은 확인되지 않았습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-057/h-057-4.html",
+          "title": "H-057-4: The Disappearance of \"Flight 19\" and \"Training 49\" – 5 December 1945",
+          "publisher": "Naval History and Heritage Command",
+          "type": "GOVERNMENT",
+          "publishedAt": "2021-01-01",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.history.com/news/the-mysterious-disappearance-of-flight-19",
+          "title": "The Mysterious Disappearance of Flight 19",
+          "publisher": "HISTORY",
+          "type": "OTHER",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.smithsonianmag.com/history/how-the-disappearance-of-flight-19-a-navy-squadron-lost-in-1945-fueled-the-legend-of-the-bermuda-triangle-180987759/",
+          "title": "How the Disappearance of Flight 19, a Navy Squadron Lost in 1945, Fueled the Legend of the Bermuda Triangle",
+          "publisher": "Smithsonian Magazine",
+          "type": "NEWS",
+          "accessedAt": "2026-12-04"
+        }
+      ]
+    }
+  ]
+}
