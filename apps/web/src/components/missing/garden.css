@@ -309,3 +309,8 @@ html:has(.gp) body { overscroll-behavior-x: none; }
 
 /* 정원은 시간대가 낮·밤을 정하므로 사이트 낮·밤 스위치는 숨김 (눌러도 정원 색이 바뀌지 않아 헷갈림) */
 html[data-garden-phase] .theme-switch { display: none; }
+
+/* 카드 뒤를 덮는 막: 어두운 막 대신 크림색 종이 막 (아이폰 위·아래 막대 색과 같은 색) */
+.gp-veil { background: rgb(246 240 227 / .86); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: gp-veil .2s ease-out; }
+@keyframes gp-veil { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gp-veil { animation: none; } }

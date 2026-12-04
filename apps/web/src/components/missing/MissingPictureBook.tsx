@@ -59,6 +59,8 @@ function Polaroid({ person, remembered, onRemember, onSelect }: { person: Missin
 }
 
 const MEMORY_KEY = "wishwind-wall-memories-v1";
+/** 카드가 열렸을 때 뒤를 덮는 막과 아이폰 위·아래 막대 색 */
+const VEIL = "#f6f0e3";
 const PAGE = 8;
 
 /**
@@ -92,22 +94,17 @@ export function MissingPictureBook() {
     const html = document.documentElement;
     html.style.overflow = "hidden";
     body.position = "fixed"; body.top = `-${y}px`; body.width = "100%";
-    // 아이폰: 아래 주소창은 페이지 바탕색, 위 상태 표시줄은 theme-color로 칠해짐.
-    // 카드가 열린 동안 아래는 카드 종이 색, 위는 뒤를 어둡게 덮은 색으로 맞춰 카드 밑·위가 따로 놀지 않게 함
+    // 아이폰(Safari·앱 안 브라우저)은 위·아래 막대를 페이지 바탕색 하나로 칠함.
+    // 그래서 카드가 열린 동안 뒤를 어둡게 덮지 않고 크림색 종이 막으로 덮어, 위 막대·뒤 막·카드·아래 막대가 모두 한 색으로 이어지게 함
     html.dataset.gardenSheet = "1";
     const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
     const before = { bg: html.style.backgroundColor, image: html.style.backgroundImage, metas: metas.map(m => m.content) };
-    html.style.backgroundColor = "#fbf6ea";
+    html.style.backgroundColor = VEIL;
     html.style.backgroundImage = "none";
-    const dim = (c: string) => {
-      const hex = c.trim().match(/^#([0-9a-f]{6})$/i);
-      const n = hex ? [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16)) : c.match(/\d+(\.\d+)?/g)?.slice(0, 3).map(Number);
-      return n && n.length === 3 ? `rgb(${n.map(v => Math.round(v * 0.7)).join(",")})` : c;
-    };
-    metas.forEach(m => { m.content = dim(m.content); });
+    metas.forEach(m => { m.content = VEIL; });
     const edge = { top: html.style.getPropertyValue("--edge-top"), bottom: html.style.getPropertyValue("--edge-bottom") };
-    if (edge.top) html.style.setProperty("--edge-top", dim(edge.top));
-    html.style.setProperty("--edge-bottom", "#fbf6ea");
+    html.style.setProperty("--edge-top", VEIL);
+    html.style.setProperty("--edge-bottom", VEIL);
     return () => {
       body.position = prev.position; body.top = prev.top; body.width = prev.width;
       html.style.overflow = prev.overflow;
@@ -211,7 +208,7 @@ export function MissingPictureBook() {
 
       {notice && <p key={notice.n} role="status" className="gp-notice">{notice.text}</p>}
       {lights.selected && <>
-        <div className="fixed inset-0 z-40 bg-black/30" onClick={lights.close} />
+        <div className="gp-veil fixed inset-0 z-40" onClick={lights.close} />
         <MissingCard id={lights.selected} key={lights.selected} preview={lights.people.find(p => p.id === lights.selected)} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "")} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name => setNotice(n => ({ text: `${name}님의 바람개비가 힘차게 돌아가요`, n: (n?.n ?? 0) + 1 }))} />
       </>}
     </div>
