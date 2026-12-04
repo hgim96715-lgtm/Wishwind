@@ -6,6 +6,7 @@ import { GARDEN_PATHS, gardenPathOf, type GardenPathKey } from "@/lib/missing/ga
 import { formatMissingDate, groupByRegion, regionLabel } from "@/lib/missing/regions";
 import type { MissingSummary } from "@/lib/missing/types";
 import { GardenField } from "./GardenField";
+import { NoPhoto } from "./NoPhoto";
 import { MissingCard } from "./MissingCard";
 import { RegionPicker } from "./RegionPicker";
 import { useGardenLanterns } from "./useGardenLanterns";
@@ -42,7 +43,7 @@ function Polaroid({ person, remembered, onRemember, onSelect }: { person: Missin
         {photo
           // eslint-disable-next-line @next/next/no-img-element
           ? <img src={person.thumbUrl!} alt={`${person.name} 님 공개 사진`} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
-          : <span className="gp-nophoto"><Pinwheel />{failed ? "사진을 불러오지 못했어요" : "공개된 사진이 없어요"}</span>}
+          : <NoPhoto name={person.name} failed={failed} />}
       </button>
       <div className="gp-cap">
         <h3 className="font-display">{person.name}</h3>
@@ -90,11 +91,11 @@ export function MissingPictureBook() {
     .filter(p => (!region || p.region === region) && [p.name, p.lastSeenPlace, regionLabel(p.region)].join(" ").toLowerCase().includes(q))
     .slice().sort((a, b) => (a.thumbUrl ? 0 : 1) - (b.thumbUrl ? 0 : 1))), [lights.grouped, region, q]);
 
-  // 오늘 다시 기억할 세 분: 네 길을 번갈아 사진이 있는 분을 날마다 다르게 고름
+  // 오늘 다시 기억할 세 분: 네 길을 번갈아 사진이 있는 분을 날마다 다르게 고름 (사진이 안 열릴 때를 대비해 후보를 넉넉히)
   const today = useMemo(() => {
     const withPhoto = lights.grouped.map(rows => rows.filter(p => p.thumbUrl));
     const picks: MissingSummary[] = [];
-    for (let k = 0; picks.length < 3 && k < 12; k++) {
+    for (let k = 0; picks.length < 8 && k < 32; k++) {
       const lane = withPhoto[(day + k) % Math.max(withPhoto.length, 1)] ?? [];
       if (!lane.length) continue;
       const p = lane[(day * 7 + k) % lane.length];

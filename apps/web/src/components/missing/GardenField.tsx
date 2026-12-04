@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LuMapPin, LuWind, LuX } from "react-icons/lu";
 import { WEATHER_LABEL } from "@/lib/weather/types";
+import { NoPhoto } from "./NoPhoto";
 import { sunTimes, useGardenPlace, type GardenPlace } from "./useGardenPlace";
 import { HomeLogo } from "@/components/common/HomeLogo";
 import { regionLabel } from "@/lib/missing/regions";
@@ -106,6 +107,9 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
   const [winter, setWinter] = useState(false);
   const [clock, setClock] = useState<{ phase: GardenPhase; label: string } | null>(null);
   const here = useGardenPlace();
+  // 사진이 안 열리는 분은 오늘의 세 분에서 빼고 다음 분을 보여 줌
+  const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
+  const shown = today.filter(p => !broken.has(p.id)).slice(0, 3);
   const place = here.place;
 
   // 정원은 사이트 낮·밤 설정 대신 보는 사람의 시각을 따름: 아침·한낮·노을·밤으로 하늘과 페이지 색이 바뀜
@@ -213,16 +217,18 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
           {here.error && <p role="status" className="gf-place-error">{here.error}</p>}
         </div>
 
-        {today.length > 0 && (
+        {shown.length > 0 && (
           <div className="gf-today">
             <h2 className="font-display">오늘 다시 기억할 분</h2>
             <ul>
-              {today.map(p => (
+              {shown.map(p => (
                 <li key={p.id}>
                   <button type="button" onClick={() => onSelect(p.id)} aria-label={`${p.name} 님 이야기와 제보처 보기`}>
                     <span className="gf-tape" aria-hidden="true" />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.thumbUrl ?? ""} alt="" referrerPolicy="no-referrer" />
+                    {p.thumbUrl
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src={p.thumbUrl} alt="" referrerPolicy="no-referrer" onError={() => setBroken(b => new Set(b).add(p.id))} />
+                      : <NoPhoto name={p.name} small />}
                     <strong className="font-display">{p.name}</strong>
                     <small>{[p.missingDate?.slice(0, 4) && `${p.missingDate.slice(0, 4)}년`, regionLabel(p.region).split(" · ").pop()].filter(Boolean).join(" · ")}</small>
                   </button>

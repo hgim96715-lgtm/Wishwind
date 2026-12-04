@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LuMapPin, LuX, LuChevronDown, LuArrowUpRight, LuPhone } from "react-icons/lu";
 import "./missing-card.css";
+import { NoPhoto } from "./NoPhoto";
 import { formatMissingDate } from "@/lib/missing/regions";
 import type { MissingDetail } from "@/lib/missing/types";
 import { MissingShare } from "./MissingShare";
@@ -30,6 +31,7 @@ function CardBody({data,regionLabel,onLighting,onSupported}:{data:MissingDetail;
   const [count,setCount]=useState(data.lightCount??0),[lit,setLit]=useState(false),[busy,setBusy]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState("");
   const [supportMessage,setSupportMessage]=useState("");
   const [appearanceExpanded,setAppearanceExpanded]=useState(false);
+  const [photoFailed,setPhotoFailed]=useState(false);
   const [translation,setTranslation]=useState<string|null>(null),[translating,setTranslating]=useState(false),[translationError,setTranslationError]=useState("");
   const pending=useRef(false),version=useRef(0),alive=useRef(true);
   const storageKey=`wishwind-lit:${data.id}`;
@@ -50,7 +52,7 @@ function CardBody({data,regionLabel,onLighting,onSupported}:{data:MissingDetail;
     <div className="mc-head">
       <figure className="mc-polaroid">
         <span aria-hidden="true" className="mc-tape"/>
-        <div className="mc-photo">{data.photoUrl?/* eslint-disable-next-line @next/next/no-img-element */<img src={data.photoUrl} alt={`${data.name}님 사진`} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>:<span>공개된 사진이 없어요</span>}</div>
+        <div className="mc-photo">{data.photoUrl&&!photoFailed?/* eslint-disable-next-line @next/next/no-img-element */<img src={data.photoUrl} alt={`${data.name}님 사진`} referrerPolicy="no-referrer" onError={()=>setPhotoFailed(true)}/>:<NoPhoto name={data.name} failed={photoFailed} small/>}</div>
       </figure>
       <div className="min-w-0 pr-8">
         <h2 className="font-display mc-name">{data.name}</h2>
