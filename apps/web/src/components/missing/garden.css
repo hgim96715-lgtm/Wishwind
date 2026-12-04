@@ -273,8 +273,11 @@
 /* 폰: 폴라로이드를 조금 작게, 들판(바라몽)이 그 아래로 보이도록 첫머리 아래 여백 */
 @media (max-width: 767px) {
   .gf-inner { gap: 1.5rem; padding-bottom: 10.5rem; }
-  .gf-today li { max-width: 104px; }
-  .gf-today ul { gap: .7rem; }
+  /* 폰: 세 장을 조금 겹쳐 놓아 크게 보이게. 폭은 화면에 맞춰 늘 같은 크기로 고정 */
+  .gf-today ul { --w: min(128px, calc((100vw - 3rem) * .36)); gap: 0; }
+  .gf-today li { flex: 0 0 var(--w); width: var(--w); max-width: none; }
+  .gf-today li + li { margin-left: min(0px, calc((100vw - 3rem - 3 * var(--w)) / 2)); }
+  .gf-today li:nth-child(2) { position: relative; z-index: 1; }
   .gf-today button { padding: 5px 5px 8px; }
   .gf-today strong { font-size: .88rem; margin-top: .35rem; }
   .gf-today small { font-size: .64rem; }
