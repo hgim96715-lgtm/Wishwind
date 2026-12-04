@@ -69,8 +69,8 @@ function makeField(): Wheel[] {
     for (let i = 0; i < row.n; i++) {
       const slot = 1440 / row.n;
       const x = slot * i + slot * (0.2 + rand() * 0.6);
-      // 바라몽이 서는 자리(앞줄 오른쪽)는 비워 둠: 폰에서도 보이는 범위 안
-      if (row.y >= 440 && x > 760 && x < 960) continue;
+      // 바라몽이 서는 자리(앞줄 한가운데)는 비워 둠: 어떤 화면 너비에서도 가운데는 늘 보임
+      if (row.y >= 440 && x > 600 && x < 850) continue;
       out.push({ x, y: row.y + (rand() - 0.5) * 18, s: row.s * (0.85 + rand() * 0.3), turn: rand() * 90, tone: Math.floor(rand() * 4) });
     }
   });
@@ -188,8 +188,8 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
         </g>}
         </g>
         {field.map((w, i) => <Pinwheel key={i} w={w} index={i} />)}
-        <ellipse cx="862" cy="588" rx="46" ry="8" className="gf-baramong-shadow" />
-        <image className="gf-baramong" href={winter ? "/images/winter-garden/baramong.webp" : "/images/rooms/missing-character.webp"} x="800" y="464" width="124" height="124" />
+        <ellipse cx="722" cy="588" rx="46" ry="8" className="gf-baramong-shadow" />
+        <image className="gf-baramong" href={winter ? "/images/winter-garden/baramong.webp" : "/images/rooms/missing-character.webp"} x="660" y="464" width="124" height="124" />
       </svg>
       <div className="gf-stars" aria-hidden="true" />
       {snowing && <div className="gf-snow" aria-hidden="true" />}

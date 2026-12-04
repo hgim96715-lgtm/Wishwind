@@ -39,7 +39,7 @@
 .gf-inner {
   position: relative; z-index: 1; max-width: 64rem; margin: 0 auto;
   padding: 6.5rem 1.5rem 0;
-  display: grid; gap: 2rem;
+  display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr);
 }
 @media (min-width: 768px) { .gf-inner { padding-top: 3.5rem; grid-template-columns: minmax(0, 1fr) auto; align-items: start; } }
 .gf-copy h1 { margin: 0; font-size: clamp(2.3rem, 8vw, 3.8rem); font-weight: 800; line-height: 1.18; letter-spacing: -.02em; color: var(--foreground); }
@@ -71,7 +71,8 @@
 @media (min-width: 768px) { .gf-today { margin-top: 4.2rem; justify-self: end; } }
 .gf-today h2 { margin: 0 0 1rem; font-size: 1rem; font-weight: 700; color: var(--foreground); }
 .gf-today ul { display: flex; justify-content: center; gap: clamp(.55rem, 2vw, 1.1rem); margin: 0; padding: 0; list-style: none; }
-.gf-today li { width: clamp(98px, 27vw, 150px); }
+.gf-today li { flex: 1 1 0; min-width: 0; max-width: 150px; }
+@media (min-width: 768px) { .gf-today li { width: 150px; flex: none; } }
 .gf-today li:nth-child(1) { rotate: -3deg; }
 .gf-today li:nth-child(2) { rotate: 2deg; }
 .gf-today li:nth-child(3) { rotate: -1deg; }
