@@ -89,11 +89,28 @@ export function MissingPictureBook() {
     const y = window.scrollY;
     const body = document.body.style;
     const prev = { position: body.position, top: body.top, width: body.width, overflow: document.documentElement.style.overflow };
-    document.documentElement.style.overflow = "hidden";
+    const html = document.documentElement;
+    html.style.overflow = "hidden";
     body.position = "fixed"; body.top = `-${y}px`; body.width = "100%";
+    // 아이폰: 아래 주소창은 페이지 바탕색, 위 상태 표시줄은 theme-color로 칠해짐.
+    // 카드가 열린 동안 아래는 카드 종이 색, 위는 뒤를 어둡게 덮은 색으로 맞춰 카드 밑·위가 따로 놀지 않게 함
+    html.dataset.gardenSheet = "1";
+    const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+    const before = { bg: html.style.backgroundColor, image: html.style.backgroundImage, metas: metas.map(m => m.content) };
+    html.style.backgroundColor = "#fbf6ea";
+    html.style.backgroundImage = "none";
+    const dim = (c: string) => {
+      const hex = c.trim().match(/^#([0-9a-f]{6})$/i);
+      const n = hex ? [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16)) : c.match(/\d+(\.\d+)?/g)?.slice(0, 3).map(Number);
+      return n && n.length === 3 ? `rgb(${n.map(v => Math.round(v * 0.7)).join(",")})` : c;
+    };
+    metas.forEach(m => { m.content = dim(m.content); });
     return () => {
       body.position = prev.position; body.top = prev.top; body.width = prev.width;
-      document.documentElement.style.overflow = prev.overflow;
+      html.style.overflow = prev.overflow;
+      html.style.backgroundColor = before.bg; html.style.backgroundImage = before.image;
+      metas.forEach((m, i) => { m.content = before.metas[i]; });
+      delete html.dataset.gardenSheet;
       window.scrollTo(0, y);
     };
   }, [open]);
