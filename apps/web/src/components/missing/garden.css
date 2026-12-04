@@ -13,7 +13,7 @@
   -webkit-user-select: none; user-select: none;
   -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
 }
-.gf-land, .gf-snow, .gf-stars { pointer-events: none; }
+.gf-land, .gf-snow, .gf-stars, .gf-rain { pointer-events: none; }
 .gf-land { position: absolute; display: block; inset: auto 0 0; width: 100%; height: 78%; z-index: -1; }
 .gf[data-winter] { --hill-back: #c3d2c3; --hill-mid: #dbe3d5; --ground: #f4f0e6; }
 :root[data-garden-phase="night"] .gf[data-winter] { --hill-back: #313d38; --hill-mid: #3b4742; --ground: #48534e; }
@@ -49,6 +49,21 @@
 .gf-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; }
 .gf-clock, .gf-hint { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border-radius: 2rem; font-size: 12.5px; color: var(--muted); background: color-mix(in srgb, var(--surface) 70%, transparent); }
 .gf-clock { font-variant-numeric: tabular-nums; }
+.gf-place { display: inline-flex; align-items: center; gap: .35rem; min-height: 32px; padding: 0 .8rem; border-radius: 2rem; border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent); background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--foreground); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.gf-place:hover { border-color: var(--brand-fg); }
+.gf-place:disabled { opacity: .7; cursor: default; }
+.gf-place:focus-visible { outline: 3px solid #e2b35c; outline-offset: 2px; }
+.gf-place svg:last-child:not(:first-child) { opacity: .6; }
+.gf-place-error { margin: .5rem 0 0; font-size: 12.5px; color: var(--brand-fg); }
+
+/* 내 위치 날씨: 흐림·안개는 하늘을 회색빛으로, 비는 빗줄기 */
+.gf[data-sky="cloudy"], .gf[data-sky="rain"] { background: linear-gradient(180deg, color-mix(in srgb, var(--sky-top) 62%, #9aa3a8), color-mix(in srgb, var(--sky-low) 75%, #b9bcb8) 62%); }
+.gf[data-sky="fog"] { background: linear-gradient(180deg, color-mix(in srgb, var(--sky-top) 45%, #d6d8d4), color-mix(in srgb, var(--sky-low) 55%, #e2e2dc) 62%); }
+.gf[data-sky="fog"] .gf-land { opacity: .8; }
+.gf-rain { position: absolute; inset: -20% 0 0; z-index: 0; pointer-events: none; opacity: .45;
+  background-image: repeating-linear-gradient(103deg, transparent 0 22px, rgb(200 214 222 / .7) 22px 23px, transparent 23px 47px);
+  background-size: 120px 120px; animation: gf-rain .6s linear infinite; }
+@keyframes gf-rain { to { background-position: -28px 120px; } }
 @media (hover: none) { .gf-hint { display: none; } }
 
 /* 오늘 다시 기억할 세 분: 언덕에 꽂아 둔 폴라로이드 */
@@ -147,7 +162,7 @@
 .gp-cap p { margin: .25rem 0 0; font-size: .78rem; line-height: 1.45; color: #6f6551; }
 .gp-place { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-.gp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin-top: auto; padding-top: .7rem; }
+.gp-actions { display: grid; grid-template-columns: 1fr; gap: .35rem; margin-top: auto; padding-top: .7rem; }
 .gp-actions button { min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: .25rem; min-height: 38px; border-radius: 2rem; font-size: .78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .gp-remember { border: 1px solid #e6d3a3; background: #fff3d6; color: #5a4522; }
 .gp-remember svg { width: 17px; height: 20px; flex: none; }
@@ -194,7 +209,7 @@
 .region-all { font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gf-snow, .gf-baramong, .gp-remember[aria-pressed="true"] .gp-rotor, .gp-notice, .region-panel { animation: none; }
+  .gf-snow, .gf-rain, .gf-baramong, .gp-remember[aria-pressed="true"] .gp-rotor, .gp-notice, .region-panel { animation: none; }
   .gf-today button, .gp-card { transition: none; }
 }
 
@@ -237,3 +252,6 @@
 :root[data-garden-phase] .brand-logo.brand-logo.brand-logo { content: normal; }
 :root[data-garden-phase="night"] .brand-logo.brand-logo.brand-logo { content: url("/wishwind-logo-dark.png"); }
 :root[data-garden-phase="night"] .brand-logo.brand-logo.home-brand-logo.home-brand-logo { content: url("/wishwind-logo-dark-480.webp"); }
+
+@media (min-width: 960px) { .gp-actions { grid-template-columns: 1fr 1fr; } }
+.gp-actions button { padding: 0 .5rem; }

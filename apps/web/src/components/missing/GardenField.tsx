@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LuWind } from "react-icons/lu";
+import { LuMapPin, LuWind, LuX } from "react-icons/lu";
+import { WEATHER_LABEL } from "@/lib/weather/types";
+import { sunTimes, useGardenPlace, type GardenPlace } from "./useGardenPlace";
 import { HomeLogo } from "@/components/common/HomeLogo";
 import { regionLabel } from "@/lib/missing/regions";
 import { DEV_GARDEN_TIME_KEY } from "./dev-garden-time";
@@ -23,6 +25,17 @@ function localHour() {
   }
   const now = new Date();
   return now.getHours() + now.getMinutes() / 60;
+}
+
+/** 내 위치가 있으면 그곳의 해 뜨는·지는 시각으로, 없으면 기본 시간표로 시간대를 정함 */
+function phaseFor(h: number, place: GardenPlace | null): GardenPhase {
+  const sun = place ? sunTimes(place) : null;
+  if (!sun) return phaseAt(h);
+  const x = ((h % 24) + 24) % 24;
+  if (x >= sun.rise - 0.5 && x < sun.rise + 2.5) return "morning";
+  if (x >= sun.rise + 2.5 && x < sun.set - 1.3) return "day";
+  if (x >= sun.set - 1.3 && x < sun.set + 0.8) return "sunset";
+  return "night";
 }
 
 const PHASE_LINE: Record<GardenPhase, string> = {
@@ -92,13 +105,15 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
   const box = useRef<HTMLElement>(null);
   const [winter, setWinter] = useState(false);
   const [clock, setClock] = useState<{ phase: GardenPhase; label: string } | null>(null);
+  const here = useGardenPlace();
+  const place = here.place;
 
   // 정원은 사이트 낮·밤 설정 대신 보는 사람의 시각을 따름: 아침·한낮·노을·밤으로 하늘과 페이지 색이 바뀜
   useEffect(() => {
     const root = document.documentElement;
     const update = () => {
       const h = localHour();
-      const phase = phaseAt(h);
+      const phase = phaseFor(h, place);
       root.dataset.gardenPhase = phase;
       setClock({ phase, label: clockLabel(h) });
       setWinter(new Date().getMonth() === 11);
@@ -107,7 +122,9 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
     const timer = setInterval(update, 60_000);
     document.addEventListener("visibilitychange", update);
     return () => { cancelAnimationFrame(f); clearInterval(timer); document.removeEventListener("visibilitychange", update); delete root.dataset.gardenPhase; };
-  }, []);
+  }, [place]);
+  const sky = here.weather && here.weather !== "clear" ? here.weather : undefined;
+  const snowing = winter || sky === "snow";
 
   useEffect(() => {
     const root = box.current;
@@ -156,7 +173,7 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
   }, []);
 
   return (
-    <section ref={box} className="gf" data-winter={winter || undefined} aria-labelledby="garden-title">
+    <section ref={box} className="gf" data-winter={winter || undefined} data-sky={sky} aria-labelledby="garden-title">
       <svg className="gf-land" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <filter id="gf-bleed"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="14" /></filter>
@@ -175,7 +192,8 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
         <image className="gf-baramong" href={winter ? "/images/winter-garden/baramong.webp" : "/images/rooms/missing-character.webp"} x="800" y="464" width="124" height="124" />
       </svg>
       <div className="gf-stars" aria-hidden="true" />
-      {winter && <div className="gf-snow" aria-hidden="true" />}
+      {snowing && <div className="gf-snow" aria-hidden="true" />}
+      {sky === "rain" && <div className="gf-rain" aria-hidden="true" />}
 
       <div className="gf-inner">
         <div className="gf-copy">
@@ -186,9 +204,13 @@ export function GardenField({ total, today, onSelect }: { total: number; today: 
             {" "}얼굴을 한 번 더 보고, 기억해 주세요.
           </p>
           <p className="gf-meta">
-            {clock && <span className="gf-clock">{clock.label} · {PHASE_LINE[clock.phase]}</span>}
+            {clock && <span className="gf-clock">{place ? "내 위치 " : ""}{clock.label}{here.weather && here.weather !== "clear" ? `, ${WEATHER_LABEL[here.weather]}` : ""} · {PHASE_LINE[clock.phase]}</span>}
+            {place
+              ? <button type="button" className="gf-place" onClick={here.clear} aria-label="내 위치 끄기"><LuMapPin aria-hidden="true" />내 위치 켜짐<LuX aria-hidden="true" /></button>
+              : <button type="button" className="gf-place" onClick={() => void here.ask()} disabled={here.busy}><LuMapPin aria-hidden="true" />{here.busy ? "위치 확인 중…" : "내 위치 하늘로 보기"}</button>}
             <span className="gf-hint"><LuWind aria-hidden="true" /> 들판을 쓸면 바람개비가 돌아요</span>
           </p>
+          {here.error && <p role="status" className="gf-place-error">{here.error}</p>}
         </div>
 
         {today.length > 0 && (
