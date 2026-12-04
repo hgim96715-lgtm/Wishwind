@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { LuArrowLeft, LuX } from "react-icons/lu";
 import { Suspense } from "react";
 import { CaseDetailView, CaseDetailSkeleton } from "@/components/cases/CaseDetailView";
-import { EscNavigator } from "@/components/cases/EscNavigator";
 import { CaseFiltersForm } from "@/components/cases/CaseFilters";
 import { CaseList, CaseListSkeleton } from "@/components/cases/CaseList";
 import { CasesHero } from "@/components/cases/CasesHero";
-import { ScrollLock } from "@/components/cases/ScrollLock";
+import { CaseSheet } from "@/components/cases/CaseSheet";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { parseCaseFilters } from "@/lib/cases/filters";
 import { getCase } from "@/lib/cases/api";
@@ -31,36 +28,11 @@ async function CaseFileOverlay({ slug, closeHref }: { slug: string; closeHref: s
   }
 
   return (
-    <div className="fixed inset-0 z-40 overflow-y-auto sm:overflow-hidden" role="dialog" aria-modal="true" aria-label={title ? `${title} 사건 파일` : "사건 파일"}>
-      <ScrollLock />
-      <EscNavigator closeHref={closeHref} />
-      <Link href={closeHref} scroll={false} aria-label="사건 파일 닫기" className="absolute inset-0 hidden bg-[#070a16]/65 backdrop-blur-[3px] sm:block" />
-      <div
-        className="case-file-screen relative ml-auto w-full sm:w-[min(52rem,94vw)] sm:shadow-[-24px_0_60px_rgb(0_0_0/0.35)]"
-        style={{ background: "var(--background)", display: "flex", flexDirection: "column", alignItems: "center", padding: "0 0 4rem" }}
-      >
-        <div className="case-file-topbar sticky top-0 z-20 flex w-full items-center gap-3 border-b border-line px-4 py-3 sm:px-6" style={{ background: "var(--background)" }}>
-          <Link href={closeHref} scroll={false} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background">
-            <LuArrowLeft aria-hidden className="size-4" />
-            사건 벽으로
-          </Link>
-          <span className="case-topbar-title min-w-0 flex-1 truncate text-sm font-semibold">{title}</span>
-          <Link href={closeHref} scroll={false} aria-label="닫기" className="ml-auto hidden size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground sm:inline-flex">
-            <LuX aria-hidden className="size-5" />
-          </Link>
-        </div>
-
-        <div className="case-file-card-wrapper" style={{ width: "100%" }}>
-          <div className="case-file-card relative w-full rounded-2xl bg-surface" style={{ color: "var(--foreground)" }}>
-            <div className="case-card-content" style={{ padding: "36px 24px 30px" }}>
-              <Suspense fallback={<CaseDetailSkeleton />}>
-                <CaseDetailView slug={slug} />
-              </Suspense>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <CaseSheet mode="drawer" closeHref={closeHref} title={title}>
+      <Suspense fallback={<CaseDetailSkeleton />}>
+        <CaseDetailView slug={slug} />
+      </Suspense>
+    </CaseSheet>
   );
 }
 

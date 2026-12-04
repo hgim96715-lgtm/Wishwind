@@ -90,29 +90,23 @@ export async function CaseDetailView({ slug }: { slug: string }) {
   ] as (CaseTab | false)[]).filter((tab): tab is CaseTab => tab !== false);
 
   return (
-    <article className="case-detail-article">
-      <header style={{ paddingBottom: "1.25rem", borderBottom: "1px solid rgba(0,0,0,0.12)" }}>
-        {/* CASE FILE 레이블 */}
-        <p style={{ fontFamily: "monospace", fontSize: "11px", letterSpacing: "0.08em", color: "var(--subtle)", marginBottom: "0.5rem" }}>
-          CASE FILE · {formatCaseDate(data.occurredAt, "YEAR")}
+    <article className="case-detail">
+      <header className="pb-6">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+          <StatusStamp status={data.status} closure={data.closure} className="!rotate-0" />
+          <span>{CATEGORY_LABEL[data.category]}</span>
+          <span>{COUNTRY_LABEL[caseRoomCountry(data.country)]}</span>
+        </div>
+        <h1 className="mt-4 text-[clamp(1.85rem,5.5vw,2.75rem)] font-extrabold leading-[1.15] tracking-[-0.035em] break-keep">{data.title}</h1>
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-subtle">
+          <span>{formatCaseDate(data.occurredAt, data.occurredAtPrecision)}</span>
+          {data.location && <span>{data.location}</span>}
         </p>
-
-        <h1 style={{ fontSize: "1.75rem", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.2, color: "var(--foreground)", marginBottom: "0.75rem" }}>
-          {data.title}
-        </h1>
-
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
-          <StatusStamp status={data.status} closure={data.closure} className="text-sm" />
-          <p style={{ fontSize: "0.8125rem", color: "var(--subtle)" }}>
-            {COUNTRY_LABEL[caseRoomCountry(data.country)]} · {CATEGORY_LABEL[data.category]}
-            {data.location && ` · ${data.location}`}
-          </p>
+        <div className="mt-5">
+          <CaseActions slug={data.slug} title={data.title} />
         </div>
       </header>
 
-      <div style={{ paddingTop: "1rem" }}>
-        <CaseActions slug={data.slug} title={data.title} />
-      </div>
       <CaseTabs tabs={tabs} />
       <CaseFeedbackLinks slug={data.slug} />
     </article>

@@ -1,6 +1,4 @@
-import { HomeLogo } from "@/components/common/HomeLogo";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import { getCase } from "@/lib/cases/api";
@@ -9,6 +7,7 @@ import {
   CaseDetailSkeleton,
   CaseDetailView,
 } from "@/components/cases/CaseDetailView";
+import { CaseSheet } from "@/components/cases/CaseSheet";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 
 /** 사건마다 제목·요약을 검색 결과와 공유 미리보기에 씀 */
@@ -79,45 +78,14 @@ async function CaseJsonLd({ slug }: { slug: string }) {
 // generateStaticParams 없이 쓰므로 params는 요청 시점 데이터임 → Suspense 안에서만 꺼냄
 export default function CasePage({ params }: PageProps<"/cases/[slug]">) {
   return (
-    <main className="case-direct-screen mx-auto w-full max-w-3xl px-6 pt-6 md:px-10 md:pt-0">
-      <MobileSiteHeader />
-      <div className="case-desktop-logo hidden md:block"><HomeLogo /></div>
-      <Link
-        href="/cases"
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "6px",
-          fontFamily: "monospace",
-          fontSize: "10px",
-          fontWeight: 800,
-          letterSpacing: "0.14em",
-          textTransform: "uppercase",
-          color: "var(--brand-fg)",
-          border: "1.5px solid var(--brand-fg)",
-          borderRadius: "3px",
-          padding: "4px 10px",
-          textDecoration: "none",
-          transform: "rotate(-2.5deg) translateZ(0)",
-          outline: "1px solid var(--brand-fg)",
-          outlineOffset: "2px",
-          opacity: 0.8,
-          userSelect: "none",
-          marginBottom: "1rem",
-          width: "fit-content",
-        }}
-      >
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
-          <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
-        </svg>
-        캐비닛으로
-      </Link>
-      <Suspense fallback={null}>{params.then(({ slug }) => <CaseJsonLd slug={slug} />)}</Suspense>
-      <Suspense fallback={<CaseDetailSkeleton />}>
-        {params.then(({ slug }) => (
-          <CaseDetailView slug={slug} />
-        ))}
-      </Suspense>
-    </main>
+    <div className="home-scene flex flex-1 flex-col">
+      <div className="px-6 pt-6 md:hidden"><MobileSiteHeader /></div>
+      <CaseSheet mode="page" closeHref="/cases">
+        <Suspense fallback={null}>{params.then(({ slug }) => <CaseJsonLd slug={slug} />)}</Suspense>
+        <Suspense fallback={<CaseDetailSkeleton />}>
+          {params.then(({ slug }) => <CaseDetailView slug={slug} />)}
+        </Suspense>
+      </CaseSheet>
+    </div>
   );
 }
