@@ -136,7 +136,7 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
   }, [place]);
   const sky = here.weather && here.weather !== "clear" ? here.weather : undefined;
 
-  // 아이폰 상태 표시줄·주소창, 위아래로 당겼을 때 드러나는 바탕까지 지금 정원 하늘(위)·땅(아래) 색으로 맞춤
+  // 아이폰 주소창, 위아래로 당겼을 때 드러나는 바탕까지 지금 정원 하늘(위)·땅(아래) 색으로 맞춤
   const probe = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = probe.current;
@@ -147,7 +147,9 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
       const root = document.documentElement.style;
       root.backgroundColor = top;
       root.backgroundImage = `linear-gradient(${top} 50%, ${ground} 50%)`;
-      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); m.content = top; });
+      // 아이폰 Safari는 이 색으로 아래 주소창을 칠함: 목록 바탕(땅) 색에 맞춰야 아래가 따로 놀지 않음.
+      // 위 상태 표시줄은 페이지가 비쳐 보여서 하늘이 그대로 보임
+      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); m.content = ground; });
     });
     return () => cancelAnimationFrame(f);
   }, [clock, sky]);
