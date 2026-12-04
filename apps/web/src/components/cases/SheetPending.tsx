@@ -33,7 +33,7 @@ export function SheetPending() {
       <span hidden data-pending />
       {createPortal(
     // 진짜 서류철과 같은 자리·모양으로 바로 띄움 (아래에서 올라오는 움직임 없음)
-    <div className="home-scene fixed inset-0 z-40 overflow-y-auto" role="status" aria-label="사건 파일을 여는 중">
+    <div className="home-scene fixed inset-x-0 top-0 z-[70] h-lvh overflow-y-auto bg-background sm:bg-transparent" role="status" aria-label="사건 파일을 여는 중">
       <div aria-hidden className="fixed inset-0 hidden bg-[#2b2218]/45 backdrop-blur-[2px] sm:block" />
       <div className="relative mx-auto min-h-full w-full bg-background sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl">
         <div className="flex h-[3.75rem] items-center gap-3 border-b border-line px-5 sm:px-10">

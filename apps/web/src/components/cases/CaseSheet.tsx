@@ -22,7 +22,7 @@ export function CaseSheet({
   children: React.ReactNode;
 }) {
   const bar = (
-    <div className="sticky top-0 z-20 flex h-[3.75rem] items-center gap-3 border-b border-line bg-background/95 px-5 backdrop-blur-md sm:px-10">
+    <div className="sticky top-0 z-30 flex h-[3.75rem] touch-manipulation items-center gap-3 border-b border-line bg-background px-5 sm:px-10">
       <CaseSheetClose
         href={closeHref}
         back={back}
@@ -50,12 +50,12 @@ export function CaseSheet({
   }
 
   return (
-    <div className="home-scene fixed inset-0 z-40 overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-label={title ? `${title} 사건 파일` : "사건 파일"}>
+    <div className="home-scene fixed inset-x-0 top-0 z-[70] h-lvh overflow-y-auto overscroll-contain bg-background sm:bg-transparent" role="dialog" aria-modal="true" aria-label={title ? `${title} 사건 파일` : "사건 파일"}>
       <ScrollLock />
       <CaseSheetEsc href={closeHref} back={back} />
       <CaseSheetClose href={closeHref} back={back} label="사건 파일 닫기" className="fixed inset-0 hidden cursor-default bg-[#2b2218]/45 backdrop-blur-[2px] sm:block">{null}</CaseSheetClose>
       <div
-        className="relative mx-auto min-h-full w-full bg-background sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>div:first-child]:sm:rounded-t-3xl"
+        className="relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>div:first-child]:sm:rounded-t-3xl"
         style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}
       >
         {bar}

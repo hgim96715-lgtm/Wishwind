@@ -774,7 +774,7 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   background-size: 220px;
   opacity: 0.9;
 }
-:root[data-theme="dark"] .home-scene::after { opacity: 0.55; mix-blend-mode: screen; }
+:root[data-theme="dark"] .home-scene::after { opacity: 0.5; }
 .home-scene .home-scene::after { display: none; }
 :root[data-theme="dark"] .home-scene {
   --sky-top: #1b2322;

@@ -61,7 +61,7 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
 
   return (
     <div>
-      <div className="sticky z-10 -mx-5 border-b border-line bg-background/90 px-5 backdrop-blur-md sm:-mx-10 sm:px-10" style={{ top: "var(--sheet-top, 0px)" }}>
+      <div className="sticky z-10 -mx-5 touch-manipulation border-b border-line bg-background px-5 sm:-mx-10 sm:px-10" style={{ top: "var(--sheet-top, 0px)" }}>
         <nav ref={nav} aria-label="사건 파일 목차" className="flex gap-1 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {tabs.map((tab, i) => (
             <button
