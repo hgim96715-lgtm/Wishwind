@@ -71,10 +71,17 @@ function makeField(): Wheel[] {
       const slot = 1440 / row.n;
       const x = slot * i + slot * (0.2 + rand() * 0.6);
       // 바라몽이 서는 자리(앞줄 한가운데)는 비워 둠: 어떤 화면 너비에서도 가운데는 늘 보임
-      if (row.y >= 440 && x > 600 && x < 850) continue;
+      if (row.y >= 440 && x > 560 && x < 890) continue;
       out.push({ x, y: row.y + (rand() - 0.5) * 18, s: row.s * (0.85 + rand() * 0.3), turn: rand() * 90, tone: Math.floor(rand() * 4) });
     }
   });
+  // 바라몽 양옆에 바람개비를 몇 개 꽂아 둠 (폰에서도 바라몽 곁에 바람개비가 보이게)
+  out.push(
+    { x: 588, y: 452, s: 0.58, turn: 20, tone: 1 },
+    { x: 860, y: 448, s: 0.62, turn: 50, tone: 3 },
+    { x: 612, y: 530, s: 0.82, turn: 10, tone: 0 },
+    { x: 836, y: 538, s: 0.86, turn: 70, tone: 2 },
+  );
   return out;
 }
 
