@@ -147,12 +147,20 @@ async function NextCases({ category, slug }: { category: string; slug: string })
 function CaseFeedbackLinks({ slug }: { slug: string }) {
   const q = encodeURIComponent(slug);
   return (
-    <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed border-line pt-4 text-xs leading-6 text-subtle">
-      <span>기록에 틀린 부분이 있거나 내려야 할 내용이 있나요?</span>
-      <Link href={`/contact?case=${q}&kind=correction`} className="font-medium text-muted underline underline-offset-2 hover:text-foreground">정정 요청</Link>
-      <Link href={`/contact?case=${q}&kind=removal`} className="font-medium text-muted underline underline-offset-2 hover:text-foreground">삭제·비공개 요청</Link>
-      <Link href="/principles" className="font-medium text-muted underline underline-offset-2 hover:text-foreground">운영 원칙</Link>
-    </p>
+    <aside aria-label="기록 바로잡기" className="mt-14 flex flex-col gap-4 rounded-2xl bg-surface p-5 sm:flex-row sm:items-center sm:gap-5 sm:p-6">
+      <Image src="/images/rooms/contact-character.webp" alt="" width={128} height={128} unoptimized className="size-14 shrink-0 object-contain" />
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-lg font-extrabold">기록을 함께 바로잡아 주세요</p>
+        <p className="mt-1 text-sm leading-6 text-muted break-keep">
+          틀린 내용이나 내려야 할 정보가 있다면 알려 주세요. 확인한 뒤 고치거나 내립니다.{" "}
+          <Link href="/principles" className="underline underline-offset-4 hover:text-foreground">운영 원칙</Link>
+        </p>
+      </div>
+      <div className="flex shrink-0 flex-wrap gap-2">
+        <Link href={`/contact?case=${q}&kind=correction`} className="inline-flex min-h-10 items-center rounded-full bg-foreground px-4 text-sm font-semibold text-background transition-opacity hover:opacity-90">정정 요청</Link>
+        <Link href={`/contact?case=${q}&kind=removal`} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm font-semibold transition-colors hover:bg-background">삭제·비공개 요청</Link>
+      </div>
+    </aside>
   );
 }
 
