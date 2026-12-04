@@ -102,16 +102,11 @@ export function MissingPictureBook() {
     html.style.backgroundColor = VEIL;
     html.style.backgroundImage = "none";
     metas.forEach(m => { m.content = VEIL; });
-    const edge = { top: html.style.getPropertyValue("--edge-top"), bottom: html.style.getPropertyValue("--edge-bottom") };
-    html.style.setProperty("--edge-top", VEIL);
-    html.style.setProperty("--edge-bottom", VEIL);
     return () => {
       body.position = prev.position; body.top = prev.top; body.width = prev.width;
       html.style.overflow = prev.overflow;
       html.style.backgroundColor = before.bg; html.style.backgroundImage = before.image;
       metas.forEach((m, i) => { m.content = before.metas[i]; });
-      if (edge.top) html.style.setProperty("--edge-top", edge.top);
-      if (edge.bottom) html.style.setProperty("--edge-bottom", edge.bottom);
       delete html.dataset.gardenSheet;
       window.scrollTo(0, y);
     };
