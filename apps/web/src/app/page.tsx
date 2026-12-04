@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AccountLink } from "@/components/home/AccountLink";
 import { DidYouKnow } from "@/components/home/DidYouKnow";
+import { DidYouKnowHeading } from "@/components/home/DidYouKnowHeading";
 import { ReelCases } from "@/components/home/ReelCases";
 import { HomeNewsServer } from "@/components/home/HomeNewsServer";
 import { HomeNewsSkeleton } from "@/components/home/HomeNews";
@@ -35,9 +36,12 @@ export default function Home() {
       </Suspense>
 
       {/* 오늘의 기념일 or 대표 사건 카드 */}
-      <Suspense fallback={<DidYouKnowSkeleton />}>
-        <DidYouKnow />
-      </Suspense>
+      <section aria-label="알고 계셨나요?" className="mb-6">
+        <DidYouKnowHeading isToday={false} />
+        <Suspense fallback={<DidYouKnowSkeleton />}>
+          <DidYouKnow />
+        </Suspense>
+      </section>
 
       {/* 홈 새소식 미리보기 — 임시 비활성화 */}
       {/* <Suspense fallback={<HomeNewsSkeleton />}>

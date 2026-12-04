@@ -27,7 +27,7 @@ export function ReelCasesSkeleton() {
 
 export function DidYouKnowSkeleton() {
   return (
-    <div aria-hidden className="mb-6 h-[9.5rem] rounded-xl border border-line bg-surface px-4 py-3 sm:px-5">
+    <div aria-hidden className="min-h-[15rem] rounded-2xl border border-line bg-surface px-4 py-3 sm:px-5">
       <div className={`${bar} h-3 w-24`} />
       <div className={`${bar} mt-3 h-5 w-1/2`} />
       <div className={`${bar} mt-3 h-3 w-full`} />

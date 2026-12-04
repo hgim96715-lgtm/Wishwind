@@ -1,5 +1,4 @@
 
-import { DidYouKnowHeading } from "@/components/home/DidYouKnowHeading";
 import { LinkArrow } from "@/components/common/LinkArrow";
 import Link from "next/link";
 
@@ -33,9 +32,8 @@ export async function DidYouKnow() {
   const failed = changes.status === "rejected" || stories.status === "rejected";
 
   return (
-    <section aria-label="알고 계셨나요?" className="mb-6">
+    <>
       <HomeFailureReporter id="stories" failed={failed} />
-      <DidYouKnowHeading isToday={false} />
       <div className={`grid gap-3 ${story && item ? "md:grid-cols-2" : ""}`}>
       {!story && !item && <HomeStoryPlaceholder />}
       {story && <CardStoryPreview story={story} isNew={isNewStory} />}
@@ -59,6 +57,6 @@ export async function DidYouKnow() {
         </div>
       </article>}
       </div>
-    </section>
+    </>
   );
 }
