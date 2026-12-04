@@ -20,11 +20,15 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
   const [active, setActive] = useState(0);
   const sections = useRef<(HTMLElement | null)[]>([]);
   const nav = useRef<HTMLDivElement>(null);
+  // 목차를 눌러 이동하는 동안에는 스크롤 위치로 장을 다시 고르지 않음.
+  // (마지막 장들은 짧아서 화면 위까지 올라가지 못하므로, 그대로 두면 앞 장이 다시 켜져 엉뚱한 곳이 표시됨)
+  const jumping = useRef<number | null>(null);
 
   // 화면 위쪽 1/3 지점을 지나는 장을 '지금 읽는 장'으로 봄
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
+        if (jumping.current !== null) return;
         for (const e of entries) {
           if (!e.isIntersecting) continue;
           const i = sections.current.indexOf(e.target as HTMLElement);
@@ -37,7 +41,18 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
       { rootMargin: "-30% 0px -65% 0px" },
     );
     sections.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    // 사용자가 직접 스크롤을 시작하면 다시 읽는 위치를 따라감
+    const release = () => { jumping.current = null; };
+    const opts = { passive: true } as const;
+    window.addEventListener("wheel", release, opts);
+    window.addEventListener("touchstart", release, opts);
+    window.addEventListener("keydown", release);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("wheel", release);
+      window.removeEventListener("touchstart", release);
+      window.removeEventListener("keydown", release);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabs.length]);
 
@@ -55,8 +70,15 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
   }, [active]);
 
   const goTo = (i: number) => {
+    const el = sections.current[i];
+    if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    sections.current[i]?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    jumping.current = i;
+    setActive(i);
+    onTabVisit?.(tabs[i].id);
+    el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    // 가는 도중 위 장의 사진·지도가 늦게 그려져 높이가 바뀌면 자리가 어긋나므로, 다 간 뒤 한 번 더 정확히 맞춤
+    window.setTimeout(() => { if (jumping.current === i) el.scrollIntoView({ block: "start" }); }, reduce ? 0 : 700);
   };
 
   return (
