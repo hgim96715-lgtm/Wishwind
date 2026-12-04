@@ -7,6 +7,7 @@ import { LuArrowRight, LuCheck, LuLink, LuUsers } from "react-icons/lu";
 import { CATEGORY_LABEL, COUNTRY_LABEL, caseRoomCountry } from "@/lib/cases/labels";
 import { INSTAGRAM_URL } from "@/lib/site";
 import { percent, weekRangeLabel, type WeeklyPick, type WeeklyResponse } from "@/lib/weekly/types";
+import "./weekly.css";
 
 const fmt = (n: number) => n.toLocaleString("ko-KR");
 
@@ -57,77 +58,54 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
   };
 
   return (
-    <section aria-labelledby="weekly-title" className="relative mb-7 md:mb-9">
+    <section aria-labelledby="weekly-title" className="wk">
       {/* 서류철 탭 */}
-      <div className="relative z-10 ml-4 inline-flex items-center gap-2 rounded-t-lg border border-b-0 border-brand/30 bg-clay-wash px-3 py-1.5">
-        <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-brand-fg">Weekly Case File</p>
+      <div className="wk-tab">
+        <span className="wk-tab-tape" aria-hidden="true" />
+        <span className="font-display">이번 주의 사건 파일</span>
+        <small>{weekRangeLabel(pick.weekStart, pick.weekEnd)}</small>
       </div>
 
-      <div className="relative -mt-px overflow-hidden rounded-2xl border border-brand/30 bg-surface shadow-[0_1px_0_rgb(0_0_0/0.03),0_12px_32px_-18px_rgb(120_60_30/0.35)]">
-        <span aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-brand/[0.07]" />
-
-        <div className="relative grid gap-6 p-5 sm:p-7 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-8">
+      <div className="wk-folder">
+        <div className="wk-paper">
           {/* 왼쪽: 사건 */}
-          <div className="flex min-w-0 flex-col">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-subtle">
-              <span className="font-semibold text-brand-fg">이번 주의 사건 파일</span>
-              <span aria-hidden>·</span>
-              <span>{weekRangeLabel(pick.weekStart, pick.weekEnd)}</span>
-            </div>
-            <h2 id="weekly-title" className="mt-2 text-2xl font-bold leading-tight tracking-tight">
-              <Link href={caseHref} className="decoration-brand/40">
-                {pick.case.title}
-              </Link>
+          <div className="wk-case">
+            <span className={solved ? "wk-stamp wk-stamp-solved" : "wk-stamp"} aria-hidden="true">{solved ? "해결" : "미제"}</span>
+            <h2 id="weekly-title" className="font-display wk-title">
+              <Link href={caseHref}>{pick.case.title}</Link>
             </h2>
-            <p className="mt-1 text-xs text-subtle">
-              {COUNTRY_LABEL[caseRoomCountry(pick.case.country)]} · {CATEGORY_LABEL[pick.case.category]}
-              {pick.case.occurredAt && ` · ${pick.case.occurredAt.slice(0, 4)}`} · {solved ? "해결된 사건" : "아직 풀리지 않은 사건"}
+            <p className="wk-meta">
+              {[COUNTRY_LABEL[caseRoomCountry(pick.case.country)], CATEGORY_LABEL[pick.case.category], pick.case.occurredAt?.slice(0, 4) && `${pick.case.occurredAt.slice(0, 4)}년`].filter(Boolean).join(", ")}
             </p>
-            <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">{pick.case.summary}</p>
-            {pick.note && (
-              <p className="mt-3 border-l-2 border-brand/50 pl-3 text-sm leading-6 text-foreground">{pick.note}</p>
-            )}
-            <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
-              <Link
-                href={caseHref}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-background px-4 text-sm font-semibold transition-colors hover:border-foreground/40"
-              >
+            <p className="wk-summary">{pick.case.summary}</p>
+            {pick.note && <p className="wk-note">{pick.note}</p>}
+            <div className="wk-actions">
+              <Link href={caseHref} className="wk-open">
                 사건 파일 열기
                 <LuArrowRight aria-hidden className="size-4" />
               </Link>
-              <button
-                type="button"
-                onClick={() => void copyLink()}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm text-muted transition-colors hover:text-foreground"
-              >
+              <button type="button" onClick={() => void copyLink()} className="wk-share">
                 {copied ? <LuCheck aria-hidden className="size-4" /> : <LuLink aria-hidden className="size-4" />}
-                {copied ? "복사했습니다" : "친구에게 묻기"}
+                {copied ? "복사했어요" : "친구에게 묻기"}
               </button>
             </div>
           </div>
 
-          {/* 오른쪽: 질문 하나 */}
-          <div className="min-w-0 rounded-xl border border-dashed border-brand/35 bg-brand/[0.04] p-4 sm:p-5">
-            <p className="font-semibold leading-7">
-              <span className="mr-1.5 font-mono text-brand-fg">Q.</span>
-              {pick.question}
+          {/* 오른쪽: 이번 주 질문 하나 */}
+          <div className="wk-q">
+            <span className="wk-q-tape" aria-hidden="true" />
+            <p className="wk-question">
+              <span className="wk-q-mark" aria-hidden="true">Q</span>
+              <span className="font-display">{pick.question}</span>
             </p>
 
-            <ul className="mt-4 space-y-2" aria-live="polite">
+            <ul className="wk-choices" aria-live="polite">
               {pick.choices.map((choice, i) => {
                 if (!voted) {
                   return (
                     <li key={i}>
-                      <button
-                        type="button"
-                        onClick={() => void choose(i)}
-                        disabled={pending !== null}
-                        className="group flex min-h-12 w-full items-center gap-3 rounded-lg border border-line bg-surface px-3.5 py-2.5 text-left text-sm transition-all hover:-translate-y-px hover:border-brand/60 hover:shadow-sm disabled:translate-y-0 disabled:opacity-60"
-                      >
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-line font-mono text-[11px] text-subtle transition-colors group-hover:border-brand group-hover:text-brand-fg">
-                          {String.fromCharCode(65 + i)}
-                        </span>
+                      <button type="button" onClick={() => void choose(i)} disabled={pending !== null} className="wk-choice">
+                        <span className="wk-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
                         <span className="min-w-0 flex-1">{pending === i ? "남기는 중…" : choice}</span>
                       </button>
                     </li>
@@ -137,51 +115,37 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
                 const p = percent(n, pick.total);
                 const mine = pick.myChoice === i;
                 return (
-                  <li key={i} className={`relative overflow-hidden rounded-lg border px-3.5 py-2.5 text-sm ${mine ? "border-brand/60" : "border-line"}`}>
-                    <span
-                      aria-hidden
-                      className={`absolute inset-y-0 left-0 origin-left rounded-l-lg transition-[width] duration-700 ease-out ${mine ? "bg-brand/20" : i === leader ? "bg-jade/15" : "bg-line/50"}`}
-                      style={{ width: `${p}%` }}
-                    />
-                    <span className="relative flex items-center gap-3">
+                  <li key={i} className={mine ? "wk-result is-mine" : i === leader ? "wk-result is-leader" : "wk-result"}>
+                    <span aria-hidden className="wk-bar" style={{ width: `${p}%` }} />
+                    <span className="wk-result-row">
                       <span className="min-w-0 flex-1">
                         {choice}
-                        {mine && <span className="ml-1.5 rounded bg-brand/15 px-1.5 py-px text-[11px] font-semibold text-brand-fg">내 선택</span>}
+                        {mine && <span className="wk-mine">내 선택</span>}
                       </span>
-                      <span className="shrink-0 font-mono text-sm font-bold tabular-nums">{p}%</span>
+                      <b className="tabular-nums">{p}%</b>
                     </span>
                   </li>
                 );
               })}
             </ul>
 
-            {error && <p role="alert" className="mt-3 text-sm text-clay-ink">{error}</p>}
+            {error && <p role="alert" className="wk-error">{error}</p>}
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-subtle">
-              <span className="inline-flex items-center gap-1.5">
-                <LuUsers aria-hidden className="size-3.5" />
-                {pick.total > 0 ? <>지금까지 <strong className="font-semibold text-foreground">{fmt(pick.total)}명</strong> 참여</> : "첫 번째로 생각을 남겨 주세요"}
-              </span>
-              {!voted && <span>고르면 다른 사람들의 선택이 보입니다</span>}
-            </div>
+            <p className="wk-count">
+              <LuUsers aria-hidden className="size-3.5" />
+              {pick.total > 0 ? <>지금까지 <b>{fmt(pick.total)}명</b>이 골랐어요</> : "첫 번째로 골라 주세요"}
+              {!voted && <span className="wk-hint">고르면 다른 사람들의 선택이 보여요</span>}
+            </p>
 
             {voted && (
-              <div className="mt-4 space-y-2 border-t border-brand/20 pt-4">
-                <Link
-                  href={`${caseHref}#questions`}
-                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                >
+              <div className="wk-after">
+                <Link href={`${caseHref}#questions`} className="wk-note-link">
                   왜 그렇게 생각하는지 수사 노트로 남기기
                   <LuArrowRight aria-hidden className="size-4" />
                 </Link>
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="flex items-center justify-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground"
-                >
+                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className="wk-insta">
                   <FaInstagram aria-hidden className="size-3.5" />
-                  금요일에 인스타그램에서 결과를 함께 봅니다
+                  금요일에 인스타그램에서 결과를 함께 봐요
                 </a>
               </div>
             )}
