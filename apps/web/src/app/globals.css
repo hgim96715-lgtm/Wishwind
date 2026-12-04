@@ -134,6 +134,7 @@
 /* 수첩/코르크보드 같은 은은한 점 패턴 → 추리 노트 느낌.
    background-image는 한 번 래스터화되면 스크롤 시 재페인트 거의 없음 */
 body {
+  overflow-x: clip;
   background-color: var(--background);
   background-image: radial-gradient(var(--dots) 1px, transparent 1px);
   background-size: 22px 22px;

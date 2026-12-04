@@ -8,6 +8,8 @@ import { HomeNewsServer } from "@/components/home/HomeNewsServer";
 import { HomeNewsSkeleton } from "@/components/home/HomeNews";
 import { AccountLinkSkeleton, DidYouKnowSkeleton, ReelCasesSkeleton } from "@/components/home/HomeSkeletons";
 import { HomeContent } from "@/components/home/HomeContent";
+import { HomeWindHero } from "@/components/home/HomeWindHero";
+import { HomeWindField } from "@/components/home/HomeWindField";
 import { WeeklyCaseFile } from "@/components/home/WeeklyCaseFile";
 
 // 대표 주소를 홈에만 지정함 (다른 페이지가 홈을 대표 주소로 물려받지 않게 레이아웃에서는 뺌)
@@ -21,6 +23,12 @@ export default function Home() {
       accountLink={
         <Suspense fallback={<AccountLinkSkeleton />}>
           <AccountLink />
+        </Suspense>
+      }
+      hero={
+        // 사건 목록을 받기 전에도 언덕과 문장은 바로 보임
+        <Suspense fallback={<HomeWindField items={[]} />}>
+          <HomeWindHero />
         </Suspense>
       }
       top={

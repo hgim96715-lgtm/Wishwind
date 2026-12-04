@@ -7,7 +7,7 @@ import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail } from "react-icons
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
-import { RoomGrid } from "@/components/home/RoomGrid";
+import { RoomDoors } from "@/components/home/RoomDoors";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
 
@@ -167,33 +167,27 @@ export function HomeMobileHeader({ accountLink }: { accountLink?: React.ReactNod
   );
 }
 
-function HomeContentInner({ children, accountLink, top }: { children: React.ReactNode; accountLink?: React.ReactNode; top?: React.ReactNode }) {
+function HomeContentInner({ children, accountLink, top, hero }: { children: React.ReactNode; accountLink?: React.ReactNode; top?: React.ReactNode; hero?: React.ReactNode }) {
   const { lang } = useLang();
   const t = lang === "ko" ? KO : EN;
 
   return (
-    <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-16 pt-6 md:pt-24">
+    <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-16 pt-6 md:pt-6">
       {/* PC 헤더 (md 이상) */}
-      <div className="absolute top-6 right-6 hidden items-center gap-2 md:flex">
+      <div className="absolute top-6 right-6 z-20 hidden items-center gap-2 md:flex [&_button]:text-[#f4ecdd]">
         <ThemeToggle />
         <SiteMenu accountLink={accountLink} />
       </div>
 
       <HomeMobileHeader accountLink={accountLink} />
 
-      {/* 시안: 소개 문구 다음에 방 카드를 배치 */}
-      <section className="mb-7 md:mb-9">
-        <Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={720} height={240} priority className="brand-logo home-brand-logo mb-4 hidden h-12 w-auto md:block md:h-[4.125rem]" />
-        <h1 className="text-[clamp(1.5rem,6vw,1.875rem)] font-bold leading-[1.25] tracking-tight md:text-4xl md:leading-tight">
-          {t.headline}
-        </h1>
-        <p className="mt-3 max-w-xl text-sm leading-7 text-muted md:mt-4">{t.body}</p>
-      </section>
+      {/* 첫 화면: 사건 하나가 바람개비 하나인 언덕 */}
+      {hero}
 
       <HomeConnectionNotice />
       {/* 이번 주의 사건 파일: 참여를 한 곳에 모으려고 방 카드보다 먼저 둠 */}
       {top}
-      <RoomGrid lang={lang} />
+      <RoomDoors lang={lang} />
 
       {children}
 
@@ -245,10 +239,10 @@ function HomeContentInner({ children, accountLink, top }: { children: React.Reac
   );
 }
 
-export function HomeContent({ children, accountLink, top }: { children: React.ReactNode; accountLink?: React.ReactNode; top?: React.ReactNode }) {
+export function HomeContent({ children, accountLink, top, hero }: { children: React.ReactNode; accountLink?: React.ReactNode; top?: React.ReactNode; hero?: React.ReactNode }) {
   return (
     <HomeLangProvider>
-      <HomeContentInner accountLink={accountLink} top={top}>{children}</HomeContentInner>
+      <HomeContentInner accountLink={accountLink} top={top} hero={hero}>{children}</HomeContentInner>
     </HomeLangProvider>
   );
 }
