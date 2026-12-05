@@ -9,6 +9,7 @@ import { HomeNewsSkeleton } from "@/components/home/HomeNews";
 import { AccountLinkSkeleton, DidYouKnowSkeleton, ReelCasesSkeleton } from "@/components/home/HomeSkeletons";
 import { HomeContent, HomeFooter } from "@/components/home/HomeContent";
 import { HomeWindField } from "@/components/home/HomeWindField";
+import { TodayMemorial } from "@/components/home/TodayMemorial";
 import { WeeklyCaseFile } from "@/components/home/WeeklyCaseFile";
 
 // 대표 주소를 홈에만 지정함 (다른 페이지가 홈을 대표 주소로 물려받지 않게 레이아웃에서는 뺌)
@@ -27,9 +28,15 @@ export default function Home() {
       hero={<HomeWindField />}
       top={
         // 이번 주 사건을 정하지 않은 주에는 빈 상자가 깜빡이지 않도록 자리를 잡지 않음
-        <Suspense fallback={null}>
-          <WeeklyCaseFile />
-        </Suspense>
+        <>
+          {/* 오늘이 기념일인 날에만 보이는 한 줄 (아닌 날은 아무것도 그리지 않음) */}
+          <Suspense fallback={null}>
+            <TodayMemorial />
+          </Suspense>
+          <Suspense fallback={null}>
+            <WeeklyCaseFile />
+          </Suspense>
+        </>
       }
     >
       {/* 릴스를 보고 온 사람이 방금 본 사건을 바로 찾는 곳 */}
