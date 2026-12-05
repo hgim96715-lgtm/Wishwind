@@ -1,13 +1,31 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { regionLabel } from "@/lib/missing/regions";
-import type { Briefing } from "@/lib/briefing/api";
+import type { MissingSummary } from "@/lib/missing/types";
+import { useGardenLanterns } from "@/components/missing/useGardenLanterns";
+import { todayMissing } from "@/lib/missing/today";
 import { MissingShare } from "@/components/missing/MissingShare";
+import { NoPhoto } from "@/components/missing/NoPhoto";
 
-type MissingItem = Briefing["missing"][number];
+type MissingItem = MissingSummary;
+
+function PersonPhoto({ person }: { person: MissingItem }) {
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  return <div className="relative overflow-hidden bg-[#e9e4da]" style={{ width: 120, height: 150 }}>
+    {!person.thumbUrl || failed ? (
+      <NoPhoto name={person.name} failed={failed} small />
+    ) : (
+      <>
+        {!loaded && <div role="status" className="flex h-full items-center justify-center text-xs text-[#6b655d]">사진 불러오는 중</div>}
+        <Image src={person.thumbUrl} alt={`${person.name}님 사진`} fill sizes="120px" referrerPolicy="no-referrer" className={`object-cover object-center ${loaded ? "opacity-100" : "opacity-0"}`} unoptimized onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
+      </>
+    )}
+  </div>;
+}
 
 const dateFmt = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
@@ -17,19 +35,13 @@ const dateFmt = new Intl.DateTimeFormat("ko-KR", {
 const formatMissingDate = (iso: string | null) =>
   iso ? dateFmt.format(new Date(iso)) : null;
 
-function pickRandom(arr: MissingItem[], exclude: number): number {
-  if (arr.length <= 1) return 0;
-  let next: number;
-  do { next = Math.floor(Math.random() * arr.length); } while (next === exclude);
-  return next;
-}
-
-export function NewMissingCard({ missing }: { missing: MissingItem[] }) {
+export function NewMissingCard() {
+  const garden = useGardenLanterns(false);
+  const missing = useMemo(() => todayMissing(garden.people, garden.day).slice(0, 3), [garden.people, garden.day]);
   const [idx, setIdx] = useState(0);
-  const [failedImage, setFailedImage] = useState<string | null>(null);
 
   const next = useCallback(() => {
-    setIdx((cur) => pickRandom(missing, cur));
+    setIdx((cur) => (cur + 1) % missing.length);
   }, [missing]);
 
   if (missing.length === 0) return null;
@@ -52,23 +64,7 @@ export function NewMissingCard({ missing }: { missing: MissingItem[] }) {
           ))}
         </svg>
         <div aria-live="polite" className="-rotate-2 rounded-sm bg-[#fbf8f1] p-2 pb-6 shadow-[0_14px_28px_-12px_rgb(10_14_32/0.5)]">
-          {person.thumbUrl && failedImage !== person.id ? (
-            <div className="relative overflow-hidden bg-[#e9e4da]" style={{ width: 120, height: 150 }}>
-              <Image
-                src={person.thumbUrl}
-                alt={`${person.name}님 사진`}
-                fill
-                sizes="120px"
-                className="object-cover object-center"
-                unoptimized
-                onError={() => setFailedImage(person.id)}
-              />
-            </div>
-          ) : (
-            <div className="flex items-center justify-center bg-[#e9e4da] text-[#6b655d]" style={{ width: 120, height: 150 }}>
-              <span className="px-1 text-center text-xs">사진 없음</span>
-            </div>
-          )}
+          <PersonPhoto key={`${person.id}:${person.thumbUrl ?? ""}`} person={person} />
         </div>
       </div>
 

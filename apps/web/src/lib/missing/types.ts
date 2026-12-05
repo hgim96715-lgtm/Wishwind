@@ -13,6 +13,7 @@ export interface MissingSummary {
   lastSeenPlace: string | null;
   region: string;
   thumbUrl: string | null;
+  briefingExcluded?: boolean;
   /** 실종 당시 나이. FBI 자료는 대부분 비어 있음 */
   ageAtMissing: number | null;
 }

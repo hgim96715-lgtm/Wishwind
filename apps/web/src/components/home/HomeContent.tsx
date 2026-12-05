@@ -184,9 +184,6 @@ const HELP = [
 
 function HomeContentInner({ children, accountLink, top, hero }: { children: React.ReactNode; accountLink?: React.ReactNode; top?: React.ReactNode; hero?: React.ReactNode }) {
   const { lang } = useLang();
-  const t = lang === "ko" ? KO : EN;
-  const helpLabel = { emergency: t.emergencyLabel, missing: t.missingLabel, mental: t.mentalLabel };
-
   return (
     <div className="home-scene flex min-h-screen flex-1 flex-col">
       <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-12">
@@ -206,6 +203,17 @@ function HomeContentInner({ children, accountLink, top, hero }: { children: Reac
 
         {children}
 
+
+      </main>
+    </div>
+  );
+}
+
+export function HomeFooter() {
+  const { lang } = useLang();
+  const t = lang === "ko" ? KO : EN;
+  const helpLabel = { emergency: t.emergencyLabel, missing: t.missingLabel, mental: t.mentalLabel };
+  return <>
         {/* 도움이 필요할 때: 언덕의 맨 아래, 늘 같은 자리 */}
         <section aria-labelledby="home-help-title" className="mt-8 flex flex-col gap-5 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
           <Link href="/help" className="group flex items-center gap-4">
@@ -248,9 +256,7 @@ function HomeContentInner({ children, accountLink, top, hero }: { children: Reac
           <Link href="/privacy" className="transition-colors hover:text-foreground">{lang === "ko" ? "개인정보처리방침" : "Privacy"}</Link>
           <p className="text-subtle md:ml-auto">© Wishwind</p>
         </footer>
-      </main>
-    </div>
-  );
+  </>;
 }
 
 export function HomeContent({ children, accountLink, top, hero }: { children: React.ReactNode; accountLink?: React.ReactNode; top?: React.ReactNode; hero?: React.ReactNode }) {

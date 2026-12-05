@@ -114,9 +114,9 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
   const [winter, setWinter] = useState(false);
   const [clock, setClock] = useState<{ phase: GardenPhase; label: string } | null>(null);
   const here = useGardenPlace();
-  // 사진이 안 열리는 분은 오늘의 세 분에서 빼고 다음 분을 보여 줌
+  // 사진이 안 열려도 오늘의 인물은 유지하고 대체 이미지를 보여 줌
   const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
-  const shown = today.filter(p => !broken.has(p.id)).slice(0, 3);
+  const shown = today.slice(0, 3);
   const place = here.place;
 
   // 정원은 사이트 낮·밤 설정 대신 보는 사람의 시각을 따름: 아침·한낮·노을·밤으로 하늘과 페이지 색이 바뀜
@@ -267,10 +267,10 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
                   <button type="button" onClick={() => onSelect(p.id)} aria-label={`${p.name} 님 이야기와 제보처 보기`}>
                     <span className="gf-tape" aria-hidden="true" />
                     <span className="gf-photo">
-                    {p.thumbUrl
+                    {p.thumbUrl && !broken.has(p.id)
                       // eslint-disable-next-line @next/next/no-img-element
                       ? <img src={p.thumbUrl} alt="" referrerPolicy="no-referrer" ref={el => { if (el?.complete && el.naturalWidth) el.classList.add("is-ready"); }} onLoad={e => e.currentTarget.classList.add("is-ready")} onError={() => setBroken(b => new Set(b).add(p.id))} />
-                      : <NoPhoto name={p.name} small />}
+                      : <NoPhoto name={p.name} failed={broken.has(p.id)} small />}
                     </span>
                     <strong className="font-display">{p.name}</strong>
                     <small>{[p.missingDate?.slice(0, 4) && `${p.missingDate.slice(0, 4)}년`, regionLabel(p.region).split(" · ").pop()].filter(Boolean).join(" · ")}</small>

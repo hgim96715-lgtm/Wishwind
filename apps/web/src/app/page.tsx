@@ -7,7 +7,7 @@ import { ReelCases } from "@/components/home/ReelCases";
 import { HomeNewsServer } from "@/components/home/HomeNewsServer";
 import { HomeNewsSkeleton } from "@/components/home/HomeNews";
 import { AccountLinkSkeleton, DidYouKnowSkeleton, ReelCasesSkeleton } from "@/components/home/HomeSkeletons";
-import { HomeContent } from "@/components/home/HomeContent";
+import { HomeContent, HomeFooter } from "@/components/home/HomeContent";
 import { HomeWindField } from "@/components/home/HomeWindField";
 import { WeeklyCaseFile } from "@/components/home/WeeklyCaseFile";
 
@@ -38,12 +38,13 @@ export default function Home() {
       </Suspense>
 
       {/* 오늘의 기념일 or 대표 사건 카드 */}
-      <section aria-label="바라몽의 이야기" className="mb-16 md:mb-24">
-        <DidYouKnowHeading isToday={false} />
-        <Suspense fallback={<DidYouKnowSkeleton />}>
+      <Suspense fallback={<section aria-label="바라몽의 이야기" className="mb-16 md:mb-24"><DidYouKnowHeading isToday={false} /><DidYouKnowSkeleton /></section>}>
+        <section aria-label="바라몽의 이야기" className="mb-16 md:mb-24">
+          <DidYouKnowHeading isToday={false} />
           <DidYouKnow />
-        </Suspense>
-      </section>
+        </section>
+        <HomeFooter />
+      </Suspense>
 
       {/* 홈 새소식 미리보기 — 임시 비활성화 */}
       {/* <Suspense fallback={<HomeNewsSkeleton />}>

@@ -1,0 +1,8 @@
+/* 사진 없는 분: 줄 노트와 이름 첫 글자, 작은 바람개비 */
+.nophoto { position: relative; display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; padding: .6rem; text-align: center;
+  background: repeating-linear-gradient(180deg, transparent 0 21px, #e8dcc3 21px 22px), #f7f0e1; color: #8a7d64; }
+.nophoto-pin { position: absolute; right: 10%; top: 9%; width: 22%; max-width: 30px; height: auto; rotate: 12deg; }
+.nophoto-initial { font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 800; line-height: 1; color: #6d5d44; opacity: .75; }
+.nophoto-text { font-size: .7rem; line-height: 1.35; word-break: keep-all; }
+.nophoto-small .nophoto-initial { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+.nophoto-small .nophoto-text { font-size: .62rem; }

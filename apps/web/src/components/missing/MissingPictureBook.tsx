@@ -10,6 +10,7 @@ import { NoPhoto } from "./NoPhoto";
 import { MissingCard } from "./MissingCard";
 import { RegionPicker } from "./RegionPicker";
 import { useGardenLanterns } from "./useGardenLanterns";
+import { todayMissing } from "@/lib/missing/today";
 import "./garden.css";
 
 /** 길 이름 아래 한 줄: 어떤 분들이 이 길에 있는지 */
@@ -74,12 +75,10 @@ export function MissingPictureBook() {
   const [query, setQuery] = useState("");
   const [limits, setLimits] = useState<Record<string, number>>({});
   const [memory, setMemory] = useState<string[]>([]);
-  const [day, setDay] = useState(0);
   const [notice, setNotice] = useState<{ text: string; n: number } | null>(null);
 
   useEffect(() => {
     const f = requestAnimationFrame(() => {
-      setDay(Math.floor(Date.now() / 86_400_000));
       try { const ids: unknown = JSON.parse(localStorage.getItem(MEMORY_KEY) ?? "[]"); if (Array.isArray(ids)) setMemory(ids.filter((x): x is string => typeof x === "string")); } catch { /* 기억 목록은 없어도 됨 */ }
     });
     return () => cancelAnimationFrame(f);
@@ -120,18 +119,8 @@ export function MissingPictureBook() {
     .filter(p => (!region || p.region === region) && [p.name, p.lastSeenPlace, regionLabel(p.region)].join(" ").toLowerCase().includes(q))
     .slice().sort((a, b) => (a.thumbUrl ? 0 : 1) - (b.thumbUrl ? 0 : 1))), [lights.grouped, region, q]);
 
-  // 오늘 다시 기억할 세 분: 네 길을 번갈아 사진이 있는 분을 날마다 다르게 고름 (사진이 안 열릴 때를 대비해 후보를 넉넉히)
-  const today = useMemo(() => {
-    const withPhoto = lights.grouped.map(rows => rows.filter(p => p.thumbUrl));
-    const picks: MissingSummary[] = [];
-    for (let k = 0; picks.length < 8 && k < 32; k++) {
-      const lane = withPhoto[(day + k) % Math.max(withPhoto.length, 1)] ?? [];
-      if (!lane.length) continue;
-      const p = lane[(day * 7 + k) % lane.length];
-      if (!picks.some(x => x.id === p.id)) picks.push(p);
-    }
-    return picks;
-  }, [lights.grouped, day]);
+  // 브리핑룸과 같은 오늘의 인물을 고름
+  const today = useMemo(() => todayMissing(lights.people, lights.day), [lights.people, lights.day]);
 
   const remember = (id: string) => {
     const p = lights.people.find(x => x.id === id);

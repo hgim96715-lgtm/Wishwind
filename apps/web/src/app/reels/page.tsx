@@ -49,9 +49,9 @@ export default function ReelCasesPage() {
 
 function ReelGridSkeleton() {
   return (
-    <ul aria-hidden className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
+    <><div aria-hidden className="mt-4 h-5 w-20 rounded bg-line/50 motion-safe:animate-pulse" /><ul aria-hidden className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
       {Array.from({ length: 8 }, (_, i) => <li key={i} className="aspect-[3/4] animate-pulse rounded-2xl bg-surface" />)}
-    </ul>
+    </ul></>
   );
 }
 

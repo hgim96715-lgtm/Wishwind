@@ -14,6 +14,7 @@ const listSelect = {
   lastSeenPlace: true,
   region: true,
   thumbUrl: true,
+  briefingExcluded: true,
   // 실종자들의 정원 '사정별 길'에서 아이·어르신을 나누는 데 씀
   ageAtMissing: true,
 } as const satisfies Prisma.MissingPersonSelect;

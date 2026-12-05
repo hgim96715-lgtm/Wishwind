@@ -6,7 +6,7 @@ import { CaseList, CaseListSkeleton } from "@/components/cases/CaseList";
 import { CasesHero } from "@/components/cases/CasesHero";
 import { CaseSheet } from "@/components/cases/CaseSheet";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
-import { parseCaseFilters } from "@/lib/cases/filters";
+import { hasActiveFilters, parseCaseFilters } from "@/lib/cases/filters";
 import { getCase } from "@/lib/cases/api";
 
 export const metadata: Metadata = {
@@ -58,7 +58,7 @@ export default function CasesPage({ searchParams }: PageProps<"/cases">) {
                 <CaseFiltersForm filters={filters} />
               </section>
               <section className="mt-16 md:mt-20">
-                <Suspense key={JSON.stringify(filters)} fallback={<CaseListSkeleton />}>
+                <Suspense key={JSON.stringify(filters)} fallback={<CaseListSkeleton filtered={hasActiveFilters(filters)} />}>
                   <CaseList filters={filters} />
                 </Suspense>
               </section>

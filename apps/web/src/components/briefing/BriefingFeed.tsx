@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { LuPin } from "react-icons/lu";
-import type { BoardItem } from "@/components/briefing/DepartureBoard";
-// 안내판형(DepartureBoard)도 남겨 둠. 같은 items로 바꿔 끼울 수 있음
 import { CrimeStats } from "@/components/stats/CrimeStats";
 import { getPoliceCounts } from "@/lib/stats/api";
 import { getBriefing, type Briefing, type BriefingKind, type BriefingPost } from "@/lib/briefing/api";
 import { ApiUnavailableError } from "@/lib/cases/api";
 import { CATEGORY_COLOR, CATEGORY_LABEL, COUNTRY_LABEL, caseRoomCountry, caseStamp, stampOfKey } from "@/lib/cases/labels";
 import type { Country } from "@/lib/cases/types";
-import { MoreToggle } from "@/components/briefing/MoreToggle";
+import { LiveNewsWire } from "@/components/briefing/LiveNewsWire";
 import { NewMissingCard } from "@/components/briefing/NewMissingCard";
 
 const KIND: Record<BriefingKind, { label: string; color: string; tab: string }> = {
@@ -20,49 +18,7 @@ const KIND: Record<BriefingKind, { label: string; color: string; tab: string }> 
 
 const dateFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium" });
 const formatDate = (iso: string | null) => (iso ? dateFmt.format(new Date(iso)) : "");
-const timeFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-const formatTime = (iso: string | null) => (iso ? timeFmt.format(new Date(iso)) : "--:--");
-const BOARD_MAX = 10;
-// API가 아직 board를 주지 않는 경우(배포 순서·캐시)에도 페이지가 깨지지 않도록
 const POSTS_SHOWN = 3;
-
-/** 새 소식과 브리핑 글을 최근 순으로 섞어 안내판에 올릴 10개를 고름 */
-function newsItem(n: Briefing["news"][number]): BoardItem {
-  return {
-    id: `news-${n.id}`,
-    time: formatTime(n.publishedAt),
-    kind: KIND.NEWS.label,
-    kindColor: KIND.NEWS.color,
-    title: n.titleKo ?? n.title,
-    region: n.region,
-    source: n.publisher,
-    href: n.url,
-    external: true,
-  };
-}
-
-function boardItems(data: Briefing): BoardItem[] {
-  const news = data.news.map((n) => ({ at: n.publishedAt, item: newsItem(n) }));
-  const posts = data.posts.map((p) => ({
-    at: p.publishedAt,
-    item: {
-      id: `post-${p.id}`,
-      time: formatTime(p.publishedAt),
-      kind: KIND[p.kind].label,
-      kindColor: KIND[p.kind].color,
-      title: p.title,
-      region: "",
-      source: "브리핑룸",
-      href: p.case ? `/cases/${p.case.slug}` : `#post-${p.id}`,
-      external: false,
-    },
-  }));
-  return [...news, ...posts]
-    .sort((a, b) => (b.at ?? "").localeCompare(a.at ?? ""))
-    .slice(0, BOARD_MAX)
-    .map((x) => x.item);
-}
-
 
 /** 홈과 같은 모양의 구역 제목 */
 function SectionHead({ id, title, sub, link }: { id: string; title: string; sub?: string; link?: { href: string; label: string } }) {
@@ -83,13 +39,12 @@ function SectionHead({ id, title, sub, link }: { id: string; title: string; sub?
 
 export function BriefingSkeleton() {
   return (
-    <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_300px]" aria-busy>
-      <div className="space-y-4">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="h-28 animate-pulse rounded-2xl bg-surface" />
-        ))}
+    <div className="mt-4 motion-safe:animate-pulse" role="status" aria-label="브리핑을 불러오는 중">
+      <div className="mb-5"><div className="h-8 w-36 rounded bg-line/70" /><div className="mt-2 h-4 w-64 max-w-full rounded bg-line/50" /></div>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="overflow-hidden rounded-2xl bg-surface p-6"><div className="h-6 w-3/4 rounded bg-line/70" /><div className="mt-3 h-4 w-full rounded bg-line/50" />{[0, 1, 2].map((i) => <div key={i} className="mt-6 h-12 border-t border-line pt-4"><div className="h-4 w-4/5 rounded bg-line/60" /></div>)}</div>
+        <div className="h-72 rounded-2xl bg-surface" />
       </div>
-      <div className="h-72 animate-pulse rounded-2xl bg-surface" />
     </div>
   );
 }
@@ -110,13 +65,11 @@ export async function BriefingFeed() {
       {data.notices.length > 0 && <Notices notices={data.notices} />}
       <div>
         <SectionHead id="feed-title" title="오늘의 소식" sub="국내외 사건·실종 기사와 브리핑룸 글을 모았어요." />
-        <div className={`grid gap-6 ${data.missing.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_19rem]" : ""}`}>
-          <NewsWire items={boardItems(data)} news={data.news} />
-          {data.missing.length > 0 && (
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
+          <LiveNewsWire initial={{ news: data.news, posts: data.posts }} />
             <div className="min-w-0 lg:sticky lg:top-6 lg:self-start">
-              <NewMissing missing={data.missing} />
+              <NewMissingCard />
             </div>
-          )}
         </div>
         <section aria-labelledby="feed-title" className="mt-5 min-w-0">
           {data.posts.length === 0 ? (
@@ -156,69 +109,6 @@ export async function BriefingFeed() {
 }
 
 
-
-const WIRE_COUNTRY: Record<string, string> = { KR: "한국", US: "미국", GB: "영국", JP: "일본", CN: "기타", OTHER: "기타" };
-
-const VISIBLE = 3;
-const ext = (it: BoardItem) => (it.external ? { target: "_blank", rel: "noreferrer noopener" } : {});
-
-function WireRow({ it }: { it: BoardItem }) {
-  return (
-    <li className="border-b border-line last:border-b-0">
-      <a href={it.href} {...ext(it)} className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-3 px-6 py-4 transition-colors hover:bg-background/50 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:px-8">
-        <span className="pt-0.5 text-sm tabular-nums text-subtle">{it.time}</span>
-        <span className="min-w-0">
-          <span className="block font-semibold leading-snug break-keep group-hover:text-brand-fg">{it.title}</span>
-          <span className="mt-1.5 flex flex-wrap gap-x-3 text-xs text-muted">
-            <span style={{ color: it.kindColor }}>{it.kind}</span>
-            {it.source && <span>{it.source}</span>}
-            {it.region && <span>{WIRE_COUNTRY[it.region] ?? it.region}</span>}
-          </span>
-        </span>
-      </a>
-    </li>
-  );
-}
-
-/** 오늘의 소식: 맨 위 한 건은 크게, 이어지는 소식은 시각 순 목록. 나머지 기사는 펼쳐 봄 */
-function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] }) {
-  if (items.length === 0) return null;
-  const [lead, ...rest] = items;
-  // 처음엔 세 건만 보이고, 나머지 소식과 판에 오르지 않은 기사는 '더 보기'로 펼침
-  const onBoard = new Set(items.map((i) => i.href));
-  const more = [...rest.slice(VISIBLE), ...news.filter((n) => !onBoard.has(n.url)).map(newsItem)];
-  return (
-    <div className="min-w-0 overflow-hidden rounded-3xl bg-surface">
-      <a href={lead.href} {...ext(lead)} className="group block px-6 pb-7 pt-6 sm:px-8 sm:pt-8">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-          <span className="relative flex size-2">
-            <span className="absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:hidden" style={{ backgroundColor: lead.kindColor }} />
-            <span className="relative size-2 rounded-full" style={{ backgroundColor: lead.kindColor }} />
-          </span>
-          <span className="font-semibold" style={{ color: lead.kindColor }}>{lead.kind}</span>
-          <span className="tabular-nums text-subtle">{lead.time}</span>
-          {lead.region && <span className="text-subtle">{WIRE_COUNTRY[lead.region] ?? lead.region}</span>}
-        </p>
-        <h3 className="mt-4 font-display text-[clamp(1.45rem,4.2vw,2.1rem)] font-extrabold leading-[1.35] tracking-[-0.01em] break-keep group-hover:text-brand-fg">
-          {lead.title}
-        </h3>
-        {lead.source && <p className="mt-3 text-sm text-muted">{lead.source}</p>}
-      </a>
-      {rest.length > 0 && (
-        <ol className="border-t border-line">
-          {rest.slice(0, VISIBLE).map((it) => <WireRow key={it.id} it={it} />)}
-        </ol>
-      )}
-      {more.length > 0 && (
-        <MoreToggle count={more.length}>
-          <ol className="border-t border-line">
-            {more.map((it) => <WireRow key={it.id} it={it} />)}
-          </ol>
-        </MoreToggle>
-      )}
-    </div>
-  );
-}
 
 function RecentCases({ cases }: { cases: Briefing["recentCases"] }) {
   if (cases.length === 0) return null;
@@ -366,8 +256,4 @@ function CaseStats({ stats, embedded = false }: { stats: Briefing["stats"]; embe
       </p>
     </section>
   );
-}
-
-function NewMissing({ missing }: { missing: Briefing["missing"] }) {
-  return <NewMissingCard missing={missing} />;
 }
