@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useEffect, useState } from "react";
 import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail, LuFileSearch, LuSearch, LuNewspaper, LuHistory, LuBookOpen, LuLanguages } from "react-icons/lu";
-import { usePathname } from "next/navigation";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
@@ -68,7 +67,8 @@ const NAV_LINKS = [
 function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: () => void; accountLink?: React.ReactNode }) {
   const { toggle } = useLang();
   const { t } = useT();
-  const pathname = usePathname().replace(/^\/en(?=\/|$)/, "") || "/";
+  // usePathname은 [slug] 같은 동적 페이지를 미리 만드는 중에 빌드를 막음 → 메뉴가 열려(=브라우저일 때) 그릴 때만 주소를 읽음
+  const pathname = typeof window === "undefined" ? "/" : window.location.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 
   // 메뉴가 열린 동안 뒤 페이지가 같이 스크롤되지 않게 제자리에 고정 (아이폰은 body를 고정해야 막힘)
   useEffect(() => {
