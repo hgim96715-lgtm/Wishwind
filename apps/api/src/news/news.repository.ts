@@ -92,6 +92,21 @@ export class NewsRepository {
     });
   }
 
+  /** 한국어 제목이 이미 있는 최근 해외 기사 (깨진 번역을 다시 옮기려고 살펴봄) */
+  recentTranslatedForeign(limit: number) {
+    return this.prisma.newsItem.findMany({
+      where: {
+        status: { in: [NewsStatus.NEW, NewsStatus.PUBLISHED] },
+        lang: { not: 'ko' },
+        titleKo: { not: null },
+        createdAt: { gte: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000) },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: limit,
+      select: { id: true, title: true, lang: true, titleKo: true },
+    });
+  }
+
   /** 자동 분류를 아직 안 한 새 기사 (최근 3일, 오래된 것은 사람이 정리) */
   unclassifiedNew(limit: number) {
     return this.prisma.newsItem.findMany({

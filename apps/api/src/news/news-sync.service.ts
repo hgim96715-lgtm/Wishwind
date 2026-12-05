@@ -7,6 +7,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import type { Env } from '../config/env.js';
 import { PapagoTranslator } from './papago.js';
+import { TitleTranslator, isBrokenKoreanTitle, TRANSLATE_BATCH } from './title-translation.js';
 import { CLASSIFY_BATCH, NewsClassifier } from './news-classifier.js';
 import { NewsAutoVerdict, NewsStatus } from '../generated/prisma/enums.js';
 import { NewsRepository, type NewsRow } from './news.repository.js';
@@ -64,6 +65,7 @@ export class NewsSyncService implements OnApplicationBootstrap, OnApplicationShu
     private readonly config: ConfigService<Env, true>,
     private readonly papago: PapagoTranslator,
     private readonly classifier: NewsClassifier,
+    private readonly titles: TitleTranslator,
     private readonly newsAdmin: NewsAdminService,
   ) {}
 
@@ -157,18 +159,40 @@ export class NewsSyncService implements OnApplicationBootstrap, OnApplicationShu
   }
 
   /**
-   * 확인 전(NEW)인 해외 기사 중 한국어 제목이 없는 것을 Papago로 번역해 둠.
-   * 관리실 목록에서 바로 한국어로 읽고 고를 수 있게 하기 위함. 키가 없으면 아무것도 안 함
+   * 해외 기사의 한국어 제목을 채움.
+   * 1) 아직 없는 제목은 Papago로 번역 (키가 없으면 건너뜀)
+   * 2) Papago가 한자·가나·영어 단어를 그대로 남긴 제목(깨진 번역)과, 이미 저장돼 있는 깨진 제목은 Claude로 다시 번역
+   * 관리실 목록과 브리핑룸에서 바로 한국어로 읽을 수 있게 하기 위함
    */
   async translateMissing(limit = TRANSLATE_LIMIT) {
-    if (!this.papago.isConfigured()) return 0;
-    const rows = await this.repo.untranslatedForeign(limit);
+    type Pending = { id: string; title: string; lang: string; fallback: string | null };
+    const pending: Pending[] = [];
     let done = 0;
-    for (const row of rows) {
-      const titleKo = await this.papago.toKorean(row.title, row.lang);
-      if (!titleKo) continue;
-      await this.repo.update(row.id, { titleKo });
-      done += 1;
+    for (const row of await this.repo.untranslatedForeign(limit)) {
+      const titleKo = this.papago.isConfigured() ? await this.papago.toKorean(row.title, row.lang) : null;
+      if (titleKo && !isBrokenKoreanTitle(titleKo)) {
+        await this.repo.update(row.id, { titleKo });
+        done += 1;
+      } else {
+        pending.push({ id: row.id, title: row.title, lang: row.lang, fallback: titleKo });
+      }
+    }
+    // 이미 저장된 해외 제목 중 깨진 것도 다시 번역함 (이미 제목이 있으니 fallback은 없음)
+    for (const row of await this.repo.recentTranslatedForeign(300)) {
+      if (row.titleKo && isBrokenKoreanTitle(row.titleKo)) {
+        pending.push({ id: row.id, title: row.title, lang: row.lang, fallback: null });
+      }
+    }
+    for (let i = 0; i < pending.length; i += TRANSLATE_BATCH) {
+      const batch = pending.slice(i, i + TRANSLATE_BATCH);
+      const translated = this.titles.isConfigured() ? await this.titles.translate(batch) : new Map<number, string>();
+      for (const [index, row] of batch.entries()) {
+        // Claude가 옮기지 못했으면 Papago 결과라도 남김 (제목이 아예 없는 것보다 나음)
+        const titleKo = translated.get(index) ?? row.fallback;
+        if (!titleKo) continue;
+        await this.repo.update(row.id, { titleKo });
+        done += 1;
+      }
     }
     return done;
   }
