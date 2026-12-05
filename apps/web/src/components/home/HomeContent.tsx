@@ -102,11 +102,11 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         // h-dvh는 아이폰 도구 막대가 접히는 순간 화면보다 짧아져 아래가 비었음 → 위·아래 끝에 붙임 (inset-y-0)
         // 안의 링크(관리실로 돌아가기처럼 바깥에서 받은 링크 포함)를 누르면 메뉴를 먼저 닫음
         onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) onClose(); }}
-        className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-2xl transition-transform duration-300"
-        style={{ transform: open ? "translateX(0)" : "translateX(100%)" }}
+        className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-[-12px_0_32px_-12px_rgb(0_0_0/0.35)] transition-transform duration-300"
+        style={{ transform: open ? "translateX(0)" : "translateX(100%)", backgroundImage: "linear-gradient(var(--dots) 1px, transparent 1px), linear-gradient(90deg, var(--dots) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
       >
-        <div className="flex items-center gap-3 border-b border-line px-5 pb-4 pt-6">
-          <Image src="/images/brand/icon-512.png" alt="" width={96} height={96} className="size-12 shrink-0 rounded-full object-cover" />
+        <div className="flex items-center gap-3 border-b border-dashed border-ink-faint/70 px-5 pb-4 pt-6">
+          <Image src="/images/brand/icon-512.png" alt="" width={96} height={96} className="size-12 shrink-0 rotate-[-4deg] rounded-full object-cover shadow-[0_3px_8px_-2px_rgb(0_0_0/0.35)] ring-2 ring-surface" />
           <span className="font-display text-xl font-extrabold">{t.nav.menu}</span>
           <button
             type="button"
@@ -128,23 +128,24 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
             <LuLanguages aria-hidden className="size-4" />{t.nav.switchLang}
           </button>
           <div className="mb-4">{accountLink}</div>
-          <ul className="divide-y divide-line/70 border-y border-line/70">
+          <ul className="space-y-2">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   onClick={onClose}
                   aria-current={pathname === l.href || pathname.startsWith(l.href + "/") ? "page" : undefined}
-                  className="flex items-center gap-3 px-3 py-3.5 text-[15px] font-medium transition-colors hover:bg-surface aria-[current=page]:bg-surface aria-[current=page]:font-bold"
+                  className="flex items-center gap-3 rounded-md border border-line border-l-[3px] border-l-ink-faint bg-surface/90 px-3 py-3.5 font-display text-[16px] font-bold shadow-[0_1px_0_rgb(0_0_0/0.04)] transition-colors hover:border-l-brand-fg active:bg-surface aria-[current=page]:border-l-brand-fg aria-[current=page]:bg-clay-wash"
                 >
-                  <l.icon aria-hidden className="size-[18px] shrink-0 text-muted" />
+                  <l.icon aria-hidden className="size-[18px] shrink-0 text-jade-ink" />
                   <span className="min-w-0 flex-1">{t.nav[l.key]}</span>
                   <LuArrowRight aria-hidden className="size-4 shrink-0 text-muted/60" />
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-3 py-3 dark:border-line dark:bg-surface">
+          <div className="relative mt-8 rotate-[0.6deg] rounded-md border border-line bg-surface px-3 pb-3 pt-5 shadow-[0_6px_14px_-8px_rgb(0_0_0/0.4)]">
+            <span aria-hidden className="absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rotate-[-3deg] bg-[#e3cf8f]/80 shadow-sm" />
             <Link href="/help" onClick={onClose} className="mb-2 flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-black/5 dark:hover:bg-white/5">
               <LuHeartHandshake aria-hidden className="size-4 shrink-0 text-jade-ink" />
               {t.nav.help}<LuArrowRight aria-hidden="true" className="ml-auto size-4 shrink-0" />
