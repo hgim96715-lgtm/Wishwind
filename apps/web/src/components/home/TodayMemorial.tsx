@@ -45,16 +45,16 @@ export async function TodayMemorial() {
   return (
     <Link
       href={localizePath("/changes", locale)}
-      className="group relative mx-auto mb-5 flex max-w-xl items-center gap-3 rounded-md border border-dashed border-ink-faint/70 bg-paper px-4 py-3 text-sm shadow-[0_8px_20px_-16px_rgb(0_0_0/0.5)] outline-none transition-colors hover:border-brand-fg focus-visible:ring-2 focus-visible:ring-foreground md:mb-7"
+      className="group relative mx-auto mb-5 flex w-full max-w-xl items-center gap-3 rounded-md border border-dashed border-ink-faint/70 bg-paper px-4 py-3 text-sm shadow-[0_8px_20px_-16px_rgb(0_0_0/0.5)] outline-none transition-colors hover:border-brand-fg focus-visible:ring-2 focus-visible:ring-foreground md:mb-7"
     >
       <span aria-hidden className="absolute -top-2 left-6 h-3.5 w-12 rotate-[-3deg] bg-[#e3cf8f]/80" />
       <LuCalendarHeart aria-hidden className="size-5 shrink-0 text-brand-fg" />
-      <span className="min-w-0 break-keep leading-6 text-foreground">
-        {en ? (
-          <>Today, {date}, is <strong className="font-display font-extrabold">{english}</strong>.</>
-        ) : (
-          <>오늘은 {date}, <strong className="font-display font-extrabold">{korean}</strong>{copula(korean)}</>
-        )}
+      <span className="min-w-0 break-keep">
+        {/* 날짜 줄과 이름 줄을 나눠서, 좁은 화면에서도 이름이 어중간하게 끊기지 않게 함 */}
+        <span className="block text-xs font-semibold text-muted">{en ? `Today · ${date}` : `오늘은 ${date}`}</span>
+        <strong className="mt-0.5 block font-display text-[17px] font-extrabold leading-snug text-foreground">
+          {en ? english : <>{korean}{copula(korean)}</>}
+        </strong>
       </span>
       <span aria-hidden className="ml-auto shrink-0 text-muted transition-transform group-hover:translate-x-0.5">→</span>
     </Link>
