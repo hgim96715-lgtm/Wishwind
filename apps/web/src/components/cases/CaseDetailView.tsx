@@ -24,6 +24,7 @@ import { RelatedPanel } from "./RelatedPanel";
 import { SentenceVote } from "./SentenceVote";
 import { ReviewStamp, StatusStamp } from "./StatusStamp";
 import { TimelineView } from "./TimelineView";
+import { SheetPending } from "./SheetPending";
 export { CaseDetailSkeleton } from "./CaseDetailSkeleton";
 
 /** 개발 중에만 서버 실행 방법 같은 안내를 보여 줌 (배포 사이트에는 노출하지 않음) */
@@ -135,6 +136,7 @@ async function NextCases({ category, slug }: { category: string; slug: string })
                 <span className="mt-0.5 line-clamp-1 block text-sm opacity-70">{c.summary}</span>
               </span>
               <LuArrowUpRight aria-hidden className="size-5 shrink-0 opacity-60" />
+              <SheetPending title={c.title} />
             </Link>
           </li>
         ))}

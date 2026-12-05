@@ -11,12 +11,14 @@ export function CaseSheet({
   mode,
   closeHref,
   title = "",
+  titleContent,
   back = false,
   children,
 }: {
   mode: "drawer" | "page";
   closeHref: string;
   title?: string;
+  titleContent?: React.ReactNode;
   /** 가로채기 경로처럼 뒤로 가기로 닫아야 할 때 */
   back?: boolean;
   children: React.ReactNode;
@@ -31,7 +33,7 @@ export function CaseSheet({
         <LuArrowLeft aria-hidden className="size-4" />
         사건 목록
       </CaseSheetClose>
-      <span className="min-w-0 flex-1 truncate text-sm font-semibold text-muted">{title}</span>
+      <span className="min-w-0 flex-1 truncate text-sm font-semibold text-muted">{titleContent ?? title}</span>
       {/* 페이지로 열린 경우(영상·홈 카드 등 다른 방에서 들어옴)에도 닫기를 두고, 누르면 들어온 곳으로 돌아감 */}
       <CaseSheetClose href={closeHref} back={mode === "page" ? true : back} label="닫기" className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground">
           <LuX aria-hidden className="size-5" />

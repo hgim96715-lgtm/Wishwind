@@ -19,16 +19,17 @@ export const metadata: Metadata = {
  * 사건 파일: 사건 벽 위에 펼쳐지는 서류철.
  * 데스크톱은 오른쪽에서 열리는 넓은 서류철(왼쪽 어두운 바탕을 누르면 닫힘), 휴대폰은 화면 전체를 덮음
  */
-async function CaseFileOverlay({ slug, closeHref }: { slug: string; closeHref: string }) {
-  let title = "";
+async function CaseFileTitle({ slug }: { slug: string }) {
   try {
-    title = (await getCase(slug))?.title ?? "";
+    return (await getCase(slug))?.title ?? "";
   } catch {
-    // 제목 없이 진행
+    return "";
   }
+}
 
+function CaseFileOverlay({ slug, closeHref }: { slug: string; closeHref: string }) {
   return (
-    <CaseSheet mode="drawer" closeHref={closeHref} title={title}>
+    <CaseSheet mode="drawer" closeHref={closeHref} titleContent={<Suspense fallback={null}><CaseFileTitle slug={slug} /></Suspense>}>
       <Suspense fallback={<CaseDetailSkeleton />}>
         <CaseDetailView slug={slug} />
       </Suspense>
