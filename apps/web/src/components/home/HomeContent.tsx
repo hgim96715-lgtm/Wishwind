@@ -78,8 +78,20 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     const prev = { overflow: html.overflow, position: body.position, top: body.top, width: body.width };
     html.overflow = "hidden";
     body.position = "fixed"; body.top = `-${y}px`; body.width = "100%";
+    // 아이폰 위(상태 표시줄·주소창)·아래 막대는 theme-color·바탕색을 보고 칠해짐.
+    // 평소엔 풍경 하늘색(초록빛)이라 메뉴 옆에서 따로 놀았음 → 열려 있는 동안만 메뉴 바탕색으로 맞추고 닫으면 되돌림
+    const panelBg = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+    const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+    const prevMetas = metas.map((m) => ({ m, content: m.content, media: m.getAttribute("media") }));
+    const prevHtmlBg = document.documentElement.style.backgroundColor;
+    if (panelBg) {
+      metas.forEach((m) => { m.removeAttribute("media"); m.content = panelBg; });
+      document.documentElement.style.backgroundColor = panelBg;
+    }
     return () => {
       html.overflow = prev.overflow; body.position = prev.position; body.top = prev.top; body.width = prev.width;
+      prevMetas.forEach(({ m, content, media }) => { m.content = content; if (media) m.setAttribute("media", media); });
+      document.documentElement.style.backgroundColor = prevHtmlBg;
       window.scrollTo(0, y);
     };
   }, [open]);
