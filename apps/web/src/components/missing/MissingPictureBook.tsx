@@ -60,7 +60,7 @@ function Polaroid({ person, remembered, onRemember, onSelect }: { person: Missin
 
 const MEMORY_KEY = "wishwind-wall-memories-v1";
 /** 카드가 열렸을 때 뒤를 덮는 막과 아이폰 위·아래 막대 색 */
-const VEIL = "#f6f0e3";
+const VEIL = "#fbf6ea";
 const PAGE = 8;
 
 /**

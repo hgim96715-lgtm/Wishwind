@@ -305,6 +305,6 @@ html:has(.gp) body { overscroll-behavior-x: none; }
 html[data-garden-phase] .theme-switch { display: none; }
 
 /* 카드 뒤를 덮는 막: 어두운 막 대신 크림색 종이 막 (아이폰 위·아래 막대 색과 같은 색) */
-.gp-veil { background: rgb(246 240 227 / .86); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: gp-veil .2s ease-out; }
+.gp-veil { background: rgb(251 246 234 / .96); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: gp-veil .2s ease-out; }
 @keyframes gp-veil { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .gp-veil { animation: none; } }

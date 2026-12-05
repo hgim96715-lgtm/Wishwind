@@ -82,7 +82,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     <>
       {open && (
         <div
-          className="fixed inset-x-0 top-0 z-40 h-lvh bg-black/40 backdrop-blur-sm"
+          className="fixed inset-x-0 top-0 z-40 h-dvh bg-black/40 backdrop-blur-sm"
           onClick={onClose}
           aria-hidden
         />
@@ -91,7 +91,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         role="dialog"
         aria-modal
         aria-label="메뉴"
-        className="fixed right-0 top-0 z-50 flex h-lvh w-72 flex-col bg-background shadow-2xl transition-transform duration-300"
+        className="fixed right-0 top-0 z-50 flex h-dvh w-[min(18rem,100vw)] flex-col bg-background shadow-2xl transition-transform duration-300"
         style={{ transform: open ? "translateX(0)" : "translateX(100%)" }}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
@@ -106,7 +106,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+6rem)]">
+        <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
           <button
             type="button"
             onClick={() => { toggle(); onClose(); }}
