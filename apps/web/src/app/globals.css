@@ -49,14 +49,14 @@
   --ink-faint: #cfc5b2;
 }
 
-/* 어두운 화면: 종이 느낌을 살린 짙은 갈회색 바탕 + 밝은 베이지 글자.
+/* 어두운 화면: 종이 느낌을 살린 짙은 초록빛 바탕(홈 풍경과 같은 색) + 밝은 베이지 글자.
    <html data-theme="dark">일 때 적용. 처음엔 '자동'이라 폰이 다크 모드면 어둡게 (ThemeToggle·layout 스크립트) */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #1c1a17;
+  --background: #1b2322;
   --foreground: #ebe5da;
-  --surface: #26231f;
-  --line: #3a3530;
+  --surface: #262d29;
+  --line: #38413b;
   --muted: #b3aa9c;
   --subtle: #8b8378;
   --dots: rgb(235 229 218 / 0.05);
@@ -82,7 +82,7 @@
   --steel-ink: #93b6e2;
   --clay-wash: #3d2622;
   --jade-wash: #1f342b;
-  --paper: #2a2622;
+  --paper: #2a312c;
   --ink-faint: #a99b87;
 }
 
@@ -90,10 +90,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --background: #1c1a17;
+    --background: #1b2322;
     --foreground: #ebe5da;
-    --surface: #26231f;
-    --line: #3a3530;
+    --surface: #262d29;
+    --line: #38413b;
     --muted: #b3aa9c;
     --subtle: #8b8378;
     --dots: rgb(235 229 218 / 0.05);
