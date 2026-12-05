@@ -46,7 +46,7 @@ async function CurrentPrivacyPolicy() {
   if (!response.ok) return <PrivacyUnavailable />;
   const policy = await response.json() as { content: string | null };
   if (policy.content === null) return <DefaultPrivacyPolicy />;
-  return <PolicyShell title="개인정보 처리방침"><div className="mt-6 break-words">{policy.content.replace(/\r\n?/g, "\n").replace(/https?:\/\/wishwind\.vercel\.app/g, "https://wishwind.org").trim().split(/\n{2,}/).map((paragraph, i) => /^\d+\. [^\n]+$/.test(paragraph.trim()) ? <h2 key={i} className="mt-8 text-lg font-semibold">{paragraph}</h2> : <p key={i} className="mt-3 whitespace-pre-wrap text-muted">{paragraph.split(/(https?:\/\/[^\s)]+)/g).map((part, j) => /^https?:\/\//.test(part) ? <a key={j} href={part} className="font-semibold text-jade-ink hover:text-foreground" target="_blank" rel="noopener noreferrer">{part}</a> : part)}</p>)}</div><section className="mt-8 text-muted"><h2 className="font-semibold text-foreground">방문 통계 안내</h2><p className="mt-2">방문 통계에는 IP 주소 원문을 저장하지 않으며, 접속 국가 추정값, 열람한 페이지와 언어 전환 횟수를 이용합니다. 방문 수는 날마다 바뀌는 해시값을 기준으로 추정합니다.</p></section></PolicyShell>;
+  return <PolicyShell title="개인정보 처리방침"><div className="mt-6 break-words">{policy.content.replace(/\r\n?/g, "\n").replace(/https?:\/\/wishwind\.vercel\.app/g, "https://wishwind.org").replace(/네이버·구글(로 로그인|에서 가져오)/g, "네이버·구글·애플$1").trim().split(/\n{2,}/).map((paragraph, i) => /^\d+\. [^\n]+$/.test(paragraph.trim()) ? <h2 key={i} className="mt-8 text-lg font-semibold">{paragraph}</h2> : <p key={i} className="mt-3 whitespace-pre-wrap text-muted">{paragraph.split(/(https?:\/\/[^\s)]+)/g).map((part, j) => /^https?:\/\//.test(part) ? <a key={j} href={part} className="font-semibold text-jade-ink hover:text-foreground" target="_blank" rel="noopener noreferrer">{part}</a> : part)}</p>)}</div><section className="mt-8 text-muted"><h2 className="font-semibold text-foreground">방문 통계 안내</h2><p className="mt-2">방문 통계에는 IP 주소 원문을 저장하지 않으며, 접속 국가 추정값, 열람한 페이지와 언어 전환 횟수를 이용합니다. 방문 수는 날마다 바뀌는 해시값을 기준으로 추정합니다.</p></section></PolicyShell>;
 }
 function PrivacyUnavailable() {
   return <PolicyShell title="개인정보 처리방침"><p className="mt-4 text-muted">일시적으로 내용을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.</p></PolicyShell>;
@@ -64,8 +64,8 @@ function DefaultPrivacyPolicy() {
       <ul className="mt-2 list-disc pl-5 text-muted">
         <li>로그인하지 않은 경우: 이름·연락처를 받지 않습니다. 브라우저를 구분하는 무작위 번호(익명 ID)만 쿠키에 저장합니다.</li>
         <li>
-          네이버·구글로 로그인한 경우: 각 서비스가 알려 주는 <strong>계정 고유 번호</strong>만 저장합니다. 이메일, 이름, 프로필 사진,
-          전화번호는 요청하지도 저장하지도 않습니다. 사이트에서 쓰는 닉네임은 네이버·구글에서 가져오지 않고, 직접 정한 것만
+          네이버·구글·애플로 로그인한 경우: 각 서비스가 알려 주는 <strong>계정 고유 번호</strong>만 저장합니다. 이메일, 이름, 프로필 사진,
+          전화번호는 요청하지도 저장하지도 않습니다. 사이트에서 쓰는 닉네임은 네이버·구글·애플에서 가져오지 않고, 직접 정한 것만
           저장합니다(정하지 않으면 &lsquo;바람 123&rsquo; 같은 무작위 이름).
         </li>
         <li>방문 통계: IP 주소 원문은 저장하지 않고, 날마다 바뀌는 해시값으로 방문 수를 셉니다. 접속 국가(추정), 열람한 페이지와 언어 전환 횟수도 통계에 이용합니다.</li>
@@ -131,8 +131,8 @@ function EnglishPrivacyPolicy() {
       <ul className="mt-2 list-disc pl-5 text-muted">
         <li>If you don&apos;t sign in: no name or contact details. We store only a random number that tells browsers apart (an anonymous ID) in a cookie.</li>
         <li>
-          If you sign in with Naver or Google: we store only the <strong>unique account number</strong> the service provides. We never request or store your email, name, profile
-          photo or phone number. Your nickname on the site isn&apos;t taken from Naver or Google; we store only the one you choose (or a random name like &lsquo;Wind 123&rsquo;).
+          If you sign in with Naver, Google or Apple: we store only the <strong>unique account number</strong> the service provides. We never request or store your email, name, profile
+          photo or phone number. Your nickname on the site isn&apos;t taken from Naver, Google or Apple; we store only the one you choose (or a random name like &lsquo;Wind 123&rsquo;).
         </li>
         <li>Visit statistics: we don&apos;t store raw IP addresses; visits are counted with a hash that changes every day. Estimated country, pages viewed and language switches are also used for statistics.</li>
       </ul>
