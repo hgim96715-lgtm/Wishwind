@@ -1,6 +1,7 @@
 import { ThemeColorSync } from "@/components/common/ThemeColorSync";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { Suspense } from "react";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import "@/app/globals.css";
@@ -112,8 +113,9 @@ export function RootDocument({ lang, children }: { lang: Locale; children: React
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" />
-        {/* 첫 화면을 그리기 전에 실행해야 라이트가 번쩍이지 않음 (head의 인라인 스크립트) */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* 첫 화면을 그리기 전에 실행해야 라이트가 번쩍이지 않음.
+            그냥 <script>로 두면 언어를 바꿔 레이아웃을 다시 그릴 때 React가 경고하므로 next/script의 beforeInteractive로 넣음 */}
+        <Script id="theme-init" strategy="beforeInteractive">{THEME_INIT_SCRIPT}</Script>
       </head>
       <body className="flex min-h-full flex-col">
         <LocaleProvider locale={lang}>
