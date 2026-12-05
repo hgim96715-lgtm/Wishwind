@@ -3,14 +3,20 @@ import Link from "@/i18n/Link";
 import { Suspense } from "react";
 import { API_URL } from "@/lib/cases/api";
 import { HomeLogo } from "@/components/common/HomeLogo";
+import { getT } from "@/i18n/server";
+import { pageMeta } from "@/i18n/metadata";
 
-export const metadata: Metadata = {
-  title: "개인정보 처리방침",
-  description: "Wishwind가 어떤 정보를 어떻게 다루는지 안내합니다.",
-  alternates: { canonical: "/privacy" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await getT();
+  return locale === "en"
+    ? pageMeta(locale, "/privacy", { title: "Privacy policy", description: "What information Wishwind handles and how." })
+    : pageMeta(locale, "/privacy", { title: "개인정보 처리방침", description: "Wishwind가 어떤 정보를 어떻게 다루는지 안내합니다." });
+}
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { locale } = await getT();
+  // 영어 화면은 번역본을 보여 주고, 내용이 다르면 한국어 원문이 우선한다고 밝힘 (관리실에서 고친 본문은 한국어로만 저장됨)
+  if (locale === "en") return <EnglishPrivacyPolicy />;
   return <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16"><p>개인정보 처리방침을 불러오는 중입니다.</p></main>}><CurrentPrivacyPolicy /></Suspense>;
 }
 
@@ -89,6 +95,74 @@ function DefaultPrivacyPolicy() {
           문의하기
         </Link>
         로 남겨 주세요.
+      </p>
+    </main>
+  );
+}
+
+function EnglishPrivacyPolicy() {
+  return (
+    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 leading-7">
+      <HomeLogo />
+      <h1 className="mt-10 text-3xl font-semibold tracking-tight">Privacy policy</h1>
+      <p className="mt-4 rounded-lg bg-surface px-4 py-3 text-sm text-muted">
+        This is an English translation for convenience. If anything differs, the{" "}
+        <a href="/privacy" className="font-semibold text-jade-ink hover:text-foreground">Korean version</a> applies.
+      </p>
+      <p className="mt-4 text-muted">
+        Wishwind is a site for remembering crime and missing-person cases together. We collect only the minimum we need and handle it as follows.
+      </p>
+
+      <h2 className="mt-10 text-lg font-semibold">1. What we collect</h2>
+      <ul className="mt-2 list-disc pl-5 text-muted">
+        <li>If you don&apos;t sign in: no name or contact details. We store only a random number that tells browsers apart (an anonymous ID) in a cookie.</li>
+        <li>
+          If you sign in with Naver or Google: we store only the <strong>unique account number</strong> the service provides. We never request or store your email, name, profile
+          photo or phone number. Your nickname on the site isn&apos;t taken from Naver or Google; we store only the one you choose (or a random name like &lsquo;Wind 123&rsquo;).
+        </li>
+        <li>Visit statistics: we don&apos;t store raw IP addresses; visits are counted with a hash that changes every day. Estimated country, pages viewed and language switches are also used for statistics.</li>
+      </ul>
+
+      <h2 className="mt-8 text-lg font-semibold">2. How we use it</h2>
+      <ul className="mt-2 list-disc pl-5 text-muted">
+        <li>Showing your case notes, questions, sentence views and pinwheels together on your records page</li>
+        <li>One vote per person, spam prevention, and limiting posting by people who break our policies</li>
+      </ul>
+
+      <h2 className="mt-8 text-lg font-semibold">3. Retention and deletion</h2>
+      <ul className="mt-2 list-disc pl-5 text-muted">
+        <li>Account link information is deleted as soon as you delete your account, which you can do at the bottom of your records page.</li>
+        <li>Your posts remain as anonymous posts after you delete your account. To have posts removed, contact us.</li>
+        <li>The sign-in cookie lasts 30 days and the anonymous ID cookie up to 400 days in your browser.</li>
+      </ul>
+
+      <h2 className="mt-8 text-lg font-semibold">4. Sharing</h2>
+      <p className="mt-2 text-muted">We don&apos;t sell or hand over your information to other companies or organizations, and we don&apos;t use it for advertising.</p>
+
+      <h2 className="mt-8 text-lg font-semibold">5. YouTube channel connection in the admin room</h2>
+      <p className="mt-2 text-muted">
+        When the administrator approves a connection with their own Google account, we use the YouTube Data API and YouTube Analytics API to read Wishwind&apos;s channel and video
+        information and aggregate statistics (views, watch time, subscribers and audience) for performance analysis in the admin room. This is separate from users&apos; Google
+        sign-in, and we don&apos;t request permission to edit or delete videos.
+      </p>
+      <p className="mt-2 text-muted">
+        For automatic updates we store the refresh token encrypted and keep recent statistics in our database. Disconnecting in the admin room asks Google to revoke the token and
+        deletes the stored token and statistics. Access can also be revoked in your Google account&apos;s{" "}
+        <a href="https://myaccount.google.com/connections" className="font-semibold text-jade-ink hover:text-foreground" target="_blank" rel="noopener noreferrer">third-party connections</a>.
+        Revoking stops automatic collection; deletion of stored data can be requested by disconnecting in the admin room or by contacting us.
+      </p>
+      <p className="mt-2 text-muted">
+        Use and transfer of information received from Google APIs follows the{" "}
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" className="font-semibold text-jade-ink hover:text-foreground" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.
+      </p>
+
+      <h2 className="mt-8 text-lg font-semibold">6. Contact</h2>
+      <p className="mt-2 text-muted">
+        For privacy questions, please{" "}
+        <Link href="/contact" className="font-semibold text-jade-ink hover:text-foreground">
+          contact us
+        </Link>
+        .
       </p>
     </main>
   );

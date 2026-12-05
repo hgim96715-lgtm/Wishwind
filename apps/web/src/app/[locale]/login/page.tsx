@@ -9,12 +9,18 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { fetchProviders, isLoggedIn, LAST_PROVIDER_COOKIE } from "@/lib/account/session";
+import { getT } from "@/i18n/server";
+import { localizePath } from "@/i18n/config";
 
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-  title: "로그인",
-  description: "로그인하면 남긴 수사 노트와 바람개비를 어느 기기에서든 모아 볼 수 있습니다.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await getT();
+  const en = locale === "en";
+  return {
+    robots: { index: false, follow: false },
+    title: en ? "Sign in" : "로그인",
+    description: en ? "Sign in to see your case notes and pinwheels on any device." : "로그인하면 남긴 수사 노트와 바람개비를 어느 기기에서든 모아 볼 수 있습니다.",
+  };
+}
 
 const ERRORS: Record<string, string> = {
   cancelled: "로그인을 취소했습니다.",
@@ -24,9 +30,19 @@ const ERRORS: Record<string, string> = {
   provider: "지원하지 않는 로그인 방법입니다.",
   apple_https: "Apple 로그인은 HTTPS 주소에서만 이용할 수 있습니다. 로컬 화면에서는 로그인할 수 없습니다.",
 };
+const ERRORS_EN: Record<string, string> = {
+  cancelled: "Sign-in was cancelled.",
+  state: "The sign-in request expired. Please try again.",
+  login: "Couldn't sign you in. Please try again.",
+  unavailable: "Sign-in isn't available right now. Please try again shortly.",
+  provider: "That sign-in method isn't supported.",
+  apple_https: "Sign in with Apple only works on an HTTPS address, not on a local preview.",
+};
 
 // 쿠키·검색어·API를 읽는 부분만 Suspense 안에서 요청마다 그림 (cacheComponents: 바깥은 정적 셸)
-export default function LoginPage({ searchParams }: PageProps<"/[locale]/login">) {
+export default async function LoginPage({ searchParams }: PageProps<"/[locale]/login">) {
+  const { locale } = await getT();
+  const en = locale === "en";
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
       <MobileSiteHeader />
@@ -36,36 +52,38 @@ export default function LoginPage({ searchParams }: PageProps<"/[locale]/login">
         <Image src="/images/rooms/login-character.webp" alt="" width={256} height={256} priority unoptimized className="size-16 shrink-0 object-contain sm:size-20" />
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Detective ID</p>
-          <h1 className="text-3xl font-semibold tracking-tight">로그인</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">{en ? "Sign in" : "로그인"}</h1>
         </div>
       </div>
       <p className="mt-4 leading-7 text-muted">
-        로그인하지 않아도 모든 사건을 둘러보고 수사 노트를 남길 수 있습니다. 로그인하면 지금까지 이 기기에서 남긴 기록이 계정으로
-        옮겨지고, 다른 기기에서도 내 기록을 모아 볼 수 있습니다.
+        {en
+          ? "You can browse every case and leave case notes without signing in. When you sign in, what you've left on this device moves to your account, and you can see it on any device."
+          : "로그인하지 않아도 모든 사건을 둘러보고 수사 노트를 남길 수 있습니다. 로그인하면 지금까지 이 기기에서 남긴 기록이 계정으로 옮겨지고, 다른 기기에서도 내 기록을 모아 볼 수 있습니다."}
       </p>
 
       <Suspense fallback={<div className="mt-8 h-28 animate-pulse rounded-xl bg-line/50" />}>
-        <LoginOptions searchParams={searchParams} />
+        <LoginOptions searchParams={searchParams} locale={locale} />
       </Suspense>
 
       <p className="mt-8 text-xs leading-6 text-subtle">
-        이메일·이름·사진은 받지 않고, 계정을 구분하는 번호와 직접 정한 닉네임만 저장합니다. 자세한 내용은{" "}
+        {en ? "We don't collect your email, name or photo — only an account number and the nickname you choose. See our " : "이메일·이름·사진은 받지 않고, 계정을 구분하는 번호와 직접 정한 닉네임만 저장합니다. 자세한 내용은 "}
         <Link href="/privacy" className="font-semibold text-jade-ink hover:text-foreground">
-          개인정보 처리방침
+          {en ? "privacy policy" : "개인정보 처리방침"}
         </Link>
-        에서 볼 수 있습니다.
+        {en ? " for details." : "에서 볼 수 있습니다."}
       </p>
       </div>
     </main>
   );
 }
 
-async function LoginOptions({ searchParams }: { searchParams: PageProps<"/[locale]/login">["searchParams"] }) {
+async function LoginOptions({ searchParams, locale }: { searchParams: PageProps<"/[locale]/login">["searchParams"]; locale: "ko" | "en" }) {
+  const en = locale === "en";
   // 사람마다 다른 화면(쿠키) → 요청 시점에 그린다고 먼저 알림. 이후의 API 호출·시각 계산이 미리 그리기(prerender)에 섞이지 않음
   await connection();
-  if (await isLoggedIn()) redirect("/me");
+  if (await isLoggedIn()) redirect(localizePath("/me", locale));
   const sp = await searchParams;
-  const error = typeof sp.error === "string" ? ERRORS[sp.error] : undefined;
+  const error = typeof sp.error === "string" ? (en ? ERRORS_EN : ERRORS)[sp.error] : undefined;
   const next = typeof sp.next === "string" ? `?next=${encodeURIComponent(sp.next)}` : "";
   const providers = await fetchProviders();
   const lastProvider = (await cookies()).get(LAST_PROVIDER_COOKIE)?.value;
@@ -82,8 +100,8 @@ async function LoginOptions({ searchParams }: { searchParams: PageProps<"/[local
             className="relative flex h-12 items-center justify-center rounded-xl bg-[#03c75a] text-[15px] font-semibold text-white transition-colors hover:bg-[#02b350]"
           >
             <NaverLogo />
-            네이버로 계속하기
-            {lastProvider === "naver" && <span className="absolute right-3 rounded-full bg-black/15 px-2 py-0.5 text-[11px]">최근 로그인</span>}
+            {en ? "Continue with Naver" : "네이버로 계속하기"}
+            {lastProvider === "naver" && <span className="absolute right-3 rounded-full bg-black/15 px-2 py-0.5 text-[11px]">{en ? "Last used" : "최근 로그인"}</span>}
           </a>
         )}
         {providers.google && (
@@ -92,18 +110,18 @@ async function LoginOptions({ searchParams }: { searchParams: PageProps<"/[local
             className="relative flex h-12 items-center justify-center rounded-xl border border-[#dadce0] bg-white text-[15px] font-semibold text-[#1f1f1f] transition-colors hover:bg-[#f8f9fa]"
           >
             <GoogleLogo />
-            Google로 계속하기
-            {lastProvider === "google" && <span className="absolute right-3 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px]">최근 로그인</span>}
+            {en ? "Continue with Google" : "Google로 계속하기"}
+            {lastProvider === "google" && <span className="absolute right-3 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px]">{en ? "Last used" : "최근 로그인"}</span>}
           </a>
         )}
         {providers.apple && (
           <a href={`/api/auth/apple${next}`} className="relative flex h-12 items-center justify-center rounded-xl bg-black text-[15px] font-semibold text-white transition-colors hover:bg-neutral-800">
-            <FaApple aria-hidden className={LOGO_SLOT} />Apple로 계속하기
-            {lastProvider === "apple" && <span className="absolute right-3 rounded-full bg-white/20 px-2 py-0.5 text-[11px]">최근 로그인</span>}
+            <FaApple aria-hidden className={LOGO_SLOT} />{en ? "Continue with Apple" : "Apple로 계속하기"}
+            {lastProvider === "apple" && <span className="absolute right-3 rounded-full bg-white/20 px-2 py-0.5 text-[11px]">{en ? "Last used" : "최근 로그인"}</span>}
           </a>
         )}
         {none && (
-          <p className="rounded-lg bg-surface px-4 py-3 text-sm text-muted">로그인은 준비 중입니다. 조금만 기다려 주세요.</p>
+          <p className="rounded-lg bg-surface px-4 py-3 text-sm text-muted">{en ? "Sign-in is coming soon." : "로그인은 준비 중입니다. 조금만 기다려 주세요."}</p>
         )}
       </div>
     </>
