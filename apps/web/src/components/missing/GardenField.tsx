@@ -7,6 +7,7 @@ import { NoPhoto } from "./NoPhoto";
 import { sunTimes, useGardenPlace, type GardenPlace } from "./useGardenPlace";
 import { HomeLogo } from "@/components/common/HomeLogo";
 import { regionLabel } from "@/lib/missing/regions";
+import { useT } from "@/i18n/client";
 import { DEV_GARDEN_TIME_KEY } from "./dev-garden-time";
 import { phaseAt, type GardenPhase } from "./garden/expo-environment";
 import type { MissingSummary } from "@/lib/missing/types";
@@ -39,16 +40,10 @@ function phaseFor(h: number, place: GardenPlace | null): GardenPhase {
   return "night";
 }
 
-const PHASE_LINE: Record<GardenPhase, string> = {
-  morning: "정원에 아침이 왔어요",
-  day: "정원은 지금 한낮이에요",
-  sunset: "정원에 노을이 지고 있어요",
-  night: "정원에도 밤이 왔어요",
-};
-
-function clockLabel(h: number) {
+function clockLabel(h: number, locale: "ko" | "en") {
   const hh = Math.floor(((h % 24) + 24) % 24), mm = Math.floor((h % 1) * 60);
-  return `${hh < 12 ? "오전" : "오후"} ${hh % 12 || 12}:${String(mm).padStart(2, "0")}`;
+  const time = `${hh % 12 || 12}:${String(mm).padStart(2, "0")}`;
+  return locale === "en" ? `${time} ${hh < 12 ? "AM" : "PM"}` : `${hh < 12 ? "오전" : "오후"} ${time}`;
 }
 
 const BLADES = ["#d98a6c", "#e6bd62", "#7fae94", "#8fa8c4"];
@@ -112,7 +107,8 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
   const field = useMemo(() => makeField(), []);
   const box = useRef<HTMLElement>(null);
   const [winter, setWinter] = useState(false);
-  const [clock, setClock] = useState<{ phase: GardenPhase; label: string } | null>(null);
+  const [clock, setClock] = useState<{ phase: GardenPhase; hour: number } | null>(null);
+  const { t, locale } = useT();
   const here = useGardenPlace();
   // 사진이 안 열려도 오늘의 인물은 유지하고 대체 이미지를 보여 줌
   const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
@@ -130,7 +126,7 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
       const phase = phaseFor(h, place);
       root.dataset.gardenPhase = phase;
       root.dataset.theme = phase === "night" ? "dark" : "light";
-      setClock({ phase, label: clockLabel(h) });
+      setClock({ phase, hour: h });
       setWinter(new Date().getMonth() === 11);
     };
     const f = requestAnimationFrame(update);
@@ -237,25 +233,25 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
 
       <div className="gf-inner">
         <div className="gf-copy">
-          <div className="hidden md:block"><HomeLogo /></div>
-          <h1 id="garden-title" className="font-display">실종자들의 정원</h1>
+          <div className="hidden md:block"><HomeLogo locale={locale} /></div>
+          <h1 id="garden-title" className="font-display">{t.garden.title}</h1>
           <p className="gf-lead">
-            {total > 0 ? <>지금 <b>{total.toLocaleString("ko-KR")}분</b>이 집으로 돌아오기를 기다리고 있어요.</> : "집으로 돌아오기를 기다리는 분들이 있어요."}
-            {" "}얼굴을 한 번 더 보고, 기억해 주세요.
+            {total > 0 ? t.garden.leadCount(total.toLocaleString(locale === "en" ? "en-US" : "ko-KR")) : t.garden.leadEmpty}
+            {" "}{t.garden.leadTail}
           </p>
           <p className="gf-meta">
-            {clock && <span className="gf-clock">{place ? "내 위치 " : ""}{clock.label}{here.weather && here.weather !== "clear" ? `, ${WEATHER_LABEL[here.weather]}` : ""} · {PHASE_LINE[clock.phase]}</span>}
+            {clock && <span className="gf-clock">{place ? `${t.garden.myPlace} ` : ""}{clockLabel(clock.hour, locale)}{here.weather && here.weather !== "clear" && locale === "ko" ? `, ${WEATHER_LABEL[here.weather]}` : ""} · {t.garden.phase[clock.phase]}</span>}
             {place
-              ? <button type="button" className="gf-place" onClick={here.clear} aria-label="내 위치 끄기"><LuMapPin aria-hidden="true" />내 위치 켜짐<LuX aria-hidden="true" /></button>
-              : <button type="button" className="gf-place" onClick={() => void here.ask()} disabled={here.busy}><LuMapPin aria-hidden="true" />{here.busy ? "위치 확인 중…" : "내 위치 하늘로 보기"}</button>}
-            <span className="gf-hint"><LuWind aria-hidden="true" /> 들판을 쓸면 바람개비가 돌아요</span>
+              ? <button type="button" className="gf-place" onClick={here.clear} aria-label={t.garden.placeOff}><LuMapPin aria-hidden="true" />{t.garden.placeOn}<LuX aria-hidden="true" /></button>
+              : <button type="button" className="gf-place" onClick={() => void here.ask()} disabled={here.busy}><LuMapPin aria-hidden="true" />{here.busy ? t.garden.placeBusy : t.garden.placeAsk}</button>}
+            <span className="gf-hint"><LuWind aria-hidden="true" /> {t.garden.hint}</span>
           </p>
-          {here.error && <p role="status" className="gf-place-error">{here.error}</p>}
+          {here.error && <p role="status" className="gf-place-error">{here.error === "nogeo" ? t.garden.placeNoGeo : t.garden.placeFail}</p>}
         </div>
 
         {(shown.length > 0 || loading) && (
           <div className="gf-today">
-            <h2 className="font-display">오늘 다시 기억할 분</h2>
+            <h2 className="font-display">{t.garden.today}</h2>
             <ul aria-busy={shown.length === 0 || undefined}>
               {shown.length === 0 && [0, 1, 2].map(i => (
                 <li key={i} aria-hidden="true">
@@ -264,7 +260,7 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
               ))}
               {shown.map(p => (
                 <li key={p.id}>
-                  <button type="button" onClick={() => onSelect(p.id)} aria-label={`${p.name} 님 이야기와 제보처 보기`}>
+                  <button type="button" onClick={() => onSelect(p.id)} aria-label={t.garden.openPerson(p.name)}>
                     <span className="gf-tape" aria-hidden="true" />
                     <span className="gf-photo">
                     {p.thumbUrl && !broken.has(p.id)
@@ -273,7 +269,7 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
                       : <NoPhoto name={p.name} failed={broken.has(p.id)} small />}
                     </span>
                     <strong className="font-display">{p.name}</strong>
-                    <small>{[p.missingDate?.slice(0, 4) && `${p.missingDate.slice(0, 4)}년`, regionLabel(p.region).split(" · ").pop()].filter(Boolean).join(" · ")}</small>
+                    <small>{[p.missingDate?.slice(0, 4) && `${p.missingDate.slice(0, 4)}${t.garden.yearSuffix}`, regionLabel(p.region).split(" · ").pop()].filter(Boolean).join(" · ")}</small>
                   </button>
                 </li>
               ))}

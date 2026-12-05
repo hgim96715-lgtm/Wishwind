@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { ROOMS, ROOMS_EN } from "@/lib/rooms";
 
 /** 방 색 날개 하나짜리 작은 바람개비 */

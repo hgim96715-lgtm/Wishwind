@@ -2,7 +2,7 @@
 
 import { LinkArrow } from "@/components/common/LinkArrow";
 
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { useState } from "react";
 import { LuBrush, LuDatabase, LuDna, LuFileSearch, LuHourglass, LuSmile } from "react-icons/lu";
 import type { InvestigationTech, TechIcon } from "@/lib/briefing/techniques";

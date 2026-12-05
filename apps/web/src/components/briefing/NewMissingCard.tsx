@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useMemo } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { regionLabel } from "@/lib/missing/regions";
 import type { MissingSummary } from "@/lib/missing/types";
 import { useGardenLanterns } from "@/components/missing/useGardenLanterns";

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { useEffect, useState } from "react";
 import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail } from "react-icons/lu";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
@@ -10,6 +10,7 @@ import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
 import { RoomDoors } from "@/components/home/RoomDoors";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
+import { useT } from "@/i18n/client";
 
 const KO = {
   headline: (
@@ -52,17 +53,18 @@ const EN = {
 };
 
 const NAV_LINKS = [
-  { href: "/cases", label: "사건방" },
-  { href: "/missing", label: "실종자들의 정원" },
-  { href: "/briefing", label: "브리핑룸" },
-  { href: "/changes", label: "사건이 바꾼 것들" },
-  { href: "/contact", label: "문의하기" },
-  { href: "/principles", label: "운영 원칙" },
-];
+  { href: "/cases", key: "cases" },
+  { href: "/missing", key: "missing" },
+  { href: "/briefing", key: "briefing" },
+  { href: "/changes", key: "changes" },
+  { href: "/contact", key: "contact" },
+  { href: "/principles", key: "principles" },
+] as const;
 
 /** 모바일 슬라이드 드로어 */
 function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: () => void; accountLink?: React.ReactNode }) {
-  const { lang, toggle } = useLang();
+  const { toggle } = useLang();
+  const { t } = useT();
 
   // 메뉴가 열린 동안 뒤 페이지가 같이 스크롤되지 않게 제자리에 고정 (아이폰은 body를 고정해야 막힘)
   useEffect(() => {
@@ -90,16 +92,16 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
       {open && <div
         role="dialog"
         aria-modal
-        aria-label="메뉴"
+        aria-label={t.nav.menu}
         className="fixed right-0 top-0 z-50 flex h-dvh w-[min(18rem,100vw)] flex-col bg-background shadow-2xl transition-transform duration-300"
         style={{ transform: open ? "translateX(0)" : "translateX(100%)" }}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <span className="text-sm font-semibold">메뉴</span>
+          <span className="text-sm font-semibold">{t.nav.menu}</span>
           <button
             type="button"
             onClick={onClose}
-            aria-label="닫기"
+            aria-label={t.nav.close}
             className="rounded-full p-1.5 text-muted transition-colors hover:bg-surface hover:text-foreground"
           >
             <LuX className="size-5" />
@@ -110,9 +112,10 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           <button
             type="button"
             onClick={() => { toggle(); onClose(); }}
+            aria-label={t.nav.switchLangLabel}
             className="mb-4 w-full rounded-lg border border-line py-2.5 text-sm font-medium text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
           >
-            {lang === "ko" ? "🌐 Switch to English" : "🌐 한국어로 보기"}
+            {t.nav.switchLang}
           </button>
           <div className="mb-4">{accountLink}</div>
           <ul className="space-y-1">
@@ -123,7 +126,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
                   onClick={onClose}
                   className="block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-surface"
                 >
-                  {l.label}
+                  {t.nav[l.key]}
                 </Link>
               </li>
             ))}
@@ -131,14 +134,15 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           <div className="mt-6 rounded-xl border border-[#d9cdb8] bg-[#fbf6ea] px-3 py-3 dark:border-line dark:bg-surface">
             <Link href="/help" onClick={onClose} className="mb-2 flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-black/5 dark:hover:bg-white/5">
               <LuHeartHandshake aria-hidden className="size-4 shrink-0 text-jade-ink" />
-              {lang === "ko" ? "도움이 필요할 때" : "Need help?"}<LuArrowRight aria-hidden="true" className="ml-auto size-4 shrink-0" />
+              {t.nav.help}<LuArrowRight aria-hidden="true" className="ml-auto size-4 shrink-0" />
             </Link>
+            {t.help.note && <p className="mb-1 px-2.5 text-[11px] text-muted">{t.help.note}</p>}
             <div className="flex flex-col gap-1.5 text-xs">
               {[
-                { label: lang === "ko" ? "긴급" : "Emergency", n: "112", color: "text-[#b04a3a] dark:text-[#e59a86]" },
-                { label: lang === "ko" ? "실종" : "Missing", n: "182", color: "text-[#2f7468] dark:text-[#8fcfc2]" },
-                { label: lang === "ko" ? "마음" : "Crisis", n: "109", color: "text-[#3f6390] dark:text-[#9fbbe0]" },
-              ].map((c) => <a key={c.n} href={`tel:${c.n}`} aria-label={`${c.label} ${c.n} 전화 걸기`} className={`flex items-center justify-between rounded-lg px-2.5 py-2 hover:bg-black/5 dark:hover:bg-white/5 ${c.color}`}><span className="font-medium">{c.label}</span><span className="font-semibold tabular-nums">{c.n}</span></a>)}
+                { label: t.help.emergency, n: "112", color: "text-[#b04a3a] dark:text-[#e59a86]" },
+                { label: t.help.missing, n: "182", color: "text-[#2f7468] dark:text-[#8fcfc2]" },
+                { label: t.help.crisis, n: "109", color: "text-[#3f6390] dark:text-[#9fbbe0]" },
+              ].map((c) => <a key={c.n} href={`tel:${c.n}`} aria-label={t.help.callAria(c.label, c.n)} className={`flex items-center justify-between rounded-lg px-2.5 py-2 hover:bg-black/5 dark:hover:bg-white/5 ${c.color}`}><span className="font-medium">{c.label}</span><span className="font-semibold tabular-nums">{c.n}</span></a>)}
             </div>
           </div>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={onClose} aria-label="위시윈드 인스타그램 (새 창)" className="mt-5 inline-flex items-center gap-2 px-3 py-2 text-xs text-muted transition-colors hover:text-foreground">
@@ -153,9 +157,10 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
 
 export function SiteMenu({ accountLink }: { accountLink?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const { t } = useT();
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label="메뉴 열기" aria-expanded={open} className="rounded-full p-1.5 text-muted transition-colors hover:bg-surface hover:text-foreground">
+      <button type="button" onClick={() => setOpen(true)} aria-label={t.nav.openMenu} aria-expanded={open} className="rounded-full p-1.5 text-muted transition-colors hover:bg-surface hover:text-foreground">
         <LuMenu className="size-5" />
       </button>
       <MobileDrawer open={open} onClose={() => setOpen(false)} accountLink={accountLink} />

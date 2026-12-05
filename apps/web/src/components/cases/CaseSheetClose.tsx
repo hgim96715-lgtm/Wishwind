@@ -1,5 +1,8 @@
 "use client";
 
+import { useLocale } from "@/i18n/client";
+import { localizePath } from "@/i18n/config";
+
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -7,8 +10,9 @@ import { useEffect } from "react";
  * 서류철 닫기. 가로채기 경로(/cases/[slug]를 사건방 위에 띄운 경우)는 주소만 바꾸면
  * 겹친 서류철이 남아 있으므로 뒤로 가기로 닫음. 주소로 바로 들어와 돌아갈 곳이 없으면 목록으로 이동
  */
-export function useCloseSheet(href: string, back: boolean) {
+export function useCloseSheet(rawHref: string, back: boolean) {
   const router = useRouter();
+  const href = localizePath(rawHref, useLocale());
   return () => {
     // 목록을 서버에서 다시 받아 오는 동안 기다리지 않도록 서류철을 바로 숨기고 스크롤을 풀어 줌
     document.querySelectorAll<HTMLElement>("[data-case-sheet]").forEach((el) => { el.hidden = true; });

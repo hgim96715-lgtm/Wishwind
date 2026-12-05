@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { LinkArrow } from "@/components/common/LinkArrow";
 import { RelatedDescription } from "@/components/cases/RelatedDescription";
 import type { CardStory } from "@/lib/card-stories";

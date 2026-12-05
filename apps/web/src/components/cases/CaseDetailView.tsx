@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { INVESTIGATION_TECHNIQUES } from "@/lib/briefing/techniques";
 import { notFound } from "next/navigation";
 import { LuArrowUpRight, LuGavel, LuMapPin } from "react-icons/lu";

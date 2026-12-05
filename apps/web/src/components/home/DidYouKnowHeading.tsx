@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { useLang } from "@/components/home/HomeLangContext";
 
 export function DidYouKnowHeading({ isToday }: { isToday: boolean }) {

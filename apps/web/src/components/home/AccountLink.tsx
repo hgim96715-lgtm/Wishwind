@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { cookies } from "next/headers";
 import { ADMIN_HINT_COOKIE } from "@/lib/admin/session";
 import { fetchNickname, isLoggedIn } from "@/lib/account/session";

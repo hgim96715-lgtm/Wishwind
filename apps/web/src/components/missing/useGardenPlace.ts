@@ -39,7 +39,8 @@ export function useGardenPlace() {
   const [place, setPlace] = useState<GardenPlace | null>(null);
   const [weather, setWeather] = useState<WeatherKind | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  /** "nogeo"(위치 기능 없음) · "fail"(권한 거부 등) · "" */
+  const [error, setError] = useState<"" | "nogeo" | "fail">("");
 
   const load = useCallback(async (p: GardenPlace) => {
     setPlace(p);
@@ -68,13 +69,13 @@ export function useGardenPlace() {
   }, [load]);
 
   const ask = useCallback(async () => {
-    if (!("geolocation" in navigator)) { setError("이 브라우저에서는 위치를 쓸 수 없어요"); return; }
+    if (!("geolocation" in navigator)) { setError("nogeo"); return; }
     setBusy(true); setError("");
     try {
       const p = await locate();
       try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* 저장 못 해도 이번엔 적용 */ }
       await load(p);
-    } catch { setError("위치를 확인하지 못했어요. 브라우저의 위치 권한을 확인해 주세요"); }
+    } catch { setError("fail"); }
     finally { setBusy(false); }
   }, [load]);
 

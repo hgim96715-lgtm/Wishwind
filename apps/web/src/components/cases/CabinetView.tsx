@@ -1,5 +1,8 @@
 "use client";
 
+import { useLocale } from "@/i18n/client";
+import { localizePath } from "@/i18n/config";
+
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { MotionConfig } from "motion/react";
@@ -34,13 +37,14 @@ function groupByCountry(items: CaseListItem[]) {
 
 export function CabinetView({ items }: { items: CaseListItem[] }) {
   const router = useRouter();
+  const locale = useLocale();
   const searchParams = useSearchParams();
   const groups = groupByCountry(items);
 
   const openFile = (slug: string) => {
     const next = new URLSearchParams(searchParams.toString());
     next.set("file", slug);
-    router.push(`/cases?${next.toString()}`, { scroll: false });
+    router.push(localizePath(`/cases?${next.toString()}`, locale), { scroll: false });
   };
 
   return (

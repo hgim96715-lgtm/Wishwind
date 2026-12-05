@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { useState } from "react";
 import { FaInstagram } from "react-icons/fa";
 import { LuArrowRight, LuCheck, LuLink, LuUsers } from "react-icons/lu";

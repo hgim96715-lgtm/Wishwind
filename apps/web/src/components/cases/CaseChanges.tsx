@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { LinkArrow } from "@/components/common/LinkArrow";
 import { CHANGE_KIND_LABEL } from "@/lib/cases/changes";
 import type { CaseChange } from "@/lib/cases/types";

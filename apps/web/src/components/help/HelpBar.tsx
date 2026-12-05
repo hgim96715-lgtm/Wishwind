@@ -1,21 +1,24 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { usePathname } from "next/navigation";
 import { LuHeartHandshake } from "react-icons/lu";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { SiteMenu } from "@/components/home/HomeContent";
 import { HomeLangProvider } from "@/components/home/HomeLangContext";
+import { useT } from "@/i18n/client";
+import { stripLocale } from "@/i18n/config";
 
 /** 모든 페이지 위쪽에 늘 보이는 '도움이 필요할 때' 링크 */
 export function HelpLink({ className = "" }: { className?: string }) {
+  const { t } = useT();
   return (
     <Link
       href="/help"
       className={`inline-flex items-center gap-1.5 rounded-full border border-jade/30 bg-[#fffdf8]/90 px-3 py-1 text-xs font-medium text-jade-ink hover:bg-white ${className}`}
     >
       <LuHeartHandshake aria-hidden className="size-3.5" />
-      도움이 필요할 때
+      {t.nav.help}
     </Link>
   );
 }
@@ -25,7 +28,7 @@ export function HelpLink({ className = "" }: { className?: string }) {
  * 도움받는 곳 페이지와 관리실, 그리고 방 카드 위에 큰 안내 띠가 있는 홈에서는 숨김
  */
 export function HelpBar({ accountLink }: { accountLink?: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = stripLocale(usePathname());
   const hasMobileHeader = pathname === "/cases" || pathname.startsWith("/cases/") || pathname.startsWith("/changes/") || ["/help", "/changes", "/briefing", "/reels", "/me", "/login", "/contact", "/principles"].includes(pathname);
   if (pathname === "/" || pathname.startsWith("/missing") || pathname.startsWith("/admin")) return null;
   // 하늘·언덕 풍경으로 시작하는 방은 띠를 풍경 위에 겹쳐 둠 (띠 뒤로 바탕색이 따로 보이지 않게)

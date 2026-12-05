@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { LuPin } from "react-icons/lu";
 import { CrimeStats } from "@/components/stats/CrimeStats";
 import { getPoliceCounts } from "@/lib/stats/api";

@@ -1,5 +1,6 @@
 "use client";
 
+import { stripLocale } from "@/i18n/config";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -36,7 +37,7 @@ export function DevViewerSwitch() {
   const [gardenWeather, setGardenWeather] = useState("");
   // 실종자들의 정원에서는 안내판을 가리지 않게 접어 두고 'DEV'를 누르면 펼침
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = stripLocale(usePathname());
   useEffect(() => {
     try {
       // eslint-disable-next-line react-hooks/set-state-in-effect

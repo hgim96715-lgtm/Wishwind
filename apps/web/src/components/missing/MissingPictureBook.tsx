@@ -12,14 +12,8 @@ import { RegionPicker } from "./RegionPicker";
 import { useGardenLanterns } from "./useGardenLanterns";
 import { todayMissing } from "@/lib/missing/today";
 import "./garden.css";
+import { useT } from "@/i18n/client";
 
-/** 길 이름 아래 한 줄: 어떤 분들이 이 길에 있는지 */
-const PATH_NOTE: Record<GardenPathKey, string> = {
-  children: "어린 나이에 실종된 분들",
-  village: "실종된 어른과 어르신",
-  waiting: "10년 넘게 기다리고 있는 분들",
-  abroad: "해외 공개 자료 속 분들",
-};
 
 const TONE: Record<GardenPathKey, string> = Object.fromEntries(GARDEN_PATHS.map(p => [p.key, p.signTone])) as Record<GardenPathKey, string>;
 
@@ -33,6 +27,7 @@ function Pinwheel() {
 }
 
 function Polaroid({ person, remembered, onRemember, onSelect }: { person: MissingSummary; remembered: boolean; onRemember: () => void; onSelect: () => void }) {
+  const { t } = useT();
   const [failed, setFailed] = useState(false);
   const photo = person.thumbUrl && !failed;
   const year = formatMissingDate(person.missingDate);
@@ -40,7 +35,7 @@ function Polaroid({ person, remembered, onRemember, onSelect }: { person: Missin
   return (
     <article className="gp-card" style={{ "--tone": TONE[gardenPathOf(person)] } as React.CSSProperties}>
       <span className="gp-tape" aria-hidden="true" />
-      <button type="button" className="gp-photo" onClick={onSelect} aria-label={`${person.name} 님 이야기와 제보처 보기`}>
+      <button type="button" className="gp-photo" onClick={onSelect} aria-label={t.garden.openPerson(person.name)}>
         {photo
           // eslint-disable-next-line @next/next/no-img-element
           ? <img src={person.thumbUrl!} alt={`${person.name} 님 공개 사진`} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
@@ -52,8 +47,8 @@ function Polaroid({ person, remembered, onRemember, onSelect }: { person: Missin
         {person.lastSeenPlace && <p className="gp-place">{person.lastSeenPlace}</p>}
       </div>
       <div className="gp-actions">
-        <button type="button" className="gp-remember" aria-pressed={remembered} onClick={onRemember}><Pinwheel />{remembered ? "기억하는 중" : "기억하기"}</button>
-        <button type="button" className="gp-detail" onClick={onSelect}>제보처 <LuArrowRight aria-hidden="true" /></button>
+        <button type="button" className="gp-remember" aria-pressed={remembered} onClick={onRemember}><Pinwheel />{remembered ? t.garden.remembering : t.garden.remember}</button>
+        <button type="button" className="gp-detail" onClick={onSelect}>{t.garden.tip} <LuArrowRight aria-hidden="true" /></button>
       </div>
     </article>
   );
@@ -69,6 +64,7 @@ const PAGE = 8;
  * 색은 사이트 전체 .home-scene 토큰을 써서 낮·밤이 다른 방들과 같은 결로 바뀜.
  */
 export function MissingPictureBook() {
+  const { t } = useT();
   const lights = useGardenLanterns(false);
   const [path, setPath] = useState<GardenPathKey | "all">("all");
   const [region, setRegion] = useState("");
@@ -125,7 +121,7 @@ export function MissingPictureBook() {
   const remember = (id: string) => {
     const p = lights.people.find(x => x.id === id);
     if (!memory.includes(id)) { const next = [...memory, id]; setMemory(next); try { localStorage.setItem(MEMORY_KEY, JSON.stringify(next)); } catch { /* 저장이 막혀도 계속 볼 수 있음 */ } }
-    setNotice(n => ({ text: `${p?.name ?? ""}님의 바람개비가 힘차게 돌아가요`, n: (n?.n ?? 0) + 1 }));
+    setNotice(n => ({ text: t.garden.windNotice(p?.name ?? ""), n: (n?.n ?? 0) + 1 }));
   };
   const reset = () => setLimits({});
   const total = lanes.reduce((n, s) => n + s.length, 0);
@@ -140,21 +136,21 @@ export function MissingPictureBook() {
         <GardenField total={allCount} today={today} loading={lights.status === "loading"} onSelect={lights.select} />
       </div>
 
-      <section id="garden-list" className="gp-inner" inert={!!lights.selected} aria-label="기다리는 분들">
-        <nav className="gp-paths" aria-label="길 고르기">
+      <section id="garden-list" className="gp-inner" inert={!!lights.selected} aria-label={t.garden.listLabel}>
+        <nav className="gp-paths" aria-label={t.garden.choosePath}>
           <button type="button" aria-pressed={path === "all"} onClick={() => { setPath("all"); reset(); }}>
-            <span className="gp-dot gp-dot-all" aria-hidden="true" /><span className="gp-path-name">모든 길</span><small>{total}</small>
+            <span className="gp-dot gp-dot-all" aria-hidden="true" /><span className="gp-path-name">{t.garden.allPaths}</span><small>{total}</small>
           </button>
           {GARDEN_PATHS.map((meta, i) => (
             <button key={meta.key} type="button" aria-pressed={path === meta.key} onClick={() => { setPath(meta.key); reset(); }} style={{ "--tone": meta.signTone } as React.CSSProperties}>
-              <span className="gp-dot" aria-hidden="true" /><span className="gp-path-name">{meta.name}</span><small>{lanes[i]?.length ?? 0}</small>
+              <span className="gp-dot" aria-hidden="true" /><span className="gp-path-name">{t.garden.paths[meta.key].name}</span><small>{lanes[i]?.length ?? 0}</small>
             </button>
           ))}
         </nav>
 
         <div className="gp-filters">
           <RegionPicker value={region} choices={choices} onChange={r => { setRegion(r); reset(); }} />
-          <label className="gp-search"><LuSearch aria-hidden="true" /><input aria-label="이름 또는 장소 찾기" placeholder="이름 또는 장소" type="search" value={query} onChange={e => { setQuery(e.target.value); reset(); }} /></label>
+          <label className="gp-search"><LuSearch aria-hidden="true" /><input aria-label={t.garden.searchLabel} placeholder={t.garden.searchPlaceholder} type="search" value={query} onChange={e => { setQuery(e.target.value); reset(); }} /></label>
         </div>
 
         {shown.length > 0 ? shown.map(({ meta, rows }) => {
@@ -162,16 +158,16 @@ export function MissingPictureBook() {
           return (
             <section key={meta.key} className="gp-lane" style={{ "--tone": meta.signTone } as React.CSSProperties}>
               <header>
-                <h2 className="font-display">{meta.name}</h2>
-                <p>{PATH_NOTE[meta.key]}</p>
-                <span>{rows.length}분</span>
+                <h2 className="font-display">{t.garden.paths[meta.key].name}</h2>
+                <p>{t.garden.paths[meta.key].note}</p>
+                <span>{t.garden.people(rows.length)}</span>
               </header>
               <div className="gp-grid">
                 {rows.slice(0, limit).map(p => <Polaroid key={p.id} person={p} remembered={memory.includes(p.id)} onRemember={() => remember(p.id)} onSelect={() => lights.select(p.id)} />)}
               </div>
               {rows.length > limit && (
                 <button type="button" className="gp-more" onClick={() => setLimits(l => ({ ...l, [meta.key]: limit + PAGE * 2 }))}>
-                  {meta.name} 더 보기 <small>{rows.length - limit}분 더</small>
+                  {t.garden.more(t.garden.paths[meta.key].name)} <small>{t.garden.moreCount(rows.length - limit)}</small>
                 </button>
               )}
             </section>
@@ -179,21 +175,21 @@ export function MissingPictureBook() {
         }) : (
           <p role="status" className="gp-empty">
             {lights.status === "error"
-              ? <>목록을 불러오지 못했어요. <button type="button" onClick={lights.retry}>다시 불러오기</button></>
-              : lights.status === "loading" ? "기다리는 분들을 불러오는 중이에요." : "조건에 맞는 분이 없어요. 지역이나 검색어를 바꿔 보세요."}
+              ? <>{t.garden.loadFailed} <button type="button" onClick={lights.retry}>{t.garden.retry}</button></>
+              : lights.status === "loading" ? t.garden.loading : t.garden.empty}
           </p>
         )}
 
         <aside className="gp-call">
-          <p className="font-display">혹시 본 분이 있나요?</p>
-          <p>실종 신고·제보는 <a href="tel:182">182</a>, 긴급할 때는 <a href="tel:112">112</a>로 알려 주세요. 해외 자료 속 분은 카드 안의 공식 제보처로 연결돼요.</p>
+          <p className="font-display">{t.garden.callTitle}</p>
+          <p>{t.garden.callBody}</p>
         </aside>
       </section>
 
       {notice && <p key={notice.n} role="status" className="gp-notice">{notice.text}</p>}
       {lights.selected && <>
         <div className="gp-veil fixed inset-0 z-40" onClick={lights.close} />
-        <MissingCard id={lights.selected} key={lights.selected} preview={lights.people.find(p => p.id === lights.selected)} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "")} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name => setNotice(n => ({ text: `${name}님의 바람개비가 힘차게 돌아가요`, n: (n?.n ?? 0) + 1 }))} />
+        <MissingCard id={lights.selected} key={lights.selected} preview={lights.people.find(p => p.id === lights.selected)} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "")} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name => setNotice(n => ({ text: t.garden.windNotice(name), n: (n?.n ?? 0) + 1 }))} />
       </>}
     </div>
   );

@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import Link from "@/i18n/Link";
+import { Suspense } from "react";
+import { API_URL } from "@/lib/cases/api";
+import { HomeLogo } from "@/components/common/HomeLogo";
+
+export const metadata: Metadata = {
+  title: "개인정보 처리방침",
+  description: "Wishwind가 어떤 정보를 어떻게 다루는지 안내합니다.",
+  alternates: { canonical: "/privacy" },
+};
+
+export default function PrivacyPage() {
+  return <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16"><p>개인정보 처리방침을 불러오는 중입니다.</p></main>}><CurrentPrivacyPolicy /></Suspense>;
+}
+
+async function CurrentPrivacyPolicy() {
+  let response: Response;
+  try { response = await fetch(`${API_URL}/privacy-policy`, { cache: "no-store" }); }
+  catch { return <PrivacyUnavailable />; }
+  if (response.status === 404) return <DefaultPrivacyPolicy />;
+  if (!response.ok) return <PrivacyUnavailable />;
+  const policy = await response.json() as { content: string | null };
+  if (policy.content === null) return <DefaultPrivacyPolicy />;
+  return <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 leading-7"><HomeLogo /><h1 className="mt-10 text-3xl font-semibold tracking-tight">개인정보 처리방침</h1><div className="mt-6 break-words">{policy.content.split(/\n{2,}/).map((paragraph, i) => /^\d+\. [^\n]+$/.test(paragraph.trim()) ? <h2 key={i} className="mt-8 text-lg font-semibold">{paragraph}</h2> : <p key={i} className="mt-3 whitespace-pre-wrap text-muted">{paragraph.split(/(https?:\/\/[^\s)]+)/g).map((part, j) => /^https?:\/\//.test(part) ? <a key={j} href={part} className="font-semibold text-jade-ink hover:text-foreground" target="_blank" rel="noopener noreferrer">{part}</a> : part)}</p>)}</div><section className="mt-8 text-muted"><h2 className="font-semibold text-foreground">방문 통계 안내</h2><p className="mt-2">방문 통계에는 IP 주소 원문을 저장하지 않으며, 접속 국가 추정값, 열람한 페이지와 언어 전환 횟수를 이용합니다. 방문 수는 날마다 바뀌는 해시값을 기준으로 추정합니다.</p></section></main>;
+}
+function PrivacyUnavailable() {
+  return <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16"><HomeLogo /><h1 className="mt-10 text-3xl font-semibold">개인정보 처리방침</h1><p className="mt-4 text-muted">일시적으로 내용을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.</p></main>;
+}
+
+/** 저장된 수정 내용이 없을 때 기존 공개 내용을 유지함. */
+function DefaultPrivacyPolicy() {
+  return (
+    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 leading-7">
+      <HomeLogo />
+      <h1 className="mt-10 text-3xl font-semibold tracking-tight">개인정보 처리방침</h1>
+      <p className="mt-4 text-muted">
+        Wishwind는 사건과 실종 이야기를 함께 기억하기 위한 사이트입니다. 필요한 정보만 최소한으로 받고, 아래와 같이 다룹니다.
+      </p>
+
+      <h2 className="mt-10 text-lg font-semibold">1. 받는 정보</h2>
+      <ul className="mt-2 list-disc pl-5 text-muted">
+        <li>로그인하지 않은 경우: 이름·연락처를 받지 않습니다. 브라우저를 구분하는 무작위 번호(익명 ID)만 쿠키에 저장합니다.</li>
+        <li>
+          네이버·구글로 로그인한 경우: 각 서비스가 알려 주는 <strong>계정 고유 번호</strong>만 저장합니다. 이메일, 이름, 프로필 사진,
+          전화번호는 요청하지도 저장하지도 않습니다. 사이트에서 쓰는 닉네임은 네이버·구글에서 가져오지 않고, 직접 정한 것만
+          저장합니다(정하지 않으면 &lsquo;바람 123&rsquo; 같은 무작위 이름).
+        </li>
+        <li>방문 통계: IP 주소 원문은 저장하지 않고, 날마다 바뀌는 해시값으로 방문 수를 셉니다. 접속 국가(추정), 열람한 페이지와 언어 전환 횟수도 통계에 이용합니다.</li>
+      </ul>
+
+      <h2 className="mt-8 text-lg font-semibold">2. 쓰는 곳</h2>
+      <ul className="mt-2 list-disc pl-5 text-muted">
+        <li>내가 남긴 수사 노트·질문·형량 의견·바람개비를 &lsquo;○○님의 기록&rsquo;에 모아 보여 주기</li>
+        <li>1인 1표·도배 방지, 운영 정책을 어긴 글 작성 제한</li>
+      </ul>
+
+      <h2 className="mt-8 text-lg font-semibold">3. 보관과 삭제</h2>
+      <ul className="mt-2 list-disc pl-5 text-muted">
+        <li>계정 연결 정보는 탈퇴할 때 바로 지웁니다. 내 기록 페이지 아래의 &lsquo;탈퇴하기&rsquo;에서 할 수 있습니다.</li>
+        <li>남긴 글은 탈퇴 후 익명 글로 남습니다. 글 삭제를 원하면 문의하기로 알려 주세요.</li>
+        <li>로그인 유지 쿠키는 30일, 익명 ID 쿠키는 최대 400일 동안 브라우저에 남습니다.</li>
+      </ul>
+
+      <h2 className="mt-8 text-lg font-semibold">4. 다른 곳에 주는 정보</h2>
+      <p className="mt-2 text-muted">받은 정보를 다른 회사나 기관에 팔거나 넘기지 않습니다. 광고에도 쓰지 않습니다.</p>
+
+      <h2 className="mt-8 text-lg font-semibold">5. 관리실의 YouTube 채널 연결</h2>
+      <p className="mt-2 text-muted">
+        관리자가 직접 Google 계정으로 연결을 승인하면 YouTube Data API와 YouTube Analytics API를 통해
+        위시윈드 채널과 영상 정보, 조회수·시청 시간·구독 및 시청자 집계 통계를 읽어 관리실의 성과 분석에 표시합니다.
+        이 연결은 일반 이용자의 Google 로그인과 별개이며 영상의 수정이나 삭제 권한은 요청하지 않습니다.
+      </p>
+      <p className="mt-2 text-muted">
+        자동 갱신을 위해 인증 갱신 토큰을 암호화하여 저장하고, 최근 수집한 통계 결과를 데이터베이스에 보관합니다.
+        관리실의 연결 해제 기능을 사용하면 Google에 토큰 취소를 요청하고 저장된 토큰과 통계 결과를 삭제합니다.
+        Google 계정의 <a href="https://myaccount.google.com/connections" className="font-semibold text-jade-ink hover:text-foreground" target="_blank" rel="noopener noreferrer">서드 파티 연결 관리</a>에서도
+        권한을 철회할 수 있습니다. 권한을 철회하면 자동 수집이 중단되며 저장된 자료의 삭제는 관리실 연결 해제 또는 문의를 통해 요청할 수 있습니다.
+      </p>
+      <p className="mt-2 text-muted">
+        Google API를 통해 받은 정보의 사용 및 다른 앱으로의 이전은 제한적 사용 요건을 포함한{" "}
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" className="font-semibold text-jade-ink hover:text-foreground" target="_blank" rel="noopener noreferrer">Google API 서비스 사용자 데이터 정책</a>을 따릅니다.
+      </p>
+
+      <h2 className="mt-8 text-lg font-semibold">6. 문의</h2>
+      <p className="mt-2 text-muted">
+        개인정보에 대해 궁금한 점은{" "}
+        <Link href="/contact" className="font-semibold text-jade-ink hover:text-foreground">
+          문의하기
+        </Link>
+        로 남겨 주세요.
+      </p>
+    </main>
+  );
+}

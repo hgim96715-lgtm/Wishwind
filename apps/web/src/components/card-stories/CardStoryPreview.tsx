@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { LuArrowRight } from "react-icons/lu";
 import type { CardStory } from "@/lib/card-stories";
 

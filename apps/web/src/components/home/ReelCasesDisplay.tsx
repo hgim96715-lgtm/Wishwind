@@ -1,7 +1,7 @@
 "use client";
 
 
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { useEffect, useRef, useState } from "react";
 import { LuPlay } from "react-icons/lu";
 import { useLang } from "@/components/home/HomeLangContext";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { LuChevronDown, LuSearch, LuX } from "react-icons/lu";
 import {
   CATEGORY_LABEL,
