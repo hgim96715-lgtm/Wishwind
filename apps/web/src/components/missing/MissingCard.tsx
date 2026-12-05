@@ -59,16 +59,27 @@ function CardBody({data,thumb,regionLabel,onLighting,onSupported}:{data:MissingD
       <div className="mc-actions">
         <p className="mc-ask font-display">혹시 본 적이 있다면</p>
         <a href={data.tip.url} target="_blank" rel="noreferrer" className="mc-primary">{data.source === "SAFE182" ? "경찰청 제보 안내 보기" : data.tip.label}<LuArrowUpRight aria-hidden="true"/></a>
-        <div className={data.source === "SAFE182" ? "mc-pair" : ""}>
-          {data.source === "SAFE182" && <a href="tel:182" className="mc-soft"><LuPhone aria-hidden="true"/>182 전화</a>}
-          <button type="button" onClick={()=>void light()} disabled={!ready||lit||busy} aria-pressed={lit} className="mc-soft mc-wind"><span className="mc-pin" aria-hidden="true"><svg viewBox="0 0 40 40"><g>{["#d98a6c","#e6bd62","#7fae94","#8fa8c4"].map((f,i)=><path key={f} d="M20 20 5 15 11 4Z" transform={`rotate(${i*90} 20 20)`} fill={f}/>)}</g><circle cx="20" cy="20" r="2.4" fill="#fff4d2"/></svg></span>{busy?"보내는 중…":lit?"바람 보냄":"바람 보내기"}<small>{count}</small></button>
-        </div>
+        {data.source === "SAFE182" && <a href="tel:182" className="mc-soft"><LuPhone aria-hidden="true"/>182로 전화하기</a>}
         <MissingShare person={{id:data.id,name:data.name,source:data.source,missingDate:data.missingDate,place:data.lastSeenPlace||regionLabel,tipLabel:data.tip.label}}/>
-        {error&&<p role="alert" className="mc-msg mc-err">{error}</p>}
-        {supportMessage&&<p role="status" className="mc-msg">{supportMessage}</p>}
       </div>
     </div>
-    <p className="mc-source">자료 출처 <a href={data.sourceUrl} target="_blank" rel="noreferrer">{data.sourceLabel}</a>, 지금까지 {count}명이 바람을 보냈어요</p>
+    {/* 바람 보내기: 바라몽이 바람개비를 들고 응원을 부탁함. 누르면 바람개비가 힘차게 돌아감 */}
+    <section className="mc-wind-card" aria-label="바람 보내기">
+      <span className="mc-wind-tape" aria-hidden="true"/>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/rooms/missing-character.webp" alt="" width={256} height={256} className="mc-wind-baramong"/>
+      <div className="mc-wind-text">
+        <p className="font-display">{lit?`${data.name}님의 바람개비가 돌고 있어요`:`${data.name}님께 바람을 보내 주세요`}</p>
+        <small>{count>0?`지금까지 ${count.toLocaleString("ko-KR")}명이 바람을 보냈어요`:"첫 바람을 보내 주세요"}</small>
+      </div>
+      <button type="button" onClick={()=>void light()} disabled={!ready||lit||busy} aria-pressed={lit} aria-label={lit?"바람을 보냈어요":"바람 보내기"} className="mc-wind-btn">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><g className="mc-wind-rotor">{["#d98a6c","#e6bd62","#7fae94","#8fa8c4"].map((f,i)=><path key={f} d="M20 20 4 14 10 3Z" transform={`rotate(${i*90} 20 20)`} fill={f}/>)}<circle cx="20" cy="20" r="2.6" fill="#fff4d2"/></g></svg>
+        <span>{busy?"보내는 중…":lit?"보냈어요":"바람 보내기"}</span>
+      </button>
+      {error&&<p role="alert" className="mc-msg mc-err">{error}</p>}
+      {supportMessage&&<p role="status" className="mc-msg">{supportMessage}</p>}
+    </section>
+    <p className="mc-source">자료 출처 <a href={data.sourceUrl} target="_blank" rel="noreferrer">{data.sourceLabel}</a></p>
   </>;
 }
 
