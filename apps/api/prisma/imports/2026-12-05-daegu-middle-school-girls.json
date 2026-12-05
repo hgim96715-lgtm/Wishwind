@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "daegu-middle-school-girls-missing",
+      "content": {
+        "title": "대구 여중생 2명 실종 사건",
+        "summary": "2001년 12월 대구에서 중학교 3학년 두 친구가 자정 무렵 택시를 탄 뒤 북부정류장에서 마지막 흔적을 남기고 사라져 지금까지 행방을 찾지 못한 사건",
+        "overview": "2001년 12월 7일 대구의 중학교 3학년(만 15세) 친구 두 명은 하교 뒤 오락실과 분식집, PC방에서 친구들과 시간을 보내다 자정이 가까워질 무렵 헤어져 택시를 탔습니다. 경찰 조사에서 두 사람이 택시에서 대구 북부정류장에 내렸고, 그곳에서 한 사람의 휴대전화 전원이 꺼진 것으로 확인됐습니다. 이후 두 사람을 봤다는 사람은 나타나지 않았습니다.\n\n가족과 친구들은 두 사람이 갑자기 집을 나갈 이유가 없었다고 말합니다. 실종 전날 친구에게 '차가 있는 오빠'와 시내에 가기로 했다고 말했다는 증언도 있었습니다. 만 15세는 당시 실종아동 신고 대상이 아니어서 경찰은 단순 가출로 처리했고, 가족은 초기 수사가 충분하지 않았다고 말했습니다.\n\n실종 보름쯤 뒤에는 한 사람이 어머니에게 부산역이라며 도움을 청하는 전화를 걸었다가 끊겼고, 이듬해 3월쯤에는 다른 한 사람이 온라인 채팅으로 친구에게 무섭다며 찾으러 와 달라는 메시지를 남기고 대화방을 나갔다고 전해집니다. 이 두 번이 마지막 연락으로 알려져 있습니다. 2023년 6월 SBS 「그것이 알고 싶다」가 이 사건을 다뤘지만 두 사람의 행방과 생사는 아직 확인되지 않았습니다.",
+        "victimCountNote": "실종 2명",
+        "country": "KR",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "대구광역시",
+        "occurredAt": "2001-12-07",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "2001-12-07",
+            "occurredAtPrecision": "DAY",
+            "title": "하교 뒤 친구들과 시간을 보내다 자정 무렵 택시 탑승",
+            "description": "오락실, 분식집, PC방에서 친구들과 어울리다 자정이 가까워질 무렵 헤어져 택시를 탔습니다."
+          },
+          {
+            "occurredAt": "2001-12-07",
+            "occurredAtPrecision": "DAY",
+            "title": "북부정류장 하차, 휴대전화 전원 꺼짐",
+            "description": "경찰 조사에서 두 사람이 대구 북부정류장에서 내린 것과 그곳에서 한 사람의 휴대전화가 꺼진 것이 확인됐습니다. 이후 목격자는 나타나지 않았습니다."
+          },
+          {
+            "occurredAt": "2001-12-07",
+            "occurredAtPrecision": "DAY",
+            "title": "'집에 잘 도착했다'는 전화",
+            "description": "한 사람의 당시 남자친구는 그날 밤 지역번호 053으로 시작하는 번호로 집에 잘 도착했다는 전화를 받았지만, 나중에 집에 돌아오지 않았다는 사실을 알게 됐습니다."
+          },
+          {
+            "occurredAt": "2001-12-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "'부산역'이라며 도움을 청하는 전화",
+            "description": "실종 보름쯤 뒤 한 사람의 어머니에게 모르는 번호로 전화가 걸려 왔습니다. 다급하게 살려 달라고 한 뒤 끊겼고, 어머니가 부산역에 갔지만 흔적을 찾지 못했습니다."
+          },
+          {
+            "occurredAt": "2002-03-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "온라인 채팅으로 남긴 마지막 메시지",
+            "description": "한 사람이 채팅 서비스에 접속해 친구에게 무섭다며 찾으러 와 달라는 메시지를 남기고 대화방을 나갔습니다. 두 사람이 보낸 마지막 연락으로 알려져 있습니다."
+          },
+          {
+            "occurredAt": "2023-06-03",
+            "occurredAtPrecision": "DAY",
+            "title": "SBS 「그것이 알고 싶다」 방송",
+            "description": "'두 소녀의 마지막 약속 - 대구 여중생 실종 사건' 편이 방송되며 사건이 다시 알려졌습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "김 양",
+            "age": 15,
+            "gender": "FEMALE",
+            "status": "MISSING",
+            "description": "실종 당시 대구의 중학교 3학년 학생이었습니다."
+          },
+          {
+            "alias": "민 양",
+            "age": 15,
+            "gender": "FEMALE",
+            "status": "MISSING",
+            "description": "실종 당시 대구의 중학교 3학년 학생이었습니다. 김 양과 같은 날 함께 사라졌습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "만 15세 이상 청소년이 사라졌을 때 '가출'로 단정하지 않고 곧바로 실종처럼 수사하려면 무엇이 달라져야 할까요?"
+          },
+          {
+            "question": "밤늦게 '아는 오빠'가 차로 데리러 온다는 말을 들었을 때, 친구와 가족은 어떤 신호를 알아차릴 수 있을까요?"
+          },
+          {
+            "question": "실종 뒤 걸려 온 전화와 온라인 메시지의 발신 위치를 그때 곧바로 추적할 수 있었다면 무엇이 달라졌을까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "심야에 운행 버스가 없던 북부정류장에서 내림",
+            "description": "당시 북부정류장에는 밤늦게 다니는 버스가 없었습니다. 가족과 친구들은 두 사람이 왜 그곳에서 내렸는지 알 수 없다고 말했습니다."
+          },
+          {
+            "title": "실종 전날 나온 '차가 있는 오빠' 이야기",
+            "description": "한 친구는 두 사람이 차가 있는 오빠와 시내에 가기로 했다고 들었다고 증언했고, 다른 친구는 그 차를 봤다고 말했습니다. 이 남성의 신원은 확인되지 않았습니다."
+          },
+          {
+            "title": "만 15세여서 가출로 처리됨",
+            "description": "가족은 당시 실종이 아닌 가출로 처리되어 초기 수사가 충분하지 않았다고 말했습니다."
+          },
+          {
+            "title": "실종 뒤 두 차례 전해진 구조 요청",
+            "description": "부산역이라며 걸려 온 전화와 온라인 채팅 메시지는 두 사람의 마지막 연락으로 알려져 있지만, 정확한 날짜와 발신 위치는 보도에서 확인되지 않습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://programs.sbs.co.kr/programTemplate/amp/vod/unansweredquestions/22000501645",
+          "title": "두 소녀의 마지막 약속 - 대구 여중생 실종 사건",
+          "publisher": "SBS 그것이 알고 싶다",
+          "type": "NEWS",
+          "publishedAt": "2023-06-03",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "url": "https://www.osen.co.kr/article/G1112116940",
+          "title": "'그알', 대구 얼짱 여중생 실종사건 추적..22년 전 사라진 김기민x민경미는?",
+          "publisher": "OSEN",
+          "type": "NEWS",
+          "publishedAt": "2023-06-02",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "url": "https://www.insight.co.kr/news/440640",
+          "title": "22년 전 \"엄마! 살려줘\" 한마디 남기고 사라졌던 '대구 여중생 실종사건', 생존 가능성 제기",
+          "publisher": "인사이트",
+          "type": "NEWS",
+          "publishedAt": "2023-06-05",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "url": "https://www.dt.co.kr/article/11515826",
+          "title": "2001년 대구에서 실종돼 생사를 알 수 없는 중학생 성매매 업소 유입 가능성 제기",
+          "publisher": "디지털타임스",
+          "type": "NEWS",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "url": "https://v.daum.net/v/20230605183459772",
+          "title": "\"무서워 구해줘\" 남기고...대구 여중생 '실종 22년' 미스터리",
+          "publisher": "다음뉴스",
+          "type": "NEWS",
+          "publishedAt": "2023-06-05",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "related": [
+        {
+          "kind": "TV_PROGRAM",
+          "title": "그것이 알고 싶다 - 두 소녀의 마지막 약속, 대구 여중생 실종 사건",
+          "platform": "SBS",
+          "creator": "SBS 그것이 알고 싶다",
+          "url": "https://programs.sbs.co.kr/programTemplate/amp/vod/unansweredquestions/22000501645",
+          "releaseYear": 2023
+        }
+      ]
+    }
+  ]
+}
