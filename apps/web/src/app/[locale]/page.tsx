@@ -17,7 +17,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
-      <link rel="preload" as="image" href="/wishwind-logo-dark-480.webp" fetchPriority="high" />
+      <link rel="preload" as="image" href="/wishwind-baramong-dark-480.webp" fetchPriority="high" />
     <HomeContent
       accountLink={
         <Suspense fallback={<AccountLinkSkeleton />}>

@@ -36,7 +36,7 @@ async function asset(origin: string, path: string) {
 
 /** 로고 글자(720×240)와 바람개비 등대 아이콘(256×256) */
 export async function loadBrand(origin: string) {
-  const [logo, icon] = await Promise.all([asset(origin, "/wishwind-logo.png"), asset(origin, "/icon.png")]);
+  const [logo, icon] = await Promise.all([asset(origin, "/wishwind-baramong.png"), asset(origin, "/icon.png")]);
   return { logo, icon };
 }
 

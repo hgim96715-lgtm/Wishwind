@@ -255,8 +255,8 @@
 
 /* 로고: 정원 시간대에 맞춰 밤엔 밝은 글씨 로고 */
 :root[data-garden-phase] .brand-logo.brand-logo.brand-logo { content: normal; }
-:root[data-garden-phase="night"] .brand-logo.brand-logo.brand-logo { content: url("/wishwind-logo-dark.png"); }
-:root[data-garden-phase="night"] .brand-logo.brand-logo.home-brand-logo.home-brand-logo { content: url("/wishwind-logo-dark-480.webp"); }
+:root[data-garden-phase="night"] .brand-logo.brand-logo.brand-logo { content: url("/wishwind-baramong-dark.png"); }
+:root[data-garden-phase="night"] .brand-logo.brand-logo.home-brand-logo.home-brand-logo { content: url("/wishwind-baramong-dark-480.webp"); }
 
 @media (min-width: 960px) { .gp-actions { grid-template-columns: 1fr 1fr; } }
 .gp-actions button { padding: 0 .5rem; }

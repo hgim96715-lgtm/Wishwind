@@ -16,7 +16,7 @@ export function HomeLogo({ onSky = false, className = "", locale }: { onSky?: bo
         onSky ? "logo-pill pointer-events-auto rounded-full bg-white/75 px-3 py-1.5 backdrop-blur" : ""
       } ${className}`}
     >
-      <Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={480} height={209} className={`brand-logo home-brand-logo ${onSky ? "h-9 w-auto" : "h-14 w-auto"}`} />
+      <Image src="/wishwind-baramong-light-480.webp" alt="Wishwind" width={480} height={209} className={`brand-logo home-brand-logo ${onSky ? "h-9 w-auto" : "h-14 w-auto"}`} />
     </Link>
   );
 }

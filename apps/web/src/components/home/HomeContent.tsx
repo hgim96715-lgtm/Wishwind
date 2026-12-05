@@ -187,7 +187,7 @@ export function HomeMobileHeader({ accountLink, overlay = false }: { accountLink
   return (
     // 모바일 머리 (md 미만). overlay면 홈·브리핑룸처럼 풍경 그림 위에 겹쳐 놓음
     <div className={`flex items-center justify-between gap-4 max-[319px]:gap-1 md:hidden ${overlay ? "absolute inset-x-0 top-0 z-20 px-6 pt-5" : "mb-6"}`}>
-      <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={480} height={209} priority className="brand-logo home-brand-logo h-[3.25rem] w-auto max-[319px]:h-9 max-[239px]:h-6" /></Link>
+      <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-baramong-light-480.webp" alt="Wishwind" width={480} height={209} priority className="brand-logo home-brand-logo h-[3.25rem] w-auto max-[319px]:h-9 max-[239px]:h-6" /></Link>
       <div className="flex shrink-0 items-center gap-2 max-[319px]:gap-1">
         <ThemeToggle />
         <SiteMenu accountLink={accountLink} />
