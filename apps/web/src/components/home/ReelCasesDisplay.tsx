@@ -103,7 +103,10 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
   const L = caseLabels(lang);
   const label = showUnsolved ? L.stamp.UNSOLVED.label : L.category[c.category];
   const year = occurredYear(c.occurredAt);
-  const badge = latest && <span className="ml-auto rounded-full bg-current/10 px-2 py-0.5 font-medium">{lang === "en" ? "Latest" : "최근 영상"}</span>;
+  const badgeText = lang === "en" ? "Latest" : "최근 영상";
+  // 사진 위에서는 어두운 알약에 밝은 글자(사진이 밝아도 읽힘), 종이 카드에서는 브랜드색 알약
+  const photoBadge = latest && <span className="ml-auto rounded-full bg-[#1f1a14]/75 px-2.5 py-0.5 text-[11px] font-bold text-[#fff6e6] ring-1 ring-white/25 backdrop-blur-sm">{badgeText}</span>;
+  const paperBadge = latest && <span className="ml-auto rounded-full bg-brand-fg px-2.5 py-0.5 text-[11px] font-bold text-surface">{badgeText}</span>;
 
   if (!c.thumbnailUrl) {
     return (
@@ -114,7 +117,7 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
         <p className="flex items-center gap-1.5 text-[11px] font-semibold text-muted">
           <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: color }} />
           {label}
-          {badge}
+          {paperBadge}
         </p>
         <span aria-hidden className="mt-auto font-display text-[2.6rem] font-extrabold leading-none text-foreground/25">{year ?? ""}</span>
         <p className="mt-3 font-display text-[16px] font-extrabold leading-snug break-keep group-hover:text-brand-fg">{c.title}</p>
@@ -131,12 +134,12 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
       <div aria-hidden className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none">
         <ReelThumbnail key={c.thumbnailUrl} url={c.thumbnailUrl} category={c.category} eager={eager} highPriority={highPriority} />
       </div>
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1f1a14]/90 via-[#1f1a14]/25 to-transparent" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1f1a14]/92 via-[#1f1a14]/45 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-3.5 text-[#f6f1e7]">
         <p className="flex items-center gap-1.5 text-[11px] font-semibold">
           <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: color }} />
           {label}
-          {badge}
+          {photoBadge}
         </p>
         <p className="mt-1.5 font-display text-[16px] font-extrabold leading-snug break-keep [overflow-wrap:anywhere]">{c.title}</p>
         {(year || c.location) && <p className="mt-1 line-clamp-1 text-[11px] text-[#f6f1e7]/75">{[year, c.location].filter(Boolean).join(", ")}</p>}
