@@ -276,5 +276,6 @@ export interface CaseChange {
 
 /** 모아 보기용: 어느 사건에서 비롯됐는지 함께 */
 export interface CaseChangeWithCase extends CaseChange {
-  case: { slug: string; title: string; country: Country };
+  /** occurredAt: 사건이 일어난 날 (연도가 없는 기념일을 사건 연도로 묶는 데 씀. 오래된 API 응답에는 없을 수 있음) */
+  case: { slug: string; title: string; country: Country; occurredAt?: string | null };
 }

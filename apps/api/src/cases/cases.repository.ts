@@ -204,7 +204,8 @@ export class CasesRepository {
     return this.prisma.caseChange.findMany({
       where: { case: visibilityWhere(preview) },
       orderBy: [{ year: { sort: 'asc', nulls: 'last' } }, { sortOrder: 'asc' }],
-      select: { ...changeSelect, case: { select: { slug: true, title: true, country: true } } },
+      // occurredAt: 연도가 비어 있는 기념일을 그 사건이 일어난 해로 묶어 보여 주려고 함
+      select: { ...changeSelect, case: { select: { slug: true, title: true, country: true, occurredAt: true } } },
     });
   }
 

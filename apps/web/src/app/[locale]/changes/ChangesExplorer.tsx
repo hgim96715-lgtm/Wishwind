@@ -67,9 +67,13 @@ const KIND_COLOR: Record<ChangeKind, string> = { LAW: "#b4643f", SYSTEM: "#4f8a6
 
 /** 연대기: 해마다 한 칸, 왼쪽에 연도를 크게 세우고 오른쪽 선 위에 그해 생긴 변화를 이어 적음 */
 function ChangeChronicle({ items, en }: { items: CaseChangeWithCase[]; en: boolean }) {
+  // 연도가 없는 기념일은 그 사건이 일어난 해에 묶음 (사건 날짜까지 없을 때만 '연도 미상')
+  const yearOf = (item: CaseChangeWithCase) => item.year ?? (item.case.occurredAt ? Number(item.case.occurredAt.slice(0, 4)) : null);
+  const sorted = [...items].sort((a, b) => (yearOf(a) ?? Infinity) - (yearOf(b) ?? Infinity));
   const groups = new Map<string, CaseChangeWithCase[]>();
-  for (const item of items) {
-    const key = item.year ? String(item.year) : en ? "Year unknown" : "연도 미상";
+  for (const item of sorted) {
+    const y = yearOf(item);
+    const key = y ? String(y) : en ? "Year unknown" : "연도 미상";
     groups.set(key, [...(groups.get(key) ?? []), item]);
   }
   return (
