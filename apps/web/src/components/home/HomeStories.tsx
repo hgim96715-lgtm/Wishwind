@@ -23,7 +23,7 @@ export function StoryFan({ story, className = "relative ml-14 mb-6 aspect-[4/5] 
     "z-10 -rotate-[10deg] -translate-x-4 lg:group-hover:-rotate-[22deg] lg:group-hover:-translate-x-14",
   ];
   return (
-    <div aria-hidden className={className}>
+    <div aria-hidden className={`isolate ${className}`}>
       {slides.map((s, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img

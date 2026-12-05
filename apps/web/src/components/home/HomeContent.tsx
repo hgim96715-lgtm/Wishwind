@@ -1,5 +1,7 @@
 "use client";
 
+import { createPortal } from "react-dom";
+
 import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useEffect, useState } from "react";
@@ -80,7 +82,9 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     };
   }, [open]);
 
-  return (
+  // 머리말이 다른 쌓임 맥락(z-20) 안에 있어서, 페이지의 카드(z-30 등)가 메뉴 위로 올라오던 문제 → body로 꺼내 그림
+  if (!open || typeof document === "undefined") return null;
+  return createPortal(
     <>
       {open && (
         <div
@@ -151,7 +155,8 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           </a>
         </nav>
       </div>}
-    </>
+    </>,
+    document.body,
   );
 }
 
