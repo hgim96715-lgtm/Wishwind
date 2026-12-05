@@ -77,9 +77,10 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     const html = document.documentElement.style;
     const prevOverflow = html.overflow;
     html.overflow = "hidden";
+    document.documentElement.classList.add("site-menu-open");
     // 아이폰 위(상태 표시줄·주소창)·아래 막대는 theme-color·바탕색을 보고 칠해짐.
     // 평소엔 풍경 하늘색(초록빛)이라 메뉴 옆에서 따로 놀았음 → 열려 있는 동안만 메뉴 바탕색으로 맞추고 닫으면 되돌림
-    const panelBg = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+    const panelBg = getComputedStyle(document.querySelector(".site-drawer") ?? document.documentElement).getPropertyValue("--background").trim();
     const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
     const prevMetas = metas.map((m) => ({ m, content: m.content, media: m.getAttribute("media") }));
     const prevHtmlBg = document.documentElement.style.backgroundColor;
@@ -89,6 +90,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     }
     return () => {
       html.overflow = prevOverflow;
+      document.documentElement.classList.remove("site-menu-open");
       prevMetas.forEach(({ m, content, media }) => { m.content = content; if (media) m.setAttribute("media", media); });
       document.documentElement.style.backgroundColor = prevHtmlBg;
     };
@@ -100,7 +102,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     <>
       {open && (
         <div
-          className="fixed inset-0 z-40 touch-none bg-black/40 backdrop-blur-sm"
+          className="site-drawer-backdrop fixed inset-0 z-40 touch-none bg-black/40 backdrop-blur-sm"
           onClick={onClose}
           aria-hidden
         />
@@ -112,7 +114,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         // h-dvh는 아이폰 도구 막대가 접히는 순간 화면보다 짧아져 아래가 비었음 → 위·아래 끝에 붙임 (inset-y-0)
         // 안의 링크(관리실로 돌아가기처럼 바깥에서 받은 링크 포함)를 누르면 메뉴를 먼저 닫음
         onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) onClose(); }}
-        className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-[-12px_0_32px_-12px_rgb(0_0_0/0.35)] transition-transform duration-300"
+        className="site-drawer fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-[-12px_0_32px_-12px_rgb(0_0_0/0.35)] transition-transform duration-300"
         style={{ transform: open ? "translateX(0)" : "translateX(100%)", backgroundImage: "linear-gradient(var(--dots) 1px, transparent 1px), linear-gradient(90deg, var(--dots) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
       >
         <div className="flex items-center gap-3 border-b border-dashed border-ink-faint/70 px-5 pb-4 pt-6">
