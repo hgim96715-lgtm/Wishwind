@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { ActionForm, Button } from "@/components/admin/ActionForm";
 import { Badge, Card, ErrorBox, Field, Skeleton, inputClass } from "@/components/admin/ui";
 import { blockVoter, moderate, unblockVoter } from "@/app/admin/actions";
@@ -16,11 +17,20 @@ import type { VoterDetail, VoterPost } from "@/lib/admin/types";
 export default function VoterPage({ params }: PageProps<"/admin/moderation/voters/[voterId]">) {
   return (
     <Suspense fallback={<Skeleton />}>
-      {params.then(({ voterId }) => (
-        <Voter voterId={voterId} />
-      ))}
+      <ResolvedParams params={params} />
     </Suspense>
   );
+}
+
+
+/**
+ * params를 요청 시점에 읽음. connection()을 먼저 기다리지 않으면 cacheComponents의 정적 셸 단계에서
+ * 임시 params로 먼저 풀려, 링크 클릭(소프트 이동) 때 엉뚱한 id로 API가 호출됨 → "uuid is expected"
+ */
+async function ResolvedParams({ params }: { params: Promise<{ voterId: string }> }) {
+  await connection();
+  const { voterId } = await params;
+  return <Voter voterId={voterId} />;
 }
 
 async function Voter({ voterId }: { voterId: string }) {
