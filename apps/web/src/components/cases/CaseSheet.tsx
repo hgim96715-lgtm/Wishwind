@@ -1,6 +1,7 @@
 import { LuArrowLeft, LuX } from "react-icons/lu";
 import { CaseSheetClose, CaseSheetEsc } from "./CaseSheetClose";
 import { ScrollLock } from "./ScrollLock";
+import { StuckWatch } from "./StuckWatch";
 import { getT } from "@/i18n/server";
 
 /**
@@ -26,10 +27,12 @@ export async function CaseSheet({
 }) {
   const { t } = await getT();
   const c$ = t.cases;
-  // 아이폰 Safari는 화면 맨 위(상태 막대 자리)까지 서류철 내용을 그리는데, 고정된 막대는 그 아래에 멈춤.
-  // 그래서 스크롤한 내용이 상태 막대 자리에 비쳐 보였음 → 휴대폰 서류철에서는 막대 위쪽을 같은 바탕색으로 덮음
+  // 아이폰 Safari는 상태 막대 자리에 그 위로 스크롤된 내용을 비춰 보이는데, 고정된 막대는 그 아래에 멈춤.
+  // 그래서 휴대폰에서 막대가 맨 위에 붙어 있는 동안은 막대 위쪽을 같은 바탕색으로 덮음 (StuckWatch가 data-stuck을 붙임)
   const bar = (
-    <div className={`sticky top-0 z-30 flex h-[3.75rem] touch-manipulation items-center gap-3 border-b border-line bg-background px-5 sm:px-10 ${mode === "drawer" ? "max-sm:shadow-[0_-160px_0_0_var(--background)]" : ""}`}>
+    <>
+    <StuckWatch />
+    <div className="sticky top-0 z-30 flex h-[3.75rem] touch-manipulation items-center gap-3 border-b border-line bg-background px-5 data-[stuck]:max-sm:shadow-[0_-160px_0_0_var(--background)] sm:px-10">
       <CaseSheetClose
         href={closeHref}
         back={back}
@@ -44,6 +47,7 @@ export async function CaseSheet({
           <LuX aria-hidden className="size-5" />
       </CaseSheetClose>
     </div>
+    </>
   );
 
   if (mode === "page") {
@@ -61,7 +65,7 @@ export async function CaseSheet({
       <CaseSheetEsc href={closeHref} back={back} />
       <CaseSheetClose href={closeHref} back={back} label={c$.sheetClose} className="fixed inset-0 hidden cursor-default bg-[#2b2218]/45 backdrop-blur-[2px] sm:block">{null}</CaseSheetClose>
       <div
-        className="relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>div:first-child]:sm:rounded-t-3xl"
+        className="relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>div:first-of-type]:sm:rounded-t-3xl"
         style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}
       >
         {bar}
