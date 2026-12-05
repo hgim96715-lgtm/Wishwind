@@ -67,12 +67,12 @@ export async function qrDataUrl(url: string) {
  * 결과는 같은 글자 조합이면 메모리에 잠시 보관
  */
 const fontCache = new Map<string, Promise<ArrayBuffer>>();
-async function loadFont(weight: 400 | 700, text: string) {
-  const key = `${weight}:${text}`;
+async function loadFont(weight: 400 | 700 | 800, text: string, family = "Noto+Sans+KR") {
+  const key = `${family}:${weight}:${text}`;
   let p = fontCache.get(key);
   if (!p) {
     p = (async () => {
-      const cssUrl = `https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@${weight}&text=${encodeURIComponent(text)}`;
+      const cssUrl = `https://fonts.googleapis.com/css2?family=${family}:wght@${weight}&text=${encodeURIComponent(text)}`;
       const css = await (await fetch(cssUrl)).text();
       const src = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
       if (!src) throw new Error("글꼴을 불러오지 못했습니다");
@@ -83,6 +83,18 @@ async function loadFont(weight: 400 | 700, text: string) {
     p.catch(() => fontCache.delete(key));
   }
   return p;
+}
+
+/** 본문(Noto Sans KR) + 제목용 명조(Nanum Myeongjo 800). 명조는 serifText에 든 글자만 받음 */
+export async function flyerFonts(text: string, serifText: string) {
+  const sans = await koreanFonts(text);
+  const chars = [...new Set(serifText + "0123456789?,. ")].join("");
+  try {
+    const serif = await loadFont(800, chars, "Nanum+Myeongjo");
+    return [...sans, { name: "NanumMyeongjo", data: serif, weight: 800 as const, style: "normal" as const }];
+  } catch {
+    return sans; // 명조를 못 받으면 고딕으로라도 그림
+  }
 }
 
 export async function koreanFonts(text: string) {

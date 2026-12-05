@@ -40,6 +40,11 @@ export async function loadBrand(origin: string) {
   return { logo, icon };
 }
 
+/** 전단지 아래에 서는 바라몽 (사건방 탐정 바라몽 / 정원 바라몽). PNG여야 그려짐 */
+export async function loadBaramong(origin: string, kind: "case" | "missing") {
+  return asset(origin, `/images/flyer/baramong-${kind}.png`);
+}
+
 /** 위쪽 줄: 왼쪽 로고, 오른쪽 이름표(MISSING·CASE FILE 등) */
 export function BrandHeader({ logo, tag, scale = 1 }: { logo: string | null; tag: string; scale?: number }) {
   return (
