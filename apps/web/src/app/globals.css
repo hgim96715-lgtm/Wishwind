@@ -722,7 +722,7 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   .case-direct-screen .case-desktop-logo {
     left: max(2.5rem, calc((100% - 48rem) / 2 + 2.5rem));
   }
-  .case-desktop-logo .brand-logo { height: 4.125rem; }
+  .case-desktop-logo .brand-logo { height: 3.5rem; }
 }
 @media (min-width: 640px) {
   .case-file-screen .case-file-topbar,

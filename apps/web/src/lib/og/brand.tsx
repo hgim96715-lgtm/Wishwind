@@ -51,7 +51,7 @@ export function BrandHeader({ logo, tag, scale = 1 }: { logo: string | null; tag
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
       {logo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={logo} width={168 * scale} height={56 * scale} alt="" />
+        <img src={logo} width={129 * scale} height={56 * scale} alt="" />
       ) : (
         <div style={{ display: "flex", fontSize: 34 * scale, fontWeight: 700, color: BRAND.tealDark }}>Wishwind</div>
       )}

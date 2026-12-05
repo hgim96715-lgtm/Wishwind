@@ -308,7 +308,7 @@ export function HomeWindField() {
         <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full" />
 
         <div ref={text} className="pointer-events-none relative mx-auto max-w-5xl px-6 pt-24 md:pt-16">
-          <Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={480} height={160} className="brand-logo home-brand-logo mb-12 hidden h-12 w-auto md:block" />
+          <Image src="/wishwind-logo-light-480.webp" alt="Wishwind" width={480} height={209} className="brand-logo home-brand-logo mb-12 hidden h-16 w-auto md:block" />
           <h1 className="font-display text-[clamp(2.1rem,8.4vw,4.1rem)] font-extrabold leading-[1.22] tracking-[-0.02em] break-keep">
             {t.lines.map((l) => <span key={l} className="block">{l}</span>)}
           </h1>
