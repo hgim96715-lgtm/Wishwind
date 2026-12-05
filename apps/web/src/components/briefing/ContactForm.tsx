@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useLocale } from "@/i18n/client";
 
 type Kind = "QUESTION" | "CORRECTION" | "FEEDBACK" | "REMOVAL";
 type Status = "OPEN" | "ANSWERED" | "CLOSED";
@@ -18,18 +19,23 @@ interface MyInquiry {
   editable: boolean;
 }
 
-const KINDS: { value: Kind; label: string; hint: string }[] = [
-  { value: "REMOVAL", label: "삭제·비공개 요청", hint: "피해자·유족·당사자" },
-  { value: "CORRECTION", label: "정정 요청", hint: "사건 기록에서 틀린 내용" },
-  { value: "QUESTION", label: "문의", hint: "궁금한 점" },
-  { value: "FEEDBACK", label: "의견", hint: "사이트에 바라는 점" },
+const KINDS: { value: Kind; label: string; hint: string; en: string; enHint: string }[] = [
+  { value: "REMOVAL", label: "삭제·비공개 요청", hint: "피해자·유족·당사자", en: "Removal request", enHint: "Victims, families, people involved" },
+  { value: "CORRECTION", label: "정정 요청", hint: "사건 기록에서 틀린 내용", en: "Correction", enHint: "Something wrong in a case file" },
+  { value: "QUESTION", label: "문의", hint: "궁금한 점", en: "Question", enHint: "Something you'd like to know" },
+  { value: "FEEDBACK", label: "의견", hint: "사이트에 바라는 점", en: "Feedback", enHint: "Ideas for the site" },
 ];
 const KIND_LABEL: Record<Kind, string> = { QUESTION: "문의", CORRECTION: "정정 요청", FEEDBACK: "의견", REMOVAL: "삭제·비공개 요청" };
+const KIND_LABEL_EN: Record<Kind, string> = { QUESTION: "Question", CORRECTION: "Correction", FEEDBACK: "Feedback", REMOVAL: "Removal request" };
 const STATUS_LABEL: Record<Status, string> = { OPEN: "확인 중", ANSWERED: "답변 완료", CLOSED: "확인 완료" };
+const STATUS_LABEL_EN: Record<Status, string> = { OPEN: "Being reviewed", ANSWERED: "Answered", CLOSED: "Reviewed" };
 const MAX = 2000;
-const dateFmt = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium" });
+const dateFmt = { ko: new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium" }), en: new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }) };
+const FAIL = { ko: "보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.", en: "Couldn't send. Please try again in a moment." };
 
 export function ContactForm({ initialCase, initialKind }: { initialCase: string; initialKind?: Kind }) {
+  const lang = useLocale();
+  const en = lang === "en";
   const [kind, setKind] = useState<Kind>(initialKind ?? (initialCase ? "CORRECTION" : "QUESTION"));
   const [body, setBody] = useState("");
   const [caseSlug, setCaseSlug] = useState(initialCase);
@@ -56,14 +62,14 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
       });
       const data = (await res.json()) as { message?: string | string[]; mine?: MyInquiry[] };
       if (!res.ok) {
-        setMessage({ ok: false, text: typeof data.message === "string" ? data.message : "보내지 못했습니다. 잠시 뒤 다시 시도해 주세요." });
+        setMessage({ ok: false, text: typeof data.message === "string" && !en ? data.message : FAIL[lang] });
         return;
       }
-      setMessage({ ok: true, text: typeof data.message === "string" ? data.message : "보냈습니다." });
+      setMessage({ ok: true, text: en ? "Sent. Thank you." : typeof data.message === "string" ? data.message : "보냈습니다." });
       setBody("");
       if (data.mine) setMine(data.mine);
     } catch {
-      setMessage({ ok: false, text: "보내지 못했습니다. 잠시 뒤 다시 시도해 주세요." });
+      setMessage({ ok: false, text: FAIL[lang] });
     } finally {
       setPending(false);
     }
@@ -73,7 +79,7 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
     <>
       <form onSubmit={submit} className="mt-8 space-y-4 rounded-xl border border-line bg-surface p-6">
         <fieldset>
-          <legend className="mb-2 text-sm font-medium">어떤 내용인가요?</legend>
+          <legend className="mb-2 text-sm font-medium">{en ? "What is this about?" : "어떤 내용인가요?"}</legend>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {KINDS.map((k) => (
               <label
@@ -90,31 +96,32 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
                   onChange={() => setKind(k.value)}
                   className="sr-only"
                 />
-                <span className="block font-medium">{k.label}</span>
-                <span className="block text-xs text-subtle">{k.hint}</span>
+                <span className="block font-medium">{en ? k.en : k.label}</span>
+                <span className="block text-xs text-subtle">{en ? k.enHint : k.hint}</span>
               </label>
             ))}
           </div>
         </fieldset>
         {kind === "REMOVAL" && (
           <div className="rounded-lg border border-jade/30 bg-jade/5 px-4 py-3 text-sm leading-6 text-muted">
-            <p className="font-semibold text-foreground">이 요청은 다른 문의보다 먼저 확인합니다.</p>
+            <p className="font-semibold text-foreground">{en ? "We review these requests before anything else." : "이 요청은 다른 문의보다 먼저 확인합니다."}</p>
             <p className="mt-1">
-              어느 사건(또는 어느 분의 정보)인지, 어떤 부분을 내리거나 가려 주기를 바라는지 적어 주세요. 신분을 증명할 서류는 받지 않으며,
-              확인이 끝날 때까지 해당 내용을 먼저 비공개로 돌리는 것을 원칙으로 합니다.
+              {en
+                ? "Tell us which case (or whose information) and what you'd like taken down or hidden. We don't ask for proof of identity, and as a rule we hide the content first while we review it."
+                : "어느 사건(또는 어느 분의 정보)인지, 어떤 부분을 내리거나 가려 주기를 바라는지 적어 주세요. 신분을 증명할 서류는 받지 않으며, 확인이 끝날 때까지 해당 내용을 먼저 비공개로 돌리는 것을 원칙으로 합니다."}
             </p>
             <p className="mt-1">
-              답변을 이 페이지가 아닌 곳에서 받기를 원하시면 <a href="mailto:hgim96715@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">메일</a>로 보내 주셔도 됩니다.
+              {en ? <>If you'd rather get a reply somewhere other than this page, you can also <a href="mailto:hgim96715@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">email us</a>.</> : <>답변을 이 페이지가 아닌 곳에서 받기를 원하시면 <a href="mailto:hgim96715@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">메일</a>로 보내 주셔도 됩니다.</>}
             </p>
           </div>
         )}
         {kind !== "FEEDBACK" && (
           <label className="block">
-            <span className="mb-1 block text-sm font-medium">관련 사건 주소 (선택)</span>
+            <span className="mb-1 block text-sm font-medium">{en ? "Related case address (optional)" : "관련 사건 주소 (선택)"}</span>
             <input
               value={caseSlug}
               onChange={(e) => setCaseSlug(e.target.value)}
-              placeholder="예: hwaseong-serial-murders"
+              placeholder={en ? "e.g. hwaseong-serial-murders" : "예: hwaseong-serial-murders"}
               pattern="[a-z0-9\-]*"
               maxLength={200}
               className="w-full rounded-md border border-line bg-white/60 px-3 py-2 text-sm outline-none focus:border-foreground/50"
@@ -122,7 +129,7 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
           </label>
         )}
         <label className="block">
-          <span className="mb-1 block text-sm font-medium">내용</span>
+          <span className="mb-1 block text-sm font-medium">{en ? "Message" : "내용"}</span>
           <textarea
             value={body}
             onChange={(e) => setBody(e.target.value)}
@@ -132,10 +139,10 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
             rows={7}
             placeholder={
               kind === "CORRECTION"
-                ? "어느 부분이 어떻게 다른지, 확인할 수 있는 기사나 자료가 있다면 함께 알려 주세요."
+                ? en ? "What's different, and any article or source we can check." : "어느 부분이 어떻게 다른지, 확인할 수 있는 기사나 자료가 있다면 함께 알려 주세요."
                 : kind === "REMOVAL"
-                ? "예: ○○ 사건 페이지의 피해자 이름과 사진을 내려 주세요. 연락처는 적지 않으셔도 됩니다."
-                : "자유롭게 적어 주세요. 이름, 연락처 같은 개인정보는 적지 말아 주세요."
+                ? en ? "e.g. Please remove the victim's name and photo from the page on the ○○ case. You don't need to leave contact details." : "예: ○○ 사건 페이지의 피해자 이름과 사진을 내려 주세요. 연락처는 적지 않으셔도 됩니다."
+                : en ? "Write freely. Please don't include personal details like your name or contact info." : "자유롭게 적어 주세요. 이름, 연락처 같은 개인정보는 적지 말아 주세요."
             }
             className="w-full rounded-md border border-line bg-white/60 px-3 py-2 text-sm outline-none focus:border-foreground/50"
           />
@@ -153,19 +160,19 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
           disabled={pending || body.trim().length < 5}
           className="rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-surface disabled:opacity-50"
         >
-          {pending ? "보내는 중…" : "보내기"}
+          {pending ? (en ? "Sending…" : "보내는 중…") : en ? "Send" : "보내기"}
         </button>
       </form>
 
       {mine.length > 0 && (
         <section className="mt-10" aria-labelledby="mine-title">
           <h2 id="mine-title" className="text-lg font-semibold">
-            내가 보낸 글
+            {en ? "Your messages" : "내가 보낸 글"}
           </h2>
-          <p className="text-xs text-subtle">이 브라우저에서 보낸 글만 보입니다.</p>
+          <p className="text-xs text-subtle">{en ? "Only messages sent from this browser are shown." : "이 브라우저에서 보낸 글만 보입니다."}</p>
           <ul className="mt-4 space-y-3">
             {mine.map((q) => (
-              <MyInquiryItem key={q.id} item={q} onChange={setMine} />
+              <MyInquiryItem key={q.id} item={q} onChange={setMine} en={en} />
             ))}
           </ul>
         </section>
@@ -174,19 +181,19 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
   );
 }
 
-async function call(path: string, body?: unknown) {
+async function call(path: string, body?: unknown, en = false) {
   const res = await fetch(path, {
     method: body === undefined ? "POST" : "PUT",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body ?? {}),
   });
   const data = (await res.json().catch(() => ({}))) as { message?: string | string[]; mine?: MyInquiry[] };
-  if (!res.ok) throw new Error(typeof data.message === "string" ? data.message : "처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+  if (!res.ok) throw new Error(typeof data.message === "string" && !en ? data.message : en ? "Something went wrong. Please try again in a moment." : "처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
   return data.mine ?? [];
 }
 
 /** 내가 보낸 글 한 장: 관리자가 보기 전이면 고치기, 언제든 지우기 */
-function MyInquiryItem({ item: q, onChange }: { item: MyInquiry; onChange: (mine: MyInquiry[]) => void }) {
+function MyInquiryItem({ item: q, onChange, en }: { item: MyInquiry; onChange: (mine: MyInquiry[]) => void; en: boolean }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(q.body);
   const [pending, setPending] = useState(false);
@@ -199,7 +206,7 @@ function MyInquiryItem({ item: q, onChange }: { item: MyInquiry; onChange: (mine
       onChange(await task());
       setEditing(false);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "처리하지 못했습니다.");
+      setError(e instanceof Error ? e.message : en ? "Something went wrong." : "처리하지 못했습니다.");
     } finally {
       setPending(false);
     }
@@ -208,9 +215,9 @@ function MyInquiryItem({ item: q, onChange }: { item: MyInquiry; onChange: (mine
   return (
     <li className="rounded-xl border border-line bg-surface p-4 text-sm">
       <div className="flex items-center gap-2 text-xs text-muted">
-        <span className="font-medium">{KIND_LABEL[q.kind]}</span>
-        <span>· {q.reply ? "답변이 왔습니다" : q.editable ? "관리자가 아직 보지 않았습니다" : STATUS_LABEL[q.status]}</span>
-        <span className="ml-auto">{dateFmt.format(new Date(q.createdAt))}</span>
+        <span className="font-medium">{en ? KIND_LABEL_EN[q.kind] : KIND_LABEL[q.kind]}</span>
+        <span>· {q.reply ? (en ? "Reply received" : "답변이 왔습니다") : q.editable ? (en ? "Not yet seen by us" : "관리자가 아직 보지 않았습니다") : en ? STATUS_LABEL_EN[q.status] : STATUS_LABEL[q.status]}</span>
+        <span className="ml-auto">{dateFmt[en ? "en" : "ko"].format(new Date(q.createdAt))}</span>
       </div>
       {editing ? (
         <div className="mt-2">
@@ -223,15 +230,15 @@ function MyInquiryItem({ item: q, onChange }: { item: MyInquiry; onChange: (mine
           />
           <div className="mt-2 flex justify-end gap-2">
             <button type="button" onClick={() => { setEditing(false); setDraft(q.body); }} className="rounded-lg px-3 py-1.5 text-xs text-muted hover:bg-black/5">
-              취소
+              {en ? "Cancel" : "취소"}
             </button>
             <button
               type="button"
               disabled={pending || draft.trim().length < 5}
-              onClick={() => run(() => call(`/api/inquiries/${q.id}`, { body: draft }))}
+              onClick={() => run(() => call(`/api/inquiries/${q.id}`, { body: draft }, en))}
               className="rounded-lg bg-foreground px-3 py-1.5 text-xs font-medium text-surface disabled:opacity-50"
             >
-              {pending ? "저장 중입니다" : "수정하기"}
+              {pending ? (en ? "Saving…" : "저장 중입니다") : en ? "Save" : "수정하기"}
             </button>
           </div>
         </div>
@@ -240,7 +247,7 @@ function MyInquiryItem({ item: q, onChange }: { item: MyInquiry; onChange: (mine
       )}
       {q.reply && (
         <div className="mt-3 rounded-lg bg-steel/8 p-3">
-          <p className="text-xs font-semibold text-steel-ink">답변</p>
+          <p className="text-xs font-semibold text-steel-ink">{en ? "Reply" : "답변"}</p>
           <p className="mt-1 whitespace-pre-wrap text-muted">{q.reply}</p>
         </div>
       )}
@@ -248,20 +255,20 @@ function MyInquiryItem({ item: q, onChange }: { item: MyInquiry; onChange: (mine
         <div className="mt-3 flex justify-end gap-3 text-xs text-subtle">
           {q.editable && (
             <button type="button" onClick={() => setEditing(true)} className="hover:text-foreground">
-              수정
+              {en ? "Edit" : "수정"}
             </button>
           )}
           <button
             type="button"
             disabled={pending}
             onClick={() => {
-              if (window.confirm("보낸 글을 지울까요? 지우면 되돌릴 수 없습니다.")) {
-                void run(() => call(`/api/inquiries/${q.id}/delete`));
+              if (window.confirm(en ? "Delete this message? This can't be undone." : "보낸 글을 지울까요? 지우면 되돌릴 수 없습니다.")) {
+                void run(() => call(`/api/inquiries/${q.id}/delete`, undefined, en));
               }
             }}
             className="hover:text-clay-ink"
           >
-            삭제
+            {en ? "Delete" : "삭제"}
           </button>
         </div>
       )}

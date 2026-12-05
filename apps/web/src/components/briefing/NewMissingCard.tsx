@@ -9,10 +9,12 @@ import { useGardenLanterns } from "@/components/missing/useGardenLanterns";
 import { todayMissing } from "@/lib/missing/today";
 import { MissingShare } from "@/components/missing/MissingShare";
 import { NoPhoto } from "@/components/missing/NoPhoto";
+import { useLocale } from "@/i18n/client";
 
 type MissingItem = MissingSummary;
 
 function PersonPhoto({ person }: { person: MissingItem }) {
+  const en = useLocale() === "en";
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   return <div className="relative overflow-hidden bg-[#e9e4da]" style={{ width: 120, height: 150 }}>
@@ -20,22 +22,19 @@ function PersonPhoto({ person }: { person: MissingItem }) {
       <NoPhoto name={person.name} failed={failed} small />
     ) : (
       <>
-        {!loaded && <div role="status" className="flex h-full items-center justify-center text-xs text-[#6b655d]">사진 불러오는 중</div>}
-        <Image src={person.thumbUrl} alt={`${person.name}님 사진`} fill sizes="120px" referrerPolicy="no-referrer" className={`object-cover object-center ${loaded ? "opacity-100" : "opacity-0"}`} unoptimized onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
+        {!loaded && <div role="status" className="flex h-full items-center justify-center text-xs text-[#6b655d]">{en ? "Loading photo" : "사진 불러오는 중"}</div>}
+        <Image src={person.thumbUrl} alt={en ? `Photo of ${person.name}` : `${person.name}님 사진`} fill sizes="120px" referrerPolicy="no-referrer" className={`object-cover object-center ${loaded ? "opacity-100" : "opacity-0"}`} unoptimized onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
       </>
     )}
   </div>;
 }
 
-const dateFmt = new Intl.DateTimeFormat("ko-KR", {
-  timeZone: "Asia/Seoul",
-  year: "numeric",
-  month: "long",
-});
-const formatMissingDate = (iso: string | null) =>
-  iso ? dateFmt.format(new Date(iso)) : null;
+const formatMissingDate = (iso: string | null, en: boolean) =>
+  iso ? new Intl.DateTimeFormat(en ? "en-US" : "ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long" }).format(new Date(iso)) : null;
 
 export function NewMissingCard() {
+  const lang = useLocale();
+  const en = lang === "en";
   const garden = useGardenLanterns(false);
   const missing = useMemo(() => todayMissing(garden.people, garden.day).slice(0, 3), [garden.people, garden.day]);
   const [idx, setIdx] = useState(0);
@@ -47,8 +46,8 @@ export function NewMissingCard() {
   if (missing.length === 0) return null;
 
   const person = missing[idx % missing.length];
-  const regionText = regionLabel(person.region);
-  const dateText = formatMissingDate(person.missingDate);
+  const regionText = regionLabel(person.region, lang);
+  const dateText = formatMissingDate(person.missingDate, en);
 
   return (
     <section aria-labelledby="missing-today-title" className="relative min-w-0 overflow-hidden rounded-3xl bg-surface">
@@ -56,7 +55,7 @@ export function NewMissingCard() {
       <div className="relative flex items-end justify-center overflow-hidden bg-[linear-gradient(180deg,var(--jade-wash),transparent)] px-6 pb-2 pt-12">
         <p id="missing-today-title" className="absolute left-5 top-4 flex items-center gap-2 text-xs font-semibold">
           <span aria-hidden className="size-2 rounded-full bg-[#4fae9f]" />
-          오늘 기억해 주세요
+          {en ? "Remember them today" : "오늘 기억해 주세요"}
         </p>
         <svg aria-hidden viewBox="0 0 40 40" className="absolute right-6 top-10 size-9 opacity-80">
           {["#e0805c", "#4fae9f", "#e3b04f", "#6f97cf"].map((c, i) => (
@@ -71,9 +70,9 @@ export function NewMissingCard() {
       <div className="px-6 pb-6 pt-4 text-center">
         <p className="break-words font-display text-2xl font-extrabold [overflow-wrap:anywhere]">{person.name}</p>
         <p className="mt-1.5 text-sm leading-6 text-muted break-keep">
-          {[person.ageAtMissing != null ? `실종 당시 ${person.ageAtMissing}세` : null, regionText].filter(Boolean).join(", ")}
+          {[person.ageAtMissing != null ? (en ? `${person.ageAtMissing} when missing` : `실종 당시 ${person.ageAtMissing}세`) : null, regionText].filter(Boolean).join(", ")}
         </p>
-        {dateText && <p className="mt-0.5 text-sm text-muted">{dateText} 실종</p>}
+        {dateText && <p className="mt-0.5 text-sm text-muted">{en ? `Missing since ${dateText}` : `${dateText} 실종`}</p>}
 
         <div className="mt-5 flex flex-col items-center gap-2">
           <MissingShare
@@ -85,16 +84,16 @@ export function NewMissingCard() {
               href={`/missing?person=${encodeURIComponent(person.id)}`}
               className="inline-flex min-h-10 items-center justify-center rounded-full bg-background px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line"
             >
-              응원 남기기
+              {en ? "Send support" : "응원 남기기"}
             </Link>
           </MissingShare>
           {missing.length > 1 && (
             <button type="button" onClick={next} className="mt-1 text-xs font-medium text-muted hover:text-foreground">
-              다른 분 보기
+              {en ? "See someone else" : "다른 분 보기"}
             </button>
           )}
         </div>
-        <p className="mt-4 text-[11px] text-subtle">FBI·경찰청 공개 정보를 바탕으로 합니다.</p>
+        <p className="mt-4 text-[11px] text-subtle">{en ? "Based on public records from the FBI and Korean National Police." : "FBI·경찰청 공개 정보를 바탕으로 합니다."}</p>
       </div>
     </section>
   );

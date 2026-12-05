@@ -4,20 +4,22 @@ import { CrimeStats } from "@/components/stats/CrimeStats";
 import { getPoliceCounts } from "@/lib/stats/api";
 import { getBriefing, type Briefing, type BriefingKind, type BriefingPost } from "@/lib/briefing/api";
 import { ApiUnavailableError } from "@/lib/cases/api";
-import { CATEGORY_COLOR, CATEGORY_LABEL, COUNTRY_LABEL, caseRoomCountry, caseStamp, stampOfKey } from "@/lib/cases/labels";
+import { CATEGORY_COLOR, caseLabels, caseRoomCountry, caseStamp, stampOfKey } from "@/lib/cases/labels";
+import { getT } from "@/i18n/server";
+import type { Locale } from "@/i18n/config";
 import type { Country } from "@/lib/cases/types";
 import { LiveNewsWire } from "@/components/briefing/LiveNewsWire";
 import { NewMissingCard } from "@/components/briefing/NewMissingCard";
 
-const KIND: Record<BriefingKind, { label: string; color: string; tab: string }> = {
-  NOTICE: { label: "공지", color: "#4f78a8", tab: "NOTICE" },
-  NEWS: { label: "새 소식", color: "#3f8f84", tab: "NEWS" },
-  CASE_UPDATE: { label: "사건 변경", color: "#c46a4b", tab: "UPDATE" },
-  OPINION: { label: "사람들의 생각", color: "#8a5f8f", tab: "VOICES" },
+const KIND: Record<BriefingKind, { label: string; en: string; color: string; tab: string }> = {
+  NOTICE: { label: "공지", en: "Notice", color: "#4f78a8", tab: "NOTICE" },
+  NEWS: { label: "새 소식", en: "News", color: "#3f8f84", tab: "NEWS" },
+  CASE_UPDATE: { label: "사건 변경", en: "Case update", color: "#c46a4b", tab: "UPDATE" },
+  OPINION: { label: "사람들의 생각", en: "Voices", color: "#8a5f8f", tab: "VOICES" },
 };
 
-const dateFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium" });
-const formatDate = (iso: string | null) => (iso ? dateFmt.format(new Date(iso)) : "");
+const dateFmt = { ko: new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium" }), en: new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", dateStyle: "medium" }) };
+const formatDate = (iso: string | null, locale: Locale = "ko") => (iso ? dateFmt[locale].format(new Date(iso)) : "");
 const POSTS_SHOWN = 3;
 
 /** 홈과 같은 모양의 구역 제목 */
@@ -37,9 +39,9 @@ function SectionHead({ id, title, sub, link }: { id: string; title: string; sub?
   );
 }
 
-export function BriefingSkeleton() {
+export function BriefingSkeleton({ label = "브리핑을 불러오는 중" }: { label?: string }) {
   return (
-    <div className="mt-4 motion-safe:animate-pulse" role="status" aria-label="브리핑을 불러오는 중">
+    <div className="mt-4 motion-safe:animate-pulse" role="status" aria-label={label}>
       <div className="mb-5"><div className="h-8 w-36 rounded bg-line/70" /><div className="mt-2 h-4 w-64 max-w-full rounded bg-line/50" /></div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="overflow-hidden rounded-2xl bg-surface p-6"><div className="h-6 w-3/4 rounded bg-line/70" /><div className="mt-3 h-4 w-full rounded bg-line/50" />{[0, 1, 2].map((i) => <div key={i} className="mt-6 h-12 border-t border-line pt-4"><div className="h-4 w-4/5 rounded bg-line/60" /></div>)}</div>
@@ -50,21 +52,23 @@ export function BriefingSkeleton() {
 }
 
 export async function BriefingFeed() {
+  const { locale } = await getT();
+  const en = locale === "en";
   let data: Briefing;
   try {
     data = await getBriefing();
   } catch (error) {
     // 브리핑룸은 부가 페이지라 API 오류가 나도 페이지 전체를 깨뜨리지 않고 안내만 보여 줌
     console.error(error instanceof ApiUnavailableError ? error.message : error);
-    return <p className="mt-10 text-sm text-muted">브리핑을 불러오지 못했습니다. 잠시 뒤 다시 와 주세요.</p>;
+    return <p className="mt-10 text-sm text-muted">{en ? "Couldn't load the briefing. Please come back in a little while." : "브리핑을 불러오지 못했습니다. 잠시 뒤 다시 와 주세요."}</p>;
   }
   // 경찰청 통계는 곁들이는 정보라 못 받아도 브리핑룸은 그대로 보여 줌 (그 기준 전환 버튼만 빠짐)
   const police = await getPoliceCounts();
   return (
     <div className="mt-4 space-y-20 md:space-y-24">
-      {data.notices.length > 0 && <Notices notices={data.notices} />}
+      {data.notices.length > 0 && <Notices notices={data.notices} locale={locale} />}
       <div>
-        <SectionHead id="feed-title" title="오늘의 소식" sub="국내외 사건·실종 기사와 브리핑룸 글을 모았어요." />
+        <SectionHead id="feed-title" title={en ? "Today's news" : "오늘의 소식"} sub={en ? "Crime and missing-person news from Korea and abroad, plus our briefing posts." : "국내외 사건·실종 기사와 브리핑룸 글을 모았어요."} />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
           <LiveNewsWire initial={{ news: data.news, posts: data.posts }} />
             <div className="min-w-0 lg:sticky lg:top-6 lg:self-start">
@@ -75,25 +79,25 @@ export async function BriefingFeed() {
           {data.posts.length === 0 ? (
             data.news.length === 0 && (
               <p className="rounded-2xl bg-surface px-4 py-12 text-center text-sm text-muted">
-                아직 올라온 브리핑이 없습니다. 새 소식이 생기면 이곳에 정리해 두겠습니다.
+                {en ? "No briefings yet. New updates will be collected here." : "아직 올라온 브리핑이 없습니다. 새 소식이 생기면 이곳에 정리해 두겠습니다."}
               </p>
             )
           ) : (
             <>
               <ul className="space-y-4">
                 {data.posts.slice(0, POSTS_SHOWN).map((p) => (
-                  <PostCard key={p.id} post={p} />
+                  <PostCard key={p.id} post={p} locale={locale} />
                 ))}
               </ul>
               {data.posts.length > POSTS_SHOWN && (
                 <details className="group mt-4">
                   <summary className="inline-flex min-h-10 cursor-pointer list-none items-center rounded-full bg-surface px-4 text-sm font-medium text-muted hover:text-foreground">
-                    <span className="group-open:hidden">브리핑 {data.posts.length - POSTS_SHOWN}개 더 보기</span>
-                    <span className="hidden group-open:inline">접기</span>
+                    <span className="group-open:hidden">{en ? `Show ${data.posts.length - POSTS_SHOWN} more` : `브리핑 ${data.posts.length - POSTS_SHOWN}개 더 보기`}</span>
+                    <span className="hidden group-open:inline">{en ? "Show less" : "접기"}</span>
                   </summary>
                   <ul className="mt-4 space-y-4">
                     {data.posts.slice(POSTS_SHOWN).map((p) => (
-                      <PostCard key={p.id} post={p} />
+                      <PostCard key={p.id} post={p} locale={locale} />
                     ))}
                   </ul>
                 </details>
@@ -102,23 +106,25 @@ export async function BriefingFeed() {
           )}
         </section>
       </div>
-      <RecentCases cases={data.recentCases} />
-      <CrimeStats ourCases={<CaseStats stats={data.stats} embedded />} police={police} />
+      <RecentCases cases={data.recentCases} locale={locale} />
+      <CrimeStats ourCases={<CaseStats stats={data.stats} embedded locale={locale} />} police={police} />
     </div>
   );
 }
 
 
 
-function RecentCases({ cases }: { cases: Briefing["recentCases"] }) {
+function RecentCases({ cases, locale }: { cases: Briefing["recentCases"]; locale: Locale }) {
   if (cases.length === 0) return null;
+  const en = locale === "en";
+  const L = caseLabels(locale);
   return (
     <section aria-labelledby="recent-title">
-      <SectionHead id="recent-title" title="최근 들어온 사건 파일" sub="사건방에 새로 정리된 사건이에요." link={{ href: "/cases", label: "사건방 전체 보기" }} />
+      <SectionHead id="recent-title" title={en ? "New case files" : "최근 들어온 사건 파일"} sub={en ? "Cases recently added to the case room." : "사건방에 새로 정리된 사건이에요."} link={{ href: "/cases", label: en ? "Open the case room" : "사건방 전체 보기" }} />
       <ul className="grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {cases.slice(0, 3).map((c) => {
           const color = CATEGORY_COLOR[c.category];
-          const stamp = caseStamp(c);
+          const stamp = caseStamp(c, locale);
           return (
             <li key={c.slug}>
               {/* 서류철 모양: 위 탭에 사건 종류, 안쪽에 제목과 요약 */}
@@ -127,7 +133,7 @@ function RecentCases({ cases }: { cases: Briefing["recentCases"] }) {
                   className="relative z-10 ml-4 inline-flex w-fit items-center gap-1.5 rounded-t-xl px-3.5 pb-1.5 pt-2 text-xs font-semibold"
                   style={{ backgroundColor: `color-mix(in srgb, ${color} 22%, var(--surface))`, color }}
                 >
-                  {CATEGORY_LABEL[c.category]}
+                  {L.category[c.category]}
                 </span>
                 <span
                   className="flex flex-1 flex-col rounded-2xl border-t-[3px] bg-surface p-5 transition-transform duration-300 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-foreground motion-reduce:transition-none"
@@ -135,8 +141,8 @@ function RecentCases({ cases }: { cases: Briefing["recentCases"] }) {
                 >
                   <span className="flex items-center gap-2 text-xs text-subtle">
                     <span className="rounded-full border px-2 py-px font-semibold" style={{ color: stamp.color, borderColor: `${stamp.color}66` }}>{stamp.label}</span>
-                    <span>{COUNTRY_LABEL[caseRoomCountry(c.country)]}</span>
-                    <span className="ml-auto">{formatDate(c.createdAt)}</span>
+                    <span>{L.country[caseRoomCountry(c.country)]}</span>
+                    <span className="ml-auto">{formatDate(c.createdAt, locale)}</span>
                   </span>
                   <span className="mt-3 block text-lg font-bold leading-snug tracking-tight break-keep group-hover:text-brand-fg">{c.title}</span>
                   <span className="mt-2 line-clamp-3 block text-sm leading-6 text-muted">{c.summary}</span>
@@ -150,18 +156,19 @@ function RecentCases({ cases }: { cases: Briefing["recentCases"] }) {
   );
 }
 
-function Notices({ notices }: { notices: BriefingPost[] }) {
+function Notices({ notices, locale }: { notices: BriefingPost[]; locale: Locale }) {
+  const en = locale === "en";
   return (
-    <section aria-label="공지사항" className="rounded-2xl bg-surface p-5">
+    <section aria-label={en ? "Notices" : "공지사항"} className="rounded-2xl bg-surface p-5">
       <ul className="space-y-3">
         {notices.map((n) => (
           <li key={n.id}>
             <details>
               <summary className="flex cursor-pointer list-none items-center gap-2">
-                {n.isPinned ? <LuPin aria-label="고정" className="size-4 text-steel-ink" /> : <span className="text-steel-ink">•</span>}
-                <span className="text-xs font-semibold text-steel-ink">공지</span>
+                {n.isPinned ? <LuPin aria-label={en ? "Pinned" : "고정"} className="size-4 text-steel-ink" /> : <span className="text-steel-ink">•</span>}
+                <span className="text-xs font-semibold text-steel-ink">{en ? "Notice" : "공지"}</span>
                 <span className="font-medium">{n.title}</span>
-                <span className="ml-auto shrink-0 text-xs text-subtle">{formatDate(n.publishedAt)}</span>
+                <span className="ml-auto shrink-0 text-xs text-subtle">{formatDate(n.publishedAt, locale)}</span>
               </summary>
               <p className="mt-2 whitespace-pre-wrap pl-6 text-sm leading-relaxed text-muted">{n.body}</p>
             </details>
@@ -173,23 +180,24 @@ function Notices({ notices }: { notices: BriefingPost[] }) {
 }
 
 /** 사건 파일 메모지처럼 보이는 카드. 왼쪽 색 띠로 종류를 구분하고 글자 라벨도 함께 씀 */
-function PostCard({ post }: { post: BriefingPost }) {
+function PostCard({ post, locale }: { post: BriefingPost; locale: Locale }) {
+  const en = locale === "en";
   const kind = KIND[post.kind];
   const long = post.body.length > 220;
   return (
     <li id={`post-${post.id}`} className="scroll-mt-24 rounded-2xl bg-surface p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span aria-hidden className="size-2 rounded-full" style={{ backgroundColor: kind.color }} />
-        <span className="font-semibold" style={{ color: kind.color }}>{kind.label}</span>
-        {post.isPinned && <LuPin aria-label="고정" className="size-3.5 text-subtle" />}
-        <span className="ml-auto text-subtle">{formatDate(post.publishedAt)}</span>
+        <span className="font-semibold" style={{ color: kind.color }}>{en ? kind.en : kind.label}</span>
+        {post.isPinned && <LuPin aria-label={en ? "Pinned" : "고정"} className="size-3.5 text-subtle" />}
+        <span className="ml-auto text-subtle">{formatDate(post.publishedAt, locale)}</span>
       </div>
       <h3 className="mt-2.5 text-lg font-bold leading-snug break-keep">{post.title}</h3>
       {long ? (
         <details className="group mt-2">
           <summary className="cursor-pointer list-none text-sm leading-relaxed text-muted">
             <span className="group-open:hidden">
-              {post.body.slice(0, 200)}… <span className="font-semibold text-jade-ink">더 읽기</span>
+              {post.body.slice(0, 200)}… <span className="font-semibold text-jade-ink">{en ? "Read more" : "더 읽기"}</span>
             </span>
           </summary>
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted">{post.body}</p>
@@ -199,7 +207,7 @@ function PostCard({ post }: { post: BriefingPost }) {
       )}
       {post.case && (
         <Link href={`/cases/${post.case.slug}`} className="mt-3 inline-block text-sm text-brand-fg transition-opacity hover:opacity-70">
-          {post.case.title} 사건 파일 보기
+          {en ? `Open the case file: ${post.case.title}` : `${post.case.title} 사건 파일 보기`}
         </Link>
       )}
     </li>
@@ -217,17 +225,19 @@ function countryCounts(rows: { key: Country; count: number }[]) {
   return [...merged.entries()].sort(([a, x], [b, y]) => (a === "OTHER" ? 1 : b === "OTHER" ? -1 : y - x));
 }
 
-function CaseStats({ stats, embedded = false }: { stats: Briefing["stats"]; embedded?: boolean }) {
+function CaseStats({ stats, embedded = false, locale }: { stats: Briefing["stats"]; embedded?: boolean; locale: Locale }) {
+  const en = locale === "en";
+  const L = caseLabels(locale);
   const max = Math.max(1, ...stats.byCategory.map((c) => c.count));
   return (
     <section aria-labelledby="case-mix-title" className={embedded ? "" : "rounded-xl border border-line bg-surface p-5"}>
-      <h3 id="case-mix-title" className="font-semibold">어떤 사건이 많을까요?</h3>
-      <p className="mt-1 text-xs text-subtle">공개된 사건 파일 {stats.total}건 기준</p>
+      <h3 id="case-mix-title" className="font-semibold">{en ? "Which cases are most common?" : "어떤 사건이 많을까요?"}</h3>
+      <p className="mt-1 text-xs text-subtle">{en ? `Based on ${stats.total} published case files` : `공개된 사건 파일 ${stats.total}건 기준`}</p>
       <ul className="mt-4 space-y-2.5">
         {stats.byCategory.map((c) => (
           <li key={c.key} className="text-sm">
             <div className="flex justify-between">
-              <span>{CATEGORY_LABEL[c.key]}</span>
+              <span>{L.category[c.key]}</span>
               <span className="tabular-nums text-muted">{c.count}</span>
             </div>
             <div className="mt-1 h-1.5 rounded-full bg-line/60">
@@ -238,7 +248,7 @@ function CaseStats({ stats, embedded = false }: { stats: Briefing["stats"]; embe
       </ul>
       <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
         {stats.byStatus.map((s) => {
-          const stamp = stampOfKey(s.key);
+          const stamp = stampOfKey(s.key, locale);
           if (!stamp) return null;
           return (
             <span
@@ -252,7 +262,7 @@ function CaseStats({ stats, embedded = false }: { stats: Briefing["stats"]; embe
         })}
       </div>
       <p className="mt-3 text-xs text-subtle">
-        {countryCounts(stats.byCountry).map(([k, n]) => `${COUNTRY_LABEL[k]} ${n}`).join(" · ")}
+        {countryCounts(stats.byCountry).map(([k, n]) => `${L.country[k]} ${n}`).join(" · ")}
       </p>
     </section>
   );

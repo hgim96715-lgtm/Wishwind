@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import type { Briefing, BriefingKind } from "@/lib/briefing/api";
 import type { BoardItem } from "@/components/briefing/DepartureBoard";
 import { MoreToggle } from "@/components/briefing/MoreToggle";
+import { useLocale } from "@/i18n/client";
 
-const KIND: Record<BriefingKind, { label: string; color: string; tab: string }> = {
-  NOTICE: { label: "공지", color: "#4f78a8", tab: "NOTICE" },
-  NEWS: { label: "새 소식", color: "#3f8f84", tab: "NEWS" },
-  CASE_UPDATE: { label: "사건 변경", color: "#c46a4b", tab: "UPDATE" },
-  OPINION: { label: "사람들의 생각", color: "#8a5f8f", tab: "VOICES" },
+const KIND: Record<BriefingKind, { label: string; en: string; color: string; tab: string }> = {
+  NOTICE: { label: "공지", en: "Notice", color: "#4f78a8", tab: "NOTICE" },
+  NEWS: { label: "새 소식", en: "News", color: "#3f8f84", tab: "NEWS" },
+  CASE_UPDATE: { label: "사건 변경", en: "Case update", color: "#c46a4b", tab: "UPDATE" },
+  OPINION: { label: "사람들의 생각", en: "Voices", color: "#8a5f8f", tab: "VOICES" },
 };
 
 const timeFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
@@ -18,13 +19,14 @@ const BOARD_MAX = 10;
 // API가 아직 board를 주지 않는 경우(배포 순서·캐시)에도 페이지가 깨지지 않도록
 
 /** 새 소식과 브리핑 글을 최근 순으로 섞어 안내판에 올릴 10개를 고름 */
-function newsItem(n: Briefing["news"][number]): BoardItem {
+function newsItem(n: Briefing["news"][number], en = false): BoardItem {
   return {
     id: `news-${n.id}`,
     time: formatTime(n.publishedAt),
-    kind: KIND.NEWS.label,
+    kind: en ? KIND.NEWS.en : KIND.NEWS.label,
     kindColor: KIND.NEWS.color,
-    title: n.titleKo ?? n.title,
+    // 영어 화면은 기사 원제목(번역 전)을 보여 줌
+    title: en ? n.title : n.titleKo ?? n.title,
     region: n.region,
     source: n.publisher,
     href: n.url,
@@ -32,18 +34,18 @@ function newsItem(n: Briefing["news"][number]): BoardItem {
   };
 }
 
-function boardItems(data: Pick<Briefing, "news" | "posts">): BoardItem[] {
-  const news = data.news.map((n) => ({ at: n.publishedAt, item: newsItem(n) }));
+function boardItems(data: Pick<Briefing, "news" | "posts">, en = false): BoardItem[] {
+  const news = data.news.map((n) => ({ at: n.publishedAt, item: newsItem(n, en) }));
   const posts = data.posts.map((p) => ({
     at: p.publishedAt,
     item: {
       id: `post-${p.id}`,
       time: formatTime(p.publishedAt),
-      kind: KIND[p.kind].label,
+      kind: en ? KIND[p.kind].en : KIND[p.kind].label,
       kindColor: KIND[p.kind].color,
       title: p.title,
       region: "",
-      source: "브리핑룸",
+      source: en ? "Briefing Room" : "브리핑룸",
       href: p.case ? `/cases/${p.case.slug}` : `#post-${p.id}`,
       external: false,
     },
@@ -56,11 +58,13 @@ function boardItems(data: Pick<Briefing, "news" | "posts">): BoardItem[] {
 
 
 const WIRE_COUNTRY: Record<string, string> = { KR: "한국", US: "미국", GB: "영국", JP: "일본", CN: "기타", OTHER: "기타" };
+const WIRE_COUNTRY_EN: Record<string, string> = { KR: "South Korea", US: "United States", GB: "United Kingdom", JP: "Japan", CN: "Other", OTHER: "Other" };
+const wireCountry = (r: string, en: boolean) => (en ? WIRE_COUNTRY_EN : WIRE_COUNTRY)[r] ?? r;
 
 const VISIBLE = 3;
 const ext = (it: BoardItem) => (it.external ? { target: "_blank", rel: "noreferrer noopener" } : {});
 
-function WireRow({ it }: { it: BoardItem }) {
+function WireRow({ it, en }: { it: BoardItem; en: boolean }) {
   return (
     <li className="border-b border-line last:border-b-0">
       <a href={it.href} {...ext(it)} className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-3 px-6 py-4 transition-colors hover:bg-background/50 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:px-8">
@@ -70,7 +74,7 @@ function WireRow({ it }: { it: BoardItem }) {
           <span className="mt-1.5 flex flex-wrap gap-x-3 text-xs text-muted">
             <span style={{ color: it.kindColor }}>{it.kind}</span>
             {it.source && <span>{it.source}</span>}
-            {it.region && <span>{WIRE_COUNTRY[it.region] ?? it.region}</span>}
+            {it.region && <span>{wireCountry(it.region, en)}</span>}
           </span>
         </span>
       </a>
@@ -79,12 +83,12 @@ function WireRow({ it }: { it: BoardItem }) {
 }
 
 /** 오늘의 소식: 맨 위 한 건은 크게, 이어지는 소식은 시각 순 목록. 나머지 기사는 펼쳐 봄 */
-function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] }) {
+function NewsWire({ items, news, en }: { items: BoardItem[]; news: Briefing["news"]; en: boolean }) {
   if (items.length === 0) return null;
   const [lead, ...rest] = items;
   // 처음엔 세 건만 보이고, 나머지 소식과 판에 오르지 않은 기사는 '더 보기'로 펼침
   const onBoard = new Set(items.map((i) => i.href));
-  const more = [...rest.slice(VISIBLE), ...news.filter((n) => !onBoard.has(n.url)).map(newsItem)];
+  const more = [...rest.slice(VISIBLE), ...news.filter((n) => !onBoard.has(n.url)).map((n) => newsItem(n, en))];
   return (
     <div className="min-w-0 overflow-hidden rounded-3xl bg-surface">
       <a href={lead.href} {...ext(lead)} className="group block px-6 pb-7 pt-6 sm:px-8 sm:pt-8">
@@ -95,7 +99,7 @@ function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] 
           </span>
           <span className="font-semibold" style={{ color: lead.kindColor }}>{lead.kind}</span>
           <span className="tabular-nums text-subtle">{lead.time}</span>
-          {lead.region && <span className="text-subtle">{WIRE_COUNTRY[lead.region] ?? lead.region}</span>}
+          {lead.region && <span className="text-subtle">{wireCountry(lead.region, en)}</span>}
         </p>
         <h3 className="mt-4 font-display text-[clamp(1.45rem,4.2vw,2.1rem)] font-extrabold leading-[1.35] tracking-[-0.01em] break-keep group-hover:text-brand-fg">
           {lead.title}
@@ -104,13 +108,13 @@ function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] 
       </a>
       {rest.length > 0 && (
         <ol className="border-t border-line">
-          {rest.slice(0, VISIBLE).map((it) => <WireRow key={it.id} it={it} />)}
+          {rest.slice(0, VISIBLE).map((it) => <WireRow key={it.id} it={it} en={en} />)}
         </ol>
       )}
       {more.length > 0 && (
         <MoreToggle count={more.length}>
           <ol className="border-t border-line">
-            {more.map((it) => <WireRow key={it.id} it={it} />)}
+            {more.map((it) => <WireRow key={it.id} it={it} en={en} />)}
           </ol>
         </MoreToggle>
       )}
@@ -122,6 +126,7 @@ function NewsWire({ items, news }: { items: BoardItem[]; news: Briefing["news"] 
 type NewsData = Pick<Briefing, "news" | "posts">;
 
 export function LiveNewsWire({ initial }: { initial: NewsData }) {
+  const en = useLocale() === "en";
   const [data, setData] = useState(initial);
   useEffect(() => {
     let controller: AbortController | null = null;
@@ -143,5 +148,5 @@ export function LiveNewsWire({ initial }: { initial: NewsData }) {
     document.addEventListener("visibilitychange", onVisible);
     return () => { clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); controller?.abort(); };
   }, []);
-  return <NewsWire items={boardItems(data)} news={data.news} />;
+  return <NewsWire items={boardItems(data, en)} news={data.news} en={en} />;
 }

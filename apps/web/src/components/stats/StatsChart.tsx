@@ -24,7 +24,7 @@ const fmt = (v: number) => v.toLocaleString("ko-KR", { maximumFractionDigits: 1 
  * 선 차트. 가로 폭을 재서 그 크기 그대로 그리므로 화면이 넓어져도 글자가 커지지 않음.
  * 세로 눈금은 항상 0부터 시작해 변화가 실제보다 커 보이지 않게 함
  */
-export function StatsChart({ series, suffix = "", label }: { series: ChartSeries[]; suffix?: string; label: string }) {
+export function StatsChart({ series, suffix = "", label, en = false }: { series: ChartSeries[]; suffix?: string; label: string; en?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(640);
   useEffect(() => {
@@ -76,7 +76,7 @@ export function StatsChart({ series, suffix = "", label }: { series: ChartSeries
               <polyline fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" points={line} />
               {s.points.map(([yr, v]) => (
                 <circle key={yr} cx={x(yr)} cy={y(v)} r={yr === last[0] ? 4.5 : 3} fill={yr === last[0] ? "currentColor" : "var(--color-surface)"} stroke="currentColor" strokeWidth={2}>
-                  <title>{`${s.label} ${yr}년 ${fmt(v)}${suffix || "건"}`}</title>
+                  <title>{en ? `${s.label} ${yr}: ${fmt(v)}${suffix}` : `${s.label} ${yr}년 ${fmt(v)}${suffix || "건"}`}</title>
                 </circle>
               ))}
               <text x={x(last[0])} y={y(last[1]) - 11} textAnchor="end" fontSize={12} fontWeight={700} fill="currentColor">
