@@ -74,7 +74,10 @@ function caseMeta(data: CaseDetail) {
   const otherCountry = data.country === "OTHER" && restWords.length > 0;
   const countryLabel = otherCountry ? firstWord : data.country === "OTHER" ? null : COUNTRY_LABEL[data.country];
   const place = otherCountry ? restWords.join(" ") : data.location;
-  return [formatCaseDate(data.occurredAt, data.occurredAtPrecision), countryLabel === "한국" ? null : countryLabel, place].filter(Boolean).join(", ");
+  // 한국 사건은 나라 이름을 빼고, 장소는 앞의 두 어절까지만 (예: '전북특별자치도 전주시')
+  const shortPlace = place ? place.split(" ").slice(0, 2).join(" ") : null;
+  const country = data.country === "KR" ? null : countryLabel?.replace(/^\p{Extended_Pictographic}+\s*|^[\u{1F1E6}-\u{1F1FF}]{2}\s*/u, "");
+  return [formatCaseDate(data.occurredAt, data.occurredAtPrecision), country, shortPlace].filter(Boolean).join(", ");
 }
 
 async function missingFlyer(id: string, origin: string, brand: Brand) {

@@ -122,7 +122,7 @@ function Ground({ baramong, qr, say, caption, scale = 1 }: { baramong: string | 
           // eslint-disable-next-line @next/next/no-img-element
           <img src={baramong} width={b} height={b} style={{ marginLeft: -16 * scale }} alt="" />
         )}
-        <div style={{ display: "flex", flexDirection: "column", position: "relative", marginLeft: 6 * scale, marginBottom: b * 0.35, width: 410 * scale, padding: `${20 * scale}px ${26 * scale}px`, borderRadius: 28 * scale, background: FLYER.card, boxShadow: "0 10px 24px rgba(80,56,20,0.16)", fontSize: 28 * scale, lineHeight: 1.5, color: FLYER.ink, fontWeight: 700 }}>
+        <div style={{ display: "flex", flexDirection: "column", position: "relative", marginLeft: 6 * scale, marginBottom: b * 0.35, width: 480 * scale, padding: `${20 * scale}px ${26 * scale}px`, borderRadius: 28 * scale, background: FLYER.card, boxShadow: "0 10px 24px rgba(80,56,20,0.16)", fontSize: 28 * scale, lineHeight: 1.5, color: FLYER.ink, fontWeight: 700 }}>
           {/* 말풍선 꼬리 (바라몽 쪽) */}
           <div style={{ position: "absolute", left: -12 * scale, top: 40 * scale, width: 28 * scale, height: 28 * scale, background: FLYER.card, transform: "rotate(45deg)" }} />
           <Words text={say} />
@@ -156,8 +156,10 @@ export function CaseFlyer({ d, compact = false }: { d: CaseFlyerData; compact?: 
         <div style={{ display: "flex", flexDirection: "column", flexShrink: 0, position: "relative", marginTop: 52 * s, padding: `${54 * s}px ${56 * s}px ${50 * s}px`, background: FLYER.card, borderRadius: 8, boxShadow: "0 18px 36px rgba(80,56,20,0.18)", transform: "rotate(-1deg)" }}>
           <Tape color={FLYER.tapeYellow} width={190 * s} top={-24 * s} rotate={-3} />
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 26 * s }}>
-            <div style={{ display: "flex", fontSize: 30 * s, color: FLYER.muted }}>{d.meta}</div>
-            <Stamp label={d.stampLabel} color={d.stampColor} size={s * 0.85} />
+            <div style={{ display: "flex", flex: 1, minWidth: 0, marginRight: 24 * s, fontSize: 30 * s, color: FLYER.muted }}>{d.meta}</div>
+            <div style={{ display: "flex", flexShrink: 0 }}>
+              <Stamp label={d.stampLabel} color={d.stampColor} size={s * 0.85} />
+            </div>
           </div>
           <div style={{ display: "flex", fontSize: titleSize, fontFamily: SERIF, fontWeight: 800, lineHeight: 1.3, color: FLYER.ink }}>
             <Words text={d.title} gap="0.3em" />
@@ -241,6 +243,87 @@ export function MissingFlyer({ d }: { d: MissingFlyerData }) {
         <div style={{ display: "flex", flex: 1 }} />
         <Ground baramong={d.baramong} qr={d.qr} say="한 번 더 봐 주세요. 기억이 길을 찾게 도와요" caption="정원에서 자세히 보기" />
         <div style={{ display: "flex", justifyContent: "center", marginTop: 14, fontSize: 22, color: "#5c6f57" }}>자료 출처: {d.source}</div>
+      </div>
+    </Sheet>
+  );
+}
+
+export interface MissingShareData {
+  logo: string | null;
+  baramong: string | null;
+  qr: string;
+  /** 해외 공개 자료만 사진을 넣음. 국내 자료는 사진 자리에 바람개비를 든 바라몽 */
+  photo: string | null;
+  domestic: boolean;
+  name: string;
+  missingOn: string;
+  place: string;
+  tip: string;
+  source: string;
+}
+
+/** 링크 미리보기 (1200×630): 메신저·SNS에 실종자 링크를 붙였을 때 보이는 카드 */
+export function MissingShareCard({ d }: { d: MissingShareData }) {
+  const W = 1200;
+  return (
+    <Sheet width={W} height={630} hills={false}>
+      <svg width={W} height={170} viewBox={`0 0 ${W} 170`} style={{ position: "absolute", left: 0, bottom: 0 }}>
+        <path d={`M0 70 C 240 30 480 50 720 76 S 1080 96 ${W} 60 V170 H0 Z`} fill={FLYER.hillBack} />
+        <path d={`M0 120 C 300 96 600 104 860 124 S 1120 134 ${W} 112 V170 H0 Z`} fill={FLYER.hillFront} />
+      </svg>
+      <div style={{ display: "flex", flex: 1, position: "relative", padding: "38px 56px 34px", gap: 52 }}>
+        {/* 왼쪽: 폴라로이드 (사진 또는 바라몽) */}
+        <div style={{ display: "flex", flexDirection: "column", position: "relative", flexShrink: 0, marginTop: 14, padding: "14px 14px 54px", background: "#ffffff", boxShadow: "0 16px 30px rgba(60,44,24,0.22)", transform: "rotate(-2.5deg)" }}>
+          <Tape color={FLYER.tapeYellow} width={120} top={-18} rotate={4} />
+          {d.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={d.photo} width={300} height={380} style={{ objectFit: "cover" }} alt="" />
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", position: "relative", width: 300, height: 380, overflow: "hidden", backgroundImage: "linear-gradient(180deg, #cfe1dc, #f4ead3)" }}>
+              <svg width={300} height={150} viewBox="0 0 300 150" style={{ position: "absolute", left: 0, bottom: 0 }}>
+                <path d="M0 60 C 70 30 150 40 210 62 S 280 70 300 52 V150 H0 Z" fill={FLYER.hillBack} />
+                <path d="M0 104 C 90 84 170 92 240 106 S 290 110 300 100 V150 H0 Z" fill={FLYER.hillFront} />
+              </svg>
+              {d.baramong && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={d.baramong} width={230} height={230} style={{ position: "relative", marginBottom: 18 }} alt="" />
+              )}
+            </div>
+          )}
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 12, fontSize: 22, fontFamily: SERIF, fontWeight: 800, color: FLYER.ink }}>{d.domestic ? "실종 신고 182 · 긴급할 때 112" : d.name}</div>
+        </div>
+
+        {/* 오른쪽: 이름·날짜·장소·제보처 */}
+        <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <Logo logo={d.logo} width={180} />
+            <div style={{ display: "flex", padding: "8px 20px", borderRadius: 999, background: FLYER.clay, color: "#fffaf0", fontSize: 22, fontWeight: 700 }}>이 분을 찾습니다</div>
+          </div>
+          <div style={{ display: "flex", marginTop: 26, fontSize: d.name.length > 16 ? 46 : 62, fontFamily: SERIF, fontWeight: 800, lineHeight: 1.15, color: FLYER.ink }}>
+            <Words text={d.name} />
+          </div>
+          <div style={{ display: "flex", marginTop: 10, fontSize: 24, color: FLYER.muted }}>{d.missingOn}</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 18 }}>
+            <div style={{ display: "flex", fontSize: 19, fontWeight: 700, color: FLYER.jade }}>마지막으로 본 곳</div>
+            <div style={{ display: "flex", fontSize: 26, color: FLYER.ink }}>{d.place}</div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", position: "relative", marginTop: 26, padding: "20px 26px 18px", background: FLYER.memo, borderRadius: 6, boxShadow: "0 10px 20px rgba(80,56,20,0.14)", transform: "rotate(.8deg)" }}>
+            <Tape color={FLYER.tapeSage} width={96} top={-14} rotate={-3} />
+            <div style={{ display: "flex", fontSize: 19, color: FLYER.muted }}>보셨다면 공식 창구로 알려 주세요</div>
+            <div style={{ display: "flex", marginTop: 4, fontSize: 27, fontWeight: 700, color: FLYER.ink }}>{d.tip}</div>
+          </div>
+          <div style={{ display: "flex", flex: 1 }} />
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ display: "flex", padding: 8, background: "#ffffff", boxShadow: "0 8px 16px rgba(60,44,24,0.18)", transform: "rotate(2deg)" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={d.qr} width={84} height={84} alt="" />
+            </div>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <div style={{ display: "flex", fontSize: 19, fontWeight: 700, color: FLYER.ink }}>실종자들의 정원에서 자세히 보기</div>
+              <div style={{ display: "flex", marginTop: 2, fontSize: 15, color: "#5c6f57" }}>자료 출처: {d.source}</div>
+            </div>
+          </div>
+        </div>
       </div>
     </Sheet>
   );

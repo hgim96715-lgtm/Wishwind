@@ -3,8 +3,9 @@ import { ApiUnavailableError } from "@/lib/cases/api";
 import { getAllMissing, getMissing } from "@/lib/missing/api";
 import { formatMissingDate } from "@/lib/missing/regions";
 import type { MissingSummary } from "@/lib/missing/types";
-import { BRAND, BrandHeader, loadBrand, PinwheelMark } from "@/lib/og/brand";
-import { clip, displayName, imageDataUrl, koreanFonts, qrDataUrl } from "@/lib/og/helpers";
+import { BRAND, BrandHeader, loadBaramong, loadBrand, PinwheelMark } from "@/lib/og/brand";
+import { MissingShareCard, type MissingShareData } from "@/lib/og/flyer-layouts";
+import { clip, displayName, flyerFonts, imageDataUrl, koreanFonts, qrDataUrl } from "@/lib/og/helpers";
 
 /**
  * 실종자들의 정원 링크를 메신저·SNS에 붙였을 때 보이는 미리보기 이미지 (1200×630). Wishwind 로고·바람개비·로고 색으로 꾸밈
@@ -23,7 +24,7 @@ export async function GET(request: Request) {
   try {
     const brand = await loadBrand(url.origin);
     if (person) {
-      const card = await personCard(person, origin, brand);
+      const card = await personCard(person, origin, brand, url.origin);
       if (card) return card;
     }
     return await roomCard(origin, brand);
@@ -127,63 +128,38 @@ async function roomCard(origin: string, brand: Brand) {
   );
 }
 
-async function personCard(id: string, origin: string, brand: Brand) {
+async function personCard(id: string, origin: string, brand: Brand, assetOrigin: string) {
   const data = await getMissing(id);
   if (!data) return null;
   const domestic = data.source === "SAFE182";
-  const photo = domestic ? null : ((data.photoUrl ? await imageDataUrl(data.photoUrl) : null) ?? (data.thumbUrl ? await imageDataUrl(data.thumbUrl) : null));
-  const qr = await qrDataUrl(`${origin}/missing?person=${encodeURIComponent(id)}`);
+  // 국내(경찰청 안전Dream) 자료는 사진 이용 조건 확인 전이라 사진 대신 바람개비를 든 바라몽을 넣음
+  const [photo, qr, baramong] = await Promise.all([
+    domestic ? Promise.resolve(null) : (async () => (data.photoUrl ? await imageDataUrl(data.photoUrl) : null) ?? (data.thumbUrl ? await imageDataUrl(data.thumbUrl) : null))(),
+    qrDataUrl(`${origin}/missing?person=${encodeURIComponent(id)}`),
+    loadBaramong(assetOrigin, "missing"),
+  ]);
   const name = displayName(data.name);
-  const age = data.ageAtMissing != null ? ` · 실종 당시 ${data.ageAtMissing}세` : "";
-  const missingOn = `${data.missingDate ? `${formatMissingDate(data.missingDate)} 실종` : "실종"}${domestic ? age : ""}`;
-  const place = clip(data.lastSeenPlace ?? data.region, 40);
-  const texts = ["이 분을 찾습니다", "실종 신고", "182", "긴급할 때는 112", name, missingOn, "마지막으로 목격된 곳", place, "보셨다면 공식 창구로 알려 주세요", data.tip.label, "QR을 찍으면 실종자들의 정원에서 자세히 볼 수 있습니다", `자료 출처: ${data.sourceLabel}`, "Wishwind"];
-
-  return new ImageResponse(
-    (
-      <Canvas brand={brand}>
-        <BrandHeader logo={brand.logo} tag="이 분을 찾습니다" />
-        <div style={{ display: "flex", flex: 1, marginTop: 22, gap: 40 }}>
-          {photo && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={photo} width={340} height={440} style={{ borderRadius: 28, objectFit: "cover", border: `6px solid ${BRAND.card}` }} alt="" />
-          )}
-          {domestic && (
-            // 국내 자료는 사진 대신 182 안내: 로고의 바다색 카드 위에 바람개비
-            <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", position: "relative", width: 320, height: 440, borderRadius: 28, background: `linear-gradient(165deg, #3f8a7f, ${BRAND.tealDark})`, border: `6px solid ${BRAND.card}`, color: "white", overflow: "hidden" }}>
-              {brand.icon && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={brand.icon} width={96} height={96} style={{ marginBottom: 6 }} alt="" />
-              )}
-              <div style={{ display: "flex", fontSize: 26, fontWeight: 700, color: "#d8ece7" }}>실종 신고</div>
-              <div style={{ display: "flex", fontSize: 128, fontWeight: 700, lineHeight: 1.05 }}>182</div>
-              <div style={{ display: "flex", marginTop: 12, padding: "6px 16px", borderRadius: 999, background: "rgba(255,255,255,0.16)", fontSize: 20, fontWeight: 700 }}>긴급할 때는 112</div>
-            </div>
-          )}
-          <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-            <div style={{ display: "flex", fontSize: name.length > 16 ? 44 : 58, fontWeight: 700, lineHeight: 1.15, color: BRAND.ink }}>{name}</div>
-            <div style={{ display: "flex", marginTop: 10, fontSize: 26, color: BRAND.muted }}>{missingOn}</div>
-            <div style={{ display: "flex", marginTop: 22, fontSize: 20, fontWeight: 700, color: BRAND.teal }}>마지막으로 목격된 곳</div>
-            <div style={{ display: "flex", marginTop: 4, fontSize: 28, color: BRAND.ink }}>{place}</div>
-            <div style={{ display: "flex", flexDirection: "column", marginTop: 22, padding: "16px 22px", borderRadius: 20, background: BRAND.orangeSoft, border: `2px solid #f2c9aa` }}>
-              <div style={{ display: "flex", fontSize: 19, color: "#9a5a33" }}>보셨다면 공식 창구로 알려 주세요</div>
-              <div style={{ display: "flex", marginTop: 2, fontSize: 27, fontWeight: 700, color: "#7a3f1f" }}>{clip(data.tip.label, 30)}</div>
-            </div>
-            <div style={{ flex: 1, display: "flex" }} />
-            <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={qr} width={104} height={104} style={{ borderRadius: 12, background: "white", padding: 8, border: `2px solid ${BRAND.tealSoft}` }} alt="" />
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <div style={{ display: "flex", fontSize: 18, color: BRAND.muted }}>QR을 찍으면 실종자들의 정원에서 자세히 볼 수 있습니다</div>
-                <div style={{ display: "flex", marginTop: 2, fontSize: 15, color: BRAND.subtle }}>{`자료 출처: ${data.sourceLabel}`}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Canvas>
-    ),
-    { width: W, height: H, fonts: await koreanFonts(texts.join("")), headers: photo || domestic ? cacheHeaders : shortCache },
-  );
+  const age = domestic && data.ageAtMissing != null ? `, 실종 당시 ${data.ageAtMissing}세` : "";
+  const d: MissingShareData = {
+    logo: brand.logo,
+    baramong,
+    qr,
+    photo,
+    domestic,
+    name,
+    missingOn: `${data.missingDate ? `${formatMissingDate(data.missingDate)} 실종` : "실종"}${age}`,
+    place: clip(data.lastSeenPlace ?? data.region, 28),
+    tip: clip(data.tip.label, 26),
+    source: data.sourceLabel,
+  };
+  const sans = ["이 분을 찾습니다", d.missingOn, "마지막으로 본 곳", d.place, "보셨다면 공식 창구로 알려 주세요", d.tip, "실종자들의 정원에서 자세히 보기", `자료 출처: ${d.source}`, "Wishwind"].join("");
+  const serif = [name, "실종 신고 182 · 긴급할 때 112"].join("");
+  return new ImageResponse(<MissingShareCard d={d} />, {
+    width: W,
+    height: H,
+    fonts: await flyerFonts(sans, serif),
+    headers: photo || domestic ? cacheHeaders : shortCache,
+  });
 }
 
 const cacheHeaders = { "cache-control": "public, max-age=600, s-maxage=3600" };
