@@ -84,25 +84,28 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
     const prevMetas = metas.map((m) => ({ m, content: m.content, media: m.getAttribute("media") }));
     const prevHtmlBg = document.documentElement.style.backgroundColor;
+    const prevHtmlImage = document.documentElement.style.backgroundImage;
     if (panelBg) {
       metas.forEach((m) => { m.removeAttribute("media"); m.content = panelBg; });
       document.documentElement.style.backgroundColor = panelBg;
+      document.documentElement.style.backgroundImage = "none";
     }
     return () => {
       html.overflow = prevOverflow;
       document.documentElement.classList.remove("site-menu-open");
       prevMetas.forEach(({ m, content, media }) => { m.content = content; if (media) m.setAttribute("media", media); });
       document.documentElement.style.backgroundColor = prevHtmlBg;
+      document.documentElement.style.backgroundImage = prevHtmlImage;
     };
   }, [open]);
 
   // 머리말이 다른 쌓임 맥락(z-20) 안에 있어서, 페이지의 카드(z-30 등)가 메뉴 위로 올라오던 문제 → body로 꺼내 그림
   if (!open || typeof document === "undefined") return null;
   return createPortal(
-    <>
+    <div className="site-drawer-layer fixed inset-0 z-50">
       {open && (
         <div
-          className="site-drawer-backdrop fixed inset-0 z-40 touch-none bg-black/40 backdrop-blur-sm"
+          className="absolute inset-0 touch-none bg-black/40 backdrop-blur-sm"
           onClick={onClose}
           aria-hidden
         />
@@ -114,8 +117,8 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         // h-dvh는 아이폰 도구 막대가 접히는 순간 화면보다 짧아져 아래가 비었음 → 위·아래 끝에 붙임 (inset-y-0)
         // 안의 링크(관리실로 돌아가기처럼 바깥에서 받은 링크 포함)를 누르면 메뉴를 먼저 닫음
         onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) onClose(); }}
-        className="site-drawer fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-[-12px_0_32px_-12px_rgb(0_0_0/0.35)] transition-transform duration-300"
-        style={{ transform: open ? "translateX(0)" : "translateX(100%)", backgroundImage: "linear-gradient(var(--dots) 1px, transparent 1px), linear-gradient(90deg, var(--dots) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+        className="site-drawer absolute inset-y-0 right-0 flex w-[min(20rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-[-12px_0_32px_-12px_rgb(0_0_0/0.35)]"
+        style={{ backgroundImage: "linear-gradient(var(--dots) 1px, transparent 1px), linear-gradient(90deg, var(--dots) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
       >
         <div className="flex items-center gap-3 border-b border-dashed border-ink-faint/70 px-5 pb-4 pt-6">
           <Image src="/images/brand/icon-512.png" alt="" width={96} height={96} className="size-12 shrink-0 rotate-[-4deg] rounded-full object-cover shadow-[0_3px_8px_-2px_rgb(0_0_0/0.35)] ring-2 ring-surface" />
@@ -130,7 +133,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           </button>
         </div>
 
-        <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+5rem)]">
+        <nav className="shrink-0 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+2rem)]">
           <button
             type="button"
             onClick={() => { toggle(); onClose(); }}
@@ -177,7 +180,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           </a>
         </nav>
       </div>}
-    </>,
+    </div>,
     document.body,
   );
 }
