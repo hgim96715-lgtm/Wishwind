@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LuChevronDown } from "react-icons/lu";
+import { LuChevronDown, LuMapPin } from "react-icons/lu";
 import { formatCaseDate } from "@/lib/cases/labels";
 import type { TimelineEvent } from "@/lib/cases/types";
 
@@ -10,13 +10,13 @@ type Pt = [number, number];
 /** 지도 위 길: 점들을 지그재그로 놓고 부드러운 곡선으로 이음 (실제 지리 좌표가 아닌 '사건의 흐름' 길) */
 function route(n: number, vertical: boolean): { pts: Pt[]; d: string; w: number; h: number } {
   const w = vertical ? 240 : 340;
-  const h = vertical ? 320 : 110;
+  const h = vertical ? 320 : 130;
   const pts: Pt[] = Array.from({ length: n }, (_, i) => {
     const t = n === 1 ? 0.5 : i / (n - 1);
     const wobble = Math.sin(i * 2.3 + 0.7) * 0.12;
     return vertical
       ? [w * (i % 2 === 0 ? 0.28 + wobble : 0.72 + wobble), 34 + t * (h - 68)]
-      : [30 + t * (w - 60), h * (i % 2 === 0 ? 0.36 + wobble : 0.66 + wobble)];
+      : [30 + t * (w - 60), h * (i % 2 === 0 ? 0.5 + wobble : 0.72 + wobble)];
   });
   let d = `M ${pts[0][0]} ${pts[0][1]}`;
   for (let i = 1; i < pts.length; i++) {
@@ -27,68 +27,63 @@ function route(n: number, vertical: boolean): { pts: Pt[]; d: string; w: number;
   return { pts, d, w, h };
 }
 
-/** 수채화 종이 지도: 읽은 사건까지 길이 그려지고, 지금 사건 자리에 핀이 찍힘 */
-function RouteMap({ count, active, vertical, caption }: { count: number; active: number; vertical: boolean; caption?: string | null }) {
+/** 압정으로 꽂은 종이 지도: 읽은 사건까지 길이 이어지고, 지금 읽는 사건 자리에 압정이 꽂힘 */
+function RouteMap({ count, active, vertical, caption, dateLabel }: { count: number; active: number; vertical: boolean; caption?: string | null; dateLabel?: string }) {
   const { pts, d, w, h } = useMemo(() => route(count, vertical), [count, vertical]);
   const progress = count <= 1 ? 100 : (active / (count - 1)) * 100;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="block h-full w-full" role="img" aria-label={`사건의 흐름 ${count}단계 중 ${active + 1}번째`}>
-      {/* 종이와 수채 번짐 */}
-      <rect x="0" y="0" width={w} height={h} rx="14" style={{ fill: "var(--surface)" }} />
-      <g opacity="0.55">
-        <ellipse cx={w * 0.78} cy={h * 0.22} rx={w * 0.22} ry={h * 0.13} style={{ fill: "var(--hill-mid)" }} />
-        <ellipse cx={w * 0.18} cy={h * 0.72} rx={w * 0.2} ry={h * 0.16} style={{ fill: "var(--hill-back)" }} opacity="0.6" />
-        <ellipse cx={w * 0.62} cy={h * 0.84} rx={w * 0.16} ry={h * 0.08} style={{ fill: "var(--sky-top)" }} />
-      </g>
-      {/* 등고선 */}
-      <g style={{ fill: "none", stroke: "var(--line)" }} strokeWidth="1">
-        <path d={`M 0 ${h * 0.3} Q ${w * 0.3} ${h * 0.2} ${w * 0.55} ${h * 0.34} T ${w} ${h * 0.28}`} />
-        <path d={`M 0 ${h * 0.55} Q ${w * 0.35} ${h * 0.45} ${w * 0.6} ${h * 0.6} T ${w} ${h * 0.52}`} />
-        <path d={`M 0 ${h * 0.8} Q ${w * 0.25} ${h * 0.72} ${w * 0.5} ${h * 0.84} T ${w} ${h * 0.78}`} />
-      </g>
-      {/* 아직 가지 않은 길 (점선) */}
-      <path d={d} style={{ fill: "none", stroke: "var(--subtle)" }} strokeOpacity="0.55" strokeWidth="2" strokeDasharray="4 6" strokeLinecap="round" />
-      {/* 지나온 길 */}
-      <path
-        d={d}
-        pathLength={100}
-        style={{ fill: "none", stroke: "var(--brand-fg)" }}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeDasharray="100"
-        strokeDashoffset={100 - progress}
-        className="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none"
-      />
-      {pts.map(([x, y], i) => {
-        const past = i < active;
-        const now = i === active;
-        return (
-          <g key={i} transform={`translate(${x} ${y})`}>
-            {now && <circle r="15" opacity="0.18" className="animate-[pin-ring_1.6s_ease-out_infinite] motion-reduce:animate-none" style={{ fill: "var(--brand-fg)", transformBox: "fill-box", transformOrigin: "center" }} />}
-            <circle
-              r={now ? 10 : 7.5}
-              style={{ fill: past || now ? "var(--brand-fg)" : "var(--surface)", stroke: past || now ? "var(--brand-fg)" : "var(--subtle)" }}
-              strokeWidth="1.5"
-              className="transition-all duration-300"
-            />
-            <text textAnchor="middle" dy="0.35em" fontSize={now ? 10 : 8.5} fontWeight="700" style={{ fill: past || now ? "var(--surface)" : "var(--muted)" }}>
-              {i + 1}
-            </text>
-          </g>
-        );
-      })}
-      {/* 나침반 (세로 지도에만) */}
-      {vertical && <g transform={`translate(${w - 22} ${h - 22})`} opacity="0.6">
-        <circle r="10" style={{ fill: "none", stroke: "var(--subtle)" }} />
-        <path d="M0 -8 L2.5 0 L0 8 L-2.5 0 Z" style={{ fill: "var(--subtle)" }} />
-        <text y="-12" textAnchor="middle" fontSize="7" style={{ fill: "var(--subtle)" }}>N</text>
-      </g>}
-      {caption && (
-        <text x="14" y={h - 14} fontSize="10" style={{ fill: "var(--muted)", fontFamily: "var(--font-display)" }}>
-          {caption}
-        </text>
-      )}
-    </svg>
+    <div
+      className="relative h-full w-full rounded-md border border-line bg-paper"
+      style={{ backgroundImage: "radial-gradient(var(--dots) 1.2px, transparent 1.2px)", backgroundSize: "14px 14px" }}
+    >
+      <span aria-hidden className="absolute -top-2 left-1/2 z-10 h-4 w-14 -translate-x-1/2 rotate-[-2deg] bg-[#e3cf8f]/80" />
+      <svg viewBox={`0 0 ${w} ${h}`} className="absolute inset-0 h-full w-full" role="img" aria-label={`사건의 흐름 ${count}단계 중 ${active + 1}번째`} preserveAspectRatio="xMidYMid meet">
+        {/* 가야 할 길 (점선) */}
+        <path d={d} style={{ fill: "none", stroke: "var(--ink-faint)" }} strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" />
+        {/* 지나온 길 */}
+        <path
+          d={d}
+          pathLength={100}
+          style={{ fill: "none", stroke: "var(--brand-fg)" }}
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray="100"
+          strokeDashoffset={100 - progress}
+          className="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none"
+        />
+        {pts.map(([x, y], i) => {
+          const past = i < active;
+          const now = i === active;
+          return (
+            <g key={i} transform={`translate(${x} ${y})`}>
+              {now ? (
+                <>
+                  <ellipse rx="9" ry="3.5" cy="1" opacity="0.25" style={{ fill: "var(--foreground)" }} />
+                  <path d="M 0 0 C -3 -6, -11 -10, -11 -18 A 11 11 0 1 1 11 -18 C 11 -10, 3 -6, 0 0 Z" style={{ fill: "var(--brand-fg)" }} />
+                  <circle cy="-18" r="7" style={{ fill: "var(--paper)" }} />
+                  <text y="-18" textAnchor="middle" dy="0.35em" fontSize="9.5" fontWeight="800" style={{ fill: "var(--brand-fg)" }}>{i + 1}</text>
+                </>
+              ) : (
+                <>
+                  <circle r="7" style={{ fill: past ? "var(--brand-fg)" : "var(--paper)", stroke: past ? "var(--brand-fg)" : "var(--ink-faint)" }} strokeWidth="1.5" strokeDasharray={past ? undefined : "2 2.5"} />
+                  <text textAnchor="middle" dy="0.35em" fontSize="8" fontWeight="700" style={{ fill: past ? "var(--paper)" : "var(--muted)" }}>{i + 1}</text>
+                </>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+      {/* 글자는 SVG 밖(HTML)에 둠: 지도가 줄어도 글자가 같이 작아지거나 늘어나지 않게 */}
+      <div className="pointer-events-none absolute inset-x-3 bottom-2 flex items-end justify-between gap-2">
+        {caption ? (
+          <span className="flex min-w-0 items-center gap-1 font-display text-[13px] font-bold leading-tight text-foreground">
+            <LuMapPin aria-hidden className="size-3.5 shrink-0 text-brand-fg" />
+            <span className="truncate">{caption}</span>
+          </span>
+        ) : <span />}
+        <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted">{dateLabel ? `${dateLabel} · ` : ""}{active + 1}/{count}</span>
+      </div>
+    </div>
   );
 }
 
@@ -181,14 +176,15 @@ export function TimelineView({ items, location }: { items: TimelineEvent[]; loca
       return next;
     });
 
+  const dateLabel = items[active] ? formatCaseDate(items[active].occurredAt, items[active].occurredAtPrecision, "Asia/Seoul") : undefined;
   return (
     <div className="grid gap-6 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10">
       <div className="sticky z-[5] -mx-1 md:mx-0 md:self-start" style={{ top: "calc(var(--sheet-top, 0px) + 4.25rem)" }}>
-        <div className="aspect-[34/11] w-full rounded-[14px] shadow-[0_10px_24px_-16px_rgb(40_30_15/0.5)] md:hidden">
-          <RouteMap count={items.length} active={active} vertical={false} caption={location} />
+        <div className="aspect-[34/13] w-full shadow-[0_10px_24px_-16px_rgb(40_30_15/0.5)] md:hidden">
+          <RouteMap count={items.length} active={active} vertical={false} caption={location} dateLabel={dateLabel} />
         </div>
-        <div className="hidden aspect-[3/4] rounded-[14px] shadow-[0_14px_30px_-18px_rgb(40_30_15/0.55)] md:block">
-          <RouteMap count={items.length} active={active} vertical caption={location} />
+        <div className="hidden aspect-[3/4] shadow-[0_14px_30px_-18px_rgb(40_30_15/0.55)] md:block">
+          <RouteMap count={items.length} active={active} vertical caption={location} dateLabel={dateLabel} />
         </div>
       </div>
 

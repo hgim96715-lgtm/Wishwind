@@ -176,7 +176,7 @@ export const ko = {
     emptyBody: "사건 파일을 정리하고 있습니다. 곧 이곳에 채워집니다.",
     listLoading: "사건 목록을 불러오는 중",
     search: "사건 검색",
-    searchPlaceholder: "사건 이름, 지역, 키워드로 찾아보기",
+    searchPlaceholder: "사건·지역·키워드 검색",
     find: "찾기",
     filters: "조건으로 찾기",
     country: "국가",

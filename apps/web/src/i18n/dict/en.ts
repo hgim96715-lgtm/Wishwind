@@ -176,7 +176,7 @@ export const en: typeof ko = {
     emptyBody: "We're organizing the case files. They'll appear here soon.",
     listLoading: "Loading cases",
     search: "Search cases",
-    searchPlaceholder: "Name, place or keyword",
+    searchPlaceholder: "Name, place, keyword",
     find: "Search",
     filters: "Filter",
     country: "Country",
