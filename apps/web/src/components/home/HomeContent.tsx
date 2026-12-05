@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useEffect, useState } from "react";
-import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail, LuFileSearch, LuSearch, LuNewspaper, LuHistory, LuBookOpen, LuLanguages } from "react-icons/lu";
+import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail, LuFileSearch, LuSearch, LuNewspaper, LuHistory, LuBookOpen } from "react-icons/lu";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
@@ -123,9 +123,9 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
             type="button"
             onClick={() => { toggle(); onClose(); }}
             aria-label={t.nav.switchLangLabel}
-            className="mb-4 flex w-full items-center justify-center gap-2 rounded-lg border border-line py-3 text-sm font-medium text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
+            className="mb-3 flex w-full items-center justify-center gap-2 rounded-md border border-line bg-surface/90 py-3 text-[15px] font-semibold text-foreground shadow-[0_1px_0_rgb(0_0_0/0.04)] transition-colors hover:border-ink-faint active:bg-surface"
           >
-            <LuLanguages aria-hidden className="size-4" />{t.nav.switchLang}
+            {t.nav.switchLang}
           </button>
           <div className="mb-4">{accountLink}</div>
           <ul className="space-y-2">

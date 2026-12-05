@@ -68,7 +68,7 @@ function Cabinet({ pathname, onPick }: { pathname: string; onPick?: () => void }
   return (
     <>
       <div className="flex items-center gap-3 px-5 pb-5 pt-6">
-        <Image src="/images/rooms/login-character.webp" alt="" width={96} height={96} unoptimized className="size-14 shrink-0 object-contain drop-shadow-[0_6px_10px_rgb(0_0_0/0.4)]" />
+        <Image src="/images/rooms/admin-baramong.webp" alt="" width={96} height={96} unoptimized className="size-14 shrink-0 object-contain drop-shadow-[0_6px_10px_rgb(0_0_0/0.4)]" />
         <div className="min-w-0">
           <Link href="/admin" onClick={onPick} className="block font-display text-xl font-extrabold text-[var(--cabinet-ink)]">관리실</Link>
           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[var(--cabinet-sub)]"><span className="ad-lamp" aria-hidden />당직 바라몽 근무 중</p>
@@ -127,7 +127,7 @@ export function AdminNav() {
 
       {/* 휴대폰: 위 막대 + 서랍 */}
       <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-[var(--cabinet-line)] bg-[var(--cabinet)] px-4 py-2.5 text-[var(--cabinet-ink)] md:hidden">
-        <Image src="/images/rooms/login-character.webp" alt="" width={64} height={64} unoptimized className="size-9 shrink-0 object-contain" />
+        <Image src="/images/rooms/admin-baramong.webp" alt="" width={64} height={64} unoptimized className="size-9 shrink-0 object-contain" />
         <div className="min-w-0 flex-1">
           <p className="text-[11px] text-[var(--cabinet-sub)]">{here.group}</p>
           <p className="truncate font-display text-base font-extrabold">{here.label || "관리실"}</p>
