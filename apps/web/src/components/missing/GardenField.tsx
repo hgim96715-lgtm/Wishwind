@@ -142,7 +142,7 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
     const el = probe.current;
     if (!el || !clock) return;
     const f = requestAnimationFrame(() => {
-      if (document.documentElement.dataset.gardenSheet) return; // 카드가 열려 있는 동안엔 카드 쪽 색을 둠
+      if (document.documentElement.dataset.gardenSheet || document.documentElement.classList.contains("site-menu-open")) return; // 카드나 메뉴가 열려 있는 동안엔 해당 화면 색을 둠
       const css = getComputedStyle(el);
       const top = css.color, ground = css.backgroundColor;
       const root = document.documentElement.style;

@@ -85,10 +85,14 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     const prevMetas = metas.map((m) => ({ m, content: m.content, media: m.getAttribute("media") }));
     const prevHtmlBg = document.documentElement.style.backgroundColor;
     const prevHtmlImage = document.documentElement.style.backgroundImage;
+    const prevBodyBg = document.body.style.backgroundColor;
+    const prevBodyImage = document.body.style.backgroundImage;
     if (panelBg) {
       metas.forEach((m) => { m.removeAttribute("media"); m.content = panelBg; });
       document.documentElement.style.backgroundColor = panelBg;
       document.documentElement.style.backgroundImage = "none";
+      document.body.style.backgroundColor = panelBg;
+      document.body.style.backgroundImage = "none";
     }
     return () => {
       html.overflow = prevOverflow;
@@ -96,6 +100,8 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
       prevMetas.forEach(({ m, content, media }) => { m.content = content; if (media) m.setAttribute("media", media); });
       document.documentElement.style.backgroundColor = prevHtmlBg;
       document.documentElement.style.backgroundImage = prevHtmlImage;
+      document.body.style.backgroundColor = prevBodyBg;
+      document.body.style.backgroundImage = prevBodyImage;
     };
   }, [open]);
 
