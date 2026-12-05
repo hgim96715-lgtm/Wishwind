@@ -123,7 +123,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         // h-dvh는 아이폰 도구 막대가 접히는 순간 화면보다 짧아져 아래가 비었음 → 위·아래 끝에 붙임 (inset-y-0)
         // 안의 링크(관리실로 돌아가기처럼 바깥에서 받은 링크 포함)를 누르면 메뉴를 먼저 닫음
         onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) onClose(); }}
-        className="site-drawer absolute inset-y-0 right-0 flex w-[min(18rem,100vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-[-12px_0_32px_-12px_rgb(0_0_0/0.35)]"
+        className="site-drawer absolute inset-y-0 right-0 flex w-[min(16.5rem,82vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-[-12px_0_32px_-12px_rgb(0_0_0/0.35)]"
         style={{ backgroundImage: "linear-gradient(var(--dots) 1px, transparent 1px), linear-gradient(90deg, var(--dots) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
       >
         <div className="flex items-center gap-3 border-b border-dashed border-ink-faint/70 px-5 pb-4 pt-6">
