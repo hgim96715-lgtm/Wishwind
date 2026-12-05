@@ -1,17 +1,20 @@
 import { caseStamp } from "@/lib/cases/labels";
 import type { CaseClosure, CaseStatus } from "@/lib/cases/types";
+import type { Locale } from "@/i18n/config";
 
 /** 사건 파일 위에 찍힌 도장 느낌의 상태 표시 */
 export function StatusStamp({
   status,
   closure,
+  locale = "ko",
   className = "",
 }: {
   status: CaseStatus;
   closure?: CaseClosure | null;
+  locale?: Locale;
   className?: string;
 }) {
-  const stamp = caseStamp({ status, closure });
+  const stamp = caseStamp({ status, closure }, locale);
   return (
     <span
       style={{ "--stamp": stamp.color } as React.CSSProperties}

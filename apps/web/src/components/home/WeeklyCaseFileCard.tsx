@@ -4,18 +4,22 @@ import Link from "@/i18n/Link";
 import { useState } from "react";
 import { FaInstagram } from "react-icons/fa";
 import { LuArrowRight, LuCheck, LuLink, LuUsers } from "react-icons/lu";
-import { CATEGORY_LABEL, COUNTRY_LABEL, caseRoomCountry } from "@/lib/cases/labels";
+import { caseLabels, caseRoomCountry } from "@/lib/cases/labels";
+import { useLocale } from "@/i18n/client";
 import { INSTAGRAM_URL } from "@/lib/site";
 import { percent, weekRangeLabel, type WeeklyPick, type WeeklyResponse } from "@/lib/weekly/types";
 import "./weekly.css";
 
-const fmt = (n: number) => n.toLocaleString("ko-KR");
 
 /**
  * 고르기 전: 보기 버튼 + 참여 인원만 (남의 선택에 휩쓸리지 않게 비율은 숨김)
  * 고른 뒤: 보기별 비율 막대 + 사건 파일로 이어지는 길 + 금요일 결과 공개 안내
  */
 export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
+  const lang = useLocale();
+  const en = lang === "en";
+  const L = caseLabels(lang);
+  const fmt = (n: number) => n.toLocaleString(en ? "en-US" : "ko-KR");
   const [pick, setPick] = useState(initial);
   const [pending, setPending] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -37,10 +41,10 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
         body: JSON.stringify({ choice }),
       });
       const body = (await res.json()) as WeeklyResponse & { message?: string };
-      if (!res.ok || !body.pick) throw new Error(typeof body.message === "string" ? body.message : "저장하지 못했습니다.");
+      if (!res.ok || !body.pick) throw new Error(typeof body.message === "string" ? body.message : en ? "Couldn't save." : "저장하지 못했습니다.");
       setPick(body.pick);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      setError(e instanceof Error ? e.message : en ? "Couldn't save. Try again in a moment." : "저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
     } finally {
       setPending(null);
     }
@@ -49,11 +53,11 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
   const copyLink = async () => {
     try {
       const url = `${window.location.origin}/?utm_source=weekly`;
-      await navigator.clipboard.writeText(`이번 주의 사건 파일: ${pick.case.title}\nQ. ${pick.question}\n${url}`);
+      await navigator.clipboard.writeText(`${en ? "This week's case file" : "이번 주의 사건 파일"}: ${pick.case.title}\nQ. ${pick.question}\n${url}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      setError("링크를 복사하지 못했습니다.");
+      setError(en ? "Couldn't copy the link." : "링크를 복사하지 못했습니다.");
     }
   };
 
@@ -62,31 +66,31 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
       {/* 서류철 탭 */}
       <div className="wk-tab">
         <span className="wk-tab-tape" aria-hidden="true" />
-        <span className="font-display">이번 주의 사건 파일</span>
-        <small>{weekRangeLabel(pick.weekStart, pick.weekEnd)}</small>
+        <span className="font-display">{en ? "This week's case file" : "이번 주의 사건 파일"}</span>
+        <small>{weekRangeLabel(pick.weekStart, pick.weekEnd, lang)}</small>
       </div>
 
       <div className="wk-folder">
         <div className="wk-paper">
           {/* 왼쪽: 사건 */}
           <div className="wk-case">
-            <span className={solved ? "wk-stamp wk-stamp-solved" : "wk-stamp"} aria-hidden="true">{solved ? "해결" : "미제"}</span>
+            <span className={solved ? "wk-stamp wk-stamp-solved" : "wk-stamp"} aria-hidden="true">{solved ? (en ? "Solved" : "해결") : (en ? "Unsolved" : "미제")}</span>
             <h2 id="weekly-title" className="font-display wk-title">
               <Link href={caseHref}>{pick.case.title}</Link>
             </h2>
             <p className="wk-meta">
-              {[COUNTRY_LABEL[caseRoomCountry(pick.case.country)], CATEGORY_LABEL[pick.case.category], pick.case.occurredAt?.slice(0, 4) && `${pick.case.occurredAt.slice(0, 4)}년`].filter(Boolean).join(", ")}
+              {[L.country[caseRoomCountry(pick.case.country)], L.category[pick.case.category], pick.case.occurredAt?.slice(0, 4) && `${pick.case.occurredAt.slice(0, 4)}${en ? "" : "년"}`].filter(Boolean).join(", ")}
             </p>
             <p className="wk-summary">{pick.case.summary}</p>
             {pick.note && <p className="wk-note">{pick.note}</p>}
             <div className="wk-actions">
               <Link href={caseHref} className="wk-open">
-                사건 파일 열기
+                {en ? "Open the case file" : "사건 파일 열기"}
                 <LuArrowRight aria-hidden className="size-4" />
               </Link>
               <button type="button" onClick={() => void copyLink()} className="wk-share">
                 {copied ? <LuCheck aria-hidden className="size-4" /> : <LuLink aria-hidden className="size-4" />}
-                {copied ? "복사했어요" : "친구에게 묻기"}
+                {copied ? (en ? "Copied" : "복사했어요") : (en ? "Ask a friend" : "친구에게 묻기")}
               </button>
             </div>
           </div>
@@ -106,7 +110,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
                     <li key={i}>
                       <button type="button" onClick={() => void choose(i)} disabled={pending !== null} className="wk-choice">
                         <span className="wk-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
-                        <span className="min-w-0 flex-1">{pending === i ? "남기는 중…" : choice}</span>
+                        <span className="min-w-0 flex-1">{pending === i ? (en ? "Saving…" : "남기는 중…") : choice}</span>
                       </button>
                     </li>
                   );
@@ -120,7 +124,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
                     <span className="wk-result-row">
                       <span className="min-w-0 flex-1">
                         {choice}
-                        {mine && <span className="wk-mine">내 선택</span>}
+                        {mine && <span className="wk-mine">{en ? "Your pick" : "내 선택"}</span>}
                       </span>
                       <b className="tabular-nums">{p}%</b>
                     </span>
@@ -133,19 +137,19 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
 
             <p className="wk-count">
               <LuUsers aria-hidden className="size-3.5" />
-              {pick.total > 0 ? <>지금까지 <b>{fmt(pick.total)}명</b>이 골랐어요</> : "첫 번째로 골라 주세요"}
-              {!voted && <span className="wk-hint">고르면 다른 사람들의 선택이 보여요</span>}
+              {pick.total > 0 ? (en ? <><b>{fmt(pick.total)}</b> people have picked so far</> : <>지금까지 <b>{fmt(pick.total)}명</b>이 골랐어요</>) : (en ? "Be the first to pick" : "첫 번째로 골라 주세요")}
+              {!voted && <span className="wk-hint">{en ? "Pick one to see what others chose" : "고르면 다른 사람들의 선택이 보여요"}</span>}
             </p>
 
             {voted && (
               <div className="wk-after">
                 <Link href={`${caseHref}#questions`} className="wk-note-link">
-                  왜 그렇게 생각하는지 수사 노트로 남기기
+                  {en ? "Leave a case note on why you think so" : "왜 그렇게 생각하는지 수사 노트로 남기기"}
                   <LuArrowRight aria-hidden className="size-4" />
                 </Link>
                 <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className="wk-insta">
                   <FaInstagram aria-hidden className="size-3.5" />
-                  금요일에 인스타그램에서 결과를 함께 봐요
+                  {en ? "See the results with us on Instagram on Friday" : "금요일에 인스타그램에서 결과를 함께 봐요"}
                 </a>
               </div>
             )}

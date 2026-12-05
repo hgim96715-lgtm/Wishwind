@@ -5,7 +5,7 @@ import Link from "@/i18n/Link";
 import { useEffect, useRef, useState } from "react";
 import { LuPlay } from "react-icons/lu";
 import { useLang } from "@/components/home/HomeLangContext";
-import { CATEGORY_LABEL, CATEGORY_COLOR, CASE_STAMP } from "@/lib/cases/labels";
+import { CATEGORY_COLOR, CASE_STAMP, caseLabels } from "@/lib/cases/labels";
 import type { CaseCategory, CaseStatus } from "@/lib/cases/types";
 
 export interface ReelItem {
@@ -100,7 +100,8 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
   const { lang } = useLang();
   const showUnsolved = c.category === "OTHER" && c.status === "UNSOLVED";
   const color = showUnsolved ? CASE_STAMP.UNSOLVED.color : (CATEGORY_COLOR[c.category] ?? "#888");
-  const label = showUnsolved ? CASE_STAMP.UNSOLVED.label : CATEGORY_LABEL[c.category];
+  const L = caseLabels(lang);
+  const label = showUnsolved ? L.stamp.UNSOLVED.label : L.category[c.category];
   const year = occurredYear(c.occurredAt);
   const badge = latest && <span className="ml-auto rounded-full bg-current/10 px-2 py-0.5 font-medium">{lang === "en" ? "Latest" : "최근 영상"}</span>;
 

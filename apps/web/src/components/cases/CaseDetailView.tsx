@@ -4,9 +4,11 @@ import { INVESTIGATION_TECHNIQUES } from "@/lib/briefing/techniques";
 import { notFound } from "next/navigation";
 import { LuArrowUpRight, LuGavel, LuMapPin } from "react-icons/lu";
 import { ApiUnavailableError, getCase, getSimilarCases } from "@/lib/cases/api";
+import { getT } from "@/i18n/server";
+import type { Dictionary } from "@/i18n/dictionary";
+import type { Locale } from "@/i18n/config";
 import {
-  CATEGORY_LABEL,
-  COUNTRY_LABEL,
+  caseLabels,
   caseRoomCountry,
   COURT_LEVEL_LABEL,
   SENTENCE_TYPE_LABEL,
@@ -31,19 +33,22 @@ export { CaseDetailSkeleton } from "./CaseDetailSkeleton";
 const IS_DEV = process.env.NODE_ENV === "development";
 
 export async function CaseDetailView({ slug }: { slug: string }) {
+  const { t, locale } = await getT();
+  const c$ = t.cases;
+  const L = caseLabels(locale);
   let data: CaseDetail | null;
   try {
     data = await getCase(slug);
   } catch (error) {
     if (error instanceof ApiUnavailableError) {
       return (
-        <Notice title="수사 본부와 연결이 잠시 끊겼습니다">
+        <Notice title={c$.apiDown}>
           {IS_DEV ? (
             <>
               API 서버가 꺼져 있는 것 같습니다. <code>pnpm dev:api</code>로 서버를 켠 뒤 새로고침해 주세요.
             </>
           ) : (
-            "잠시 후 다시 새로고침해 주세요."
+            c$.retryLater
           )}
         </Notice>
       );
@@ -63,28 +68,28 @@ export async function CaseDetailView({ slug }: { slug: string }) {
 
   // 내용이 없는 탭은 아예 만들지 않음. "아직 없습니다" 화면이 이어지면 비어 있는 사이트로 보이기 때문
   const tabs: CaseTab[] = ([
-    { id: "overview", label: "개요", panel: <OverviewPanel data={data} /> },
+    { id: "overview", label: c$.tabs.overview, panel: <OverviewPanel data={data} t={t} locale={locale} /> },
     data.timeline.length > 0 && {
       id: "timeline",
-      label: "타임라인",
+      label: c$.tabs.timeline,
       count: data.timeline.length,
       panel: <TimelinePanel data={data} />,
     },
     {
       id: "people",
-      label: "인물 · 사실 · 정황",
+      label: c$.tabs.people,
       count: peopleCount || undefined,
       panel: <PeopleFactsPanel data={data} />,
     },
     data.unsolvedQuestions.length > 0 && {
       id: "questions",
-      label: "핵심질문",
+      label: c$.tabs.questions,
       count: data.unsolvedQuestions.length,
       panel: <QuestionsPanel data={data} />,
     },
     relatedCount > 0 && {
       id: "related",
-      label: "관련 콘텐츠",
+      label: c$.tabs.related,
       count: relatedCount,
       panel: <RelatedPanel data={data} />,
     },
@@ -94,13 +99,13 @@ export async function CaseDetailView({ slug }: { slug: string }) {
     <article className="case-detail">
       <header className="pb-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
-          <StatusStamp status={data.status} closure={data.closure} className="!rotate-0" />
-          <span>{CATEGORY_LABEL[data.category]}</span>
-          <span>{COUNTRY_LABEL[caseRoomCountry(data.country)]}</span>
+          <StatusStamp status={data.status} closure={data.closure} locale={locale} className="!rotate-0" />
+          <span>{L.category[data.category]}</span>
+          <span>{L.country[caseRoomCountry(data.country)]}</span>
         </div>
         <h1 className="mt-4 font-display text-[clamp(1.85rem,5.5vw,2.7rem)] font-extrabold leading-[1.25] tracking-[-0.02em] break-keep">{data.title}</h1>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-subtle">
-          <span>{formatCaseDate(data.occurredAt, data.occurredAtPrecision)}</span>
+          <span>{formatCaseDate(data.occurredAt, data.occurredAtPrecision, "UTC", locale)}</span>
           {data.location && <span>{data.location}</span>}
         </p>
         <div className="mt-5">
@@ -109,19 +114,19 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       </header>
 
       <CaseTabs tabs={tabs} />
-      <NextCases category={data.category} slug={data.slug} />
-      <CaseFeedbackLinks slug={data.slug} />
+      <NextCases category={data.category} slug={data.slug} title={c$.nextTitle} />
+      <CaseFeedbackLinks slug={data.slug} t={t} />
     </article>
   );
 }
 
 /** 다 읽은 뒤 이어서 볼 같은 유형 사건 */
-async function NextCases({ category, slug }: { category: string; slug: string }) {
+async function NextCases({ category, slug, title }: { category: string; slug: string; title: string }) {
   const items = await getSimilarCases(category, slug);
   if (items.length === 0) return null;
   return (
     <section aria-labelledby="next-cases-title" className="mt-16 border-t border-line pt-10">
-      <h2 id="next-cases-title" className="font-display text-xl font-extrabold">이어서 펼쳐 볼 사건</h2>
+      <h2 id="next-cases-title" className="font-display text-xl font-extrabold">{title}</h2>
       <ul className="mt-5 grid gap-3">
         {items.map((c) => (
           <li key={c.slug}>
@@ -146,21 +151,22 @@ async function NextCases({ category, slug }: { category: string; slug: string })
 }
 
 /** 사건마다 정정·삭제 요청으로 바로 이어지는 길. 유족이나 당사자가 연락처를 찾아 헤매지 않게 함 */
-function CaseFeedbackLinks({ slug }: { slug: string }) {
+function CaseFeedbackLinks({ slug, t }: { slug: string; t: Dictionary }) {
+  const c$ = t.cases;
   const q = encodeURIComponent(slug);
   return (
-    <aside aria-label="기록 바로잡기" className="mt-14 flex flex-col gap-4 rounded-2xl bg-surface p-5 sm:flex-row sm:items-center sm:gap-5 sm:p-6">
+    <aside aria-label={c$.fixLabel} className="mt-14 flex flex-col gap-4 rounded-2xl bg-surface p-5 sm:flex-row sm:items-center sm:gap-5 sm:p-6">
       <Image src="/images/rooms/contact-character.webp" alt="" width={128} height={128} unoptimized className="size-14 shrink-0 object-contain" />
       <div className="min-w-0 flex-1">
-        <p className="font-display text-lg font-extrabold">기록을 함께 바로잡아 주세요</p>
+        <p className="font-display text-lg font-extrabold">{c$.fixTitle}</p>
         <p className="mt-1 text-sm leading-6 text-muted break-keep">
-          틀린 내용이나 내려야 할 정보가 있다면 알려 주세요. 확인한 뒤 고치거나 내립니다.{" "}
-          <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">운영 원칙</Link>
+          {c$.fixBody}{" "}
+          <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">{c$.principles}</Link>
         </p>
       </div>
       <div className="flex shrink-0 flex-wrap gap-2">
-        <Link href={`/contact?case=${q}&kind=correction`} className="inline-flex min-h-10 items-center rounded-full bg-foreground px-4 text-sm font-semibold text-background transition-opacity hover:opacity-90">정정 요청</Link>
-        <Link href={`/contact?case=${q}&kind=removal`} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm font-semibold transition-colors hover:bg-background">삭제·비공개 요청</Link>
+        <Link href={`/contact?case=${q}&kind=correction`} className="inline-flex min-h-10 items-center rounded-full bg-foreground px-4 text-sm font-semibold text-background transition-opacity hover:opacity-90">{c$.correction}</Link>
+        <Link href={`/contact?case=${q}&kind=removal`} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm font-semibold transition-colors hover:bg-background">{c$.removal}</Link>
       </div>
     </aside>
   );
@@ -254,11 +260,13 @@ function SentencePanel({ data }: { data: CaseDetail }) {
   );
 }
 
-function OverviewPanel({ data }: { data: CaseDetail }) {
+function OverviewPanel({ data, t, locale }: { data: CaseDetail; t: Dictionary; locale: Locale }) {
+  const r = t.cases.record;
+  const L = caseLabels(locale);
   const victimValue =
     data.victims.length === 0 && data.victimCountNote
       ? data.victimCountNote
-      : `${data.victims.length}명`;
+      : r.people(data.victims.length);
   const paragraphs = data.overview?.split(/\n\s*\n/).flatMap((paragraph) => {
     const sentences = paragraph.trim().match(/[^.!?。！？]+[.!?。！？]+(?:[”’"\']+)?(?=\s|$)|[\s\S]+$/g) ?? [];
     if (sentences.length < 4) return [paragraph.trim()];
@@ -276,20 +284,20 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
           <Image src={data.imageData} alt={data.imageAlt} width={900} height={900} unoptimized className="h-auto w-full rounded-lg object-contain" />
           {(data.imageCredit || data.imageSourceUrl) && <figcaption className="mt-3 text-xs leading-5 text-muted">
             {data.imageCredit}{data.imageCredit && data.imageSourceUrl && " · "}
-            {data.imageSourceUrl && <a href={data.imageSourceUrl} target="_blank" rel="noreferrer noopener" className="font-semibold text-jade-ink hover:text-foreground">이미지 출처</a>}
+            {data.imageSourceUrl && <a href={data.imageSourceUrl} target="_blank" rel="noreferrer noopener" className="font-semibold text-jade-ink hover:text-foreground">{t.cases.imageSource}</a>}
           </figcaption>}
         </figure>
       )}
       {/* 카드뉴스처럼 모눈 종이에 적어 테이프로 붙인 기록 카드 (밤에도 종이색 그대로) */}
       <figure className="record-card relative max-w-xl -rotate-[0.6deg] rounded-[4px] bg-[#f6efe0] px-6 pb-5 pt-7 text-[#3d3428] shadow-[0_18px_36px_-20px_rgb(30_20_10/0.6)] [background-image:linear-gradient(rgb(120_100_70/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.08)_1px,transparent_1px)] [background-size:22px_22px] motion-reduce:rotate-0 sm:px-8">
         <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-[1.5deg] rounded-[2px] bg-[#dccaa5]/85" />
-        <figcaption className="font-display text-sm font-extrabold text-[#7a6a52]">사건 기록 카드</figcaption>
+        <figcaption className="font-display text-sm font-extrabold text-[#7a6a52]">{r.card}</figcaption>
         <dl className="mt-2 divide-y divide-dashed divide-[#cdbf9f] text-[15px]">
-          <RecordRow label="일어난 날" value={formatCaseDate(data.occurredAt, data.occurredAtPrecision)} />
-          {data.location && <RecordRow label="장소" value={data.location} />}
-          <RecordRow label="나라" value={COUNTRY_LABEL[caseRoomCountry(data.country)]} />
-          <RecordRow label="사건 유형" value={CATEGORY_LABEL[data.category]} />
-          <RecordRow label="피해자" value={victimValue} />
+          <RecordRow label={r.when} value={formatCaseDate(data.occurredAt, data.occurredAtPrecision, "UTC", locale)} />
+          {data.location && <RecordRow label={r.place} value={data.location} />}
+          <RecordRow label={r.country} value={L.country[caseRoomCountry(data.country)]} />
+          <RecordRow label={r.category} value={L.category[data.category]} />
+          <RecordRow label={r.victims} value={victimValue} />
         </dl>
       </figure>
       {paragraphs && paragraphs.length > 0 && (
@@ -302,7 +310,7 @@ function OverviewPanel({ data }: { data: CaseDetail }) {
           <a href={data.overviewLinkUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex max-w-full items-start gap-1.5 text-sm font-medium leading-6 text-foreground transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:text-base">
             <span className="min-w-0 break-words">{data.overviewLinkLabel}</span>
             <LuArrowUpRight aria-hidden className="mt-1 size-4 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            <span className="sr-only"> (새 창에서 열림)</span>
+            <span className="sr-only">{t.cases.newWindow}</span>
           </a>
         </div>
       )}

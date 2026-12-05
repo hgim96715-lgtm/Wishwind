@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/i18n/client";
 
 export interface CaseTab {
   id: string;
@@ -17,6 +18,7 @@ export interface CaseTab {
  * 목차를 누르면 그 장으로 스크롤함 (탭처럼 내용을 숨기지 않음)
  */
 export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (tabId: string) => void }) {
+  const { t } = useT();
   const [active, setActive] = useState(0);
   const sections = useRef<(HTMLElement | null)[]>([]);
   const nav = useRef<HTMLDivElement>(null);
@@ -84,7 +86,7 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
   return (
     <div>
       <div className="sticky z-10 -mx-5 touch-manipulation border-b border-line bg-background px-5 sm:-mx-10 sm:px-10" style={{ top: "var(--sheet-top, 0px)" }}>
-        <nav ref={nav} aria-label="사건 파일 목차" className="flex gap-1 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav ref={nav} aria-label={t.cases.toc} className="flex gap-1 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {tabs.map((tab, i) => (
             <button
               key={tab.id}
@@ -113,7 +115,7 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
           aria-labelledby={`case-${tab.id}-title`}
           className={`scroll-mt-[calc(var(--sheet-top,0px)+3.75rem)] ${i === 0 ? "pt-8" : "mt-14 border-t border-line pt-12"}`}
         >
-          <p className="text-xs font-semibold text-brand-fg">{i + 1}장</p>
+          <p className="text-xs font-semibold text-brand-fg">{t.cases.chapter(i + 1)}</p>
           <h2 id={`case-${tab.id}-title`} className="mb-6 mt-1 font-display text-2xl font-extrabold">{tab.label}</h2>
           {tab.panel}
         </section>

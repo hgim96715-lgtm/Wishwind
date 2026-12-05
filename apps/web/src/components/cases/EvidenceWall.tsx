@@ -6,12 +6,12 @@ import { useEffect, useMemo, useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
 import {
   CATEGORY_COLOR,
-  CATEGORY_LABEL,
-  COUNTRY_LABEL,
   COUNTRY_ORDER,
+  caseLabels,
   caseRoomCountry,
   caseStamp,
 } from "@/lib/cases/labels";
+import { useT } from "@/i18n/client";
 import type { CaseListItem, Country, MediaCaseItem } from "@/lib/cases/types";
 import { SheetPending } from "./SheetPending";
 
@@ -38,6 +38,7 @@ function recommended(items: CaseListItem[], dayIndex: number, pinnedSlugs: strin
 
 /** 왼쪽 칸: 사진이 있으면 사진, 없으면 일어난 해 */
 function Side({ item, eager }: { item: CaseListItem; eager: boolean }) {
+  const { t } = useT();
   const [failed, setFailed] = useState(false);
   const y = year(item.occurredAt);
   if (item.thumbnailUrl && !failed) {
@@ -47,14 +48,16 @@ function Side({ item, eager }: { item: CaseListItem; eager: boolean }) {
   return (
     <span className="flex h-full flex-col border-r border-line pr-3">
       <span className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-foreground/80 sm:text-[1.85rem]">{y ?? "—"}</span>
-      <span className="mt-1 text-[11px] text-subtle">{y ? "년" : "연도 미상"}</span>
+      <span className="mt-1 text-[11px] text-subtle">{y ? t.cases.yearUnit : t.cases.yearUnknown}</span>
     </span>
   );
 }
 
 /** 사건 기록 카드: 상태 도장·종류, 제목, 두 줄 요약, 장소 */
 function EvidenceCard({ item, href, eager, big = false }: { item: CaseListItem; href: string; eager: boolean; big?: boolean }) {
-  const stamp = caseStamp(item);
+  const { locale } = useT();
+  const L = caseLabels(locale);
+  const stamp = caseStamp(item, locale);
   return (
     <Link
       href={href}
@@ -70,13 +73,13 @@ function EvidenceCard({ item, href, eager, big = false }: { item: CaseListItem; 
           <span className="rounded-[4px] border px-1.5 py-px font-bold" style={{ color: stamp.color, borderColor: `${stamp.color}80` }}>{stamp.label}</span>
           <span className="flex items-center gap-1.5 text-muted">
             <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: CATEGORY_COLOR[item.category] }} />
-            {CATEGORY_LABEL[item.category]}
+            {L.category[item.category]}
           </span>
         </span>
         <span className={`mt-2 font-display font-extrabold leading-snug break-keep group-hover:text-brand-fg ${big ? "text-lg sm:text-xl" : "line-clamp-2 text-[16px]"}`}>{item.title}</span>
         <span className={`mt-1.5 text-sm leading-6 text-muted ${big ? "line-clamp-3" : "line-clamp-2"}`}>{item.summary}</span>
         <span className="mt-auto flex gap-2 pt-3 text-xs text-subtle">
-          <span className="truncate">{item.location ?? COUNTRY_LABEL[caseRoomCountry(item.country)]}</span>
+          <span className="truncate">{item.location ?? L.country[caseRoomCountry(item.country)]}</span>
         </span>
       </span>
       <SheetPending />
@@ -88,6 +91,9 @@ type StatusFilter = "all" | "unsolved" | "closed";
 
 export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtered = false }: { items: CaseListItem[]; pinnedSlugs?: string[]; mediaItems?: MediaCaseItem[]; filtered?: boolean }) {
   const searchParams = useSearchParams();
+  const { t, locale } = useT();
+  const c$ = t.cases;
+  const L = caseLabels(locale);
   const [country, setCountry] = useState<Country | "all">("all");
   const [status, setStatus] = useState<StatusFilter>("all");
   const [shown, setShown] = useState(PAGE);
@@ -123,8 +129,8 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
     <div>
       {picks.length > 0 && (
         <section aria-labelledby="picks-title" className="mb-16">
-          <h2 id="picks-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">오늘 펼쳐 볼 사건</h2>
-          <p className="mt-1.5 text-sm text-muted">{mediaItems[0] ? `「${mediaItems[0].media[0]?.title}」로 알려진 사건부터 꺼내 두었어요.` : "날마다 미제 사건을 먼저 골라 꺼내 둡니다."}</p>
+          <h2 id="picks-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{c$.picksTitle}</h2>
+          <p className="mt-1.5 text-sm text-muted">{mediaItems[0] ? c$.picksFromMedia(mediaItems[0].media[0]?.title ?? "") : c$.picksDaily}</p>
           <ul className="mt-6 grid gap-3 lg:grid-cols-3 lg:gap-4">
             {picks.map((item) => (
               <li key={item.slug}>
@@ -137,29 +143,29 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
 
       <section aria-labelledby="wall-title">
         <div className="flex flex-col gap-1">
-          <h2 id="wall-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{filtered ? "찾은 사건" : "모든 사건 기록"}</h2>
-          <p className="text-sm text-muted">기록된 사건 {items.length}건, 그중 미제 {unsolved}건. 카드를 눌러 사건 파일을 펼쳐 보세요.</p>
+          <h2 id="wall-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{filtered ? c$.found : c$.allRecords}</h2>
+          <p className="text-sm text-muted">{c$.recordsLead(items.length, unsolved)}</p>
         </div>
 
         <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label="나라" className="-mx-6 flex gap-1 overflow-x-auto px-6 [scrollbar-width:none] lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden">
+          <div role="group" aria-label={c$.countryGroup} className="-mx-6 flex gap-1 overflow-x-auto px-6 [scrollbar-width:none] lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden">
             <span className="inline-flex gap-1 rounded-full bg-surface p-1">
               <button type="button" aria-pressed={country === "all"} onClick={() => setCountry("all")} className={chip(country === "all")}>
-                전체 <span className="tabular-nums opacity-60">{items.length}</span>
+                {c$.all} <span className="tabular-nums opacity-60">{items.length}</span>
               </button>
               {COUNTRY_ORDER.filter((c) => counts.get(c)).map((c) => (
                 <button key={c} type="button" aria-pressed={country === c} onClick={() => setCountry(c)} className={chip(country === c)}>
-                  {COUNTRY_LABEL[c]} <span className="tabular-nums opacity-60">{counts.get(c)}</span>
+                  {L.country[c]} <span className="tabular-nums opacity-60">{counts.get(c)}</span>
                 </button>
               ))}
             </span>
           </div>
-          <div role="group" aria-label="상태" className="inline-flex w-fit gap-1 rounded-full bg-surface p-1">
+          <div role="group" aria-label={c$.statusGroup} className="inline-flex w-fit gap-1 rounded-full bg-surface p-1">
             {(
               [
-                ["all", "모두"],
-                ["unsolved", "미제"],
-                ["closed", "끝난 사건"],
+                ["all", c$.any],
+                ["unsolved", c$.unsolved],
+                ["closed", c$.closed],
               ] as const
             ).map(([k, label]) => (
               <button key={k} type="button" aria-pressed={status === k} onClick={() => setStatus(k)} className={chip(status === k)}>
@@ -170,7 +176,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
         </div>
 
         {visible.length === 0 ? (
-          <p className="mt-10 rounded-2xl bg-surface px-6 py-12 text-center text-sm text-muted">이 조건에 맞는 사건이 없어요. 다른 나라나 상태를 골라 보세요.</p>
+          <p className="mt-10 rounded-2xl bg-surface px-6 py-12 text-center text-sm text-muted">{c$.wallEmpty}</p>
         ) : (
           <ul className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4">
             {visible.slice(0, shown).map((item, i) => (
@@ -188,7 +194,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
               onClick={() => setShown((n) => n + PAGE)}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
             >
-              사건 {Math.min(PAGE, visible.length - shown)}건 더 보기
+              {c$.more(Math.min(PAGE, visible.length - shown))}
               <LuChevronDown aria-hidden className="size-4" />
             </button>
           </div>

@@ -10,6 +10,7 @@ import type {
   SuspectStatus,
   VictimStatus,
 } from "./types";
+import type { Locale } from "@/i18n/config";
 
 export const COUNTRY_LABEL: Record<Country, string> = {
   KR: "🇰🇷 한국",
@@ -71,15 +72,16 @@ export function stampKey(status: CaseStatus, closure: CaseClosure | null | undef
 /** API가 구분 값을 아직 주지 않을 때(배포 순서가 어긋날 때) 쓰는 도장 */
 const CLOSED_FALLBACK = { label: "종결", color: "#3f8f84" };
 
-export function caseStamp(c: { status: CaseStatus; closure?: CaseClosure | null }) {
-  if (c.status === "SOLVED" && !c.closure) return CLOSED_FALLBACK;
-  return CASE_STAMP[stampKey(c.status, c.closure)];
+export function caseStamp(c: { status: CaseStatus; closure?: CaseClosure | null }, locale: Locale = "ko") {
+  const stamps = locale === "en" ? CASE_STAMP_EN : CASE_STAMP;
+  if (c.status === "SOLVED" && !c.closure) return locale === "en" ? CLOSED_FALLBACK_EN : CLOSED_FALLBACK;
+  return stamps[stampKey(c.status, c.closure)];
 }
 
 /** 브리핑 통계처럼 키로만 올 때. 예전 API의 SOLVED도 받음, 모르는 키는 null */
-export function stampOfKey(key: string) {
-  if (key === "SOLVED") return CLOSED_FALLBACK;
-  return CASE_STAMP[key as CaseStampKey] ?? null;
+export function stampOfKey(key: string, locale: Locale = "ko") {
+  if (key === "SOLVED") return locale === "en" ? CLOSED_FALLBACK_EN : CLOSED_FALLBACK;
+  return (locale === "en" ? CASE_STAMP_EN : CASE_STAMP)[key as CaseStampKey] ?? null;
 }
 
 /** 관리실에서 고르는 DB 상태값. 끝난 사건은 판결 자료에 따라 판결 확정·수사 종결로 자동 표시됨 */
@@ -135,11 +137,47 @@ export function formatCaseDate(
   iso: string | null,
   precision: DatePrecision,
   timeZone: "UTC" | "Asia/Seoul" = "UTC",
+  locale: Locale = "ko",
 ): string {
-  if (!iso || precision === "UNKNOWN") return "날짜 미상";
+  if (!iso || precision === "UNKNOWN") return locale === "en" ? "Date unknown" : "날짜 미상";
   const date = new Date(iso);
   const options: Intl.DateTimeFormatOptions = { timeZone, year: "numeric" };
   if (precision !== "YEAR") options.month = "long";
   if (precision === "DAY") options.day = "numeric";
-  return new Intl.DateTimeFormat("ko-KR", options).format(date);
+  return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ko-KR", options).format(date);
+}
+
+// ── 영어 화면 라벨 ──────────────────────────────────────────
+
+const CASE_STAMP_EN: Record<CaseStampKey, { label: string; color: string }> = {
+  UNSOLVED: { label: "Unsolved", color: CASE_STAMP.UNSOLVED.color },
+  IN_PROGRESS: { label: "Under investigation", color: CASE_STAMP.IN_PROGRESS.color },
+  ON_TRIAL: { label: "On trial", color: CASE_STAMP.ON_TRIAL.color },
+  VERDICT: { label: "Verdict final", color: CASE_STAMP.VERDICT.color },
+  CLOSED: { label: "Investigation closed", color: CASE_STAMP.CLOSED.color },
+};
+const CLOSED_FALLBACK_EN = { label: "Closed", color: CLOSED_FALLBACK.color };
+
+const EN = {
+  country: { KR: "🇰🇷 South Korea", US: "🇺🇸 United States", JP: "🇯🇵 Japan", CN: "🇨🇳 China", GB: "🇬🇧 United Kingdom", OTHER: "🌐 Other" } as Record<Country, string>,
+  category: { MURDER: "Murder", MISSING: "Missing", KIDNAPPING: "Kidnapping", SEXUAL_CRIME: "Sexual crime", ROBBERY: "Robbery", ARSON: "Arson", TERROR: "Terrorism", FRAUD: "Fraud", OTHER: "Other" } as Record<CaseCategory, string>,
+  stamp: CASE_STAMP_EN,
+  suspect: { SUSPECTED: "Suspected", ARRESTED: "Arrested", INDICTED: "Indicted", CONVICTED: "Convicted", ACQUITTED: "Acquitted", CLEARED: "Cleared", DECEASED: "Deceased", AT_LARGE: "At large" } as Record<SuspectStatus, string>,
+  victim: { DECEASED: "Deceased", INJURED: "Survived (injured)", MISSING: "Missing", FOUND_ALIVE: "Found alive", UNKNOWN: "Unknown" } as Record<VictimStatus, string>,
+  court: { FIRST: "Trial court", APPEAL: "Appeals court", SUPREME: "Supreme Court", OTHER: "Other" } as Record<CourtLevel, string>,
+  sentence: { DEATH: "Death sentence", LIFE: "Life imprisonment", IMPRISONMENT: "Prison term", PROBATION: "Suspended sentence", FINE: "Fine", ACQUITTAL: "Acquitted", OTHER: "Other" } as Record<SentenceType, string>,
+};
+const KO = {
+  country: COUNTRY_LABEL,
+  category: CATEGORY_LABEL,
+  stamp: CASE_STAMP,
+  suspect: SUSPECT_STATUS_LABEL,
+  victim: VICTIM_STATUS_LABEL,
+  court: COURT_LEVEL_LABEL,
+  sentence: SENTENCE_TYPE_LABEL,
+};
+
+/** 언어별 사건 라벨 묶음 */
+export function caseLabels(locale: Locale = "ko") {
+  return locale === "en" ? EN : KO;
 }

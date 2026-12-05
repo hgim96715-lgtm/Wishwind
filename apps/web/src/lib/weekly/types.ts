@@ -38,10 +38,12 @@ export interface AdminWeeklyResponse {
 }
 
 /** "12월 1일 – 12월 7일" */
-export function weekRangeLabel(start: string, end: string) {
+const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+export function weekRangeLabel(start: string, end: string, locale: "ko" | "en" = "ko") {
   const fmt = (iso: string) => {
     const [, m, d] = iso.split("-").map(Number);
-    return `${m}월 ${d}일`;
+    return locale === "en" ? `${MONTHS_EN[m - 1]} ${d}` : `${m}월 ${d}일`;
   };
   return `${fmt(start)} – ${fmt(end)}`;
 }

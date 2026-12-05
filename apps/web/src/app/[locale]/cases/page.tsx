@@ -40,9 +40,9 @@ function CaseFileOverlay({ slug, closeHref }: { slug: string; closeHref: string 
 }
 
 export default async function CasesPage({ searchParams }: PageProps<"/[locale]/cases">) {
-  const { locale } = await getT();
+  const { t, locale } = await getT();
   return (
-    <Suspense fallback={<CaseListSkeleton />}>
+    <Suspense fallback={<CaseListSkeleton label={t.cases.listLoading} />}>
       {searchParams.then((sp) => {
         const filters = parseCaseFilters(sp);
         const file = Array.isArray(sp.file) ? sp.file[0] : sp.file;
@@ -62,7 +62,7 @@ export default async function CasesPage({ searchParams }: PageProps<"/[locale]/c
                 <CaseFiltersForm filters={filters} />
               </section>
               <section className="mt-16 md:mt-20">
-                <Suspense key={JSON.stringify(filters)} fallback={<CaseListSkeleton filtered={hasActiveFilters(filters)} />}>
+                <Suspense key={JSON.stringify(filters)} fallback={<CaseListSkeleton filtered={hasActiveFilters(filters)} label={t.cases.listLoading} />}>
                   <CaseList filters={filters} />
                 </Suspense>
               </section>
