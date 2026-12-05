@@ -70,14 +70,13 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
   // usePathname은 [slug] 같은 동적 페이지를 미리 만드는 중에 빌드를 막음 → 메뉴가 열려(=브라우저일 때) 그릴 때만 주소를 읽음
   const pathname = typeof window === "undefined" ? "/" : window.location.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 
-  // 메뉴가 열린 동안 뒤 페이지가 같이 스크롤되지 않게 제자리에 고정 (아이폰은 body를 고정해야 막힘)
+  // 메뉴가 열린 동안 뒤 페이지 스크롤을 막음. body를 position:fixed로 고정하면 아이폰이 위·아래 막대를 접지 못해
+  // 메뉴 아래가 막대에 가려졌음 → 관리실 메뉴처럼 html 스크롤만 잠그고, 배경 터치는 backdrop의 touch-none으로 막음
   useEffect(() => {
     if (!open) return;
-    const y = window.scrollY;
-    const html = document.documentElement.style, body = document.body.style;
-    const prev = { overflow: html.overflow, position: body.position, top: body.top, width: body.width };
+    const html = document.documentElement.style;
+    const prevOverflow = html.overflow;
     html.overflow = "hidden";
-    body.position = "fixed"; body.top = `-${y}px`; body.width = "100%";
     // 아이폰 위(상태 표시줄·주소창)·아래 막대는 theme-color·바탕색을 보고 칠해짐.
     // 평소엔 풍경 하늘색(초록빛)이라 메뉴 옆에서 따로 놀았음 → 열려 있는 동안만 메뉴 바탕색으로 맞추고 닫으면 되돌림
     const panelBg = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
@@ -89,10 +88,9 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
       document.documentElement.style.backgroundColor = panelBg;
     }
     return () => {
-      html.overflow = prev.overflow; body.position = prev.position; body.top = prev.top; body.width = prev.width;
+      html.overflow = prevOverflow;
       prevMetas.forEach(({ m, content, media }) => { m.content = content; if (media) m.setAttribute("media", media); });
       document.documentElement.style.backgroundColor = prevHtmlBg;
-      window.scrollTo(0, y);
     };
   }, [open]);
 
@@ -102,7 +100,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     <>
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+          className="fixed inset-0 z-40 touch-none bg-black/40 backdrop-blur-sm"
           onClick={onClose}
           aria-hidden
         />
@@ -130,7 +128,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           </button>
         </div>
 
-        <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
+        <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+5rem)]">
           <button
             type="button"
             onClick={() => { toggle(); onClose(); }}
