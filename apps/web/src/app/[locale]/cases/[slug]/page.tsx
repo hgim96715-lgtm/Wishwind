@@ -27,9 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cases/[s
       title: data.title,
       description,
       url: path,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: data.title }],
+      images: [{ url: "/og-image.png?v=2", width: 1200, height: 630, alt: data.title }],
     },
-    twitter: { card: "summary_large_image", title: data.title, description, images: ["/og-image.png"] },
+    twitter: { card: "summary_large_image", title: data.title, description, images: ["/og-image.png?v=2"] },
   };
 }
 
@@ -58,7 +58,7 @@ async function CaseJsonLd({ slug }: { slug: string }) {
         description: data.summary,
         inLanguage: "ko-KR",
         mainEntityOfPage: url,
-        image: `${SITE_URL}/og-image.png`,
+        image: `${SITE_URL}/og-image.png?v=2`,
         ...(data.updatedAt && { dateModified: data.updatedAt }),
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
