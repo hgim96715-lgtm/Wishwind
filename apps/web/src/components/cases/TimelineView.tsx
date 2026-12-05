@@ -11,12 +11,15 @@ type Pt = [number, number];
 function route(n: number, vertical: boolean): { pts: Pt[]; d: string; w: number; h: number } {
   const w = vertical ? 240 : 340;
   const h = vertical ? 320 : 130;
+  // 글자(지역·날짜)가 깔리는 아랫줄과 압정 머리가 들어갈 윗줄을 비워 두고 그 사이에 길을 놓음
+  // 사건이 많으면 위아래 흔들림을 줄여 점들이 서로·글자와 겹치지 않게 함
+  const swing = n > 6 ? 9 : 22;
   const pts: Pt[] = Array.from({ length: n }, (_, i) => {
     const t = n === 1 ? 0.5 : i / (n - 1);
     const wobble = Math.sin(i * 2.3 + 0.7) * 0.12;
     return vertical
-      ? [w * (i % 2 === 0 ? 0.28 + wobble : 0.72 + wobble), 34 + t * (h - 68)]
-      : [30 + t * (w - 60), h * (i % 2 === 0 ? 0.5 + wobble : 0.72 + wobble)];
+      ? [w * (i % 2 === 0 ? 0.28 + wobble : 0.72 + wobble), 44 + t * (h - 110)]
+      : [26 + t * (w - 52), 64 + (i % 2 === 0 ? -swing : swing) + wobble * 20];
   });
   let d = `M ${pts[0][0]} ${pts[0][1]}`;
   for (let i = 1; i < pts.length; i++) {
