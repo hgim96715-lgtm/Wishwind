@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useEffect, useState } from "react";
-import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail } from "react-icons/lu";
+import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail, LuFileSearch, LuSearch, LuNewspaper, LuHistory, LuBookOpen, LuLanguages } from "react-icons/lu";
+import { usePathname } from "next/navigation";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
@@ -55,18 +56,19 @@ const EN = {
 };
 
 const NAV_LINKS = [
-  { href: "/cases", key: "cases" },
-  { href: "/missing", key: "missing" },
-  { href: "/briefing", key: "briefing" },
-  { href: "/changes", key: "changes" },
-  { href: "/contact", key: "contact" },
-  { href: "/principles", key: "principles" },
+  { href: "/cases", key: "cases", icon: LuFileSearch },
+  { href: "/missing", key: "missing", icon: LuSearch },
+  { href: "/briefing", key: "briefing", icon: LuNewspaper },
+  { href: "/changes", key: "changes", icon: LuHistory },
+  { href: "/contact", key: "contact", icon: LuMail },
+  { href: "/principles", key: "principles", icon: LuBookOpen },
 ] as const;
 
 /** 모바일 슬라이드 드로어 */
 function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: () => void; accountLink?: React.ReactNode }) {
   const { toggle } = useLang();
   const { t } = useT();
+  const pathname = usePathname().replace(/^\/en(?=\/|$)/, "") || "/";
 
   // 메뉴가 열린 동안 뒤 페이지가 같이 스크롤되지 않게 제자리에 고정 (아이폰은 body를 고정해야 막힘)
   useEffect(() => {
@@ -100,16 +102,17 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         // h-dvh는 아이폰 도구 막대가 접히는 순간 화면보다 짧아져 아래가 비었음 → 위·아래 끝에 붙임 (inset-y-0)
         // 안의 링크(관리실로 돌아가기처럼 바깥에서 받은 링크 포함)를 누르면 메뉴를 먼저 닫음
         onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) onClose(); }}
-        className="fixed inset-y-0 right-0 z-50 flex w-[min(18rem,100vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-2xl transition-transform duration-300"
+        className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-2xl transition-transform duration-300"
         style={{ transform: open ? "translateX(0)" : "translateX(100%)" }}
       >
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <span className="text-sm font-semibold">{t.nav.menu}</span>
+        <div className="flex items-center gap-3 border-b border-line px-5 pb-4 pt-6">
+          <Image src="/images/brand/icon-512.png" alt="" width={96} height={96} className="size-12 shrink-0 rounded-full object-cover" />
+          <span className="font-display text-xl font-extrabold">{t.nav.menu}</span>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.nav.close}
-            className="rounded-full p-1.5 text-muted transition-colors hover:bg-surface hover:text-foreground"
+            className="ml-auto inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground"
           >
             <LuX className="size-5" />
           </button>
@@ -120,20 +123,23 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
             type="button"
             onClick={() => { toggle(); onClose(); }}
             aria-label={t.nav.switchLangLabel}
-            className="mb-4 w-full rounded-lg border border-line py-2.5 text-sm font-medium text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
+            className="mb-4 flex w-full items-center justify-center gap-2 rounded-lg border border-line py-3 text-sm font-medium text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
           >
-            {t.nav.switchLang}
+            <LuLanguages aria-hidden className="size-4" />{t.nav.switchLang}
           </button>
           <div className="mb-4">{accountLink}</div>
-          <ul className="space-y-1">
+          <ul className="divide-y divide-line/70 border-y border-line/70">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   onClick={onClose}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-surface"
+                  aria-current={pathname === l.href || pathname.startsWith(l.href + "/") ? "page" : undefined}
+                  className="flex items-center gap-3 px-3 py-3.5 text-[15px] font-medium transition-colors hover:bg-surface aria-[current=page]:bg-surface aria-[current=page]:font-bold"
                 >
-                  {t.nav[l.key]}
+                  <l.icon aria-hidden className="size-[18px] shrink-0 text-muted" />
+                  <span className="min-w-0 flex-1">{t.nav[l.key]}</span>
+                  <LuArrowRight aria-hidden className="size-4 shrink-0 text-muted/60" />
                 </Link>
               </li>
             ))}
