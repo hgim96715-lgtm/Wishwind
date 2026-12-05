@@ -10,8 +10,9 @@ export async function AccountLink() {
   const nickname = loggedIn ? await fetchNickname() : null;
   return (
     <div className="flex flex-wrap items-center gap-2">
+      {/* 관리실은 다른 뿌리 레이아웃이라 화면 전환 대신 새로 불러옴 (중간에 메뉴가 멈춘 채 보이던 문제) */}
       {adminViewing ? (
-        <Link href="/admin" className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:text-foreground">관리실로 돌아가기</Link>
+        <a href="/admin" className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:text-foreground">관리실로 돌아가기</a>
       ) : (
         <Link href={loggedIn ? "/me" : "/login"} className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:text-foreground">
           {loggedIn ? (nickname ? `${nickname}님의 기록` : "내 기록") : "로그인"}

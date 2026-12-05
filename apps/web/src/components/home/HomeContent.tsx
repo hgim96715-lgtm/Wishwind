@@ -88,7 +88,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
     <>
       {open && (
         <div
-          className="fixed inset-x-0 top-0 z-40 h-dvh bg-black/40 backdrop-blur-sm"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
           onClick={onClose}
           aria-hidden
         />
@@ -97,7 +97,10 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         role="dialog"
         aria-modal
         aria-label={t.nav.menu}
-        className="fixed right-0 top-0 z-50 flex h-dvh w-[min(18rem,100vw)] flex-col bg-background shadow-2xl transition-transform duration-300"
+        // h-dvh는 아이폰 도구 막대가 접히는 순간 화면보다 짧아져 아래가 비었음 → 위·아래 끝에 붙임 (inset-y-0)
+        // 안의 링크(관리실로 돌아가기처럼 바깥에서 받은 링크 포함)를 누르면 메뉴를 먼저 닫음
+        onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) onClose(); }}
+        className="fixed inset-y-0 right-0 z-50 flex w-[min(18rem,100vw)] flex-col overflow-y-auto overscroll-contain bg-background shadow-2xl transition-transform duration-300"
         style={{ transform: open ? "translateX(0)" : "translateX(100%)" }}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">

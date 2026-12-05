@@ -148,5 +148,7 @@ export function LiveNewsWire({ initial }: { initial: NewsData }) {
     document.addEventListener("visibilitychange", onVisible);
     return () => { clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); controller?.abort(); };
   }, []);
-  return <NewsWire items={boardItems(data, en)} news={data.news} en={en} />;
+  // 한국어 화면: 한국어 제목이 없는 해외 기사(번역 전·번역 실패)는 빼서 일본어·영어 제목이 그대로 나오지 않게 함
+  const shown = en ? data : { ...data, news: data.news.filter((n) => n.titleKo || /[가-힣]/.test(n.title)) };
+  return <NewsWire items={boardItems(shown, en)} news={shown.news} en={en} />;
 }
