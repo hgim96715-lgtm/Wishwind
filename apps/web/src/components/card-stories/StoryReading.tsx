@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { LuArrowUpRight } from "react-icons/lu";
 
 interface Section {
@@ -30,7 +31,7 @@ const URL_RE = /(https?:\/\/[^\s)]+)/g;
 function Paragraph({ text }: { text: string }) {
   const parts = text.split(URL_RE);
   return (
-    <p className="whitespace-pre-line text-[15px] leading-8 text-[#4a4033]">
+    <p className="whitespace-pre-line text-[15px] leading-[1.85] text-[#4a4033] break-keep">
       {parts.map((part, i) =>
         /^https?:\/\//.test(part) ? (
           <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="mx-0.5 inline-flex items-center gap-0.5 rounded-full bg-[#e9dfc9] px-2 py-0.5 align-middle text-xs font-semibold text-[#5a4a33] hover:bg-[#dccfb2]">
@@ -45,33 +46,43 @@ function Paragraph({ text }: { text: string }) {
 }
 
 /**
- * 카드뉴스 '글로 함께 읽기': 모눈 종이 노트에 질문은 명조로 크게, 답은 그 아래에.
- * 카드뉴스와 같은 종이·테이프 결 (밤에는 record-card 규칙으로 살짝 어둡게)
+ * 카드뉴스 '글로 함께 읽기': 질문마다 따로 떼어 낸 메모지를 테이프로 붙여 둔 모양.
+ * 한 장짜리 긴 종이 대신 묻고 답하는 한 쌍씩 끊어 읽기 쉽게. 밤에도 종이색은 그대로(따뜻한 크림)
  */
 export function StoryReading({ body }: { body: string }) {
   const sections = toSections(body);
+  let q = 0;
   return (
-    <section aria-labelledby="story-reading-title" className="record-card relative mt-12 rounded-[6px] bg-[#f6efe0] px-6 pb-8 pt-10 text-[#3d3428] shadow-[0_22px_44px_-26px_rgb(30_20_10/0.6)] [background-image:linear-gradient(rgb(120_100_70/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.07)_1px,transparent_1px)] [background-size:24px_24px] sm:px-10">
-      <span aria-hidden className="absolute -top-3 left-8 h-6 w-24 -rotate-2 rounded-[2px] bg-[#dccaa5]/85" />
-      <span aria-hidden className="absolute -top-3 right-10 h-6 w-16 rotate-3 rounded-[2px] bg-[#dccaa5]/70" />
-      <h2 id="story-reading-title" className="font-display text-2xl font-extrabold">글로 함께 읽기</h2>
-      <p className="mt-1 text-sm text-[#8a7b63]">카드에 다 담지 못한 이야기를 묻고 답하듯 정리했어요.</p>
-
-      <div className="mt-8 space-y-8">
-        {sections.map((sec, i) => (
-          <div key={i} className={i > 0 ? "border-t border-dashed border-[#cdbf9f] pt-8" : ""}>
-            {sec.question && (
-              <h3 className="flex items-start gap-3 font-display text-xl font-extrabold leading-snug break-keep">
-                <span aria-hidden className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#b4643f] font-sans text-xs font-bold text-[#fbf5e8]">Q</span>
-                {sec.question}
-              </h3>
-            )}
-            <div className={`space-y-3 ${sec.question ? "mt-3 sm:pl-10" : ""}`}>
-              {sec.paragraphs.map((p, j) => <Paragraph key={j} text={p} />)}
-            </div>
-          </div>
-        ))}
+    <section aria-labelledby="story-reading-title" className="mt-14">
+      <div className="flex items-center gap-4">
+        <Image src="/images/rooms/briefing-character.webp" alt="" width={128} height={128} unoptimized className="size-16 shrink-0 object-contain drop-shadow-[0_8px_12px_rgb(30_20_10/0.35)]" />
+        <div className="min-w-0">
+          <h2 id="story-reading-title" className="font-display text-2xl font-extrabold">글로 함께 읽기</h2>
+          <p className="mt-1 text-sm leading-6 text-muted break-keep">카드에 다 담지 못한 이야기를 바라몽이 묻고 답하듯 정리했어요.</p>
+        </div>
       </div>
+
+      <ol className="mt-8 space-y-7">
+        {sections.map((sec, i) => {
+          const n = sec.question ? ++q : 0;
+          const tilt = i % 2 === 0 ? "-rotate-[0.4deg]" : "rotate-[0.5deg]";
+          const tape = i % 2 === 0 ? "left-8 -rotate-3" : "right-8 rotate-2";
+          return (
+            <li key={i} className={`relative rounded-[5px] bg-[#f7f0e1] px-5 pb-6 pt-7 text-[#3d3428] shadow-[0_18px_34px_-22px_rgb(30_20_10/0.65)] [background-image:linear-gradient(rgb(120_100_70/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.07)_1px,transparent_1px)] [background-size:22px_22px] motion-reduce:rotate-0 sm:px-8 ${tilt}`}>
+              <span aria-hidden className={`absolute -top-2.5 h-5 w-20 rounded-[2px] bg-[#dccaa5]/90 ${tape}`} />
+              {sec.question && (
+                <h3 className="flex items-baseline gap-3 font-display text-[1.3rem] font-extrabold leading-snug break-keep">
+                  <span aria-hidden className="shrink-0 text-[1.6rem] leading-none text-[#b4643f]">Q{n}</span>
+                  <span className="min-w-0">{sec.question}</span>
+                </h3>
+              )}
+              <div className={`space-y-3 ${sec.question ? "mt-4 border-t border-dashed border-[#d5c7a6] pt-4" : ""}`}>
+                {sec.paragraphs.map((p, j) => <Paragraph key={j} text={p} />)}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }
