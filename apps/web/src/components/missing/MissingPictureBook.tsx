@@ -27,18 +27,18 @@ function Pinwheel() {
 }
 
 function Polaroid({ person, remembered, onRemember, onSelect }: { person: MissingSummary; remembered: boolean; onRemember: () => void; onSelect: () => void }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const [failed, setFailed] = useState(false);
   const photo = person.thumbUrl && !failed;
-  const year = formatMissingDate(person.missingDate);
-  const place = regionLabel(person.region).split(" · ").pop();
+  const year = formatMissingDate(person.missingDate, locale);
+  const place = regionLabel(person.region, locale).split(" · ").pop();
   return (
     <article className="gp-card" style={{ "--tone": TONE[gardenPathOf(person)] } as React.CSSProperties}>
       <span className="gp-tape" aria-hidden="true" />
       <button type="button" className="gp-photo" onClick={onSelect} aria-label={t.garden.openPerson(person.name)}>
         {photo
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img src={person.thumbUrl!} alt={`${person.name} 님 공개 사진`} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+          ? <img src={person.thumbUrl!} alt={t.person.publicPhotoAlt(person.name)} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
           : <NoPhoto name={person.name} failed={failed} />}
       </button>
       <div className="gp-cap">
@@ -64,7 +64,7 @@ const PAGE = 8;
  * 색은 사이트 전체 .home-scene 토큰을 써서 낮·밤이 다른 방들과 같은 결로 바뀜.
  */
 export function MissingPictureBook() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const lights = useGardenLanterns(false);
   const [path, setPath] = useState<GardenPathKey | "all">("all");
   const [region, setRegion] = useState("");
@@ -108,11 +108,11 @@ export function MissingPictureBook() {
   }, [open]);
   useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 2800); return () => clearTimeout(t); }, [notice]);
 
-  const choices = useMemo(() => groupByRegion(lights.people), [lights.people]);
+  const choices = useMemo(() => groupByRegion(lights.people, locale), [lights.people, locale]);
   const q = query.trim().toLowerCase();
   // 사진이 공개된 분이 먼저 보이게 (그 안에서는 원래 순서 유지)
   const lanes = useMemo(() => lights.grouped.map(rows => rows
-    .filter(p => (!region || p.region === region) && [p.name, p.lastSeenPlace, regionLabel(p.region)].join(" ").toLowerCase().includes(q))
+    .filter(p => (!region || p.region === region) && [p.name, p.lastSeenPlace, regionLabel(p.region), regionLabel(p.region, "en")].join(" ").toLowerCase().includes(q))
     .slice().sort((a, b) => (a.thumbUrl ? 0 : 1) - (b.thumbUrl ? 0 : 1))), [lights.grouped, region, q]);
 
   // 브리핑룸과 같은 오늘의 인물을 고름
@@ -189,7 +189,7 @@ export function MissingPictureBook() {
       {notice && <p key={notice.n} role="status" className="gp-notice">{notice.text}</p>}
       {lights.selected && <>
         <div className="gp-veil fixed inset-0 z-40" onClick={lights.close} />
-        <MissingCard id={lights.selected} key={lights.selected} preview={lights.people.find(p => p.id === lights.selected)} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "")} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name => setNotice(n => ({ text: t.garden.windNotice(name), n: (n?.n ?? 0) + 1 }))} />
+        <MissingCard id={lights.selected} key={lights.selected} preview={lights.people.find(p => p.id === lights.selected)} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "", locale)} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name => setNotice(n => ({ text: t.garden.windNotice(name), n: (n?.n ?? 0) + 1 }))} />
       </>}
     </div>
   );

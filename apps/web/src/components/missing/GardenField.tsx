@@ -269,7 +269,7 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
                       : <NoPhoto name={p.name} failed={broken.has(p.id)} small />}
                     </span>
                     <strong className="font-display">{p.name}</strong>
-                    <small>{[p.missingDate?.slice(0, 4) && `${p.missingDate.slice(0, 4)}${t.garden.yearSuffix}`, regionLabel(p.region).split(" · ").pop()].filter(Boolean).join(" · ")}</small>
+                    <small>{[p.missingDate?.slice(0, 4) && `${p.missingDate.slice(0, 4)}${t.garden.yearSuffix}`, regionLabel(p.region, locale).split(" · ").pop()].filter(Boolean).join(" · ")}</small>
                   </button>
                 </li>
               ))}
