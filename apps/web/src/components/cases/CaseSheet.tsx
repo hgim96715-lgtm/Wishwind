@@ -51,10 +51,15 @@ export async function CaseSheet({
   );
 
   if (mode === "page") {
+    // 휴대폰에서는 서류철과 똑같이 화면 전체를 덮는 고정 판 안에서 스크롤함.
+    // 페이지 전체 스크롤(루트)에서는 아이폰 Safari가 상태 막대 자리에 막대 위로 지나간 내용을 비춰 보였음 →
+    // 고정 판 안에서 스크롤하면 그 자리에는 뒤의 (움직이지 않는) 바탕만 보임. 넓은 화면은 보통 페이지 그대로
     return (
-      <div className="mx-auto w-full max-w-3xl" style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}>
-        {bar}
-        <div className="px-5 pb-20 pt-8 sm:px-10">{children}</div>
+      <div className="max-sm:fixed max-sm:inset-x-0 max-sm:top-0 max-sm:z-[70] max-sm:h-lvh max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:bg-background">
+        <div className="mx-auto w-full max-w-3xl" style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}>
+          {bar}
+          <div className="px-5 pb-20 pt-8 sm:px-10">{children}</div>
+        </div>
       </div>
     );
   }
