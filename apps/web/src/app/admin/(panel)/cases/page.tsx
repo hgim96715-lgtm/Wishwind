@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { publishCase } from "@/app/admin/actions";
@@ -76,7 +75,7 @@ async function CaseTable({ q, review, published, status }: { q: string; review: 
       ) : (
         <>
         <ul className="space-y-3 md:hidden">{data.items.map(c => <li key={c.id} className="rounded-xl border border-line bg-surface p-4">
-          <Link href={`/admin/cases/${c.id}`} className="text-base font-bold text-foreground">{c.title}</Link>
+          <a href={`/admin/cases/${c.id}`} className="text-base font-bold text-foreground">{c.title}</a>
           <p className="mt-1 text-xs text-muted">{COUNTRY_LABEL[caseRoomCountry(c.country)]} · {CATEGORY_LABEL[c.category]}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2"><Badge color={REVIEW_COLOR[c.reviewStatus]}>{REVIEW_LABEL[c.reviewStatus]}</Badge><Badge color={caseStamp(c).color}>{caseStamp(c).label}</Badge><span className="text-xs text-muted">출처 {c.sourceCount}개</span><PublicationToggle item={c} /></div>
           <p className="mt-2 text-xs text-subtle">수정 {formatDateTime(c.updatedAt)}</p>
@@ -97,9 +96,9 @@ async function CaseTable({ q, review, published, status }: { q: string; review: 
               {data.items.map((c) => (
                 <tr key={c.id} className="border-b border-line/60 last:border-0 hover:bg-background/60">
                   <td className="px-4 py-2.5">
-                    <Link href={`/admin/cases/${c.id}`} className="font-medium transition-opacity hover:opacity-70">
+                    <a href={`/admin/cases/${c.id}`} className="font-medium transition-opacity hover:opacity-70">
                       {c.title}
-                    </Link>
+                    </a>
                     <p className="text-xs text-subtle">
                       {COUNTRY_LABEL[caseRoomCountry(c.country)]} · {CATEGORY_LABEL[c.category]} · {c.slug}
                     </p>

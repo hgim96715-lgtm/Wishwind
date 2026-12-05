@@ -9,19 +9,8 @@ import type { AdminCardStory } from "@/lib/card-stories";
 import { ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
 
 export default function StoryEditPage({ params }: PageProps<"/admin/card-stories/[id]">) {
-  return <Suspense fallback={<Skeleton />}><ResolvedParams params={params} /></Suspense>;
+  return <Suspense fallback={<Skeleton />}>{params.then(({ id }) => <Editor id={id} />)}</Suspense>;
 }
-
-/**
- * params를 요청 시점에 읽음. connection()을 먼저 기다리지 않으면 cacheComponents의 정적 셸 단계에서
- * 임시 params로 먼저 풀려, 링크 클릭(소프트 이동) 때 엉뚱한 id로 API가 호출됨 → "uuid is expected"
- */
-async function ResolvedParams({ params }: { params: Promise<{ id: string }> }) {
-  await connection();
-  const { id } = await params;
-  return <Editor id={id} />;
-}
-
 async function Editor({ id }: { id: string }) {
   const isNew = id === "new";
   if (isNew) await connection();
