@@ -1,5 +1,7 @@
 "use client";
 
+import { FlyerPreview, type FlyerFile } from "@/components/common/FlyerPreview";
+
 import { useEffect, useState } from "react";
 import { LuDownload, LuHeart, LuShare2 } from "react-icons/lu";
 import { fileUrl, recordFileEvent } from "@/lib/files/client";
@@ -30,6 +32,7 @@ export function CaseActions({
   const [remBusy, setRemBusy] = useState(false);
   const [flyerBusy, setFlyerBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [flyerFile, setFlyerFile] = useState<FlyerFile | null>(null);
 
   const remUrl = `/api/files/case/${encodeURIComponent(slug)}/remember`;
 
@@ -95,19 +98,8 @@ export function CaseActions({
       if (!res.ok) throw new Error("flyer-failed");
       const blob = await res.blob();
       const file = new File([blob], `${title.slice(0, 40)}.png`, { type: "image/png" });
-      if (navigator.canShare?.({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title });
-        } catch {}
-      } else {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = file.name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        setToast("전단지를 저장했습니다. 스토리에 올려 함께 알려 주세요 📢");
-      }
-      void recordFileEvent("case", slug, "SHARE", "flyer");
+      // 바로 공유·내려받기를 부르지 않고 먼저 보여 줌 (아이폰·앱 안 브라우저에서 조용히 실패하던 문제)
+      setFlyerFile({ url: URL.createObjectURL(blob), file });
     } catch {
       setToast("전단지를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
     }
@@ -166,6 +158,13 @@ export function CaseActions({
         <p className="text-xs text-[#6b5a46]" role="status" aria-live="polite">
           {toast}
         </p>
+      )}
+      {flyerFile && (
+        <FlyerPreview
+          flyer={flyerFile}
+          onClose={() => { URL.revokeObjectURL(flyerFile.url); setFlyerFile(null); }}
+          onShared={() => void recordFileEvent("case", slug, "SHARE", "flyer")}
+        />
       )}
     </div>
   );

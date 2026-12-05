@@ -7,6 +7,7 @@ import { fetchFileStats, fileUrl, recordFileEvent, type ShareChannel } from "@/l
 import type { MissingSource } from "@/lib/missing/types";
 import { kakaoShareEnabled, shareToKakao } from "@/lib/share/kakao";
 import { useT } from "@/i18n/client";
+import { FlyerPreview, type FlyerFile } from "@/components/common/FlyerPreview";
 
 export interface MissingShareTarget {
   id: string;
@@ -35,6 +36,7 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
   const [busy, setBusy] = useState<ShareChannel | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [canNative, setCanNative] = useState(false);
+  const [flyerFile, setFlyerFile] = useState<FlyerFile | null>(null);
   const panelId = useId();
 
   useEffect(() => {
@@ -100,21 +102,8 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
       if (!res.ok) throw new Error();
       const blob = await res.blob();
       const file = new File([blob], `${s.title(person.name.slice(0, 30))}.png`, { type: "image/png" });
-      if (navigator.canShare?.({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title });
-          done("flyer", s.flyerShared);
-        } catch {
-          // 공유 창을 닫은 경우
-        }
-      } else {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = file.name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        done("flyer", s.flyerSaved);
-      }
+      // 바로 공유·내려받기를 부르지 않고 먼저 보여 줌 (아이폰·앱 안 브라우저에서 조용히 실패하던 문제)
+      setFlyerFile({ url: URL.createObjectURL(blob), file });
     } catch {
       setMessage(s.flyerFailed);
     } finally {
@@ -197,6 +186,13 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
         <p role="status" className={`text-center text-[11px] leading-5 ${muted}`}>
           {message}
         </p>
+      )}
+      {flyerFile && (
+        <FlyerPreview
+          flyer={flyerFile}
+          onClose={() => { URL.revokeObjectURL(flyerFile.url); setFlyerFile(null); }}
+          onShared={() => done("flyer", s.flyerSaved)}
+        />
       )}
     </div>
   );
