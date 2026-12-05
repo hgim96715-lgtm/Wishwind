@@ -26,8 +26,10 @@ export async function CaseSheet({
 }) {
   const { t } = await getT();
   const c$ = t.cases;
+  // 아이폰 Safari는 화면 맨 위(상태 막대 자리)까지 서류철 내용을 그리는데, 고정된 막대는 그 아래에 멈춤.
+  // 그래서 스크롤한 내용이 상태 막대 자리에 비쳐 보였음 → 휴대폰 서류철에서는 막대 위쪽을 같은 바탕색으로 덮음
   const bar = (
-    <div className="sticky top-0 z-30 flex h-[3.75rem] touch-manipulation items-center gap-3 border-b border-line bg-background px-5 sm:px-10">
+    <div className={`sticky top-0 z-30 flex h-[3.75rem] touch-manipulation items-center gap-3 border-b border-line bg-background px-5 sm:px-10 ${mode === "drawer" ? "max-sm:shadow-[0_-160px_0_0_var(--background)]" : ""}`}>
       <CaseSheetClose
         href={closeHref}
         back={back}
