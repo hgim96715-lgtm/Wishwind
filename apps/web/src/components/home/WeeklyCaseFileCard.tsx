@@ -52,7 +52,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
 
   const copyLink = async () => {
     try {
-      const url = `${window.location.origin}/?utm_source=weekly`;
+      const url = `${window.location.hostname === "wishwind.vercel.app" ? "https://wishwind.org" : window.location.origin}/?utm_source=weekly`;
       await navigator.clipboard.writeText(`${en ? "This week's case file" : "이번 주의 사건 파일"}: ${pick.case.title}\nQ. ${pick.question}\n${url}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);

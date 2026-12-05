@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import { ImageResponse } from "next/og";
 import { ApiUnavailableError } from "@/lib/cases/api";
 import { getAllMissing, getMissing } from "@/lib/missing/api";
@@ -19,7 +20,8 @@ const PHOTOS = 4;
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const origin = process.env.SITE_URL ?? url.origin;
+  // QR은 공식 주소로
+  const origin = SITE_URL;
   const person = url.searchParams.get("person");
   try {
     const brand = await loadBrand(url.origin);

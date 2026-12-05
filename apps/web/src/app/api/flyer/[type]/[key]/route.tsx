@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import { ImageResponse } from "next/og";
 import { ApiUnavailableError, getCase } from "@/lib/cases/api";
 import { COUNTRY_LABEL, caseStamp, formatCaseDate } from "@/lib/cases/labels";
@@ -22,12 +23,14 @@ type Ctx = RouteContext<"/api/flyer/[type]/[key]">;
 
 export async function GET(request: Request, ctx: Ctx) {
   const { type, key } = await ctx.params;
-  const origin = process.env.SITE_URL ?? new URL(request.url).origin;
+  // QR은 공식 주소로 (vercel.app에서 만들어도 wishwind.org로 연결)
+  const origin = SITE_URL;
   try {
     const brand = await loadBrand(new URL(request.url).origin);
-    if (type === "case") return await caseFlyer(key, origin, brand);
-    if (type === "post") return await caseFlyer(key, origin, brand, true);
-    if (type === "missing") return await missingFlyer(key, origin, brand);
+    const assetOrigin = new URL(request.url).origin;
+    if (type === "case") return await caseFlyer(key, origin, brand, false, assetOrigin);
+    if (type === "post") return await caseFlyer(key, origin, brand, true, assetOrigin);
+    if (type === "missing") return await missingFlyer(key, origin, brand, assetOrigin);
     return Response.json({ message: "잘못된 주소입니다" }, { status: 404 });
   } catch (error) {
     if (error instanceof ApiUnavailableError) {
@@ -37,12 +40,12 @@ export async function GET(request: Request, ctx: Ctx) {
   }
 }
 
-async function caseFlyer(slug: string, origin: string, brand: Brand, compact = false) {
+async function caseFlyer(slug: string, origin: string, brand: Brand, compact = false, assetOrigin = origin) {
   const data = await getCase(slug);
   if (!data || data.unpublished) return Response.json({ message: "사건을 찾을 수 없습니다" }, { status: 404 });
   const stamp = caseStamp(data);
   const question = data.unsolvedQuestions[0]?.question ?? null;
-  const [qr, baramong] = await Promise.all([qrDataUrl(`${origin}/cases/${slug}`), loadBaramong(origin, "case")]);
+  const [qr, baramong] = await Promise.all([qrDataUrl(`${origin}/cases/${slug}`), loadBaramong(assetOrigin, "case")]);
   // 끝의 괄호(예: '(김길태 사건)')는 줄바꿈이 어색해지지 않게 제목 아래 작은 줄로 뺌
   const paren = data.title.match(/^(.+?)\s*\((.+)\)$/);
   const d: CaseFlyerData = {
@@ -80,7 +83,7 @@ function caseMeta(data: CaseDetail) {
   return [formatCaseDate(data.occurredAt, data.occurredAtPrecision), country, shortPlace].filter(Boolean).join(", ");
 }
 
-async function missingFlyer(id: string, origin: string, brand: Brand) {
+async function missingFlyer(id: string, origin: string, brand: Brand, assetOrigin = origin) {
   const data = await getMissing(id);
   if (!data) return Response.json({ message: "실종자 정보를 찾을 수 없습니다" }, { status: 404 });
   if (data.source !== "FBI") {
@@ -88,7 +91,7 @@ async function missingFlyer(id: string, origin: string, brand: Brand) {
   }
   const [qr, baramong, photo] = await Promise.all([
     qrDataUrl(`${origin}/missing?person=${encodeURIComponent(id)}`),
-    loadBaramong(origin, "missing"),
+    loadBaramong(assetOrigin, "missing"),
     data.photoUrl ? imageDataUrl(data.photoUrl) : Promise.resolve(null),
   ]);
   const d: MissingFlyerData = {

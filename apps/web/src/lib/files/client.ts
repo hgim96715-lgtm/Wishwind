@@ -25,6 +25,9 @@ export function recordFileEvent(type: FileType, key: string, kind: "VIEW" | "SHA
 }
 
 /** 사건은 사건 파일 주소, 실종자는 실종자들의 정원에서 카드가 바로 열리는 주소 */
-export function fileUrl(type: FileType, key: string, origin = window.location.origin) {
+/** vercel.app 주소로 들어온 사람이 공유해도 공식 주소(wishwind.org)로 나가게 함 */
+const shareOrigin = () => (window.location.hostname === "wishwind.vercel.app" ? "https://wishwind.org" : window.location.origin);
+
+export function fileUrl(type: FileType, key: string, origin = shareOrigin()) {
   return type === "case" ? `${origin}/cases/${key}` : `${origin}/missing?person=${encodeURIComponent(key)}`;
 }
