@@ -32,7 +32,7 @@ export async function CaseSheet({
   const bar = (
     <>
     <StuckWatch />
-    <div className="sticky top-0 z-30 flex h-[3.75rem] touch-manipulation items-center gap-3 border-b border-line bg-background px-5 data-[stuck]:max-sm:shadow-[0_-160px_0_0_var(--background)] sm:px-10">
+    <div data-sheet-bar className="sticky top-0 z-30 flex h-[3.75rem] touch-manipulation items-center gap-3 border-b border-line bg-background px-5 data-[stuck]:max-sm:shadow-[0_-160px_0_0_var(--background)] sm:px-10">
       <CaseSheetClose
         href={closeHref}
         back={back}
@@ -65,7 +65,7 @@ export async function CaseSheet({
       <CaseSheetEsc href={closeHref} back={back} />
       <CaseSheetClose href={closeHref} back={back} label={c$.sheetClose} className="fixed inset-0 hidden cursor-default bg-[#2b2218]/45 backdrop-blur-[2px] sm:block">{null}</CaseSheetClose>
       <div
-        className="relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>div:first-of-type]:sm:rounded-t-3xl"
+        className="relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>[data-sheet-bar]]:sm:rounded-t-3xl"
         style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}
       >
         {bar}

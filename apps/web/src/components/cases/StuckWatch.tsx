@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * 바로 뒤에 오는 고정(sticky) 막대가 화면 맨 위에 붙었는지 알려 줌 (막대에 data-stuck을 붙임).
@@ -9,9 +9,11 @@ import { useEffect, useRef } from "react";
  */
 export function StuckWatch() {
   const ref = useRef<HTMLSpanElement>(null);
+  const [stuck, setStuck] = useState(false);
   useEffect(() => {
     const mark = ref.current;
-    const bar = mark?.nextElementSibling as HTMLElement | null;
+    // 막대는 처음(붙기 전)에 한 번 찾아 둠. 붙은 동안에는 아래의 fixed 판이 사이에 끼어들기 때문
+    const bar = mark?.parentElement?.querySelector<HTMLElement>(":scope > [data-sheet-bar]") ?? null;
     if (!mark || !bar) return;
     let frame = 0;
     const check = () => {
@@ -20,6 +22,7 @@ export function StuckWatch() {
       const stuck = mark.getBoundingClientRect().top < bar.getBoundingClientRect().top - 1;
       if (stuck) bar.dataset.stuck = "";
       else delete bar.dataset.stuck;
+      setStuck(stuck);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
     check();
@@ -32,5 +35,12 @@ export function StuckWatch() {
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
-  return <span ref={ref} aria-hidden className="block h-0" />;
+  return (
+    <>
+      <span ref={ref} aria-hidden className="block h-0" />
+      {/* 아이폰 Safari(iOS 26)는 화면 맨 위에 붙은 position: fixed 요소의 바탕색으로 상태 막대 자리를 칠함.
+          sticky 막대는 이 규칙에 들지 않아서, 막대가 붙어 있는 동안 막대 바로 밑에 같은 색의 fixed 판을 깔아 둠 (막대에 가려 보이지 않음) */}
+      {stuck && <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[29] h-[3.75rem] bg-background sm:hidden" />}
+    </>
+  );
 }
