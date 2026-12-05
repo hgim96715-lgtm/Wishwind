@@ -2,6 +2,7 @@
 import { useActionState, useState } from "react";
 import type { AdminCardStory } from "@/lib/card-stories";
 import type { ActionState } from "@/lib/admin/types";
+import { StoryQaEditor } from "./StoryQaEditor";
 
 type Slide = { image: string; alt: string };
 async function convert(file: File): Promise<string> {
@@ -26,7 +27,7 @@ export function CardStoryForm({ action, initial }: { action: (state: ActionState
   return <form action={submit} className="max-w-3xl space-y-5 rounded-xl border border-line bg-surface p-5">
     <label className="block text-sm font-semibold">제목<input name="title" required maxLength={200} defaultValue={initial?.title} className={field} /></label>
     <label className="block text-sm font-semibold">짧은 소개<textarea name="summary" required maxLength={1000} defaultValue={initial?.summary} className={field} rows={2} /></label>
-    <label className="block text-sm font-semibold">글로 함께 읽기<textarea name="body" required maxLength={15000} defaultValue={initial?.body} className={field} rows={10} /><span className="mt-1 block text-xs font-normal text-muted">이미지 내용을 글로 입력해 주세요.</span></label>
+    <StoryQaEditor initial={initial?.body} />
     <div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm font-semibold">출처 이름<input name="sourceTitle" required maxLength={200} defaultValue={initial?.sourceTitle} className={field} /></label><label className="block text-sm font-semibold">출처 주소<input name="sourceUrl" type="url" required defaultValue={initial?.sourceUrl} className={field} /></label></div>
     <label className="block text-sm font-semibold">관련 사건 주소 (선택)<input name="relatedCaseSlug" maxLength={200} pattern="[a-z0-9_-]+" placeholder="예: sindang-station-stalking-murder" defaultValue={initial?.relatedCaseSlug ?? ""} className={field} /><span className="mt-1 block text-xs font-normal leading-5 text-muted">관련 사건이 있을 때 사건 주소의 마지막 부분을 입력합니다. 해당 사건이 바꾼 것 화면에서 이 카드뉴스를 함께 볼 수 있습니다.</span></label>
     <label className="block text-sm font-semibold">자료 확인일<input name="checkedOn" type="date" required defaultValue={initial?.checkedOn?.slice(0,10)} className={field} /></label>

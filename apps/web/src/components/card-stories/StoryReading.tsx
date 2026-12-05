@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { LuArrowUpRight } from "react-icons/lu";
 
-interface Section {
+export interface Section {
   question: string | null;
   paragraphs: string[];
 }
 
 /** 본문을 '질문 줄'(짧고 ?로 끝나는 줄) 기준으로 나눠 묻고 답하는 노트로 만듦 */
-function toSections(body: string): Section[] {
+export function toSections(body: string): Section[] {
   const sections: Section[] = [];
   let current: Section = { question: null, paragraphs: [] };
   for (const block of body.split(/\n\s*\n/)) {
