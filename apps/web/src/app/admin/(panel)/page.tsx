@@ -8,12 +8,16 @@ import type { Analytics, InstagramPosts, Overview, NewsItem } from "@/lib/admin/
 export default function AdminHome() {
   return (
     <>
-      <PageTitle title="한눈에 보기" description="방문자 현황과 오늘 확인할 일을 살펴봅니다." />
-      <div className="space-y-6">
-        <Suspense fallback={<Skeleton />}><VisitorCards /></Suspense>
-        <Suspense fallback={<Skeleton />}><FollowupAlert /></Suspense>
-        <Suspense fallback={<Skeleton />}><TodayReel /></Suspense>
-        <Suspense fallback={<Skeleton />}><OverviewCards /></Suspense>
+      <PageTitle title="오늘의 상황판" description="처리할 일, 방문자, 자동 작업 상태를 한 판에 모았습니다. 숫자를 누르면 그 일로 바로 갑니다." />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <div className="space-y-6">
+          <Suspense fallback={<Skeleton />}><FollowupAlert /></Suspense>
+          <Suspense fallback={<Skeleton />}><OverviewCards /></Suspense>
+        </div>
+        <div className="space-y-6">
+          <Suspense fallback={<Skeleton />}><TodayReel /></Suspense>
+          <Suspense fallback={<Skeleton />}><VisitorCards /></Suspense>
+        </div>
       </div>
     </>
   );
@@ -23,7 +27,16 @@ async function FollowupAlert() {
   const responses = await Promise.allSettled(["kr", "foreign"].map((scope) => adminGet<{ followups: NewsItem[] }>(`/news?status=NEW&scope=${scope}`)));
   const items = responses.flatMap((response) => response.status === "fulfilled" ? response.value.followups : []);
   if (responses.some((response) => response.status === "rejected")) return <p className="rounded-xl border border-line p-4 text-sm text-muted">후속 기사 알림을 모두 불러오지 못했습니다. 새 뉴스 확인에서 다시 확인해 주세요.</p>;
-  return <Link href="/admin/news" className="block rounded-xl border border-jade/40 bg-jade/10 p-4 hover:border-jade"><p className="font-semibold">사건 후속 기사 검토 {items.length}건</p><p className="mt-1 text-sm text-muted">수사·재판 중 또는 미제 사건과 제목이 비슷한 기사입니다. 원문을 확인해 주세요.</p></Link>;
+  if (items.length === 0) return null;
+  return (
+    <Link href="/admin/news" className="group flex items-start gap-4 rounded-2xl border border-[var(--wait)]/40 bg-[var(--wait)]/10 p-4 transition-colors hover:border-[var(--wait)] sm:p-5">
+      <span className="ad-stamp mt-0.5 shrink-0 text-[var(--wait)]">속보</span>
+      <span className="min-w-0">
+        <span className="block font-semibold">사건 후속 기사 {items.length}건이 들어왔어요</span>
+        <span className="mt-1 block text-sm leading-6 text-muted">수사·재판 중이거나 미제인 사건과 제목이 비슷한 기사입니다. 원문을 확인해 주세요.</span>
+      </span>
+    </Link>
+  );
 }
 
 /** 2026-11-22T16:52:00Z → '11월 23일 오전 1시 52분' (한국 시간) */
@@ -31,15 +44,30 @@ function kstTime(iso: string) {
   return new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
 }
 
-function Stat({ href, label, value, hint, alert }: { href: string; label: string; value: number; hint?: string; alert?: boolean }) {
+/** 장부 한 줄: 왼쪽 일 이름, 오른쪽 명조 숫자. 처리할 것이 있으면 붉은 '대기' 도장 */
+function Ledger({ href, label, value, hint, alert }: { href: string; label: string; value: number; hint?: string; alert?: boolean }) {
+  const waiting = alert && value > 0;
   return (
-    <Link
-      href={href}
-      className="block rounded-xl border border-line bg-surface p-5 shadow-sm transition-colors hover:border-jade-ink/60"
-    >
-      <p className="text-sm font-semibold text-muted">{label}</p>
-      <p className={`mt-2 text-3xl font-bold tabular-nums sm:text-4xl ${alert && value > 0 ? "text-clay-ink" : ""}`}>{value}</p>
-      {hint && <p className="mt-1 text-xs text-subtle">{hint}</p>}
+    <li>
+      <Link href={href} className="group flex items-center gap-4 px-1 py-3.5 transition-colors hover:bg-background/40 sm:px-2">
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium group-hover:text-jade-ink">{label}</span>
+          {hint && <span className="mt-0.5 block text-xs text-subtle">{hint}</span>}
+        </span>
+        {alert && <span className={`ad-stamp shrink-0 ${waiting ? "text-[var(--stamp)]" : "text-[var(--ok)] opacity-70"}`}>{waiting ? "대기" : "이상 없음"}</span>}
+        <span className={`w-14 shrink-0 text-right font-display text-3xl font-extrabold tabular-nums ${waiting ? "text-[var(--stamp)]" : ""}`}>{value.toLocaleString("ko-KR")}</span>
+      </Link>
+    </li>
+  );
+}
+
+/** 작은 숫자 칸 (사건 파일 현황·방문자) */
+function Tile({ href, label, value, hint }: { href: string; label: string; value: number; hint?: string }) {
+  return (
+    <Link href={href} className="block rounded-xl border border-line bg-background/40 p-4 transition-colors hover:border-jade-ink/50">
+      <p className="text-xs font-semibold text-muted">{label}</p>
+      <p className="mt-1.5 font-display text-3xl font-extrabold tabular-nums">{value.toLocaleString("ko-KR")}</p>
+      {hint && <p className="mt-1 text-[11px] leading-4 text-subtle">{hint}</p>}
     </Link>
   );
 }
@@ -51,69 +79,69 @@ async function OverviewCards() {
     if (error instanceof AdminApiError) return <ErrorBox message={error.message} />;
     throw error;
   }
+  const waiting = data.cases.needsReview + data.moderation.held + data.moderation.reported + data.inquiries.open + data.inquiries.newFeedback;
   return (
     <div className="space-y-6">
       {data.cases.autoImported > 0 && (
-        <Link
-          href="/admin/cases?review=DRAFT"
-          className="block rounded-xl border-2 border-[#b0832f]/50 bg-[#b0832f]/10 p-4 hover:border-[#b0832f]"
-        >
-          <p className="font-semibold">새로 들어온 사건 {data.cases.autoImported.toLocaleString("ko-KR")}건을 확인해 주세요</p>
-          <p className="mt-1 text-sm text-muted">
-            매일 새벽 자동으로 찾아 넣은 비공개 초안입니다. 내용과 출처를 확인하고, 고칠 곳은 고친 뒤 검증 완료·공개를 눌러 주세요.
-          </p>
+        <Link href="/admin/cases?review=DRAFT" className="flex items-start gap-4 rounded-2xl border border-[var(--wait)]/40 bg-[var(--wait)]/10 p-4 transition-colors hover:border-[var(--wait)] sm:p-5">
+          <span className="ad-stamp mt-0.5 shrink-0 text-[var(--wait)]">신규</span>
+          <span className="min-w-0">
+            <span className="block font-semibold">새로 들어온 사건 {data.cases.autoImported.toLocaleString("ko-KR")}건을 확인해 주세요</span>
+            <span className="mt-1 block text-sm leading-6 text-muted">매일 새벽 자동으로 찾아 넣은 비공개 초안입니다. 내용과 출처를 확인하고, 고칠 곳은 고친 뒤 검증 완료·공개를 눌러 주세요.</span>
+          </span>
         </Link>
       )}
+
       <Card>
-        <h2 className="mb-1 text-xl font-bold">확인할 일</h2><p className="mb-4 text-sm text-muted">숫자를 누르면 바로 처리할 수 있습니다.</p>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-          <Stat href="/admin/cases?review=NEEDS_REVIEW" label="검토 필요한 사건" value={data.cases.needsReview} alert />
-          <Stat href="/admin/moderation?filter=held" label="보류된 글" value={data.moderation.held} hint="AI 검사가 애매하거나 꺼져 있던 글" alert />
-          <Stat href="/admin/moderation?filter=reported" label="신고된 글" value={data.moderation.reported} alert />
-          <Stat href="/admin/inquiries?status=OPEN" label="답변 안 한 문의" value={data.inquiries.open} alert />
-          <Stat href="/admin/feedback?status=OPEN" label="새 의견" value={data.inquiries.newFeedback} alert />
-          <Stat href="/admin/moderation?filter=voters" label="참여 제한한 사람" value={data.moderation.blockedVoters} />
-          <Stat href="/admin/news" label="확인 안 한 새 뉴스" value={data.briefing.newNews} hint="공개한 기사만 브리핑룸에 보입니다" />
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-xl font-extrabold">처리 대기 장부</h2>
+            <p className="mt-1 text-sm text-muted">{waiting > 0 ? `오늘 처리할 일이 ${waiting.toLocaleString("ko-KR")}건 있어요.` : "지금은 밀린 일이 없어요."}</p>
+          </div>
+        </div>
+        <ul className="mt-3 divide-y divide-dashed divide-line border-t border-line">
+          <Ledger href="/admin/cases?review=NEEDS_REVIEW" label="검토 필요한 사건" value={data.cases.needsReview} alert />
+          <Ledger href="/admin/inquiries?status=OPEN" label="답변 안 한 문의" value={data.inquiries.open} alert />
+          <Ledger href="/admin/moderation?filter=reported" label="신고된 글" value={data.moderation.reported} alert />
+          <Ledger href="/admin/moderation?filter=held" label="보류된 글" value={data.moderation.held} hint="AI 검사가 애매하거나 꺼져 있던 글" alert />
+          <Ledger href="/admin/feedback?status=OPEN" label="새 의견" value={data.inquiries.newFeedback} alert />
+          <Ledger href="/admin/news" label="확인 안 한 새 뉴스" value={data.briefing.newNews} hint="공개한 기사만 브리핑룸에 보입니다" />
+          <Ledger href="/admin/moderation?filter=voters" label="참여 제한한 사람" value={data.moderation.blockedVoters} />
+        </ul>
+      </Card>
+
+      <Card>
+        <h2 className="font-display text-lg font-extrabold">기록 보관함</h2>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Tile href="/admin/cases?published=true" label="공개 중인 사건" value={data.cases.published} />
+          <Tile href="/admin/cases?review=DRAFT" label="사건 초안" value={data.cases.drafts} />
+          <Tile href="/admin/cases?review=VERIFIED&published=false" label="검증 완료·비공개" value={data.cases.unpublishedVerified} />
+          <Tile href="/admin/briefing?status=DRAFT" label="브리핑 초안" value={data.briefing.drafts} />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4 text-sm font-semibold text-jade-ink">
+          <Link href="/admin/growth">운영 목표·기록 <LinkArrow /></Link>
+          <Link href="/admin/instagram/reels">릴스 성과 <LinkArrow /></Link>
+          <Link href="/admin/youtube">유튜브 성과 <LinkArrow /></Link>
         </div>
       </Card>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <h2 className="mb-3 text-sm font-semibold">사건 파일</h2>
-          <div className="grid grid-cols-2 gap-3">
-            <Stat href="/admin/cases?published=true" label="공개 중" value={data.cases.published} />
-            <Stat href="/admin/cases?review=DRAFT" label="초안" value={data.cases.drafts} />
-            <Stat href="/admin/cases?review=VERIFIED&published=false" label="검증 완료, 아직 비공개" value={data.cases.unpublishedVerified} />
-            <Stat href="/admin/briefing?status=DRAFT" label="브리핑 초안" value={data.briefing.drafts} />
-          </div>
-        </Card>
-        <Card>
-          <h2 className="mb-2 text-sm font-semibold">채널 운영</h2>
-          <p className="text-sm leading-6 text-muted">인스타그램과 유튜브 성과를 살펴보고 목표와 실험을 정리합니다.</p>
-          <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold text-jade-ink">
-            <Link href="/admin/growth">운영 목표·기록 <LinkArrow /></Link>
-            <Link href="/admin/instagram/reels">릴스 성과 <LinkArrow /></Link>
-            <Link href="/admin/youtube">유튜브 성과 <LinkArrow /></Link>
-          </div>
-        </Card>
-      </div>
-      <details className="rounded-lg border border-line bg-surface p-5">
-        <summary className="cursor-pointer text-sm font-semibold">자동 작업 상태</summary>
-        <p className="mb-3 text-xs text-subtle">사람이 손대지 않아도 정해진 때에 돌아가는 일입니다. 시각은 한국 시간입니다.</p>
-        <ul className="divide-y divide-line text-sm">
+
+      <Card>
+        <h2 className="font-display text-lg font-extrabold">근무 일지</h2>
+        <p className="mt-1 text-xs text-subtle">사람이 손대지 않아도 정해진 때에 돌아가는 일입니다. 시각은 한국 시간입니다.</p>
+        <ol className="mt-4 space-y-4 border-l border-line pl-5">
           {data.jobs.map((j) => (
-            <li key={j.key} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:gap-4">
-              <div className="w-40 shrink-0">
-                <p className="font-medium">{j.name}</p>
-                <p className="text-xs text-jade-ink">{j.enabled ? j.schedule : "꺼져 있음"}</p>
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-muted">{j.description}</p>
-                <p className="mt-1 text-xs text-subtle">마지막으로 한 때: {j.lastAt ? kstTime(j.lastAt) : j.key === "clouds" ? "보류된 글이 있을 때만 기록됩니다" : "아직 기록이 없습니다"}</p>
-              </div>
+            <li key={j.key} className="relative">
+              <span className="ad-lamp absolute -left-[1.53rem] top-1.5" data-off={j.enabled ? undefined : ""} aria-hidden />
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span className="font-semibold">{j.name}</span>
+                <span className={`text-xs ${j.enabled ? "text-jade-ink" : "text-subtle"}`}>{j.enabled ? j.schedule : "꺼져 있음"}</span>
+              </p>
+              <p className="mt-0.5 text-sm leading-6 text-muted">{j.description}</p>
+              <p className="mt-0.5 text-xs text-subtle">마지막으로 한 때: {j.lastAt ? kstTime(j.lastAt) : j.key === "clouds" ? "보류된 글이 있을 때만 기록됩니다" : "아직 기록이 없습니다"}</p>
             </li>
           ))}
-        </ul>
-      </details>
+        </ol>
+      </Card>
     </div>
   );
 }
@@ -122,15 +150,17 @@ async function VisitorCards() {
   let analytics: Analytics;
   try { analytics = await adminGet<Analytics>("/analytics?days=7"); }
   catch (error) { if (error instanceof AdminApiError) return <ErrorBox message={error.message} />; throw error; }
-  return <section>
-    <h2 className="mb-1 text-xl font-bold">방문자 현황</h2>
-    <p className="mb-3 text-xs text-muted">방문자는 하루 단위 기기·접속 환경 기준의 추정치입니다.</p>
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-      <Stat href="/admin/analytics?days=1" label="오늘 방문자" value={analytics.today.visitors} hint="명 · 하루 단위 추정" />
-      <Stat href="/admin/analytics?days=1" label="오늘 페이지 조회" value={analytics.today.views} hint="회 · 페이지를 연 횟수" />
-      <Stat href="/admin/analytics?days=7" label="최근 7일 페이지 조회" value={analytics.totals.views} hint="회 · 페이지를 연 횟수" />
-    </div>
-  </section>;
+  return (
+    <Card>
+      <h2 className="font-display text-lg font-extrabold">방문자 현황</h2>
+      <p className="mt-1 text-xs text-muted">하루 단위 기기·접속 환경 기준의 추정치입니다.</p>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <Tile href="/admin/analytics?days=1" label="오늘 방문자" value={analytics.today.visitors} hint="명" />
+        <Tile href="/admin/analytics?days=1" label="오늘 페이지 조회" value={analytics.today.views} hint="회" />
+        <div className="col-span-2"><Tile href="/admin/analytics?days=7" label="최근 7일 페이지 조회" value={analytics.totals.views} hint="회 · 페이지를 연 횟수" /></div>
+      </div>
+    </Card>
+  );
 }
 
 async function TodayReel() {
@@ -139,8 +169,19 @@ async function TodayReel() {
   catch (error) { if (error instanceof AdminApiError) return <ErrorBox message={`릴스 목표 상태를 불러오지 못했습니다: ${error.message}`} />; throw error; }
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const reels = data.items.filter(p => p.kind === "REEL" && p.postedOn.slice(0, 10) === today);
-  return <section className="rounded-xl border border-jade-ink/40 bg-jade/10 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
-    <div><p className="text-xs font-bold tracking-wide text-jade-ink">매일 릴스 1개 · 한국 시간 {today}</p><h2 className="mt-2 text-xl font-bold sm:text-2xl">{reels.length ? "오늘 릴스 기록이 있습니다" : "오늘 릴스 기록이 아직 없습니다"}</h2><p className="mt-2 text-sm leading-6 text-muted">{reels.length ? `오늘 기록된 릴스 ${reels.length}개 · ${reels[0].title}` : "목표는 매일 1개입니다. 자동 수집 지연이나 미기록이 있을 수 있으니 게시 여부를 함께 확인합니다."}</p></div>
-    <Link href="/admin/instagram/manage" className="mt-4 inline-flex shrink-0 rounded-lg bg-jade-deep px-4 py-3 text-sm font-bold text-white sm:mt-0">릴스 만들기 <span className="ml-2"><LinkArrow /></span></Link>
-  </section>;
+  const done = reels.length > 0;
+  return (
+    <section className="relative overflow-hidden rounded-2xl bg-[var(--paper)] p-5 text-[var(--paper-ink)] shadow-[0_14px_30px_-18px_rgb(30_20_10/0.6)] [background-image:linear-gradient(rgb(120_100_70/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.08)_1px,transparent_1px)] [background-size:22px_22px] sm:p-6">
+      <span aria-hidden className="absolute -top-2 left-8 h-5 w-20 -rotate-3 rounded-[2px] bg-[#dccaa5]/90" />
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold text-[#7a6a52]">오늘의 릴스 · 매일 1개</p>
+          <h2 className="mt-1.5 font-display text-xl font-extrabold leading-snug break-keep">{done ? "오늘 릴스를 올렸어요" : "오늘 릴스가 아직이에요"}</h2>
+        </div>
+        <span className={`ad-stamp shrink-0 ${done ? "text-[#3f8f84]" : "text-[#c4553f]"}`}>{done ? "완료" : "미완"}</span>
+      </div>
+      <p className="mt-2 text-sm leading-6 text-[#5d4f3c] break-keep">{done ? `${reels.length}개 기록 · ${reels[0].title}` : "자동 수집이 늦거나 기록이 빠질 수 있으니 게시 여부를 함께 확인해 주세요."}</p>
+      <Link href="/admin/instagram/manage" className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--paper-ink)] px-4 text-sm font-bold text-[var(--paper)]">릴스 만들기 <LinkArrow /></Link>
+    </section>
+  );
 }

@@ -1,0 +1,74 @@
+/* ───────── 관리실: 사건방 뒤편의 사무실 ─────────
+   책상(어두운 호두나무·밝은 크라프트지) 위에 서류 캐비닛과 상황판을 둔 느낌.
+   색은 사이트 토큰(--background, --surface, --line …)을 그대로 쓰고 관리실만의 재료색을 더함 */
+[data-admin] {
+  --desk: #e7dcc7;
+  --cabinet: #2a2520;
+  --cabinet-ink: #efe5d1;
+  --cabinet-sub: #b9ab92;
+  --cabinet-line: rgb(239 229 209 / 0.1);
+  --brass: #b58a3c;
+  --paper: #f6efe0;
+  --paper-ink: #3a2f22;
+  --stamp: #c4553f;
+  --ok: #3f8f84;
+  --wait: #b0832f;
+  background-color: var(--desk);
+  background-image: radial-gradient(rgb(90 70 40 / 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+:root[data-theme="dark"] [data-admin] {
+  --desk: #15130f;
+  --cabinet: #0f0d0a;
+  background-image: radial-gradient(rgb(255 240 210 / 0.035) 1px, transparent 1px);
+}
+
+/* 좁은 화면에서 표·막대가 칸을 밀어 화면 밖으로 늘어나던 문제: 칸 안 내용의 최소 너비를 0으로 */
+[data-admin] .grid > * { min-width: 0; }
+[data-admin] main { overflow-wrap: anywhere; }
+
+/* 캐비닛 서랍 이름표 (놋쇠 테두리) */
+.ad-plate {
+  display: inline-flex; align-items: center; gap: .4rem;
+  border: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cabinet) 80%, transparent), inset 0 0 0 3px color-mix(in srgb, var(--brass) 25%, transparent);
+  border-radius: 4px; padding: .2rem .55rem;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--brass);
+}
+/* 서랍 속 서류 색인 줄: 지금 페이지는 종이가 살짝 빠져나온 모양 */
+.ad-index {
+  position: relative; display: flex; align-items: center; gap: .6rem;
+  border-radius: 8px; padding: .6rem .75rem; font-size: 14px; color: var(--cabinet-sub);
+  transition: background-color .15s, color .15s, transform .2s;
+}
+.ad-index:hover { color: var(--cabinet-ink); background: rgb(239 229 209 / 0.06); }
+.ad-index[aria-current="page"] {
+  color: var(--paper-ink); background: var(--paper); font-weight: 700;
+  transform: translateX(6px);
+  box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.6);
+}
+.ad-index[aria-current="page"]::after {
+  content: ""; position: absolute; right: -4px; top: 50%; width: 14px; height: 28px; translate: 0 -50%;
+  background: color-mix(in srgb, var(--brass) 70%, #e9d7a8); border-radius: 2px; rotate: 4deg; opacity: .8;
+}
+.ad-count {
+  margin-left: auto; min-width: 1.4rem; border-radius: 999px; padding: 0 .4rem;
+  background: var(--stamp); color: #fff; font-size: 11px; font-weight: 800; text-align: center; line-height: 1.25rem;
+}
+
+/* 상황판 숫자: 도장 */
+.ad-stamp {
+  display: inline-flex; align-items: center; border: 2px solid currentColor; border-radius: 6px;
+  padding: .05rem .45rem; font-size: 11px; font-weight: 800; letter-spacing: .08em; rotate: -4deg;
+}
+
+/* 페이지 제목 아래 장부 이중선 */
+.ad-rule { border: 0; height: 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0; }
+
+/* 근무 등 (자동 작업 상태 점) */
+.ad-lamp { width: .5rem; height: .5rem; border-radius: 999px; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+.ad-lamp[data-off] { background: var(--subtle, #8a8070); box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ad-lamp:not([data-off]) { animation: ad-pulse 2.4s ease-in-out infinite; }
+}
+@keyframes ad-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ok) 0%, transparent); } }

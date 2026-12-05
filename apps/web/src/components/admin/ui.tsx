@@ -11,18 +11,21 @@ export function Badge({ children, color }: { children: ReactNode; color: string 
   );
 }
 
+/** 서류 첫 장 제목: 명조 제목 + 장부 이중선 */
 export function PageTitle({ title, description }: { title: string; description?: string }) {
   return (
-    <header className="mb-7 border-b border-line pb-5">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
-      {description && <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">{description}</p>}
+    <header className="mb-8">
+      <h1 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold leading-tight tracking-[-0.01em] break-keep">{title}</h1>
+      {description && <p className="mt-2 max-w-3xl text-sm leading-6 text-muted break-keep">{description}</p>}
+      <hr className="ad-rule mt-5" />
     </header>
   );
 }
 
+/** 책상 위에 올려 둔 서류 한 장 */
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-xl border border-line bg-surface p-5 shadow-sm sm:p-6 ${className}`}>{children}</section>
+    <section className={`rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_0_rgb(255_255_255/0.04)_inset,0_10px_24px_-18px_rgb(30_20_10/0.45)] sm:p-6 ${className}`}>{children}</section>
   );
 }
 
