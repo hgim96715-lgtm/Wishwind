@@ -1,14 +1,9 @@
 /** 검색엔진·공유 미리보기에 쓰는 사이트 기본 정보. 배포 주소는 SITE_URL로 정함 */
-/** 공식 주소. 공유 링크·QR·canonical은 vercel.app이 아니라 이 주소로 */
+/** 공식 주소. 공유 링크·QR·canonical은 항상 이 주소로 */
 export const CANONICAL_ORIGIN = "https://wishwind.org";
-// SITE_URL을 정했으면 그 값, 운영 배포면 공식 주소, 미리보기 배포는 그 배포 주소, 아무것도 없으면 로컬
+// SITE_URL을 정했으면 그 값, 배포(빌드)에서는 공식 주소, 로컬 개발은 localhost
 export const SITE_URL = (
-  process.env.SITE_URL ??
-  (process.env.VERCEL_ENV === "production"
-    ? CANONICAL_ORIGIN
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3001")
+  process.env.SITE_URL ?? (process.env.NODE_ENV === "production" ? CANONICAL_ORIGIN : "http://localhost:3001")
 ).replace(/\/+$/, "");
 export const SITE_NAME = "Wishwind";
 export const SITE_DESCRIPTION =

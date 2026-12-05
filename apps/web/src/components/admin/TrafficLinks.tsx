@@ -9,7 +9,7 @@ const links = [
   { label: "유튜브", path: "/yt" },
 ];
 
-const domains = ["https://wishwind.org", "https://wishwind.vercel.app"];
+const domains = ["https://wishwind.org"];
 
 export function TrafficLinks() {
   const [status, setStatus] = useState("");

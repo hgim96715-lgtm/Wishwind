@@ -23,7 +23,7 @@ type Ctx = RouteContext<"/api/flyer/[type]/[key]">;
 
 export async function GET(request: Request, ctx: Ctx) {
   const { type, key } = await ctx.params;
-  // QR은 공식 주소로 (vercel.app에서 만들어도 wishwind.org로 연결)
+  // QR은 항상 공식 주소(wishwind.org)로 연결
   const origin = SITE_URL;
   try {
     const brand = await loadBrand(new URL(request.url).origin);
