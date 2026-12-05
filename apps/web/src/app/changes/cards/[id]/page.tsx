@@ -37,7 +37,7 @@ async function Story({ id }: { id: string }) {
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-14">
         {/* 넘겨 보는 카드 (넓은 화면에서는 읽는 동안 따라옴) */}
-        <div className="lg:sticky lg:top-8 lg:self-start">
+        <div className="min-w-0 lg:sticky lg:top-8 lg:self-start">
           <CardStorySlides slides={story.slides} />
         </div>
 

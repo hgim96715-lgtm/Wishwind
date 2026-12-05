@@ -33,7 +33,7 @@ export function CardStorySlides({ slides }: { slides: { url: string; alt: string
   const behind = slides.slice(index + 1, index + 3);
 
   return (
-    <section aria-label="카드뉴스 넘겨 보기" aria-roledescription="carousel" className="mx-auto w-full max-w-md">
+    <section aria-label="카드뉴스 넘겨 보기" aria-roledescription="carousel" className="mx-auto w-full min-w-0 max-w-md overflow-x-clip">
       <div
         className="relative aspect-[4/5] select-none"
         onTouchStart={(e) => { start.current = e.touches[0]?.clientX ?? null; }}
@@ -76,7 +76,7 @@ export function CardStorySlides({ slides }: { slides: { url: string; alt: string
         <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="이전 장" className="inline-flex size-11 items-center justify-center rounded-full bg-surface transition-colors hover:bg-foreground hover:text-background disabled:opacity-30 disabled:hover:bg-surface disabled:hover:text-foreground">
           <LuArrowLeft aria-hidden className="size-5" />
         </button>
-        <div className="flex items-center gap-1.5" aria-live="polite">
+        <div className="flex min-w-0 flex-wrap items-center justify-center gap-1.5" aria-live="polite">
           {slides.map((s, i) => (
             <button key={i} type="button" onClick={() => go(i)} aria-label={`${i + 1}번째 장`} aria-current={i === index} className="flex h-6 items-center">
               <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-foreground" : "w-1.5 bg-line"}`} />
@@ -84,7 +84,7 @@ export function CardStorySlides({ slides }: { slides: { url: string; alt: string
           ))}
           <span className="sr-only">{slides.length}장 중 {index + 1}번째</span>
         </div>
-        <button type="button" onClick={() => go(index + 1)} disabled={index === slides.length - 1} aria-label="다음 장" className="inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background transition-opacity hover:opacity-90 disabled:opacity-30">
+        <button type="button" onClick={() => go(index + 1)} disabled={index === slides.length - 1} aria-label="다음 장" className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-opacity hover:opacity-90 disabled:opacity-30">
           <LuArrowRight aria-hidden className="size-5" />
         </button>
       </div>
