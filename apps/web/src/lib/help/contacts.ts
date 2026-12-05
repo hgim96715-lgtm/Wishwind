@@ -196,6 +196,18 @@ export const HELP_CONTACTS: HelpContact[] = [
     verifiedAt: v,
   },
   {
+    id: "us-fbi-tips",
+    country: "US",
+    situations: ["missing"],
+    number: "1-800-225-5324",
+    tel: "18002255324",
+    name: "FBI 제보 (1-800-CALL-FBI)",
+    what: "FBI가 찾고 있는 실종자·사건에 대한 제보. 이 사이트의 미국 실종자 카드도 FBI 공개 자료입니다. 긴급하면 911.",
+    channels: ["온라인 제보: tips.fbi.gov"],
+    sourceUrl: "https://www.fbi.gov/tips",
+    verifiedAt: "2026-12-05",
+  },
+  {
     id: "us-childhelp",
     country: "US",
     situations: ["child-abuse"],
