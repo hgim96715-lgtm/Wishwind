@@ -137,10 +137,11 @@ export function AdminNav() {
         </button>
       </header>
       {open && typeof document !== "undefined" && createPortal(
-        <div data-admin-sheet className="fixed inset-0 z-[90] md:hidden" role="dialog" aria-modal="true" aria-label="관리실 메뉴">
+        <div className="ad-vars fixed inset-0 z-[90] md:hidden" role="dialog" aria-modal="true" aria-label="관리실 메뉴">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setOpen(false)} aria-hidden />
-          <div data-admin className="absolute inset-y-0 left-0 flex w-[min(20rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-[var(--cabinet)] shadow-2xl" style={{ backgroundImage: "none" }}>
-            <button type="button" onClick={() => setOpen(false)} aria-label="메뉴 닫기" className="absolute right-3 top-3 inline-flex size-10 items-center justify-center rounded-full text-[var(--cabinet-sub)] hover:text-[var(--cabinet-ink)]">
+          {/* 메뉴 단추가 오른쪽 위에 있으니 캐비닛도 오른쪽에서 나옴. 밝은 화면에서도 캐비닛은 늘 어두운 나무색 */}
+          <div className="absolute inset-y-0 right-0 flex w-[min(20rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-[var(--cabinet)] shadow-2xl">
+            <button type="button" onClick={() => setOpen(false)} aria-label="메뉴 닫기" className="absolute right-3 top-3 z-10 inline-flex size-10 items-center justify-center rounded-full text-[var(--cabinet-sub)] hover:text-[var(--cabinet-ink)]">
               <LuX aria-hidden className="size-5" />
             </button>
             <Cabinet pathname={pathname} onPick={() => setOpen(false)} />
