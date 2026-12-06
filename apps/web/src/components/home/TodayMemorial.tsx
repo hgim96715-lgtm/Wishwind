@@ -22,7 +22,7 @@ export async function TodayMemorial() {
   const locale = await getLocale();
   let items: CaseChangeWithCase[] = [];
   try {
-    const res = await fetch(`${API_URL}/cases/changes${localeQuery(locale)}`, { cache: "no-store", signal: AbortSignal.timeout(4000) });
+    const res = await fetch(`${API_URL}/cases/changes${localeQuery(locale)}`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(4000) });
     if (!res.ok) return null;
     items = ((await res.json()) as { items: CaseChangeWithCase[] }).items;
   } catch {
@@ -44,6 +44,9 @@ export async function TodayMemorial() {
   const date = en ? new Date(Date.UTC(2000, month - 1, day)).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" }) : `${month}월 ${day}일`;
 
   return (
+    // 늦게 도착해도 아래 내용이 툭 밀리지 않고 부드럽게 열리도록 높이를 0에서 펼침
+    <div className="memorial-reveal">
+      <div className="min-h-0 overflow-hidden px-0.5 pt-3">
     <Link
       href={localizePath("/changes", locale)}
       className="group relative mx-auto mb-5 flex w-full max-w-xl items-center gap-3 rounded-md border border-dashed border-ink-faint/70 bg-paper px-4 py-3 text-sm shadow-[0_8px_20px_-16px_rgb(0_0_0/0.5)] outline-none transition-colors hover:border-brand-fg focus-visible:ring-2 focus-visible:ring-foreground md:mb-7"
@@ -59,5 +62,7 @@ export async function TodayMemorial() {
       </span>
       <span aria-hidden className="ml-auto shrink-0 text-muted transition-transform group-hover:translate-x-0.5">→</span>
     </Link>
+      </div>
+    </div>
   );
 }
