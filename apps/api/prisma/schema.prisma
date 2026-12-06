@@ -739,6 +739,12 @@ model PageView {
   visitorHash  String  @map("visitor_hash") @db.VarChar(64)
   referrerHost String? @map("referrer_host") @db.VarChar(200)
   country      String? @db.VarChar(2)
+  /// 브라우저 언어 앞부분 (en, de, ko …)
+  lang         String? @db.VarChar(3)
+  /// mobile | tablet | pc
+  device       String? @db.VarChar(8)
+  /// ios | android | windows | mac | linux | chromeos
+  os           String? @db.VarChar(10)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 

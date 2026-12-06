@@ -152,6 +152,49 @@ function countryName(code: string | null) {
   try { return new Intl.DisplayNames(["ko"], { type: "region" }).of(code) ?? code; } catch { return code; }
 }
 
+const OS_LABEL: Record<string, string> = { ios: "iOS", android: "안드로이드", windows: "윈도우", mac: "맥", linux: "리눅스", chromeos: "크롬OS" };
+const DEVICE_LABEL: Record<string, string> = { mobile: "휴대폰", tablet: "태블릿", pc: "PC" };
+
+function langName(code: string | null) {
+  if (!code) return null;
+  try { return new Intl.DisplayNames(["ko"], { type: "language" }).of(code) ?? code; } catch { return code; }
+}
+
+/** 기기·일마다 어디서 들어와 어떤 순서로 페이지를 열었는지. 출처가 없어도 무엇을 봤는지와 기기·언어로 짐작할 수 있음 */
+function Journeys({ journeys, periodLabel }: { journeys: Analytics["journeys"]; periodLabel: string }) {
+  const time = (iso: string) => new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+  return (
+    <Card>
+      <h2 className="text-base font-semibold">방문 기록 · 기기별로 연 페이지 순서</h2>
+      <p className="mt-2 text-xs leading-5 text-muted">{periodLabel} · 최근 80건. 한 줄이 하루 단위 기기·접속 환경 한 건입니다. 브라우저 언어·기기는 기능 추가 이후 방문부터 보입니다. 사람을 특정하는 정보는 저장하지 않습니다.</p>
+      {journeys?.length ? (
+        <ol className="mt-4 space-y-2">
+          {journeys.map((j, i) => {
+            const meta = [countryName(j.country), langName(j.lang) && `브라우저 ${langName(j.lang)}`, j.device && DEVICE_LABEL[j.device], j.os && OS_LABEL[j.os]].filter(Boolean);
+            const sameMinute = time(j.firstAt) === time(j.lastAt);
+            return (
+              <li key={i} className="rounded-lg border border-line bg-background/40 p-3">
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                  <span className="font-semibold tabular-nums text-foreground">{time(j.firstAt)}{sameMinute ? "" : ` – ${time(j.lastAt).split(" ").pop()}`}</span>
+                  <span>{meta.join(" · ")}</span>
+                  <span className="rounded-full bg-surface px-2 py-0.5">{j.source}</span>
+                  <span>조회 {j.views}회</span>
+                </p>
+                <p className="mt-2 text-sm leading-6 break-keep">
+                  {j.pages.map((p, k) => (
+                    <span key={k}>{k > 0 && <span aria-hidden className="mx-1.5 text-muted">→</span>}{p.label}{p.en && <span className="ml-1 rounded bg-surface px-1 text-[11px] font-semibold text-muted">EN</span>}</span>
+                  ))}
+                  {j.views > j.pages.length && <span className="ml-1.5 text-muted">… 외 {j.views - j.pages.length}회</span>}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      ) : <p className="mt-4 text-sm text-muted">아직 기록이 없습니다.</p>}
+    </Card>
+  );
+}
+
 function safeDecode(path: string) {
   try {
     return decodeURI(path);
@@ -272,6 +315,7 @@ async function Report({ days }: { days: number }) {
         </div>
         <p className="mt-4 text-xs leading-5 text-muted">기기·일은 하루 단위 기기·접속 환경의 추정치입니다. 같은 사람도 다른 날이나 다른 기기에서는 다시 셉니다. 국가와 사용하는 언어가 같다고 단정할 수 없습니다.</p>
       </Card>
+      <Journeys journeys={a.journeys} periodLabel={periodLabel} />
       <Card>
         <h2 className="mb-1 text-base font-semibold">방문 흐름</h2>
         <p className="mb-4 text-xs text-muted">{periodLabel} · 날짜별 방문자와 페이지 조회</p>

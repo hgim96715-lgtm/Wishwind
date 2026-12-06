@@ -183,6 +183,8 @@ export interface Analytics {
   countries?: { country: string | null; visitors: number; views: number }[];
   countryPages?: { country: string; path: string; label: string; visitors: number; views: number }[];
   languageSwitches?: { language: string; switches: number; visitors: number }[];
+  /** 기기·일마다 처음 들어온 곳과 연 페이지 순서 (최근 순) */
+  journeys?: { firstAt: string; lastAt: string; country: string | null; lang: string | null; device: string | null; os: string | null; source: string; views: number; pages: { label: string; en: boolean }[] }[];
   sourcePages?: { host: string; pages: { path: string; label: string; visitors: number; views: number }[] }[];
   /** 숫자를 보고 만든 할 일 제안 */
   tips: string[];

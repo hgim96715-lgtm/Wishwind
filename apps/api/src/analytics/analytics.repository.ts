@@ -9,7 +9,7 @@ type PathRow = { path: string; views: number; visitors: number };
 export class AnalyticsRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  createPageView(data: { path: string; visitorHash: string; referrerHost: string | null; country: string | null }) {
+  createPageView(data: { path: string; visitorHash: string; referrerHost: string | null; country: string | null; lang: string | null; device: string | null; os: string | null }) {
     return this.prisma.pageView.create({ data });
   }
 
@@ -67,6 +67,21 @@ export class AnalyticsRepository {
       GROUP BY path
       ORDER BY views DESC
       LIMIT 10`;
+  }
+
+  /** 기기·일마다 연 페이지 순서. 최근 방문 80건 */
+  journeys(since: Date) {
+    return this.prisma.$queryRaw<{ firstAt: Date; lastAt: Date; country: string | null; lang: string | null; device: string | null; os: string | null; host: string | null; paths: string[]; views: number }[]>`
+      SELECT min(created_at) AS "firstAt", max(created_at) AS "lastAt",
+             max(country) AS country, max(lang) AS lang, max(device) AS device, max(os) AS os,
+             (array_agg(referrer_host ORDER BY created_at, id))[1] AS host,
+             (array_agg(path ORDER BY created_at, id))[1:30] AS paths,
+             count(*)::int AS views
+      FROM page_views
+      WHERE created_at >= ${since}
+      GROUP BY visitor_hash
+      ORDER BY min(created_at) DESC
+      LIMIT 80`;
   }
 
   referrers(since: Date) {

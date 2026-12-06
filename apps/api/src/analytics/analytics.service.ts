@@ -4,7 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { processSalt } from '../admin/auth/admin-auth.js';
 import type { Env } from '../config/env.js';
 import type { PageViewInput } from './dto/analytics.dto.js';
-import { caseSlugOf, fillDays, growthTips, kstDay, kstPeriodStart, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, socialChannelOf, type TrafficSource, type SocialChannel } from './analytics.mapper.js';
+import { deviceFromUserAgent, primaryLang, stripEnPrefix, caseSlugOf, fillDays, growthTips, kstDay, kstPeriodStart, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, socialChannelOf, type TrafficSource, type SocialChannel } from './analytics.mapper.js';
 import { AnalyticsRepository } from './analytics.repository.js';
 
 // 이름에 bot이 없는 수집기도 포함 (페이스북 미리보기 externalhit, 네이버 Yeti, 다음 Daumoa, 구글 검사 도구, 자동화 도구 등)
@@ -92,7 +92,11 @@ export class AnalyticsService {
       await this.repo.createLanguageSwitch({ visitorHash: this.visitorHash(ip, ua, kstDay()), language: input.language });
       return { recorded: true };
     }
+    const { device, os } = deviceFromUserAgent(ua);
     await this.repo.createPageView({
+      lang: primaryLang(input.lang),
+      device,
+      os,
       country: country && /^[A-Z]{2}$/.test(country) ? country : null,
       path,
       visitorHash: this.visitorHash(ip, ua, kstDay()),
@@ -125,6 +129,7 @@ export class AnalyticsService {
       this.repo.countryPages(since),
       this.repo.languageSwitches(since),
     ]);
+    const journeys = await this.journeys(since);
     // 들어온 곳(검색·SNS·직접·다른 사이트)과 처음 연 페이지
     const sources: Record<TrafficSource, number> = { search: 0, sns: 0, direct: 0, other: 0 };
     const socialChannels: Record<SocialChannel, number> = { instagram: 0, facebook: 0, threads: 0, youtube: 0, youtubeShorts: 0 };
@@ -166,6 +171,7 @@ export class AnalyticsService {
       countries: countryRows,
       countryPages: await this.labelPaths(countryPageRows),
       languageSwitches,
+      journeys,
       tips: growthTips({
         days,
         visitorDays,
@@ -189,6 +195,24 @@ export class AnalyticsService {
       sentenceVotes,
       rememberedCases,
     };
+  }
+
+  /** 기기·일 단위로 처음 들어온 곳과 연 페이지 순서 (최근 순) */
+  private async journeys(since: Date) {
+    const rows = await this.repo.journeys(since);
+    const paths = [...new Set(rows.flatMap((r) => r.paths.map(stripEnPrefix)))];
+    const labels = new Map((await this.labelPaths(paths.map((path) => ({ path })))).map((r) => [r.path, r.label]));
+    return rows.map((r) => ({
+      firstAt: r.firstAt,
+      lastAt: r.lastAt,
+      country: r.country,
+      lang: r.lang,
+      device: r.device,
+      os: r.os,
+      source: referrerLabel(r.host),
+      views: r.views,
+      pages: r.paths.map((path) => ({ label: labels.get(stripEnPrefix(path)) ?? path, en: path === '/en' || path.startsWith('/en/') })),
+    }));
   }
 
   private async labelPaths<T extends { path: string }>(rows: T[]) {
