@@ -37,10 +37,19 @@ export function ChangesExplorer({ items, initialCaseSlug, focusId }: { items: Ca
     if (!focusId) return;
     const el = document.getElementById(`change-${focusId}`);
     if (!el) return;
-    el.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    // 위쪽(카드뉴스 등)이 뒤늦게 채워지며 길어지면 항목이 밀려 내려가므로, 3초 동안 높이가 변할 때마다 다시 맞춤 (사용자가 직접 움직이면 그만둠)
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
     setHighlightId(focusId);
-    const timer = window.setTimeout(() => setHighlightId(null), 4000);
-    return () => window.clearTimeout(timer);
+    let stopped = false;
+    const stop = () => { stopped = true; observer.disconnect(); };
+    const observer = new ResizeObserver(() => { if (!stopped) el.scrollIntoView({ block: "start", behavior: "auto" }); });
+    observer.observe(document.body);
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    events.forEach((name) => window.addEventListener(name, stop, { once: true, passive: true }));
+    const timer = window.setTimeout(stop, 3000);
+    const fade = window.setTimeout(() => setHighlightId(null), 4000);
+    return () => { stop(); events.forEach((name) => window.removeEventListener(name, stop)); window.clearTimeout(timer); window.clearTimeout(fade); };
   }, [focusId]);
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("ko-KR");
