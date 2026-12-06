@@ -7,7 +7,8 @@ import type { PageViewInput } from './dto/analytics.dto.js';
 import { caseSlugOf, fillDays, growthTips, kstDay, kstPeriodStart, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, socialChannelOf, type TrafficSource, type SocialChannel } from './analytics.mapper.js';
 import { AnalyticsRepository } from './analytics.repository.js';
 
-const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|monitor|curl|wget|python|axios|node-fetch/i;
+// 이름에 bot이 없는 수집기도 포함 (페이스북 미리보기 externalhit, 네이버 Yeti, 다음 Daumoa, 구글 검사 도구, 자동화 도구 등)
+const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|monitor|curl|wget|python|axios|node-fetch|externalhit|inspectiontool|yeti|daumoa|scrapy|go-http|okhttp|java\/|httpclient|libwww|phantomjs|selenium|puppeteer|playwright/i;
 /** 개발 중 내 컴퓨터(localhost)·사설망에서 본 것은 방문자 분석에 넣지 않음 */
 const LOCAL_IP = /^(::1|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::ffff:127\.)/;
 const SKIP = /^\/(admin|api|_next)(\/|$)/;

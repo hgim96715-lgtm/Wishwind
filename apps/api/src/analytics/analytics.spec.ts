@@ -50,6 +50,8 @@ describe('앱 안 브라우저와 링크 표시', () => {
     expect(sourceOf('app:instagram')).toBe('sns');
     expect(sourceOf('app:naver')).toBe('search');
     expect(sourceOf('utm:instagram')).toBe('sns');
+    expect(sourceOf('utm:share')).toBe('sns');
+    expect(referrerLabel('utm:share')).toBe('공유한 링크 (문자·메신저·복사)');
     expect(referrerLabel('app:instagram')).toBe('인스타그램 앱 안 브라우저');
     expect(referrerLabel('utm:instagram')).toBe('인스타그램 (프로필 링크)');
     expect(referrerLabel(null)).toBe('직접·출처 없음');

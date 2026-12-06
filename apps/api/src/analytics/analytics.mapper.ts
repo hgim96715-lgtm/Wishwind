@@ -114,6 +114,8 @@ const UTM_LABEL: Record<string, string> = {
   youtube_shorts: '유튜브 쇼츠 (태그된 링크)',
   'youtube-shorts': '유튜브 쇼츠 (태그된 링크)',
   yt_shorts: '유튜브 쇼츠 (태그된 링크)',
+  share: '공유한 링크 (문자·메신저·복사)',
+  weekly: '이번 주 사건 파일 공유 링크',
 };
 
 /** 자주 나오는 이전 사이트 주소 → 화면 이름 */
@@ -170,7 +172,7 @@ export function sourceOf(host: string | null): TrafficSource {
   if (socialChannelOf(host)) return 'sns';
   if (host === 'app:naver' || host === 'app:daum') return 'search';
   if (host.startsWith('app:')) return 'sns';
-  if (host.startsWith('utm:')) return /^(instagram|facebook|threads|x|twitter|kakao|youtube|tiktok|band|reddit)/i.test(host.slice(4)) ? 'sns' : 'other';
+  if (host.startsWith('utm:')) return /^(share|weekly|instagram|facebook|threads|x|twitter|kakao|youtube|tiktok|band|reddit)/i.test(host.slice(4)) ? 'sns' : 'other';
   if (/(^|\.)(google|naver|daum|bing|yahoo|duckduckgo|zum|nate|yandex|baidu)\./i.test(host)) return 'search';
   if (/(^|\.)(instagram|facebook|threads|x|twitter|t|kakao|youtube|tiktok|band|reddit|l\.instagram)\./i.test(host) || host === 't.co') {
     return 'sns';

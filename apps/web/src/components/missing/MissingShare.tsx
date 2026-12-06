@@ -63,12 +63,12 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
     setMessage(text);
   };
 
-  const url = () => fileUrl("missing", person.id);
+  const url = (source = "share") => fileUrl("missing", person.id, source);
 
   const kakao = async () => {
     setBusy("kakao");
     try {
-      await shareToKakao(url());
+      await shareToKakao(url("kakao"));
       done("kakao", s.kakaoDone);
     } catch {
       setMessage(s.kakaoFailed);

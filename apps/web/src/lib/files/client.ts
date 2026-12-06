@@ -28,6 +28,11 @@ export function recordFileEvent(type: FileType, key: string, kind: "VIEW" | "SHA
 /** 어느 주소로 들어와도 공유 링크는 공식 주소(wishwind.org)로 나가게 함 (로컬 개발만 예외) */
 const shareOrigin = () => (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? window.location.origin : "https://wishwind.org");
 
-export function fileUrl(type: FileType, key: string, origin = shareOrigin()) {
-  return type === "case" ? `${origin}/cases/${key}` : `${origin}/missing?person=${encodeURIComponent(key)}`;
+/**
+ * source: 받은 사람이 눌러 들어왔을 때 방문 분석에 남길 표시 (utm_source).
+ * 카톡·문자·텔레그램 등은 이전 사이트를 알려 주지 않아 '직접·출처 없음'으로 섞이므로, 공유한 링크임을 주소에 표시함
+ */
+export function fileUrl(type: FileType, key: string, source = "share", origin = shareOrigin()) {
+  const tag = `utm_source=${source}`;
+  return type === "case" ? `${origin}/cases/${key}?${tag}` : `${origin}/missing?person=${encodeURIComponent(key)}&${tag}`;
 }
