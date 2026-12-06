@@ -200,6 +200,7 @@ model Case {
   relatedContents         RelatedContent[]
   changes                 CaseChange[]
   weeklyPicks             WeeklyPick[]
+  translations            CaseTranslation[]
 
   @@index([isPublished, occurredAt(sort: Desc)])
   @@index([reviewStatus])
@@ -1036,4 +1037,23 @@ model WeeklyVote {
   @@unique([pickId, voterId])
   @@index([pickId, choice])
   @@map("weekly_votes")
+}
+
+/// 사건 본문의 다른 언어 번역. content는 { "칸 이름": { h: 원문 해시, t: 번역 } } 모양.
+/// 원문이 바뀐 칸은 해시가 달라져 화면에서 원문으로 돌아가고, 번역 작업이 그 칸만 다시 옮김
+model CaseTranslation {
+  id     String @id @default(uuid(7)) @db.Uuid
+  caseId String @map("case_id") @db.Uuid
+  locale String @db.VarChar(5)
+
+  content Json
+  model   String @db.VarChar(60)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, locale])
+  @@map("case_translations")
 }

@@ -9,6 +9,7 @@ import { HomeReelCard } from "@/components/home/ReelCasesDisplay";
 import { SceneBanner } from "@/components/scene/SceneBanner";
 import { getReelCases } from "@/lib/cases/api";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
+import type { Locale } from "@/i18n/config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
@@ -49,7 +50,7 @@ export default async function ReelCasesPage() {
           character="video"
         />
         <Suspense fallback={<ReelGridSkeleton />}>
-          <ReelCaseList tx={tx} />
+          <ReelCaseList tx={tx} locale={locale} />
         </Suspense>
 
         <section className="mt-20 flex flex-col gap-5 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
@@ -79,10 +80,10 @@ function ReelGridSkeleton() {
   );
 }
 
-async function ReelCaseList({ tx }: { tx: (typeof TEXT)["ko"] }) {
+async function ReelCaseList({ tx, locale }: { tx: (typeof TEXT)["ko"]; locale: Locale }) {
   let items: Awaited<ReturnType<typeof getReelCases>>;
   try {
-    items = await getReelCases(true);
+    items = await getReelCases(true, locale);
   } catch {
     return <p className="mt-6 rounded-2xl bg-surface px-6 py-10 text-center text-sm text-muted">{tx.loadFailed}</p>;
   }

@@ -9,6 +9,8 @@ function serviceWith(findMany: ReturnType<typeof vi.fn>, findFirst = vi.fn()) {
   const prisma = { case: { findMany, findFirst } };
   return new CasesService(
     new CasesRepository(prisma as unknown as PrismaService),
+    {} as never,
+    { findContents: vi.fn(async () => new Map()) } as never,
   );
 }
 

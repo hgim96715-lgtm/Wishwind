@@ -35,7 +35,7 @@ export async function CaseDetailView({ slug }: { slug: string }) {
   const L = caseLabels(locale);
   let data: CaseDetail | null;
   try {
-    data = await getCase(slug);
+    data = await getCase(slug, locale);
   } catch (error) {
     if (error instanceof ApiUnavailableError) {
       return (
@@ -105,21 +105,28 @@ export async function CaseDetailView({ slug }: { slug: string }) {
           <span>{formatCaseDate(data.occurredAt, data.occurredAtPrecision, "UTC", locale)}</span>
           {data.location && <span>{data.location}</span>}
         </p>
+        {locale === "en" && (
+          <p className="mt-3 max-w-2xl text-xs leading-5 text-subtle">
+            {data.translated
+              ? "Machine-translated from the Korean original. If anything reads wrong, please let us know."
+              : "This case file hasn't been translated yet, so it's shown in Korean for now."}
+          </p>
+        )}
         <div className="mt-5">
           <CaseActions slug={data.slug} title={data.title} />
         </div>
       </header>
 
       <CaseTabs tabs={tabs} />
-      <NextCases category={data.category} slug={data.slug} title={c$.nextTitle} />
+      <NextCases category={data.category} slug={data.slug} title={c$.nextTitle} locale={locale} />
       <CaseFeedbackLinks slug={data.slug} t={t} />
     </article>
   );
 }
 
 /** 다 읽은 뒤 이어서 볼 같은 유형 사건 */
-async function NextCases({ category, slug, title }: { category: string; slug: string; title: string }) {
-  const items = await getSimilarCases(category, slug);
+async function NextCases({ category, slug, title, locale }: { category: string; slug: string; title: string; locale: Locale }) {
+  const items = await getSimilarCases(category, slug, 3, locale);
   if (items.length === 0) return null;
   return (
     <section aria-labelledby="next-cases-title" className="mt-16 border-t border-line pt-10">

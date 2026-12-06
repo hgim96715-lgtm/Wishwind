@@ -5,38 +5,53 @@ import { toCaseDetail, toCaseListItem, toCasePage } from './cases.mapper.js';
 import { draftsVisible } from './draft-preview.js';
 import { photoCountries } from './public-suspect.js';
 import { ReelStorageService } from '../storage/reel-storage.service.js';
+import { CaseTranslationsRepository } from '../translations/case-translations.repository.js';
+import { translator, type TranslationLocale } from '../translations/case-translation.content.js';
+import { overlayChange, overlayDetail, overlayListItem } from '../translations/case-translation.overlay.js';
 
 @Injectable()
 export class CasesService {
-  constructor(private readonly repo: CasesRepository, private readonly reelStorage: ReelStorageService) {}
+  constructor(
+    private readonly repo: CasesRepository,
+    private readonly reelStorage: ReelStorageService,
+    private readonly translations: CaseTranslationsRepository,
+  ) {}
 
-  async list(query: ListCasesQuery) {
+  /** 영어 화면이면 저장된 번역을 목록 칸(제목·요약·장소)에 덧씌움. 번역이 없는 사건은 원문 그대로 */
+  private async localizeList<T extends { id: string; title: string; summary: string; location: string | null }>(items: T[], locale: TranslationLocale | null) {
+    if (!locale || items.length === 0) return items;
+    const contents = await this.translations.findContents(items.map((i) => i.id), locale);
+    return items.map((item) => overlayListItem(item, contents.get(item.id)));
+  }
+
+  async list(query: ListCasesQuery, locale: TranslationLocale | null = null) {
     const preview = draftsVisible();
     const rows = await this.repo.findPage(query, preview);
-    return toCasePage(rows, query.take, preview);
+    const page = toCasePage(rows, query.take, preview);
+    return { ...page, items: await this.localizeList(page.items, locale) };
   }
 
-  async filePicks() {
+  async filePicks(locale: TranslationLocale | null = null) {
     const preview = draftsVisible();
     const rows = await this.repo.findFilePicks(preview);
-    return { items: rows.map((row) => toCaseListItem(row, preview)) };
+    return { items: await this.localizeList(rows.map((row) => toCaseListItem(row, preview)), locale) };
   }
 
-  async homeFeatured() {
+  async homeFeatured(locale: TranslationLocale | null = null) {
     const preview = draftsVisible();
     const rows = await this.repo.findHomeFeatured(preview);
-    return { items: rows.map((row) => toCaseListItem(row, preview)) };
+    return { items: await this.localizeList(rows.map((row) => toCaseListItem(row, preview)), locale) };
   }
 
   /** 인스타 릴스에서 최근 다룬 사건: 릴스를 보고 프로필 링크로 들어온 사람이 홈에서 바로 찾도록 */
-  async reelCases(all = false) {
+  async reelCases(all = false, locale: TranslationLocale | null = null) {
     const preview = draftsVisible();
     const rows = await this.repo.findReelCases(preview, all ? null : 6);
-    return { items: rows.map(({ thumbnailPostId, thumbnailUpdatedAt, ...row }) => ({
+    return { items: await this.localizeList(rows.map(({ thumbnailPostId, thumbnailUpdatedAt, ...row }) => ({
       ...toCaseListItem(row, preview),
       thumbnailUrl: thumbnailPostId && thumbnailUpdatedAt
         ? `/api/reel-images/${thumbnailPostId}?v=${thumbnailUpdatedAt.getTime()}` : null,
-    })) };
+    })), locale) };
   }
 
   async reelThumbnail(id: string) {
@@ -51,25 +66,35 @@ export class CasesService {
   }
 
   /** 다큐·방송·영화로 다뤄진 사건 중 오늘의 한 건 (없으면 빈 목록) */
-  async mediaCases() {
+  async mediaCases(locale: TranslationLocale | null = null) {
     const preview = draftsVisible();
     const row = await this.repo.findTodayMediaCase(preview);
-    return { items: row ? [{ ...toCaseListItem(row, preview), media: row.relatedContents }] : [] };
+    return { items: row ? await this.localizeList([{ ...toCaseListItem(row, preview), media: row.relatedContents }], locale) : [] };
   }
 
   /** 사건이 바꾼 것(법·기념일·제도) 모아 보기 */
-  async changes() {
+  async changes(locale: TranslationLocale | null = null) {
     const rows = await this.repo.findChanges(draftsVisible());
-    return { items: rows };
+    if (!locale) return { items: rows };
+    const contents = await this.translations.findContents([...new Set(rows.map((r) => r.caseId))], locale);
+    return {
+      items: rows.map((row) => {
+        const content = contents.get(row.caseId);
+        return { ...overlayChange(row, content), case: { ...row.case, title: translator(content)('case.title', row.case.title) } };
+      }),
+    };
   }
 
-  async findBySlug(slug: string) {
+  async findBySlug(slug: string, locale: TranslationLocale | null = null) {
     const preview = draftsVisible();
     const found = await this.repo.findVisibleBySlug(slug, preview);
     if (!found) throw new NotFoundException(`사건을 찾을 수 없습니다: ${slug}`);
-    return toCaseDetail(found, preview, {
+    const detail = toCaseDetail(found, preview, {
       countries: photoCountries(process.env.SUSPECT_PHOTO_COUNTRIES),
       baseUrl: process.env.SUSPECT_PHOTO_BASE_URL,
     });
+    if (!locale) return detail;
+    const contents = await this.translations.findContents([found.id], locale);
+    return overlayDetail(detail, contents.get(found.id));
   }
 }

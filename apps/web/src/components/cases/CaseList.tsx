@@ -9,15 +9,15 @@ const IS_DEV = process.env.NODE_ENV === "development";
 
 /** 요청마다 최신 목록을 가져오는 서버 컴포넌트. 페이지에서 Suspense로 감싸서 씀 */
 export async function CaseList({ filters }: { filters: CaseFilters }) {
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const c$ = t.cases;
   let data;
   let pinned: string[] = [];
   let media: Awaited<ReturnType<typeof getMediaCases>> = [];
   try {
-    data = await getCases(filters);
-    pinned = (await getFilePicks().catch(() => [])).map((i) => i.slug);
-    media = await getMediaCases().catch(() => []);
+    data = await getCases(filters, locale);
+    pinned = (await getFilePicks(locale).catch(() => [])).map((i) => i.slug);
+    media = await getMediaCases(locale).catch(() => []);
   } catch (error) {
     if (error instanceof ApiUnavailableError) {
       return (

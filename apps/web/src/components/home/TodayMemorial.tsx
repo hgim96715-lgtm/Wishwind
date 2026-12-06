@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { LuCalendarHeart } from "react-icons/lu";
-import { API_URL } from "@/lib/cases/api";
+import { API_URL, localeQuery } from "@/lib/cases/api";
 import type { CaseChangeWithCase } from "@/lib/cases/types";
 import { getLocale } from "@/i18n/server";
 import { localizePath } from "@/i18n/config";
@@ -19,9 +19,10 @@ function copula(word: string) {
  */
 export async function TodayMemorial() {
   await connection();
+  const locale = await getLocale();
   let items: CaseChangeWithCase[] = [];
   try {
-    const res = await fetch(`${API_URL}/cases/changes`, { cache: "no-store", signal: AbortSignal.timeout(4000) });
+    const res = await fetch(`${API_URL}/cases/changes${localeQuery(locale)}`, { cache: "no-store", signal: AbortSignal.timeout(4000) });
     if (!res.ok) return null;
     items = ((await res.json()) as { items: CaseChangeWithCase[] }).items;
   } catch {
@@ -33,13 +34,13 @@ export async function TodayMemorial() {
   const today = items.find((c) => c.kind === "DAY" && c.observedOn === mmdd);
   if (!today) return null;
 
-  const locale = await getLocale();
   const en = locale === "en";
   const month = Number(mmdd.slice(0, 2));
   const day = Number(mmdd.slice(3, 5));
   const match = today.name.match(/^(.*?)\s*\((.+)\)\s*$/);
   const korean = (match ? match[1] : today.name).trim();
-  const english = match ? match[2].trim() : today.name;
+  // API가 영어 번역을 덧씌웠으면(한글 없음) 그 이름, 아니면 괄호 안 영어 표기
+  const english = !/[가-힣]/.test(today.name) ? today.name.trim() : match ? match[2].trim() : today.name;
   const date = en ? new Date(Date.UTC(2000, month - 1, day)).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" }) : `${month}월 ${day}일`;
 
   return (

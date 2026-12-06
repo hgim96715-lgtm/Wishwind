@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ActionForm, Button } from "@/components/admin/ActionForm";
 import { CaseImageField } from "@/components/admin/CaseImageField";
 import { Badge, Card, ErrorBox, Field, Skeleton, inputClass } from "@/components/admin/ui";
-import { addCaseChange, addCaseRelated, addCaseSource, addCaseTimeline, deleteCase, publishCase, removeCaseChange, removeCaseRelated, removeCaseSource, removeCaseTimeline, reviewCase, setNewsStatus, updateCase, updateCaseChange, updateCaseRelated, updateCaseTimeline } from "@/app/admin/actions";
+import { addCaseChange, addCaseRelated, addCaseSource, addCaseTimeline, deleteCase, publishCase, removeCaseChange, removeCaseRelated, removeCaseSource, removeCaseTimeline, reviewCase, setNewsStatus, translateCase, updateCase, updateCaseChange, updateCaseRelated, updateCaseTimeline } from "@/app/admin/actions";
 import {
   BRIEFING_KIND_LABEL,
   BRIEFING_STATUS_LABEL,
@@ -182,6 +182,8 @@ async function CaseEditor({ id }: { id: string }) {
     throw error;
   }
   const publishers = new Set(c.sources.map((s) => s.publisher)).size;
+  // 번역 API가 아직 배포 전이면 null → 카드에 안내만 보여 줌
+  const translation = await adminGet<{ total: number; translated: number; updatedAt: string | null }>(`/translations/cases/${encodeURIComponent(id)}`).catch(() => null);
   const results = await Promise.allSettled(["kr", "foreign"].map((scope) => adminGet<{ followups: NewsItem[] }>(`/news?status=NEW&scope=${scope}`)));
   const followupsUnavailable = results.some((result) => result.status === "rejected");
   const followups = results.flatMap((result) => result.status === "fulfilled" ? result.value.followups : []).filter((item) => item.suggestions.some((candidate) => candidate.id === id));
@@ -349,6 +351,31 @@ async function CaseEditor({ id }: { id: string }) {
                 </ActionForm>
               )}
             </div>
+          </Card>
+
+          <Card>
+            <h2 className="mb-1 text-sm font-semibold">영어 번역</h2>
+            {!translation ? (
+              <p className="text-xs text-subtle">번역 상태를 불러오지 못했습니다. API가 최신으로 배포됐는지 확인해 주세요.</p>
+            ) : (
+              <>
+                <p className="text-xs text-subtle">
+                  {translation.total === 0
+                    ? "옮길 한국어 칸이 없습니다."
+                    : `${translation.translated}/${translation.total}칸 번역됨`}
+                  {translation.updatedAt && ` · 마지막 번역 ${formatDateTime(translation.updatedAt)}`}
+                </p>
+                <p className="mt-1 text-xs text-subtle">공개 사건은 15분마다 자동으로 옮깁니다(영상 사건 먼저). 내용을 고치면 바뀐 칸만 다시 옮깁니다.</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <ActionForm action={translateCase.bind(null, c.id, false, c.slug)} inline>
+                    <Button>남은 칸 지금 번역</Button>
+                  </ActionForm>
+                  <ActionForm action={translateCase.bind(null, c.id, true, c.slug)} confirmMessage="이미 옮긴 칸까지 모두 다시 번역할까요?" inline>
+                    <Button>전체 다시 번역</Button>
+                  </ActionForm>
+                </div>
+              </>
+            )}
           </Card>
 
           <Card>

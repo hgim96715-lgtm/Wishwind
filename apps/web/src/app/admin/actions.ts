@@ -138,6 +138,22 @@ export async function reviewCase(id: string, _: ActionState, form: FormData) {
   );
 }
 
+// ---- 사건 영어 번역 ----
+
+/** 사건 하나를 지금 영어로 옮김 (뒤에서 돌고 1~2분 뒤 반영). force면 이미 옮긴 칸도 다시 */
+export async function translateCase(id: string, force: boolean, slug?: string) {
+  return runCase(
+    () => adminSend(`/translations/cases/${id}${force ? "?force=1" : ""}`, "POST"),
+    "번역을 시작했습니다. 1~2분 뒤 새로고침하면 반영됩니다.",
+    slug,
+  );
+}
+
+/** 15분 작업을 기다리지 않고 번역이 남은 사건을 지금 몇 건 옮김 (영상 사건 먼저) */
+export async function runTranslations() {
+  return runCase(() => adminSend("/translations/run?limit=10", "POST"), "번역을 시작했습니다. 사건마다 1분 안팎 걸립니다.");
+}
+
 export async function publishCase(id: string, published: boolean, slug?: string) {
   return runCase(
     () => adminSend(`/cases/${id}/publish`, "POST", { published }),

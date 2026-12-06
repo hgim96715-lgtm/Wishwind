@@ -23,7 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 async function CaseFileTitle({ slug }: { slug: string }) {
   try {
-    return (await getCase(slug))?.title ?? "";
+    const { locale } = await getT();
+    return (await getCase(slug, locale))?.title ?? "";
   } catch {
     return "";
   }

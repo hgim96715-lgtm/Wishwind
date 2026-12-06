@@ -30,6 +30,8 @@ export const envSchema = z
     R2_SECRET_ACCESS_KEY: optional(z.string().min(1)),
 
     NEWS_SYNC_ENABLED: z.stringbool().default(true),
+    /** 공개 사건 본문을 Claude로 영어 번역해 저장 (ANTHROPIC_API_KEY 필요). 15분마다 영상 사건부터 */
+    CASE_TRANSLATION_ENABLED: z.stringbool().default(true),
     /** 예약 작업이 새 사건 파일을 넣는 폴더. API가 10분마다 비공개 초안으로 가져옴 */
     CASE_INBOX_DIR: z.string().default('prisma/imports/inbox'),
     /** '사건 파일 올리기' API 키. 비우면 그 기능은 꺼짐 (배포 서버에서 새벽 수집을 받을 때 씀) */

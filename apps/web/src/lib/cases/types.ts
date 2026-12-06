@@ -150,6 +150,8 @@ export interface SuspiciousCircumstance {
 }
 
 export interface CaseDetail extends CaseListItem {
+  /** 영어 화면에서 저장된 번역을 덧씌웠는지 (API가 ?locale=en일 때만 줌) */
+  translated?: boolean;
   overview: string | null;
   overviewLinkLabel: string | null;
   overviewLinkUrl: string | null;

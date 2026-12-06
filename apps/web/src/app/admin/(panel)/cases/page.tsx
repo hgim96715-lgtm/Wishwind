@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ActionForm } from "@/components/admin/ActionForm";
-import { publishCase } from "@/app/admin/actions";
+import { ActionForm, Button } from "@/components/admin/ActionForm";
+import { publishCase, runTranslations } from "@/app/admin/actions";
 import { Badge, Empty, ErrorBox, FilterTabs, PageTitle, Skeleton, inputClass } from "@/components/admin/ui";
 import { REVIEW_COLOR, REVIEW_LABEL, formatDateTime } from "@/lib/admin/labels";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
@@ -20,12 +20,43 @@ export default function AdminCasesPage({ searchParams }: PageProps<"/admin/cases
         title="사건 검토·수정"
         description="검토 상태를 바꾸고 사건 내용을 고칩니다. 공개하려면 서로 다른 출처 2곳 이상이 필요합니다. 수사 중·재판 중 사건은 공개 설정과 관계없이 사건방에서 숨겨집니다."
       />
+      <Suspense fallback={null}>
+        <TranslationQueue />
+      </Suspense>
       <Suspense fallback={<Skeleton />}>
         {searchParams.then((sp) => (
           <CaseTable q={one(sp.q)} review={one(sp.review)} published={one(sp.published)} status={one(sp.status)} />
         ))}
       </Suspense>
     </>
+  );
+}
+
+/** 영어 번역이 남은 공개 사건 (영상 사건 먼저). API가 아직 배포 전이면 그리지 않음 */
+async function TranslationQueue() {
+  const data = await adminGet<{ configured: boolean; pending: { id: string; slug: string; title: string; stale: number }[] }>("/translations").catch(() => null);
+  if (!data) return null;
+  return (
+    <section className="mb-5 rounded-lg border border-line bg-surface p-4 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p>
+          <strong>영어 번역</strong>{" "}
+          {!data.configured
+            ? <span className="text-clay-ink">ANTHROPIC_API_KEY가 없어 번역이 꺼져 있습니다.</span>
+            : data.pending.length === 0
+              ? <span className="text-subtle">공개 사건이 모두 번역돼 있습니다.</span>
+              : <span className="text-subtle">번역이 남은 공개 사건 {data.pending.length}건 · 15분마다 영상 사건부터 자동으로 옮깁니다</span>}
+        </p>
+        {data.configured && data.pending.length > 0 && (
+          <ActionForm action={runTranslations} inline>
+            <Button>지금 10건 번역</Button>
+          </ActionForm>
+        )}
+      </div>
+      {data.pending.length > 0 && (
+        <p className="mt-2 line-clamp-2 text-xs text-subtle">다음 차례: {data.pending.slice(0, 6).map((p) => p.title).join(" · ")}</p>
+      )}
+    </section>
   );
 }
 

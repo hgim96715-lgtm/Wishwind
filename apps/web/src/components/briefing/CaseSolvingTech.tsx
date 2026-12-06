@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { TechCorkBoard } from "@/components/briefing/TechCorkBoard";
 import { INVESTIGATION_TECHNIQUES } from "@/lib/briefing/techniques";
 import { getCase } from "@/lib/cases/api";
+import { getLocale } from "@/i18n/server";
 
 /** 사건을 푸는 기술: 기술 칩 6개와 설명 카드 1장. 처음에는 오늘 날짜로 돌아가며 한 기술이 선택됨 */
 /** 철자 수정 전(dunlevy) slug로 이미 공개된 사건도 칩에 연결되도록 함 */
@@ -16,12 +17,13 @@ export async function CaseSolvingTech() {
 
   // 공개된 사건만 칩으로 보이도록 slug로 직접 조회함 (목록 take 제한·정렬과 무관하게 찾음, 실패하면 해당 칩만 생략)
   const titles: Record<string, string> = {};
+  const locale = await getLocale();
   const slugs = [...new Set(INVESTIGATION_TECHNIQUES.flatMap((t) => t.caseSlugs))];
   for (const [slug, legacy] of Object.entries(LEGACY_SLUGS)) if (slugs.includes(slug)) slugs.push(legacy);
   await Promise.all(
     slugs.map(async (slug) => {
       try {
-        const c = await getCase(slug);
+        const c = await getCase(slug, locale);
         if (c) titles[slug] = c.title;
       } catch {}
     }),

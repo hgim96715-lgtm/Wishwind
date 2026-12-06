@@ -79,7 +79,7 @@ async function CardSection({ en }: { en: boolean }) {
 
 async function ChangeList({ searchParams, en }: { searchParams: Promise<{ case?: string }>; en: boolean }) {
   const caseSlug = (await searchParams).case;
-  const items = await getChanges();
+  const items = await getChanges(en ? "en" : undefined);
   if (items.length === 0) {
     return <p className="mt-10 text-sm text-subtle">{en ? "Nothing here yet. We'll fill it in soon." : "아직 정리된 내용이 없습니다. 곧 채워 넣겠습니다."}</p>;
   }

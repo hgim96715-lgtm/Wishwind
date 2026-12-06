@@ -2,7 +2,8 @@
 
 import { HomeFailureReporter } from "@/components/home/HomeConnectionNotice";
 import { connection } from "next/server";
-import { API_URL } from "@/lib/cases/api";
+import { API_URL, localeQuery } from "@/lib/cases/api";
+import { getLocale } from "@/i18n/server";
 import { pickToday, CHANGE_KIND_LABEL } from "@/lib/cases/changes";
 import { selectDailyCardStory } from "@/lib/card-story-rotation";
 import type { CardStory } from "@/lib/card-stories";
@@ -14,8 +15,9 @@ import { HomeStoryPlaceholder } from "@/components/home/HomeStoryPlaceholder";
  * 홈 대표 카드: 기념일이 있는 날은 오늘의 기념일, 없는 날은 날짜 기준 공개 사건 순환
  */
 export async function DidYouKnow() {
+  const locale = await getLocale();
   const [changes, stories] = await Promise.allSettled([
-    fetch(`${API_URL}/cases/changes`, { cache: "no-store" }).then(async (res) => { if (!res.ok) throw new Error("changes unavailable"); return ((await res.json()) as { items: CaseChangeWithCase[] }).items; }),
+    fetch(`${API_URL}/cases/changes${localeQuery(locale)}`, { cache: "no-store" }).then(async (res) => { if (!res.ok) throw new Error("changes unavailable"); return ((await res.json()) as { items: CaseChangeWithCase[] }).items; }),
     fetch(`${API_URL}/card-stories`, { cache: "no-store" }).then(async (res) => { if (!res.ok) throw new Error("stories unavailable"); return await res.json() as CardStory[]; }),
   ]);
   await connection();

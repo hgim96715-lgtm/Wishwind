@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
-import { API_URL } from "./api";
+import { API_URL, localeQuery } from "./api";
+import type { Locale } from "@/i18n/config";
 import type { CaseChange, CaseChangeWithCase } from "./types";
 
 export { CHANGE_KIND_LABEL, observedLabel } from "./change-labels";
@@ -12,11 +13,11 @@ export function changeMeta(c: CaseChange) {
 
 /** 공개 사건의 '바뀐 것' 전체. API가 꺼져 있으면 빈 목록 (홈·모아 보기가 깨지지 않게) */
 // 새로 가져온 '바뀐 것'이 몇 분 안에 보이도록 사건 페이지와 같은 주기로 다시 받음
-export async function getChanges(): Promise<CaseChangeWithCase[]> {
+export async function getChanges(locale?: Locale): Promise<CaseChangeWithCase[]> {
   "use cache";
   cacheLife("minutes");
   try {
-    const res = await fetch(`${API_URL}/cases/changes`);
+    const res = await fetch(`${API_URL}/cases/changes${localeQuery(locale)}`);
     if (!res.ok) return [];
     return ((await res.json()) as { items: CaseChangeWithCase[] }).items;
   } catch {
