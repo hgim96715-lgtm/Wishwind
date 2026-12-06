@@ -200,7 +200,7 @@ function FileTab({
   return (
     <button
       type="button"
-      aria-label={`${item.title} 파일 열기`}
+      aria-label={useLocale() === "en" ? `Open the ${item.title} file` : `${item.title} 파일 열기`}
       onClick={handleClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

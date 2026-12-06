@@ -15,27 +15,55 @@ import { formatCaseDate } from "@/lib/cases/labels";
 import { RelatedDescription } from "./RelatedDescription";
 import "./case-paper.css";
 import type { CaseDetail, RelatedContent, RelatedKind, SourceType } from "@/lib/cases/types";
+import type { Locale } from "@/i18n/config";
 
-const KIND: Partial<Record<RelatedKind, { label: string; icon: IconType }>> = {
-  YOUTUBE: { label: "유튜브", icon: LuYoutube },
-  TV_PROGRAM: { label: "방송", icon: LuTv },
-  PODCAST: { label: "팟캐스트", icon: LuMic },
-  INSTAGRAM_REEL: { label: "인스타그램 릴스", icon: FaInstagram },
-  DOCUMENTARY: { label: "다큐멘터리", icon: LuClapperboard },
-  MOVIE: { label: "영화", icon: LuFilm },
-  SERIES: { label: "시리즈", icon: LuMonitorPlay },
-  BOOK: { label: "책", icon: LuBookOpen },
+const TEXT = {
+  ko: {
+    kind: { YOUTUBE: "유튜브", TV_PROGRAM: "방송", PODCAST: "팟캐스트", INSTAGRAM_REEL: "인스타그램 릴스", DOCUMENTARY: "다큐멘터리", MOVIE: "영화", SERIES: "시리즈", BOOK: "책" } as Partial<Record<RelatedKind, string>>,
+    group: { DOCUMENTARY: "다큐", TV_PROGRAM: "방송", MOVIE: "영화·시리즈", YOUTUBE: "유튜브", PODCAST: "팟캐스트", BOOK: "책" } as Partial<Record<RelatedKind, string>>,
+    empty: "아직 모아 둔 콘텐츠가 없습니다.",
+    intro: "이 사건을 더 깊이 살펴볼 수 있는 영상과 자료를 모았습니다.",
+    ours: "위시윈드가 만든 영상",
+    reels: "인스타그램 릴스",
+    official: "판결·공식 자료",
+    foot: "모두 바깥 사이트로 연결됩니다. 영화·시리즈는 각색이 있어 실제 사건과 다를 수 있습니다.",
+    goInfo: "정보 페이지 보기", goReel: "인스타그램에서 보기", goYoutube: "유튜브에서 보기", goBook: "책 정보 보기", go: "보러 가기",
+    newWindow: "(새 창)",
+    infoTag: "정보 페이지",
+    dramatized: "각색",
+    findBook: "서점에서 찾기",
+  },
+  en: {
+    kind: { YOUTUBE: "YouTube", TV_PROGRAM: "TV", PODCAST: "Podcast", INSTAGRAM_REEL: "Instagram Reel", DOCUMENTARY: "Documentary", MOVIE: "Film", SERIES: "Series", BOOK: "Book" } as Partial<Record<RelatedKind, string>>,
+    group: { DOCUMENTARY: "Documentaries", TV_PROGRAM: "TV", MOVIE: "Films & series", YOUTUBE: "YouTube", PODCAST: "Podcasts", BOOK: "Books" } as Partial<Record<RelatedKind, string>>,
+    empty: "Nothing has been collected yet.",
+    intro: "Videos and materials for looking deeper into this case.",
+    ours: "Videos by Wishwind",
+    reels: "Instagram Reels",
+    official: "Court rulings & official records",
+    foot: "All links open external sites. Films and series may be dramatized and differ from the real case.",
+    goInfo: "View info page", goReel: "Watch on Instagram", goYoutube: "Watch on YouTube", goBook: "View book details", go: "Watch",
+    newWindow: "(opens in a new tab)",
+    infoTag: "Info page",
+    dramatized: "Dramatized",
+    findBook: "Find in bookstores",
+  },
+};
+type Text = (typeof TEXT)["ko"];
+
+const KIND_ICON: Partial<Record<RelatedKind, IconType>> = {
+  YOUTUBE: LuYoutube,
+  TV_PROGRAM: LuTv,
+  PODCAST: LuMic,
+  INSTAGRAM_REEL: FaInstagram,
+  DOCUMENTARY: LuClapperboard,
+  MOVIE: LuFilm,
+  SERIES: LuMonitorPlay,
+  BOOK: LuBookOpen,
 };
 
 /** 화면에서 묶는 순서: 다큐 → 방송 → 영화·시리즈 → 유튜브 → 팟캐스트 → 책. 등록된 관련 콘텐츠는 종류와 상관없이 모두 보여 줌 */
-const GROUPS: { title: string; kinds: RelatedKind[] }[] = [
-  { title: "다큐", kinds: ["DOCUMENTARY"] },
-  { title: "방송", kinds: ["TV_PROGRAM"] },
-  { title: "영화·시리즈", kinds: ["MOVIE", "SERIES"] },
-  { title: "유튜브", kinds: ["YOUTUBE"] },
-  { title: "팟캐스트", kinds: ["PODCAST"] },
-  { title: "책", kinds: ["BOOK"] },
-];
+const GROUPS: RelatedKind[][] = [["DOCUMENTARY"], ["TV_PROGRAM"], ["MOVIE", "SERIES"], ["YOUTUBE"], ["PODCAST"], ["BOOK"]];
 
 const OFFICIAL: SourceType[] = ["COURT", "GOVERNMENT"];
 
@@ -52,6 +80,10 @@ const KIND_TONE: Partial<Record<RelatedKind, string>> = {
 };
 
 /** 책은 제목으로 국내 서점 검색 결과를 바로 열 수 있게 함 (서점 상품 주소를 외우지 않아도 됨) */
+const BOOKSTORES_EN = [
+  { name: "Amazon", url: (q: string) => `https://www.amazon.com/s?k=${q}` },
+  { name: "Goodreads", url: (q: string) => `https://www.goodreads.com/search?q=${q}` },
+];
 const BOOKSTORES = [
   { name: "교보문고", url: (q: string) => `https://search.kyobobook.co.kr/search?keyword=${q}` },
   { name: "영풍문고", url: (q: string) => `https://www.ypbooks.co.kr/search?keyword=${q}` },
@@ -73,35 +105,37 @@ function safeHost(url: string) {
  * 관련 콘텐츠 탭: 다큐·영화·유튜브(관리자가 등록) + 뉴스(연결된 소식, 사건 정리에 쓴 기사) + 공식 자료.
  * 모두 바깥 링크라 새 탭으로 열고, 사이트 안에 영상을 붙이지 않음 (저작권·용량)
  */
-export function RelatedPanel({ data }: { data: CaseDetail }) {
+export function RelatedPanel({ data, locale = "ko" }: { data: CaseDetail; locale?: Locale }) {
+  const tx = TEXT[locale === "en" ? "en" : "ko"];
   const related = data.relatedContents ?? [];
   const wishwindVideos = related.filter((r) => (r.kind === "YOUTUBE" || r.kind === "INSTAGRAM_REEL") && r.creator?.trim().toLowerCase() === "wishwind");
   const otherReels = related.filter((r) => r.kind === "INSTAGRAM_REEL" && r.creator?.trim().toLowerCase() !== "wishwind");
   const sources = data.sources ?? [];
   const official = sources.filter((s) => OFFICIAL.includes(s.type));
 
-  const hasMedia = GROUPS.some(({ kinds }) => related.some((r) => kinds.includes(r.kind) && !wishwindVideos.includes(r)));
+  const hasMedia = GROUPS.some((kinds) => related.some((r) => kinds.includes(r.kind) && !wishwindVideos.includes(r)));
 
   if (!hasMedia && wishwindVideos.length === 0 && otherReels.length === 0 && official.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-subtle">
-        아직 모아 둔 콘텐츠가 없습니다.
+        {tx.empty}
       </p>
     );
   }
 
   return (
     <div className="space-y-7">
-      <p className="max-w-2xl text-sm leading-6 text-muted">이 사건을 더 깊이 살펴볼 수 있는 영상과 자료를 모았습니다.</p>
+      <p className="max-w-2xl text-sm leading-6 text-muted">{tx.intro}</p>
       {wishwindVideos.length > 0 && (
-        <Section title="위시윈드가 만든 영상">
+        <Section title={tx.ours}>
           <ul className="rc-list">
-            {wishwindVideos.map((item) => <li key={item.id}><ContentCard item={item} /></li>)}
+            {wishwindVideos.map((item) => <li key={item.id}><ContentCard item={item} tx={tx} /></li>)}
           </ul>
         </Section>
       )}
-      {otherReels.length > 0 && <Section title="인스타그램 릴스"><ul className="rc-list">{otherReels.map((item) => <li key={item.id}><ContentCard item={item} /></li>)}</ul></Section>}
-      {GROUPS.map(({ title, kinds }) => {
+      {otherReels.length > 0 && <Section title={tx.reels}><ul className="rc-list">{otherReels.map((item) => <li key={item.id}><ContentCard item={item} tx={tx} /></li>)}</ul></Section>}
+      {GROUPS.map((kinds) => {
+        const title = tx.group[kinds[0]] ?? kinds[0];
         const items = related.filter((r) => kinds.includes(r.kind) && !wishwindVideos.includes(r));
         if (items.length === 0) return null;
         return (
@@ -109,8 +143,8 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
             <ul className="rc-list">
               {items.map((item) => (
                 <li key={item.id} className="flex flex-col gap-1.5">
-                  <ContentCard item={item} />
-                  {item.kind === "BOOK" && <BookStores title={item.title} />}
+                  <ContentCard item={item} tx={tx} />
+                  {item.kind === "BOOK" && <BookStores title={item.title} tx={tx} en={locale === "en"} />}
                 </li>
               ))}
             </ul>
@@ -119,7 +153,7 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
       })}
 
       {official.length > 0 && (
-        <Section title="판결·공식 자료">
+        <Section title={tx.official}>
           <ul className="divide-y divide-line rounded-xl border border-line bg-surface">
             {official.map((s) => (
               <LinkRow
@@ -127,14 +161,14 @@ export function RelatedPanel({ data }: { data: CaseDetail }) {
                 href={s.url}
                 icon={LuLandmark}
                 title={s.title}
-                meta={[s.publisher, s.publishedAt && formatCaseDate(s.publishedAt, "DAY")]}
+                meta={[s.publisher, s.publishedAt && formatCaseDate(s.publishedAt, "DAY", "UTC", locale)]}
               />
             ))}
           </ul>
         </Section>
       )}
 
-      <p className="rc-foot">모두 바깥 사이트로 연결됩니다. 영화·시리즈는 각색이 있어 실제 사건과 다를 수 있습니다.</p>
+      <p className="rc-foot">{tx.foot}</p>
     </div>
   );
 }
@@ -148,13 +182,13 @@ function Section({ title, count, children }: { title: string; count?: number; ch
   );
 }
 
-function ContentCard({ item }: { item: RelatedContent }) {
-  const kindMeta = KIND[item.kind] ?? { label: item.kind, icon: LuClapperboard };
-  const { label, icon: Icon } = kindMeta;
+function ContentCard({ item, tx }: { item: RelatedContent; tx: Text }) {
+  const label = tx.kind[item.kind] ?? item.kind;
+  const Icon = KIND_ICON[item.kind] ?? LuClapperboard;
   const year = item.releaseYear;
   const platform = item.platform?.trim();
   const showPlatform = platform && platform.toLocaleLowerCase() !== label.toLocaleLowerCase();
-  const go = isInfoOnly(item.url) ? "정보 페이지 보기" : item.kind === "INSTAGRAM_REEL" ? "인스타그램에서 보기" : item.kind === "YOUTUBE" ? "유튜브에서 보기" : item.kind === "BOOK" ? "책 정보 보기" : "보러 가기";
+  const go = isInfoOnly(item.url) ? tx.goInfo : item.kind === "INSTAGRAM_REEL" ? tx.goReel : item.kind === "YOUTUBE" ? tx.goYoutube : item.kind === "BOOK" ? tx.goBook : tx.go;
   return (
     <article className="rc-ticket" style={{ "--k": KIND_TONE[item.kind] ?? "#c9a46a" } as React.CSSProperties}>
       <div className="rc-stub" aria-hidden="true">
@@ -166,23 +200,23 @@ function ContentCard({ item }: { item: RelatedContent }) {
         <div className="rc-meta">
           {showPlatform && <span>{platform}</span>}
           {item.creator && !(platform && item.creator.includes(platform)) && <span>{item.creator}</span>}
-          {isInfoOnly(item.url) && <span className="rc-tag">정보 페이지</span>}
-          {item.isDramatized && <span className="rc-tag">각색</span>}
+          {isInfoOnly(item.url) && <span className="rc-tag">{tx.infoTag}</span>}
+          {item.isDramatized && <span className="rc-tag">{tx.dramatized}</span>}
         </div>
         <h4 className="rc-title">{item.title}</h4>
         {item.note && <RelatedDescription text={item.note} />}
-        <a href={item.url} target="_blank" rel="noreferrer noopener" className="rc-go" aria-label={`${item.title} ${go} (새 창)`}>{go}<LuExternalLink aria-hidden className="size-3.5" /></a>
+        <a href={item.url} target="_blank" rel="noreferrer noopener" className="rc-go" aria-label={`${item.title} ${go} ${tx.newWindow}`}>{go}<LuExternalLink aria-hidden className="size-3.5" /></a>
       </div>
     </article>
   );
 }
 
-function BookStores({ title }: { title: string }) {
+function BookStores({ title, tx, en }: { title: string; tx: Text; en: boolean }) {
   const q = encodeURIComponent(title);
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-subtle">
-      <span>서점에서 찾기</span>
-      {BOOKSTORES.map((b) => (
+      <span>{tx.findBook}</span>
+      {(en ? [...BOOKSTORES_EN, ...BOOKSTORES] : BOOKSTORES).map((b) => (
         <a key={b.name} href={b.url(q)} target="_blank" rel="noreferrer noopener" className="font-medium text-brand-fg hover:opacity-70">
           {b.name}
         </a>

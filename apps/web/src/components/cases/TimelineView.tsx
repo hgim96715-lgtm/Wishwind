@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { LuChevronDown, LuMapPin } from "react-icons/lu";
 import { formatCaseDate } from "@/lib/cases/labels";
 import type { TimelineEvent } from "@/lib/cases/types";
+import { useLocale } from "@/i18n/client";
 
 type Pt = [number, number];
 
@@ -33,6 +34,7 @@ function route(n: number, vertical: boolean): { pts: Pt[]; d: string; w: number;
 /** 압정으로 꽂은 종이 지도: 읽은 사건까지 길이 이어지고, 지금 읽는 사건 자리에 압정이 꽂힘 */
 function RouteMap({ count, active, vertical, caption, dateLabel }: { count: number; active: number; vertical: boolean; caption?: string | null; dateLabel?: string }) {
   const { pts, d, w, h } = useMemo(() => route(count, vertical), [count, vertical]);
+  const en = useLocale() === "en";
   const progress = count <= 1 ? 100 : (active / (count - 1)) * 100;
   return (
     <div
@@ -40,7 +42,7 @@ function RouteMap({ count, active, vertical, caption, dateLabel }: { count: numb
       style={{ backgroundImage: "radial-gradient(var(--dots) 1.2px, transparent 1.2px)", backgroundSize: "14px 14px" }}
     >
       <span aria-hidden className="absolute -top-2 left-1/2 z-10 h-4 w-14 -translate-x-1/2 rotate-[-2deg] bg-[#e3cf8f]/80" />
-      <svg viewBox={`0 0 ${w} ${h}`} className="absolute inset-0 h-full w-full" role="img" aria-label={`사건의 흐름 ${count}단계 중 ${active + 1}번째`} preserveAspectRatio="xMidYMid meet">
+      <svg viewBox={`0 0 ${w} ${h}`} className="absolute inset-0 h-full w-full" role="img" aria-label={en ? `Case timeline, step ${active + 1} of ${count}` : `사건의 흐름 ${count}단계 중 ${active + 1}번째`} preserveAspectRatio="xMidYMid meet">
         {/* 가야 할 길 (점선) */}
         <path d={d} style={{ fill: "none", stroke: "var(--ink-faint)" }} strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" />
         {/* 지나온 길 */}
@@ -93,6 +95,7 @@ function RouteMap({ count, active, vertical, caption, dateLabel }: { count: numb
 /** 두 줄보다 길 때만 '더 읽기'를 보여 줌 */
 function ClampedText({ text, expanded, onToggle }: { text: string; expanded: boolean; onToggle: () => void }) {
   const ref = useRef<HTMLParagraphElement>(null);
+  const en = useLocale() === "en";
   const [overflow, setOverflow] = useState(false);
   useEffect(() => {
     const el = ref.current;
@@ -108,7 +111,7 @@ function ClampedText({ text, expanded, onToggle }: { text: string; expanded: boo
       <p ref={ref} className={`mt-2 text-[15px] leading-7 text-muted [overflow-wrap:anywhere] ${expanded ? "" : "line-clamp-2"}`}>{text}</p>
       {(overflow || expanded) && (
         <button type="button" onClick={onToggle} aria-expanded={expanded} className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-semibold text-muted hover:text-foreground">
-          {expanded ? "접기" : "더 읽기"}
+          {expanded ? (en ? "Less" : "접기") : (en ? "Read more" : "더 읽기")}
           <LuChevronDown aria-hidden className={`size-3.5 transition-transform ${expanded ? "rotate-180" : ""}`} />
         </button>
       )}
@@ -132,6 +135,7 @@ function TimelineItem({
   itemRef: (el: HTMLLIElement | null) => void;
 }) {
   const hasDescription = !!event.description;
+  const locale = useLocale();
   return (
     <li ref={itemRef} data-i={index} className={`relative pb-8 pl-10 transition-opacity duration-500 last:pb-0 ${state === "next" ? "opacity-55" : "opacity-100"}`}>
       <span
@@ -142,7 +146,7 @@ function TimelineItem({
       >
         {index + 1}
       </span>
-      <p className="text-xs font-semibold text-brand-fg">{formatCaseDate(event.occurredAt, event.occurredAtPrecision, "Asia/Seoul")}</p>
+      <p className="text-xs font-semibold text-brand-fg">{formatCaseDate(event.occurredAt, event.occurredAtPrecision, "Asia/Seoul", locale)}</p>
       <p className="mt-1 font-display text-lg font-extrabold leading-snug break-keep">{event.title}</p>
       {hasDescription && <ClampedText text={event.description!} expanded={expanded} onToggle={onToggle} />}
     </li>
@@ -157,6 +161,7 @@ export function TimelineView({ items, location }: { items: TimelineEvent[]; loca
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
+  const locale = useLocale();
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -179,7 +184,7 @@ export function TimelineView({ items, location }: { items: TimelineEvent[]; loca
       return next;
     });
 
-  const dateLabel = items[active] ? formatCaseDate(items[active].occurredAt, items[active].occurredAtPrecision, "Asia/Seoul") : undefined;
+  const dateLabel = items[active] ? formatCaseDate(items[active].occurredAt, items[active].occurredAtPrecision, "Asia/Seoul", locale) : undefined;
   return (
     <div className="grid gap-6 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10">
       <div className="sticky z-[5] -mx-1 md:mx-0 md:self-start" style={{ top: "calc(var(--sheet-top, 0px) + 4.25rem)" }}>

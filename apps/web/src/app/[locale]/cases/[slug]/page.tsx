@@ -12,9 +12,9 @@ import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 
 /** 사건마다 제목·요약을 검색 결과와 공유 미리보기에 씀 */
 export async function generateMetadata({ params }: PageProps<"/[locale]/cases/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const data = await caseForMeta(slug);
-  if (!data) return { title: "사건 파일" };
+  if (!data) return { title: locale === "en" ? "Case file" : "사건 파일" };
   const description = data.summary.length > 155 ? `${data.summary.slice(0, 154)}…` : data.summary;
   const path = `/cases/${encodeURIComponent(slug)}`;
   return {

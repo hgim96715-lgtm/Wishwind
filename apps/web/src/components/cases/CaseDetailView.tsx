@@ -10,12 +10,9 @@ import type { Locale } from "@/i18n/config";
 import {
   caseLabels,
   caseRoomCountry,
-  COURT_LEVEL_LABEL,
-  SENTENCE_TYPE_LABEL,
-  SUSPECT_STATUS_LABEL,
-  VICTIM_STATUS_LABEL,
   formatCaseDate,
 } from "@/lib/cases/labels";
+import { detailText } from "@/lib/cases/detail-text";
 import type { CaseDetail, Sentence, Suspect } from "@/lib/cases/types";
 import { CaseActions } from "./CaseActions";
 import { CaseChanges } from "./CaseChanges";
@@ -73,13 +70,13 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       id: "timeline",
       label: c$.tabs.timeline,
       count: data.timeline.length,
-      panel: <TimelinePanel data={data} />,
+      panel: <TimelinePanel data={data} locale={locale} />,
     },
     {
       id: "people",
       label: c$.tabs.people,
       count: peopleCount || undefined,
-      panel: <PeopleFactsPanel data={data} />,
+      panel: <PeopleFactsPanel data={data} locale={locale} />,
     },
     data.unsolvedQuestions.length > 0 && {
       id: "questions",
@@ -91,7 +88,7 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       id: "related",
       label: c$.tabs.related,
       count: relatedCount,
-      panel: <RelatedPanel data={data} />,
+      panel: <RelatedPanel data={data} locale={locale} />,
     },
   ] as (CaseTab | false)[]).filter((tab): tab is CaseTab => tab !== false);
 
@@ -183,7 +180,9 @@ function sentencedSuspects(data: CaseDetail) {
   });
 }
 
-function SentenceList({ sentences }: { sentences: Sentence[] }) {
+function SentenceList({ sentences, locale }: { sentences: Sentence[]; locale: Locale }) {
+  const L = caseLabels(locale);
+  const tx = detailText(locale);
   return (
     <ul className="space-y-2">
       {sentences.map((sen) => (
@@ -192,10 +191,10 @@ function SentenceList({ sentences }: { sentences: Sentence[] }) {
           <div>
             <p>
               <span className="font-semibold">
-                {COURT_LEVEL_LABEL[sen.courtLevel]}
-                {sen.isFinal && " (확정)"}
+                {L.court[sen.courtLevel]}
+                {sen.isFinal && tx.final}
               </span>{" "}
-              {sen.penalty ?? SENTENCE_TYPE_LABEL[sen.type]}
+              {sen.penalty ?? L.sentence[sen.type]}
             </p>
             {sen.verdict && <p className="mt-0.5 leading-6 text-muted">{sen.verdict}</p>}
           </div>
@@ -209,25 +208,29 @@ function FinalSentenceCard({
   suspect,
   sentence,
   canVote,
+  locale,
 }: {
   suspect: Suspect;
   sentence: Sentence;
   canVote: boolean;
+  locale: Locale;
 }) {
-  const court = sentence.courtName ?? COURT_LEVEL_LABEL[sentence.courtLevel];
+  const L = caseLabels(locale);
+  const tx = detailText(locale);
+  const court = sentence.courtName ?? L.court[sentence.courtLevel];
   const history = suspect.sentences.filter((s) => s.id !== sentence.id);
   const meta = [
-    suspect.name ?? suspect.alias ?? "신원 미상",
+    suspect.name ?? suspect.alias ?? tx.unknownPerson,
     court,
-    sentence.decidedAt ? formatCaseDate(sentence.decidedAt, "DAY") : null,
+    sentence.decidedAt ? formatCaseDate(sentence.decidedAt, "DAY", "UTC", locale) : null,
   ].filter(Boolean).join(" · ");
   return (
     <section
-      aria-label={sentence.isFinal ? "확정 형량" : "최근 판결"}
+      aria-label={sentence.isFinal ? tx.finalSentence : tx.latestRuling}
       style={{ borderRadius: "0.75rem", border: "1px solid var(--line)", background: "var(--surface)", padding: "14px" }}
     >
       <p style={{ fontSize: "18px", fontWeight: 800, lineHeight: 1.3, letterSpacing: "-0.02em" }}>
-        {sentence.penalty ?? SENTENCE_TYPE_LABEL[sentence.type]}
+        {sentence.penalty ?? L.sentence[sentence.type]}
       </p>
       <p style={{ fontSize: "13px", color: "var(--muted)", marginTop: "4px" }}>{meta}</p>
       {canVote && sentence.isFinal && sentence.type !== "ACQUITTAL" && (
@@ -235,17 +238,17 @@ function FinalSentenceCard({
       )}
       {history.length > 0 && (
         <div style={{ marginTop: "12px", borderTop: "1px solid var(--line)", paddingTop: "12px" }}>
-          <h3 style={{ fontSize: "12px", fontWeight: 600, color: "var(--muted)", marginBottom: "8px" }}>재판 경과</h3>
-          <SentenceList sentences={history} />
+          <h3 style={{ fontSize: "12px", fontWeight: 600, color: "var(--muted)", marginBottom: "8px" }}>{tx.trialHistory}</h3>
+          <SentenceList sentences={history} locale={locale} />
         </div>
       )}
     </section>
   );
 }
 
-function SentencePanel({ data }: { data: CaseDetail }) {
+function SentencePanel({ data, locale }: { data: CaseDetail; locale: Locale }) {
   const sentences = sentencedSuspects(data);
-  if (sentences.length === 0) return <Empty>등록된 판결 정보가 없습니다.</Empty>;
+  if (sentences.length === 0) return <Empty>{detailText(locale).noSentence}</Empty>;
   return (
     <div className="space-y-5">
       {sentences.map(({ suspect, sentence }) => (
@@ -254,6 +257,7 @@ function SentencePanel({ data }: { data: CaseDetail }) {
           suspect={suspect}
           sentence={sentence}
           canVote={!data.unpublished}
+          locale={locale}
         />
       ))}
     </div>
@@ -314,9 +318,9 @@ function OverviewPanel({ data, t, locale }: { data: CaseDetail; t: Dictionary; l
           </a>
         </div>
       )}
-      <CaseChanges items={data.changes ?? []} caseSlug={data.slug} />
-      <CaseTechniques slug={data.slug} />
-      <RecentNews data={data} />
+      <CaseChanges items={data.changes ?? []} caseSlug={data.slug} locale={locale} />
+      <CaseTechniques slug={data.slug} locale={locale} />
+      <RecentNews data={data} locale={locale} />
     </div>
   );
 }
@@ -334,13 +338,14 @@ function RecordRow({ label, value }: { label: string; value: string }) {
 const TECH_SLUG_ALIAS: Record<string, string> = { "jacqueline-dunlevy-murder": "jacqueline-dunleavy-murder" };
 
 /** 이 사건과 이어진 수사 기술 (사건방 '사건을 푸는 기술'에 있던 설명을 해당 사건 안으로 옮김) */
-function CaseTechniques({ slug }: { slug: string }) {
+function CaseTechniques({ slug, locale }: { slug: string; locale: Locale }) {
+  const tx = detailText(locale);
   const key = TECH_SLUG_ALIAS[slug] ?? slug;
   const techs = INVESTIGATION_TECHNIQUES.filter((t) => t.caseSlugs.includes(key));
   if (techs.length === 0) return null;
   return (
-    <section aria-label="이 사건과 이어진 수사 기술" className="space-y-3">
-      <h3 className="text-sm font-semibold">이 사건과 이어진 수사 기술</h3>
+    <section aria-label={tx.techTitle} className="space-y-3">
+      <h3 className="text-sm font-semibold">{tx.techTitle}</h3>
       {techs.map((t) => (
         <details key={t.id} className="group rounded-xl bg-background/60 p-4">
           <summary className="flex cursor-pointer list-none items-start gap-3">
@@ -349,8 +354,8 @@ function CaseTechniques({ slug }: { slug: string }) {
               <span className="block font-semibold leading-snug">{t.title}</span>
               <span className="mt-1 block text-sm leading-6 text-muted">{t.definition}</span>
             </span>
-            <span aria-hidden className="mt-1 text-xs text-subtle group-open:hidden">더 보기</span>
-            <span aria-hidden className="mt-1 hidden text-xs text-subtle group-open:inline">접기</span>
+            <span aria-hidden className="mt-1 text-xs text-subtle group-open:hidden">{tx.more}</span>
+            <span aria-hidden className="mt-1 hidden text-xs text-subtle group-open:inline">{tx.less}</span>
           </summary>
           <p className="mt-3 text-sm leading-7 text-muted">{t.detail}</p>
           {t.link && (
@@ -365,21 +370,22 @@ function CaseTechniques({ slug }: { slug: string }) {
 }
 
 /** 관리실에서 이 사건에 연결해 공개한 최근 기사. 수사·재판 중인 사건이 어떻게 이어지는지 보여 줌 */
-function RecentNews({ data }: { data: CaseDetail }) {
+function RecentNews({ data, locale }: { data: CaseDetail; locale: Locale }) {
+  const tx = detailText(locale);
   const items = data.newsItems ?? [];
   if (items.length === 0) return null;
   return (
-    <section aria-label="최근 소식" className="rounded-xl border border-line bg-surface p-4">
-      <h3 className="text-sm font-semibold">최근 소식</h3>
+    <section aria-label={tx.news} className="rounded-xl border border-line bg-surface p-4">
+      <h3 className="text-sm font-semibold">{tx.news}</h3>
       <ul className="mt-2 space-y-2">
         {items.map((n) => (
           <li key={n.id} className="text-sm leading-6">
             <a href={n.url} target="_blank" rel="noreferrer noopener" className="transition-opacity hover:opacity-70">
-              {n.titleKo ?? n.title}
+              {locale === "en" ? n.title : (n.titleKo ?? n.title)}
             </a>
             <span className="ml-1.5 text-xs text-subtle">
               {n.publisher}
-              {n.publishedAt && ` · ${formatCaseDate(n.publishedAt, "DAY", "Asia/Seoul")}`}
+              {n.publishedAt && ` · ${formatCaseDate(n.publishedAt, "DAY", "Asia/Seoul", locale)}`}
             </span>
           </li>
         ))}
@@ -388,20 +394,21 @@ function RecentNews({ data }: { data: CaseDetail }) {
   );
 }
 
-function TimelinePanel({ data }: { data: CaseDetail }) {
-  if (data.timeline.length === 0) return <Empty>정리된 타임라인이 아직 없습니다.</Empty>;
+function TimelinePanel({ data, locale }: { data: CaseDetail; locale: Locale }) {
+  if (data.timeline.length === 0) return <Empty>{detailText(locale).noTimeline}</Empty>;
   return <TimelineView items={data.timeline} location={data.location} />;
 }
 
 /** API가 공개 조건을 통과한 가해자에게만 신상공개 정보를 내려줌 */
-function SuspectDisclosure({ suspect }: { suspect: Suspect }) {
+function SuspectDisclosure({ suspect, locale }: { suspect: Suspect; locale: Locale }) {
   if (!suspect.identityDisclosedAt) return null;
+  const tx = detailText(locale);
   return (
     <div className="mt-3 flex items-start gap-3">
       {suspect.photoUrl && (
         <Image
           src={suspect.photoUrl}
-          alt={`${suspect.name ?? suspect.alias ?? "가해자"} 공개 사진`}
+          alt={tx.photoAlt(suspect.name ?? suspect.alias ?? tx.perpetrator)}
           width={96}
           height={120}
           unoptimized
@@ -410,11 +417,11 @@ function SuspectDisclosure({ suspect }: { suspect: Suspect }) {
       )}
       <div className="text-xs leading-5 text-subtle">
         <p>
-          신상공개 결정: {formatCaseDate(suspect.identityDisclosedAt, "DAY")} (
+          {tx.disclosed}{formatCaseDate(suspect.identityDisclosedAt, "DAY", "UTC", locale)} (
           {suspect.identityDisclosureAgency})
         </p>
         {suspect.photoUrl && suspect.photoSourceAgency && (
-          <p>사진 출처: {suspect.photoSourceAgency}</p>
+          <p>{tx.photoSource}{suspect.photoSourceAgency}</p>
         )}
       </div>
     </div>
@@ -430,7 +437,9 @@ function isAnonNumbered(v: { name: string | null; alias: string | null }) {
 }
 
 /** 피해자 · 가해자 · 의심 정황(또는 형량) 통합 패널 */
-function PeopleFactsPanel({ data }: { data: CaseDetail }) {
+function PeopleFactsPanel({ data, locale }: { data: CaseDetail; locale: Locale }) {
+  const L = caseLabels(locale);
+  const tx = detailText(locale);
   const hasVictims = data.victims.length > 0 || !!data.victimCountNote;
   const hasSuspects = data.suspects.length > 0;
   const hasCircumstances = data.suspiciousCircumstances.length > 0;
@@ -446,26 +455,23 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
   for (const v of anonVictims) {
     anonCounts[v.status] = (anonCounts[v.status] ?? 0) + 1;
   }
-  const STATUS_SHORT: Record<string, string> = {
-    DECEASED: "사망", INJURED: "부상", MISSING: "실종", FOUND_ALIVE: "생존", UNKNOWN: "미상",
-  };
   const anonSummary = Object.entries(anonCounts)
-    .map(([st, n]) => `${STATUS_SHORT[st] ?? st} ${n}명`)
+    .map(([st, n]) => tx.countOf(tx.statusShort[st] ?? st, n ?? 0))
     .join(" · ");
 
   return (
     <div className="space-y-8">
       <section aria-labelledby="section-victims">
         <h3 id="section-victims" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
-          피해자
+          {tx.victims}
         </h3>
         {!hasVictims ? (
-          <Empty>등록된 피해자 정보가 없습니다.</Empty>
+          <Empty>{tx.noVictims}</Empty>
         ) : (
           <>
             {data.victimCountNote && (
               <p className="mb-3 rounded-xl border border-line bg-surface p-4 text-sm font-semibold">
-                피해자 수: {data.victimCountNote}
+                {tx.victimCount}{data.victimCountNote}
               </p>
             )}
             {anonSummary && (
@@ -478,11 +484,11 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
                 {namedVictims.map((v) => (
                   <li key={v.id} className="px-4 py-3">
                     <p className="font-semibold text-sm">
-                      {v.name ?? v.alias ?? "이름 비공개"}
+                      {v.name ?? v.alias ?? tx.nameWithheld}
                       {v.age !== null && (
-                        <span className="ml-1.5 font-normal text-subtle">당시 {v.age}세</span>
+                        <span className="ml-1.5 font-normal text-subtle">{tx.ageAtTime(v.age)}</span>
                       )}
-                      <span className="ml-2 text-xs font-normal text-subtle">{VICTIM_STATUS_LABEL[v.status]}</span>
+                      <span className="ml-2 text-xs font-normal text-subtle">{L.victim[v.status]}</span>
                     </p>
                     {v.description && (
                       <p className="mt-1 text-xs leading-5 text-muted">{v.description}</p>
@@ -496,10 +502,10 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
       </section>
       <section aria-labelledby="section-suspects">
         <h3 id="section-suspects" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
-          가해자 · 용의자
+          {tx.suspects}
         </h3>
         {!hasSuspects ? (
-          <Empty>아직 특정된 가해자나 용의자가 없습니다.</Empty>
+          <Empty>{tx.noSuspects}</Empty>
         ) : (
           <ul className="space-y-3">
             {data.suspects.map((s) => {
@@ -507,15 +513,15 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
               return (
                 <li key={s.id} className="rounded-xl border border-line bg-surface p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="font-semibold">{s.name ?? s.alias ?? "신원 미상"}</p>
+                    <p className="font-semibold">{s.name ?? s.alias ?? tx.unknownPerson}</p>
                     <span className="rounded-full bg-line/60 px-2.5 py-0.5 text-xs text-muted">
-                      {SUSPECT_STATUS_LABEL[s.status]}
+                      {L.suspect[s.status]}
                     </span>
                   </div>
-                  <SuspectDisclosure suspect={s} />
+                  <SuspectDisclosure suspect={s} locale={locale} />
                   {s.charges && (
                     <p className="mt-2 text-sm">
-                      <span className="text-subtle">혐의 </span>
+                      <span className="text-subtle">{tx.charges}</span>
                       {s.charges}
                     </p>
                   )}
@@ -530,6 +536,7 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
                             ? [{ ...rep.sentence, verdict: null }]
                             : s.sentences
                         }
+                        locale={locale}
                       />
                     </div>
                   )}
@@ -542,7 +549,7 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
       {isSolved && sentenced.length > 0 && (
         <section aria-labelledby="section-sentence">
           <h3 id="section-sentence" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
-            확정 형량
+            {tx.finalSentence}
           </h3>
           <div className="space-y-5">
             {sentenced.map(({ suspect, sentence }) => (
@@ -551,6 +558,7 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
                 suspect={suspect}
                 sentence={sentence}
                 canVote={!data.unpublished}
+                locale={locale}
               />
             ))}
           </div>
@@ -559,10 +567,10 @@ function PeopleFactsPanel({ data }: { data: CaseDetail }) {
       {!isSolved && (
         <section aria-labelledby="section-circumstances">
           <h3 id="section-circumstances" className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-subtle">
-            의심되는 정황
+            {tx.circumstances}
           </h3>
           {!hasCircumstances ? (
-            <Empty>정리된 의심 정황이 아직 없습니다.</Empty>
+            <Empty>{tx.noCircumstances}</Empty>
           ) : (
             <ul className="space-y-3">
               {data.suspiciousCircumstances.map((c) => (

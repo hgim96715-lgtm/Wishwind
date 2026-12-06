@@ -5,6 +5,30 @@ import { FlyerPreview, type FlyerFile } from "@/components/common/FlyerPreview";
 import { useEffect, useState } from "react";
 import { LuDownload, LuHeart, LuShare2 } from "react-icons/lu";
 import { fileUrl, recordFileEvent } from "@/lib/files/client";
+import { useLocale } from "@/i18n/client";
+
+const TEXT = {
+  ko: {
+    copied: "링크를 복사했습니다. 원하는 곳에 붙여 넣어 주세요.",
+    copyFailed: "링크를 복사하지 못했습니다.",
+    flyerFailed: "전단지를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
+    remembered: "함께 기억하고 있습니다",
+    remember: "함께 기억하기",
+    share: "링크 공유",
+    making: "만드는 중…",
+    flyer: "전단지 저장",
+  },
+  en: {
+    copied: "Link copied. Paste it wherever you like.",
+    copyFailed: "Couldn't copy the link.",
+    flyerFailed: "Couldn't make the flyer. Please try again in a moment.",
+    remembered: "Remembering",
+    remember: "Remember",
+    share: "Share link",
+    making: "Making…",
+    flyer: "Save flyer",
+  },
+};
 
 const remKey = (slug: string) => {
   const viewer =
@@ -27,6 +51,8 @@ export function CaseActions({
   title: string;
   flyer?: boolean;
 }) {
+  const locale = useLocale();
+  const tx = TEXT[locale === "en" ? "en" : "ko"];
   const [remembered, setRemembered] = useState(false);
   const [remCount, setRemCount] = useState<number | null>(null);
   const [remBusy, setRemBusy] = useState(false);
@@ -85,9 +111,9 @@ export function CaseActions({
     }
     try {
       await navigator.clipboard.writeText(url);
-      setToast("링크를 복사했습니다. 원하는 곳에 붙여 넣어 주세요.");
+      setToast(tx.copied);
     } catch {
-      setToast("링크를 복사하지 못했습니다.");
+      setToast(tx.copyFailed);
     }
   };
 
@@ -101,7 +127,7 @@ export function CaseActions({
       // 바로 공유·내려받기를 부르지 않고 먼저 보여 줌 (아이폰·앱 안 브라우저에서 조용히 실패하던 문제)
       setFlyerFile({ url: URL.createObjectURL(blob), file });
     } catch {
-      setToast("전단지를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      setToast(tx.flyerFailed);
     }
     setFlyerBusy(false);
   };
@@ -124,12 +150,12 @@ export function CaseActions({
             aria-hidden
             className={`size-4 transition-transform ${remembered ? "fill-current scale-110" : ""}`}
           />
-          {remembered ? "함께 기억하고 있습니다" : "함께 기억하기"}
+          {remembered ? tx.remembered : tx.remember}
           {remCount !== null && (
             <span
               className={`font-mono text-xs tabular-nums ${remembered ? "opacity-75" : "text-subtle"}`}
             >
-              {remCount.toLocaleString("ko-KR")}
+              {remCount.toLocaleString(locale === "en" ? "en-US" : "ko-KR")}
             </span>
           )}
         </button>
@@ -139,7 +165,7 @@ export function CaseActions({
           className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm transition-colors hover:bg-[#f3e6d2] hover:border-foreground/30"
         >
           <LuShare2 aria-hidden className="size-4" />
-          링크 공유
+          {tx.share}
         </button>
         {flyer && (
           <button
@@ -149,7 +175,7 @@ export function CaseActions({
             className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm transition-colors hover:bg-[#f3e6d2] hover:border-foreground/30 disabled:opacity-60"
           >
             <LuDownload aria-hidden className="size-4" />
-            {flyerBusy ? "만드는 중…" : "전단지 저장"}
+            {flyerBusy ? tx.making : tx.flyer}
           </button>
         )}
       </div>
