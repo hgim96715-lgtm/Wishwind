@@ -131,9 +131,10 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
         <section aria-labelledby="picks-title" className="mb-16">
           <h2 id="picks-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{c$.picksTitle}</h2>
           <p className="mt-1.5 text-sm text-muted">{mediaItems[0] ? c$.picksFromMedia(mediaItems[0].media[0]?.title ?? "") : c$.picksDaily}</p>
-          <ul className="mt-6 grid gap-3 lg:grid-cols-3 lg:gap-4">
+          {/* 칸 폭을 화면 안으로 묶음(minmax(0,1fr)·min-w-0). 안 묶으면 한 줄로 자르는 장소 글이 길 때(예: 대한항공 858기) 카드가 화면 밖으로 늘어났음 */}
+          <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3 lg:gap-4">
             {picks.map((item) => (
-              <li key={item.slug}>
+              <li key={item.slug} className="min-w-0">
                 <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager big />
               </li>
             ))}
@@ -178,9 +179,9 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
         {visible.length === 0 ? (
           <p className="mt-10 rounded-2xl bg-surface px-6 py-12 text-center text-sm text-muted">{c$.wallEmpty}</p>
         ) : (
-          <ul className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4">
+          <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 md:gap-4">
             {visible.slice(0, shown).map((item, i) => (
-              <li key={item.id}>
+              <li key={item.id} className="min-w-0">
                 <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager={i < 8} />
               </li>
             ))}
