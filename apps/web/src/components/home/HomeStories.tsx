@@ -26,11 +26,15 @@ export function StoryFan({ story, className = "relative ml-14 mb-6 aspect-[4/5] 
     <div aria-hidden className={`isolate ${className}`}>
       {slides.map((s, i) => (
         // eslint-disable-next-line @next/next/no-img-element
+        // 이미지가 오기 전에도 모눈 종이 카드가 먼저 자리를 잡아, 한 장씩 튀어나오며 버벅여 보이지 않게 함
         <img
           key={s.url}
           src={s.url}
           alt=""
-          className={`absolute inset-0 h-full w-full origin-bottom-right rounded-xl object-cover shadow-[0_14px_30px_-12px_rgb(8_12_30/0.55)] ring-1 ring-black/5 transition-transform duration-500 ease-out motion-reduce:transition-none ${pose[i]}`}
+          width={600}
+          height={750}
+          decoding="async"
+          className={`absolute inset-0 h-full w-full origin-bottom-right rounded-xl bg-[#f3ecdd] object-cover shadow-[0_14px_30px_-12px_rgb(8_12_30/0.55)] ring-1 ring-black/5 [background-image:linear-gradient(rgb(120_100_70/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.08)_1px,transparent_1px)] [background-size:12px_12px] transition-transform duration-500 ease-out motion-reduce:transition-none ${pose[i]}`}
         />
       ))}
     </div>

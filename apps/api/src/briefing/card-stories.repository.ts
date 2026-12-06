@@ -21,6 +21,12 @@ export class CardStoriesRepository {
     return rows[0] ?? null;
   }
 
+  /** 카드 한 장의 이미지만 꺼냄 (슬라이드 전체 base64를 읽지 않게) */
+  async findSlideImage(id: string, index: number) {
+    const rows = await this.prisma.$queryRaw<{ image: string | null }[]>`SELECT slides->(${index}::int)->>'image' AS image FROM card_stories WHERE id = ${id}::uuid AND is_published = true`;
+    return rows[0]?.image ?? null;
+  }
+
   async save(id: string, data: Omit<CardStory, 'id' | 'createdAt' | 'updatedAt' | 'publishedAt' | 'checkedOn'> & { checkedOn: string }) {
     const slides = JSON.stringify(data.slides);
     await this.prisma.$executeRaw`INSERT INTO card_stories (id,title,summary,body,source_title,source_url,related_case_slug,checked_on,slides,is_published,published_at)
