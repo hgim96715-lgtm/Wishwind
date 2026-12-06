@@ -1,7 +1,6 @@
 import { ThemeColorSync } from "@/components/common/ThemeColorSync";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import { Suspense } from "react";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import "@/app/globals.css";
@@ -113,9 +112,11 @@ export function RootDocument({ lang, children }: { lang: Locale; children: React
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" />
-        {/* 첫 화면을 그리기 전에 실행해야 라이트가 번쩍이지 않음.
-            그냥 <script>로 두면 언어를 바꿔 레이아웃을 다시 그릴 때 React가 경고하므로 next/script의 beforeInteractive로 넣음 */}
-        <Script id="theme-init" strategy="beforeInteractive">{THEME_INIT_SCRIPT}</Script>
+        {/* 첫 화면을 그리기 전에 실행해야 밤 화면에서 새로고침할 때 낮 색(로고 초록)이 먼저 번쩍이지 않음.
+            next/script의 beforeInteractive는 인라인 코드를 self.__next_s에 넣어 두고 Next 스크립트가 다 받아진 뒤에야 실행해서
+            첫 화면이 낮으로 그려졌음 → 진짜 인라인 <script>로 둠 (HTML을 읽는 즉시 실행, 그리기 전에 data-theme이 정해짐).
+            언어를 바꿔 레이아웃을 브라우저에서 다시 그릴 때 개발 모드 콘솔에 경고가 날 수 있으나, 그때는 이미 테마가 적용돼 있어 동작에는 영향 없음 */}
+        <script id="theme-init" dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
         <LocaleProvider locale={lang}>
