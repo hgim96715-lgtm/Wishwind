@@ -132,3 +132,26 @@ export function translator(content: TranslationContent | null | undefined) {
     return (entry && entry.h === hashText(value.trim()) ? entry.t : value) as T;
   };
 }
+
+/** 카드뉴스 글에서 옮길 칸. 카드 이미지 속 글자는 옮기지 못하므로 그림 설명(alt)을 옮김 */
+export interface TranslatableStory {
+  title: string;
+  summary: string;
+  body: string;
+  sourceTitle: string;
+  alts: string[];
+}
+
+export function storySourceEntries(s: TranslatableStory): Map<string, string> {
+  const out = new Map<string, string>();
+  const put = (key: string, value: string | null | undefined) => {
+    const text = value?.trim();
+    if (text && HANGUL.test(text)) out.set(key, text);
+  };
+  put('story.title', s.title);
+  put('story.summary', s.summary);
+  put('story.body', s.body);
+  put('story.sourceTitle', s.sourceTitle);
+  s.alts.forEach((alt, i) => put(`slide.${i}.alt`, alt));
+  return out;
+}

@@ -28,14 +28,14 @@ export function toSections(body: string): Section[] {
 const URL_RE = /(https?:\/\/[^\s)]+)/g;
 
 /** 글 속 주소는 길게 늘어놓지 않고 '자료 보기' 작은 버튼으로 */
-function Paragraph({ text }: { text: string }) {
+function Paragraph({ text, en }: { text: string; en: boolean }) {
   const parts = text.split(URL_RE);
   return (
     <p className="whitespace-pre-line text-[15px] leading-[1.85] text-[#4a4033] break-keep">
       {parts.map((part, i) =>
         /^https?:\/\//.test(part) ? (
           <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="mx-0.5 inline-flex items-center gap-0.5 rounded-full bg-[#e9dfc9] px-2 py-0.5 align-middle text-xs font-semibold text-[#5a4a33] hover:bg-[#dccfb2]">
-            자료 보기 <LuArrowUpRight aria-hidden className="size-3" />
+            {en ? "Source" : "자료 보기"} <LuArrowUpRight aria-hidden className="size-3" />
           </a>
         ) : (
           <span key={i}>{part.replace(/:\s*$/, ":")}</span>
@@ -49,7 +49,7 @@ function Paragraph({ text }: { text: string }) {
  * 카드뉴스 '글로 함께 읽기': 질문마다 따로 떼어 낸 메모지를 테이프로 붙여 둔 모양.
  * 한 장짜리 긴 종이 대신 묻고 답하는 한 쌍씩 끊어 읽기 쉽게. 밤에도 종이색은 그대로(따뜻한 크림)
  */
-export function StoryReading({ body }: { body: string }) {
+export function StoryReading({ body, en = false }: { body: string; en?: boolean }) {
   const sections = toSections(body);
   let q = 0;
   return (
@@ -57,8 +57,8 @@ export function StoryReading({ body }: { body: string }) {
       <div className="flex items-center gap-4">
         <Image src="/images/rooms/briefing-character.webp" alt="" width={128} height={128} unoptimized className="size-16 shrink-0 object-contain drop-shadow-[0_8px_12px_rgb(30_20_10/0.35)]" />
         <div className="min-w-0">
-          <h2 id="story-reading-title" className="font-display text-2xl font-extrabold">글로 함께 읽기</h2>
-          <p className="mt-1 text-sm leading-6 text-muted break-keep">카드에 다 담지 못한 이야기를 바라몽이 묻고 답하듯 정리했어요.</p>
+          <h2 id="story-reading-title" className="font-display text-2xl font-extrabold">{en ? "Read it as text" : "글로 함께 읽기"}</h2>
+          <p className="mt-1 text-sm leading-6 text-muted break-keep">{en ? "What the cards couldn't fit, written up by Baramong as questions and answers." : "카드에 다 담지 못한 이야기를 바라몽이 묻고 답하듯 정리했어요."}</p>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export function StoryReading({ body }: { body: string }) {
                 </h3>
               )}
               <div className={`space-y-3 ${sec.question ? "mt-4 border-t border-dashed border-[#d5c7a6] pt-4" : ""}`}>
-                {sec.paragraphs.map((p, j) => <Paragraph key={j} text={p} />)}
+                {sec.paragraphs.map((p, j) => <Paragraph key={j} text={p} en={en} />)}
               </div>
             </li>
           );

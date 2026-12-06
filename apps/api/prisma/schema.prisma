@@ -997,6 +997,8 @@ model CardStory {
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
 
+  translations CardStoryTranslation[]
+
   @@index([isPublished, publishedAt(sort: Desc)], map: "card_stories_public_idx")
   @@index([relatedCaseSlug], map: "card_stories_related_case_slug_idx")
   @@map("card_stories")
@@ -1056,4 +1058,22 @@ model CaseTranslation {
 
   @@unique([caseId, locale])
   @@map("case_translations")
+}
+
+/// 카드뉴스 글의 다른 언어 번역 (사건 번역과 같은 칸별 { h, t } 모양). 카드 이미지 속 글자는 옮기지 못함
+model CardStoryTranslation {
+  id      String @id @default(uuid(7)) @db.Uuid
+  storyId String @map("story_id") @db.Uuid
+  locale  String @db.VarChar(5)
+
+  content Json
+  model   String @db.VarChar(60)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  story CardStory @relation(fields: [storyId], references: [id], onDelete: Cascade)
+
+  @@unique([storyId, locale])
+  @@map("card_story_translations")
 }

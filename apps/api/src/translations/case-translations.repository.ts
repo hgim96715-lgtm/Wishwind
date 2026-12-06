@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import type { TranslationContent, TranslationLocale } from './case-translation.content.js';
+import type { TranslatableStory, TranslationContent, TranslationLocale } from './case-translation.content.js';
+
+export type TranslatableStoryRow = TranslatableStory & { id: string };
 
 const byOrder = { sortOrder: 'asc' } as const;
 
@@ -85,6 +87,40 @@ export class CaseTranslationsRepository {
     return this.prisma.caseTranslation.upsert({
       where: { caseId_locale: { caseId, locale } },
       create: { caseId, locale, ...data },
+      update: data,
+    });
+  }
+
+  /** 법·기념일·제도가 딸린 사건 id. 홈·/changes에 바로 쓰여 영상 사건 다음으로 먼저 옮김 */
+  async caseIdsWithChanges() {
+    const rows = await this.prisma.caseChange.findMany({ distinct: ['caseId'], select: { caseId: true } });
+    return new Set(rows.map((r) => r.caseId));
+  }
+
+  // ---- 카드뉴스 ----
+
+  /** 공개 카드뉴스의 옮길 칸. 이미지(base64)는 크므로 그림 설명만 꺼냄 */
+  findPublishedStories() {
+    return this.prisma.$queryRaw<TranslatableStoryRow[]>`
+      SELECT id, title, summary, body, source_title AS "sourceTitle",
+        COALESCE((SELECT array_agg(s->>'alt' ORDER BY i) FROM jsonb_array_elements(slides) WITH ORDINALITY AS t(s, i)), '{}') AS alts
+      FROM card_stories WHERE is_published = true ORDER BY COALESCE(published_at, created_at) DESC`;
+  }
+
+  async findStoryContents(storyIds: string[], locale: TranslationLocale): Promise<Map<string, TranslationContent>> {
+    if (storyIds.length === 0) return new Map();
+    const rows = await this.prisma.cardStoryTranslation.findMany({
+      where: { storyId: { in: storyIds }, locale },
+      select: { storyId: true, content: true },
+    });
+    return new Map(rows.map((r: { storyId: string; content: unknown }) => [r.storyId, r.content as TranslationContent]));
+  }
+
+  saveStory(storyId: string, locale: TranslationLocale, content: TranslationContent, model: string) {
+    const data = { content: content as Prisma.InputJsonValue, model };
+    return this.prisma.cardStoryTranslation.upsert({
+      where: { storyId_locale: { storyId, locale } },
+      create: { storyId, locale, ...data },
       update: data,
     });
   }

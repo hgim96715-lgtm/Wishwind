@@ -8,7 +8,7 @@ import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
  * 카드뉴스 넘겨 보기: 지금 장 뒤로 다음 장들이 살짝 비껴 겹쳐 보이는 카드 더미.
  * 옆으로 밀거나 화살표·키보드(←→)로 넘김
  */
-export function CardStorySlides({ slides }: { slides: { url: string; alt: string }[] }) {
+export function CardStorySlides({ slides, en = false }: { slides: { url: string; alt: string }[]; en?: boolean }) {
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const start = useRef<number | null>(null);
@@ -33,7 +33,7 @@ export function CardStorySlides({ slides }: { slides: { url: string; alt: string
   const behind = slides.slice(index + 1, index + 3);
 
   return (
-    <section aria-label="카드뉴스 넘겨 보기" aria-roledescription="carousel" className="mx-auto w-full min-w-0 max-w-md overflow-x-clip">
+    <section aria-label={en ? "Card story slides" : "카드뉴스 넘겨 보기"} aria-roledescription="carousel" className="mx-auto w-full min-w-0 max-w-md overflow-x-clip">
       <div
         className="relative aspect-[4/5] select-none"
         onTouchStart={(e) => { start.current = e.touches[0]?.clientX ?? null; }}
@@ -73,18 +73,18 @@ export function CardStorySlides({ slides }: { slides: { url: string; alt: string
       </div>
 
       <div className="mt-8 flex items-center justify-between gap-3">
-        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="이전 장" className="inline-flex size-11 items-center justify-center rounded-full bg-surface transition-colors hover:bg-foreground hover:text-background disabled:opacity-30 disabled:hover:bg-surface disabled:hover:text-foreground">
+        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label={en ? "Previous card" : "이전 장"} className="inline-flex size-11 items-center justify-center rounded-full bg-surface transition-colors hover:bg-foreground hover:text-background disabled:opacity-30 disabled:hover:bg-surface disabled:hover:text-foreground">
           <LuArrowLeft aria-hidden className="size-5" />
         </button>
         <div className="flex min-w-0 flex-wrap items-center justify-center gap-1.5" aria-live="polite">
           {slides.map((s, i) => (
-            <button key={i} type="button" onClick={() => go(i)} aria-label={`${i + 1}번째 장`} aria-current={i === index} className="flex h-6 items-center">
+            <button key={i} type="button" onClick={() => go(i)} aria-label={en ? `Card ${i + 1}` : `${i + 1}번째 장`} aria-current={i === index} className="flex h-6 items-center">
               <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-foreground" : "w-1.5 bg-line"}`} />
             </button>
           ))}
-          <span className="sr-only">{slides.length}장 중 {index + 1}번째</span>
+          <span className="sr-only">{en ? `Card ${index + 1} of ${slides.length}` : `${slides.length}장 중 ${index + 1}번째`}</span>
         </div>
-        <button type="button" onClick={() => go(index + 1)} disabled={index === slides.length - 1} aria-label="다음 장" className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-opacity hover:opacity-90 disabled:opacity-30">
+        <button type="button" onClick={() => go(index + 1)} disabled={index === slides.length - 1} aria-label={en ? "Next card" : "다음 장"} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-opacity hover:opacity-90 disabled:opacity-30">
           <LuArrowRight aria-hidden className="size-5" />
         </button>
       </div>

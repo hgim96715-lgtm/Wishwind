@@ -61,7 +61,7 @@ function StoryTile({ story, en }: { story: CardStory; en: boolean }) {
 
 async function CardSection({ en }: { en: boolean }) {
   const { publishedStories } = await import("@/lib/card-stories");
-  const stories = await publishedStories();
+  const stories = await publishedStories(en ? "en" : undefined);
   return (
     <section id="card-stories" className="mt-4 scroll-mt-20" aria-labelledby="card-stories-title">
       <h2 id="card-stories-title" className="font-display text-2xl font-extrabold md:text-3xl">{en ? "Baramong's card stories" : "바라몽의 카드뉴스"}</h2>
@@ -84,6 +84,6 @@ async function ChangeList({ searchParams, en }: { searchParams: Promise<{ case?:
     return <p className="mt-10 text-sm text-subtle">{en ? "Nothing here yet. We'll fill it in soon." : "아직 정리된 내용이 없습니다. 곧 채워 넣겠습니다."}</p>;
   }
   const { publishedStories } = await import("@/lib/card-stories");
-  const relatedStories = caseSlug ? (await publishedStories()).filter((story) => story.relatedCaseSlug === caseSlug) : [];
+  const relatedStories = caseSlug ? (await publishedStories(en ? "en" : undefined)).filter((story) => story.relatedCaseSlug === caseSlug) : [];
   return <><ChangesExplorer items={items} initialCaseSlug={caseSlug} />{relatedStories.length > 0 && <section className="mt-10" aria-labelledby="related-stories-title"><h3 id="related-stories-title" className="font-display text-xl font-extrabold">{en ? "Related card stories" : "함께 볼 카드뉴스"}</h3><ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedStories.map((story) => <li key={story.id}><StoryTile story={story} en={en} /></li>)}</ul></section>}</>;
 }

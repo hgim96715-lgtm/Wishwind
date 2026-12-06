@@ -98,3 +98,26 @@ export function overlayDetail<T extends DetailLike>(d: T, content: TranslationCo
     relatedContents: d.relatedContents.map((r) => ({ ...r, note: tr(`related.${r.id}.note`, r.note) })),
   };
 }
+
+interface StoryLike {
+  title: string;
+  summary: string;
+  body: string;
+  sourceTitle: string;
+  slides: { alt: string }[];
+}
+
+/** 카드뉴스 공개 응답에 번역을 덧씌움 */
+export function overlayStory<T extends StoryLike>(story: T, content: TranslationContent | undefined): T & { translated: boolean } {
+  if (!content) return { ...story, translated: false };
+  const tr = translator(content);
+  return {
+    ...story,
+    translated: true,
+    title: tr('story.title', story.title),
+    summary: tr('story.summary', story.summary),
+    body: tr('story.body', story.body),
+    sourceTitle: tr('story.sourceTitle', story.sourceTitle),
+    slides: story.slides.map((s, i) => ({ ...s, alt: tr(`slide.${i}.alt`, s.alt) })),
+  };
+}

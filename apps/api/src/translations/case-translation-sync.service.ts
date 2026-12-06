@@ -1,7 +1,7 @@
 import { Injectable, Logger, type OnApplicationBootstrap, type OnApplicationShutdown } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Env } from '../config/env.js';
-import { mergeContent, sourceEntries, staleKeys, type TranslationLocale } from './case-translation.content.js';
+import { mergeContent, sourceEntries, staleKeys, storySourceEntries, type TranslationLocale } from './case-translation.content.js';
 import { CASE_TRANSLATION_MODEL, CaseTranslator } from './case-translator.js';
 import { CaseTranslationsRepository, type TranslatableRow } from './case-translations.repository.js';
 
@@ -54,13 +54,15 @@ export class CaseTranslationSyncService implements OnApplicationBootstrap, OnApp
 
   /** 옮길 칸이 남은 사건을 영상 사건 먼저, 그다음 최근에 고친 사건 순으로 */
   async pendingQueue(): Promise<{ row: TranslatableRow; stale: number }[]> {
-    const [rows, reelSlugs] = await Promise.all([this.repo.findPublishedTranslatable(), this.repo.reelSlugs()]);
+    const [rows, reelSlugs, withChanges] = await Promise.all([this.repo.findPublishedTranslatable(), this.repo.reelSlugs(), this.repo.caseIdsWithChanges()]);
     const contents = await this.repo.findContents(rows.map((r) => r.id), LOCALE);
     const reelRank = new Map(reelSlugs.map((slug, i) => [slug, i]));
+    // 영상 사건(최근 순) → 법·기념일이 딸린 사건(홈·/changes에 쓰임) → 나머지(최근 고친 순)
+    const rank = (row: TranslatableRow) => reelRank.get(row.slug) ?? (withChanges.has(row.id) ? 100_000 : 200_000);
     return rows
       .map((row, order) => ({ row, order, stale: staleKeys(sourceEntries(row), contents.get(row.id)).length }))
       .filter((x) => x.stale > 0 && (this.retryAfter.get(x.row.id) ?? 0) <= Date.now())
-      .sort((a, b) => (reelRank.get(a.row.slug) ?? Infinity) - (reelRank.get(b.row.slug) ?? Infinity) || a.order - b.order)
+      .sort((a, b) => rank(a.row) - rank(b.row) || a.order - b.order)
       .map(({ row, stale }) => ({ row, stale }));
   }
 
@@ -69,6 +71,8 @@ export class CaseTranslationSyncService implements OnApplicationBootstrap, OnApp
     if (this.running || !this.translator.isConfigured()) return { translatedCases: 0, remainingCases: null as number | null };
     this.running = true;
     try {
+      // 카드뉴스는 몇 건 안 되고 홈에 바로 걸리므로 사건보다 먼저 옮김
+      await this.translatePendingStories();
       const queue = await this.pendingQueue();
       let done = 0;
       for (const { row } of queue.slice(0, limit)) {
@@ -79,6 +83,26 @@ export class CaseTranslationSyncService implements OnApplicationBootstrap, OnApp
       return { translatedCases: done, remainingCases: queue.length - done };
     } finally {
       this.running = false;
+    }
+  }
+
+  /** 번역이 없거나 글이 바뀐 공개 카드뉴스를 옮김 */
+  async translatePendingStories() {
+    const stories = await this.repo.findPublishedStories();
+    const contents = await this.repo.findStoryContents(stories.map((s) => s.id), LOCALE);
+    for (const story of stories) {
+      if ((this.retryAfter.get(story.id) ?? 0) > Date.now()) continue;
+      const source = storySourceEntries(story);
+      const previous = contents.get(story.id) ?? null;
+      const keys = staleKeys(source, previous);
+      if (keys.length === 0) continue;
+      const translated = await this.translator.translate(
+        { title: story.title, summary: story.summary, country: 'KR' },
+        keys.map((k) => [k, source.get(k)!]),
+      );
+      const content = mergeContent(source, previous, translated);
+      if (translated.size > 0) await this.repo.saveStory(story.id, LOCALE, content, CASE_TRANSLATION_MODEL);
+      if (staleKeys(source, translated.size > 0 ? content : previous).length > 0) this.retryAfter.set(story.id, Date.now() + RETRY_AFTER_MS);
     }
   }
 

@@ -7,9 +7,11 @@ import { BriefingService } from './briefing.service.js';
 import { OpinionSummarizer } from './opinion-summarizer.js';
 import { AdminCardStoriesController, CardStoriesController } from './card-stories.controller.js';
 import { CardStoriesRepository } from './card-stories.repository.js';
+import { TranslationsModule } from '../translations/translations.module.js';
 
 /** 브리핑룸(공개)과 브리핑 글 관리 */
 @Module({
+  imports: [TranslationsModule],
   controllers: [BriefingController, BriefingAdminController, CardStoriesController, AdminCardStoriesController],
   providers: [BriefingRepository, BriefingService, BriefingAdminService, OpinionSummarizer, CardStoriesRepository],
 })

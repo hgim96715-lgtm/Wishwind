@@ -27,9 +27,10 @@ export default async function StoryPage({ params }: PageProps<"/[locale]/changes
 }
 
 async function Story({ id, en }: { id: string; en: boolean }) {
-  const story = await publishedStory(id);
+  const lang = en ? "en" : undefined;
+  const story = await publishedStory(id, lang);
   if (!story || !story.slides.length) notFound();
-  const others = (await publishedStories()).filter((s) => s.id !== story.id).slice(0, 3);
+  const others = (await publishedStories(lang)).filter((s) => s.id !== story.id).slice(0, 3);
 
   return (
     <>
@@ -41,7 +42,7 @@ async function Story({ id, en }: { id: string; en: boolean }) {
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-14">
         {/* 넘겨 보는 카드 (넓은 화면에서는 읽는 동안 따라옴) */}
         <div className="min-w-0 lg:sticky lg:top-8 lg:self-start">
-          <CardStorySlides slides={story.slides} />
+          <CardStorySlides slides={story.slides} en={en} />
         </div>
 
         <article className="min-w-0">
@@ -49,7 +50,7 @@ async function Story({ id, en }: { id: string; en: boolean }) {
           <h1 className="mt-2 font-display text-[clamp(1.75rem,5vw,2.6rem)] font-extrabold leading-[1.25] break-keep">{story.title}</h1>
           <p className="mt-4 text-[17px] leading-8 text-muted break-keep">{story.summary}</p>
 
-          <StoryReading body={story.body} />
+          <StoryReading body={story.body} en={en} />
 
           <div className="mt-10 rounded-2xl bg-surface p-5 text-sm">
             <p className="font-semibold">{en ? "Source" : "출처"}</p>

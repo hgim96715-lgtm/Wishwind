@@ -38,18 +38,18 @@ export function StoryFan({ story, className = "relative ml-14 mb-6 aspect-[4/5] 
 }
 
 /** 홈 '바라몽의 이야기': 왼쪽은 카드뉴스, 오른쪽은 사건이 남긴 변화 한 가지. 상자 없이 가는 선으로만 나눔 */
-export function HomeStories({ story, isNewStory, change }: { story?: CardStory; isNewStory: boolean; change?: HomeChange }) {
+export function HomeStories({ story, isNewStory, change, en = false }: { story?: CardStory; isNewStory: boolean; change?: HomeChange; en?: boolean }) {
   return (
     <div className={`grid gap-10 ${story && change ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-0" : ""}`}>
       {story && (
         <Link href={`/changes/cards/${story.id}`} className="group flex flex-col gap-7 outline-none sm:flex-row sm:items-center sm:gap-10 lg:pr-12">
           <StoryFan story={story} />
           <span className="min-w-0">
-            <span className="block text-sm font-semibold text-jade-ink">{isNewStory ? "새 카드뉴스" : "카드뉴스"}</span>
+            <span className="block text-sm font-semibold text-jade-ink">{en ? (isNewStory ? "New card story" : "Card story") : isNewStory ? "새 카드뉴스" : "카드뉴스"}</span>
             <span className="mt-2 block font-display text-2xl font-extrabold leading-snug break-keep group-hover:text-brand-fg group-focus-visible:text-brand-fg">{story.title}</span>
             <span className="mt-3 block text-[15px] leading-7 text-muted break-keep">{story.summary}</span>
             <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
-              {story.slides.length > 1 ? `${story.slides.length}장 넘겨 보기` : "카드뉴스 보기"} <LinkArrow />
+              {story.slides.length > 1 ? (en ? `Swipe through ${story.slides.length} cards` : `${story.slides.length}장 넘겨 보기`) : en ? "View the card story" : "카드뉴스 보기"} <LinkArrow />
             </span>
           </span>
         </Link>
@@ -57,7 +57,7 @@ export function HomeStories({ story, isNewStory, change }: { story?: CardStory; 
 
       {change && (
         <article className={`min-w-0 ${story ? "border-t border-line pt-10 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0" : ""}`}>
-          <p className="text-sm font-semibold text-brand-fg">사건이 바꾼 것들</p>
+          <p className="text-sm font-semibold text-brand-fg">{en ? "What cases changed" : "사건이 바꾼 것들"}</p>
           {change.year && (
             <p className="mt-2 text-[clamp(2.75rem,8vw,4.25rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums text-foreground/90">
               {change.year}
@@ -68,10 +68,11 @@ export function HomeStories({ story, isNewStory, change }: { story?: CardStory; 
             {change.name}
           </h3>
           <p className="mt-2 text-sm text-muted break-keep">
+            {en && "It came out of "}
             <Link href={`/cases/${change.caseSlug}`} className="font-semibold text-jade-ink hover:text-foreground">
               {change.caseTitle}
             </Link>
-            에서 비롯됐어요.
+            {en ? "." : "에서 비롯됐어요."}
           </p>
           <div className="mt-1">
             <RelatedDescription text={change.description} />
@@ -80,10 +81,10 @@ export function HomeStories({ story, isNewStory, change }: { story?: CardStory; 
             href={change.sourceUrl}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label={`${change.sourceTitle} 출처 보기 (새 창)`}
+            aria-label={en ? `View source: ${change.sourceTitle} (opens in a new tab)` : `${change.sourceTitle} 출처 보기 (새 창)`}
             className="mt-4 inline-flex items-center gap-1 text-xs text-subtle hover:text-foreground"
           >
-            출처 {change.sourceTitle} <LinkArrow direction="external" />
+            {en ? "Source:" : "출처"} {change.sourceTitle} <LinkArrow direction="external" />
           </a>
         </article>
       )}
