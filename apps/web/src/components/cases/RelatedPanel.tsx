@@ -187,7 +187,8 @@ function ContentCard({ item, tx }: { item: RelatedContent; tx: Text }) {
   const Icon = KIND_ICON[item.kind] ?? LuClapperboard;
   const year = item.releaseYear;
   const platform = item.platform?.trim();
-  const showPlatform = platform && platform.toLocaleLowerCase() !== label.toLocaleLowerCase();
+  // '유튜브'·'YouTube'처럼 종류 이름과 같은 플랫폼은 두 번 쓰지 않음 (영어 화면에서 한글 플랫폼명이 겹쳐 보이던 문제)
+  const showPlatform = platform && ![label, TEXT.ko.kind[item.kind], TEXT.en.kind[item.kind]].some((name) => name?.toLocaleLowerCase() === platform.toLocaleLowerCase());
   const go = isInfoOnly(item.url) ? tx.goInfo : item.kind === "INSTAGRAM_REEL" ? tx.goReel : item.kind === "YOUTUBE" ? tx.goYoutube : item.kind === "BOOK" ? tx.goBook : tx.go;
   return (
     <article className="rc-ticket" style={{ "--k": KIND_TONE[item.kind] ?? "#c9a46a" } as React.CSSProperties}>

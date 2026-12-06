@@ -20,6 +20,7 @@ Rules
 - Case titles: concise English headline style used by English-language media (신림역 흉기 난동 사건 → Sillim Station stabbing; 화성 연쇄살인 사건 → Hwaseong serial murders).
 - Legal terms: 1심 → trial court, 2심/항소심 → appeals court, 대법원 → Supreme Court, 확정 → finalized/upheld, 무기징역 → life imprisonment, 징역 N년 → N years in prison, 집행유예 → suspended sentence, 사형 → death sentence, 무죄 → acquitted / not guilty, 기소 → indicted, 공소시효 → statute of limitations, 신상공개 → identity disclosure, 검찰 → prosecutors, 경찰청 → National Police Agency.
 - Institutions: 서울고법 → Seoul High Court, 서울중앙지법 → Seoul Central District Court, 국과수 → National Forensic Service.
+- Always use the current official English name of universities, agencies and regions: 전북대(학교) → Jeonbuk National University, 전남대 → Chonnam National University, 전북특별자치도 → Jeonbuk State, 강원특별자치도 → Gangwon State, 제주특별자치도 → Jeju Special Self-Governing Province, 세종특별자치시 → Sejong City.
 - Keep paragraph breaks (blank lines) of long texts.
 - Short labels stay short; questions stay questions.
 - Return each entry's key unchanged with its translation.`;
