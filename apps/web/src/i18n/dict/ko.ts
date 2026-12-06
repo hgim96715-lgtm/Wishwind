@@ -22,9 +22,9 @@ export const ko = {
     /** 브라우저 언어가 한국어가 아닌 사람에게 한 번 보여 주는 말풍선 (그래서 영어) */
     langHint: "Read in English",
     langHintClose: "Close",
-    nightMode: "밤 화면",
-    dayMode: "낮 화면",
-    nightModeLabel: "밤 화면으로 보기",
+    /** 스위치 이름은 고정 (켜짐 = 다크). 상태마다 글자가 바뀌면 지금 상태인지 갈 상태인지 헷갈림 */
+    nightMode: "다크 모드",
+    nightModeLabel: "다크 모드",
     login: "로그인",
     myRecords: "내 기록",
     myRecordsOf: (name: string) => `${name}님의 기록`,

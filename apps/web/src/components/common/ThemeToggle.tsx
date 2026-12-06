@@ -37,7 +37,7 @@ function Pinwheel({ dark }: { dark: boolean }) {
 }
 
 /** 낮·밤 전환 스위치. 고른 값은 이 브라우저에 기억됨 (고르기 전엔 폰 설정 따름) */
-/** label: 스위치 옆에 지금 상태 이름(밤 화면·낮 화면)을 같이 적음 (메뉴 안에서 씀) */
+/** label: 스위치 옆에 이름(다크 모드)을 적음 (메뉴 안에서 씀). 이름은 고정, 켜짐·꺼짐은 스위치가 보여 줌 */
 export function ThemeToggle({ className = "", label = false }: { className?: string; label?: boolean }) {
   const { t } = useT();
   const [theme, setTheme] = useState<Theme | null>(null);
@@ -81,12 +81,7 @@ export function ThemeToggle({ className = "", label = false }: { className?: str
 
   return (
     <div className={`${label ? "flex w-full justify-between" : "inline-flex"} items-center gap-2 text-xs ${className}`}>
-      {label && (
-        // 값을 읽기 전(첫 그림)에는 자리만 잡아 글자가 바뀌며 깜빡이지 않게 함
-        <span aria-hidden className={`text-[15px] font-semibold text-foreground ${theme ? "" : "invisible"}`}>
-          {dark ? t.nav.nightMode : t.nav.dayMode}
-        </span>
-      )}
+      {label && <span aria-hidden className="text-[15px] font-semibold text-foreground">{t.nav.nightMode}</span>}
       <button
         type="button"
         role="switch"
