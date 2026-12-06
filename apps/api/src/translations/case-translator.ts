@@ -25,6 +25,13 @@ Rules
 - Short labels stay short; questions stay questions.
 - Return each entry's key unchanged with its translation.`;
 
+/** 글자(공백·문장부호 제외) 가운데 한글 비율 */
+export function hangulRatio(text: string) {
+  const letters = text.match(/[\p{L}\p{N}]/gu) ?? [];
+  if (letters.length === 0) return 0;
+  return letters.filter((ch) => /[가-힣]/.test(ch)).length / letters.length;
+}
+
 const schema = z.object({ items: z.array(z.object({ k: z.string(), t: z.string() })) });
 
 export interface CaseContext {
@@ -69,8 +76,8 @@ export class CaseTranslator {
         }
         for (const { k, t } of response.parsed_output.items) {
           const text = t.trim();
-          // 한글이 남은 번역은 버림 (다음 번에 다시 옮김)
-          if (wanted.has(k) && text && !/[가-힣]/.test(text)) result.set(k, text);
+          // 번역이 덜 된 칸(한글이 글자의 20% 이상)은 버림. 괄호 속 원어 표기(예: 그것이 알고싶다) 정도는 받음
+          if (wanted.has(k) && text && hangulRatio(text) < 0.2) result.set(k, text);
         }
       } catch (error) {
         this.logger.warn(`사건 번역 실패: ${error instanceof Error ? error.message : String(error)}`);

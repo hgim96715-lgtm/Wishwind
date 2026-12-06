@@ -10,6 +10,8 @@ const INTERVAL_MS = 15 * 60_000;
 /** 한 번 돌 때 옮기는 사건 수. 처음 쌓인 사건은 여러 번에 나눠 옮김 */
 const CASES_PER_RUN = 8;
 const LOCALE: TranslationLocale = 'en';
+/** 다 못 옮긴 사건은 하루 동안 자동 작업에서 뺌. 같은 사건이 15분마다 앞자리를 차지하며 돈만 쓰는 일을 막음 */
+const RETRY_AFTER_MS = 24 * 60 * 60_000;
 
 export interface CaseTranslationStatus {
   total: number;
@@ -26,6 +28,8 @@ export class CaseTranslationSyncService implements OnApplicationBootstrap, OnApp
   private readonly logger = new Logger(CaseTranslationSyncService.name);
   private timers: NodeJS.Timeout[] = [];
   private running = false;
+  /** 사건 id → 다시 시도할 수 있는 시각 (서버를 다시 켜면 비워짐) */
+  private readonly retryAfter = new Map<string, number>();
 
   constructor(
     private readonly repo: CaseTranslationsRepository,
@@ -55,7 +59,7 @@ export class CaseTranslationSyncService implements OnApplicationBootstrap, OnApp
     const reelRank = new Map(reelSlugs.map((slug, i) => [slug, i]));
     return rows
       .map((row, order) => ({ row, order, stale: staleKeys(sourceEntries(row), contents.get(row.id)).length }))
-      .filter((x) => x.stale > 0)
+      .filter((x) => x.stale > 0 && (this.retryAfter.get(x.row.id) ?? 0) <= Date.now())
       .sort((a, b) => (reelRank.get(a.row.slug) ?? Infinity) - (reelRank.get(b.row.slug) ?? Infinity) || a.order - b.order)
       .map(({ row, stale }) => ({ row, stale }));
   }
@@ -106,6 +110,8 @@ export class CaseTranslationSyncService implements OnApplicationBootstrap, OnApp
     // 이번에 하나도 못 옮겼으면 덮어쓰지 않음 (force로 기존 번역을 날리지 않게)
     if (translated.size > 0) await this.repo.save(row.id, LOCALE, content, CASE_TRANSLATION_MODEL);
     const remaining = staleKeys(source, translated.size > 0 ? content : previous).length;
+    if (remaining > 0) this.retryAfter.set(row.id, Date.now() + RETRY_AFTER_MS);
+    else this.retryAfter.delete(row.id);
     return { total: source.size, remaining };
   }
 }
