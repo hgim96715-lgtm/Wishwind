@@ -141,9 +141,8 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
 
         <nav className="shrink-0 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+2rem)]">
           {/* 언어는 머리말 칩으로 꺼냄. 자주 안 바꾸는 낮·밤은 메뉴 안에 이름을 붙여 둠 (모바일 머리말을 가볍게) */}
-          <div className="mb-3 flex items-center justify-between rounded-md border border-line bg-surface/90 px-3 py-2.5 shadow-[0_1px_0_rgb(0_0_0/0.04)]">
-            <span className="text-[15px] font-semibold">{t.nav.nightMode}</span>
-            <ThemeToggle />
+          <div className="mb-3 rounded-md border border-line bg-surface/90 px-3 py-2.5 shadow-[0_1px_0_rgb(0_0_0/0.04)]">
+            <ThemeToggle label />
           </div>
           <div className="mb-4">{accountLink}</div>
           <ul className="space-y-2">

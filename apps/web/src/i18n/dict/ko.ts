@@ -23,6 +23,7 @@ export const ko = {
     langHint: "Read in English",
     langHintClose: "Close",
     nightMode: "밤 화면",
+    dayMode: "낮 화면",
     nightModeLabel: "밤 화면으로 보기",
     login: "로그인",
     myRecords: "내 기록",

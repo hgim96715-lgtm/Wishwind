@@ -22,6 +22,7 @@ export const en: typeof ko = {
     langHint: "Read in English",
     langHintClose: "Close",
     nightMode: "Night mode",
+    dayMode: "Day mode",
     nightModeLabel: "Switch to night mode",
     login: "Sign in",
     myRecords: "My records",
