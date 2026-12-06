@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta(locale, "/changes", { title: t.rooms.changes.metaTitle, description: t.rooms.changes.meta });
 }
 
-export default async function ChangesPage({ searchParams }: { searchParams: Promise<{ case?: string }> }) {
+export default async function ChangesPage({ searchParams }: { searchParams: Promise<{ case?: string; change?: string }> }) {
   const { t, locale } = await getT();
   const en = locale === "en";
   return (
@@ -77,13 +77,14 @@ async function CardSection({ en }: { en: boolean }) {
   );
 }
 
-async function ChangeList({ searchParams, en }: { searchParams: Promise<{ case?: string }>; en: boolean }) {
-  const caseSlug = (await searchParams).case;
+async function ChangeList({ searchParams, en }: { searchParams: Promise<{ case?: string; change?: string }>; en: boolean }) {
+  const params = await searchParams;
+  const caseSlug = params.case;
   const items = await getChanges(en ? "en" : undefined);
   if (items.length === 0) {
     return <p className="mt-10 text-sm text-subtle">{en ? "Nothing here yet. We'll fill it in soon." : "아직 정리된 내용이 없습니다. 곧 채워 넣겠습니다."}</p>;
   }
   const { publishedStories } = await import("@/lib/card-stories");
   const relatedStories = caseSlug ? (await publishedStories(en ? "en" : undefined)).filter((story) => story.relatedCaseSlug === caseSlug) : [];
-  return <><ChangesExplorer items={items} initialCaseSlug={caseSlug} />{relatedStories.length > 0 && <section className="mt-10" aria-labelledby="related-stories-title"><h3 id="related-stories-title" className="font-display text-xl font-extrabold">{en ? "Related card stories" : "함께 볼 카드뉴스"}</h3><ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedStories.map((story) => <li key={story.id}><StoryTile story={story} en={en} /></li>)}</ul></section>}</>;
+  return <><ChangesExplorer items={items} initialCaseSlug={caseSlug} focusId={params.change} />{relatedStories.length > 0 && <section className="mt-10" aria-labelledby="related-stories-title"><h3 id="related-stories-title" className="font-display text-xl font-extrabold">{en ? "Related card stories" : "함께 볼 카드뉴스"}</h3><ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedStories.map((story) => <li key={story.id}><StoryTile story={story} en={en} /></li>)}</ul></section>}</>;
 }

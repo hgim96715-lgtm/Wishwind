@@ -3,7 +3,7 @@
 import { LinkArrow } from "@/components/common/LinkArrow";
 
 import Link from "@/i18n/Link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LuChevronDown, LuSearch } from "react-icons/lu";
 import { RelatedDescription } from "@/components/cases/RelatedDescription";
 import { CHANGE_KIND_LABEL, CHANGE_KIND_LABEL_EN, observedLabel } from "@/lib/cases/change-labels";
@@ -19,13 +19,29 @@ const FILTERS: { value: ChangeKind | "ALL"; label: string; en: string }[] = [
   { value: "DAY", label: "기억하는 날", en: "Days of remembrance" },
 ];
 
-export function ChangesExplorer({ items, initialCaseSlug }: { items: CaseChangeWithCase[]; initialCaseSlug?: string }) {
+export function ChangesExplorer({ items, initialCaseSlug, focusId }: { items: CaseChangeWithCase[]; initialCaseSlug?: string; focusId?: string }) {
   const lang = useLocale();
   const en = lang === "en";
   const [caseSlug, setCaseSlug] = useState(initialCaseSlug ?? "");
   const [kind, setKind] = useState<ChangeKind | "ALL">("ALL");
   const [query, setQuery] = useState("");
-  const [visible, setVisible] = useState(PAGE_SIZE);
+  // 홈의 기념일 줄처럼 특정 항목을 가리키고 들어오면, 그 항목이 보일 만큼 펼쳐 두고 그 자리로 이동
+  const [visible, setVisible] = useState(() => {
+    if (!focusId) return PAGE_SIZE;
+    const order = [...items].filter((item) => !initialCaseSlug || item.case.slug === initialCaseSlug).sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999));
+    const index = order.findIndex((item) => item.id === focusId);
+    return index < 0 ? PAGE_SIZE : Math.max(PAGE_SIZE, Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE);
+  });
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!focusId) return;
+    const el = document.getElementById(`change-${focusId}`);
+    if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    setHighlightId(focusId);
+    const timer = window.setTimeout(() => setHighlightId(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [focusId]);
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("ko-KR");
     return items.filter((item) => (!caseSlug || item.case.slug === caseSlug) && (kind === "ALL" || item.kind === kind) &&
@@ -55,7 +71,7 @@ export function ChangesExplorer({ items, initialCaseSlug }: { items: CaseChangeW
       <p className="mt-6 text-sm text-muted" aria-live="polite">{en ? <>{query.trim() ? "Results" : "All"}: <strong className="text-foreground">{filtered.length}</strong>, oldest first</> : <>{query.trim() ? "검색 결과" : "모두"} <strong className="text-foreground">{filtered.length}개</strong>, 오래된 해부터</>}</p>
       {filtered.length === 0 ? <div className="mt-4 rounded-2xl bg-surface px-4 py-12 text-center text-sm leading-6 text-muted">{en ? <>Nothing found.<br />Try another search or category.</> : <>찾는 이야기가 없습니다.<br />다른 검색어나 분류로 찾아보세요.</>}</div> : (
         <>
-          <ChangeChronicle items={filtered.slice(0, visible)} en={en} />
+          <ChangeChronicle items={filtered.slice(0, visible)} en={en} highlightId={highlightId} />
           {visible < filtered.length && <button type="button" onClick={() => setVisible((count) => count + PAGE_SIZE)} className="mx-auto mt-8 flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background">{en ? "Show more" : "이어서 보기"} <span className="text-muted">({Math.min(visible, filtered.length)} / {filtered.length})</span><LuChevronDown aria-hidden className="size-4" /></button>}
         </>
       )}
@@ -66,7 +82,7 @@ export function ChangesExplorer({ items, initialCaseSlug }: { items: CaseChangeW
 const KIND_COLOR: Record<ChangeKind, string> = { LAW: "#b4643f", SYSTEM: "#4f8a6c", DAY: "#b58a35" };
 
 /** 연대기: 해마다 한 칸, 왼쪽에 연도를 크게 세우고 오른쪽 선 위에 그해 생긴 변화를 이어 적음 */
-function ChangeChronicle({ items, en }: { items: CaseChangeWithCase[]; en: boolean }) {
+function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase[]; en: boolean; highlightId: string | null }) {
   // 연도가 없는 기념일은 그 사건이 일어난 해에 묶음 (사건 날짜까지 없을 때만 '연도 미상')
   const yearOf = (item: CaseChangeWithCase) => item.year ?? (item.case.occurredAt ? Number(item.case.occurredAt.slice(0, 4)) : null);
   const sorted = [...items].sort((a, b) => (yearOf(a) ?? Infinity) - (yearOf(b) ?? Infinity));
@@ -82,7 +98,7 @@ function ChangeChronicle({ items, en }: { items: CaseChangeWithCase[]; en: boole
         <li key={year} className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-8">
           <p className="sticky top-20 self-start pt-0.5 font-display text-[1.6rem] font-extrabold leading-none tabular-nums text-foreground/85 sm:text-[2.2rem]">{year}</p>
           <ul className="space-y-9 border-l border-line pb-12 pl-6 sm:pl-8">
-            {list.map((item) => <ChangeEntry key={item.id} item={item} en={en} />)}
+            {list.map((item) => <ChangeEntry key={item.id} item={item} en={en} highlighted={item.id === highlightId} />)}
           </ul>
         </li>
       ))}
@@ -90,11 +106,11 @@ function ChangeChronicle({ items, en }: { items: CaseChangeWithCase[]; en: boole
   );
 }
 
-function ChangeEntry({ item, en }: { item: CaseChangeWithCase; en: boolean }) {
+function ChangeEntry({ item, en, highlighted }: { item: CaseChangeWithCase; en: boolean; highlighted: boolean }) {
   const color = KIND_COLOR[item.kind];
   const meta = [item.country ? caseLabels(en ? "en" : "ko").country[item.country] : null, observedLabel(item.observedOn, en ? "en" : "ko")].filter(Boolean);
   return (
-    <li className="relative">
+    <li id={`change-${item.id}`} className={`relative scroll-mt-28 rounded-xl transition-colors duration-700 ${highlighted ? "bg-jade-wash/70 ring-8 ring-jade-wash/70" : ""}`}>
       <span aria-hidden className="absolute -left-[1.86rem] top-1.5 size-3 rounded-full border-2 border-background sm:-left-[2.36rem]" style={{ backgroundColor: color }} />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <span className="font-semibold" style={{ color }}>{en ? CHANGE_KIND_LABEL_EN[item.kind] : CHANGE_KIND_LABEL[item.kind] === "기념일" ? "기억하는 날" : CHANGE_KIND_LABEL[item.kind]}</span>

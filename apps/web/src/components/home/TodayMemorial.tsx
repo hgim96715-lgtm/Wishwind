@@ -33,7 +33,7 @@ export async function TodayMemorial() {
   return (
     <div className="px-0.5 pt-3">
     <Link
-      href={localizePath("/changes", locale)}
+      href={localizePath(`/changes?change=${today.id}`, locale)}
       className="group relative mx-auto mb-5 flex w-full max-w-xl items-center gap-3 rounded-md border border-dashed border-ink-faint/70 bg-paper px-4 py-3 text-sm shadow-[0_8px_20px_-16px_rgb(0_0_0/0.5)] outline-none transition-colors hover:border-brand-fg focus-visible:ring-2 focus-visible:ring-foreground md:mb-7"
     >
       <span aria-hidden className="absolute -top-2 left-6 h-3.5 w-12 rotate-[-3deg] bg-[#e3cf8f]/80" />
