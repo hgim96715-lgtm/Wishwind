@@ -134,15 +134,17 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
       <div aria-hidden className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none">
         <ReelThumbnail key={c.thumbnailUrl} url={c.thumbnailUrl} category={c.category} eager={eager} highPriority={highPriority} />
       </div>
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1f1a14]/92 via-[#1f1a14]/45 to-transparent" />
+      {/* 밝은 사진(불빛·눈) 위에서도 글자가 읽히게: 아래쪽을 길고 부드럽게 어둡히고, 글자 뒤만 살짝 흐림 */}
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(22_17_12/0.97)_0%,rgb(22_17_12/0.88)_26%,rgb(22_17_12/0.6)_48%,rgb(22_17_12/0.18)_70%,transparent_88%)]" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[62%] backdrop-blur-[3px] [mask-image:linear-gradient(to_top,#000_45%,transparent)]" />
       <div className="absolute inset-x-0 bottom-0 p-3.5 text-[#f6f1e7]">
-        <p className="flex items-center gap-1.5 text-[11px] font-semibold">
-          <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: color }} />
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
+          <span aria-hidden className="size-1.5 rounded-full ring-1 ring-white/50" style={{ backgroundColor: color }} />
           {label}
           {photoBadge}
         </p>
-        <p className="mt-1.5 font-display text-[16px] font-extrabold leading-snug break-keep [overflow-wrap:anywhere]">{c.title}</p>
-        {(year || c.location) && <p className="mt-1 line-clamp-1 text-[11px] text-[#f6f1e7]/75">{[year, c.location].filter(Boolean).join(", ")}</p>}
+        <p className="mt-1.5 line-clamp-3 font-display text-[16px] font-extrabold leading-snug break-keep [overflow-wrap:anywhere] [text-shadow:0_1px_2px_rgb(0_0_0/0.65),0_0_14px_rgb(0_0_0/0.4)]">{c.title}</p>
+        {(year || c.location) && <p className="mt-1 line-clamp-1 text-[11px] text-[#f6f1e7]/85 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">{[year, c.location].filter(Boolean).join(", ")}</p>}
       </div>
     </Link>
   );
