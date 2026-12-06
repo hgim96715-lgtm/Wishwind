@@ -47,7 +47,6 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     document.documentElement.dataset.theme=preferred;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(preferred);
-    const id = requestAnimationFrame(() => setAnimate(true));
 
     // 폰·컴퓨터 모두: 직접 고른 값이 있으면 그대로 지키고, 고르기 전에만 기기 설정(라이트·다크)을 따름
     // (화면 폭이 좁아져도 고른 값이 바뀌지 않게 함, 사용자 요청 2026-11-22)
@@ -60,14 +59,15 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     };
     systemMq.addEventListener("change", onSystemChange);
     return () => {
-      cancelAnimationFrame(id);
       systemMq.removeEventListener("change", onSystemChange);
     };
   }, []);
 
   const dark = theme === "dark";
 
+  // 움직임은 직접 눌렀을 때만. 처음 그릴 때(메뉴를 열 때마다 새로 그려짐) 켜 두면 저장된 값으로 옮겨 가며 굴러가 보였음
   const toggle = () => {
+    setAnimate(true);
     const next: Theme = dark ? "light" : "dark";
     setTheme(next);
     document.documentElement.dataset.theme = next;
