@@ -6,6 +6,7 @@ import { LuHeartHandshake } from "react-icons/lu";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { SiteMenu } from "@/components/home/HomeContent";
 import { HomeLangProvider } from "@/components/home/HomeLangContext";
+import { LangSwitch } from "@/components/common/LangSwitch";
 import { useT } from "@/i18n/client";
 import { stripLocale } from "@/i18n/config";
 
@@ -35,8 +36,12 @@ export function HelpBar({ accountLink }: { accountLink?: React.ReactNode }) {
   const onScene = ["/briefing", "/cases", "/reels", "/changes"].includes(pathname) || pathname.startsWith("/changes/");
   return (
     <div className={`mx-auto w-full max-w-5xl items-center justify-end gap-2 px-6 pt-6 ${hasMobileHeader ? "hidden md:flex" : "flex"} ${onScene ? "absolute inset-x-0 top-0 z-30" : ""}`}>
-      <ThemeToggle />
-      <HomeLangProvider><SiteMenu accountLink={accountLink} /></HomeLangProvider>
+      <HomeLangProvider>
+        <LangSwitch />
+        {/* 낮·밤은 PC에서만 머리말에, 모바일은 메뉴 안에 */}
+        <span className="hidden md:inline-flex"><ThemeToggle /></span>
+        <SiteMenu accountLink={accountLink} />
+      </HomeLangProvider>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/i18n/client";
 
 export type Theme = "light" | "dark";
 import { THEME_KEY } from "@/lib/theme";
@@ -37,6 +38,7 @@ function Pinwheel({ dark }: { dark: boolean }) {
 
 /** 낮·밤 전환 스위치. 고른 값은 이 브라우저에 기억됨 (고르기 전엔 폰 설정 따름) */
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  const { t } = useT();
   const [theme, setTheme] = useState<Theme | null>(null);
   const [animate, setAnimate] = useState(false);
 
@@ -82,7 +84,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         type="button"
         role="switch"
         aria-checked={dark}
-        aria-label="밤 화면으로 보기"
+        aria-label={t.nav.nightModeLabel}
         onClick={toggle}
         className={`theme-switch relative h-7 w-[54px] shrink-0 rounded-full border ${
           dark ? "border-[#4a5249] bg-[#2c332f]" : "border-[#e6cfa6] bg-[#f6e3bf]"

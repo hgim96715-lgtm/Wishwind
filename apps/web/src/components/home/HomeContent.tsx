@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail, LuFileSearch, LuSearch, LuNewspaper, LuHistory, LuBookOpen } from "react-icons/lu";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
+import { LangSwitch } from "@/components/common/LangSwitch";
 import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
 import { RoomDoors } from "@/components/home/RoomDoors";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
@@ -65,7 +66,6 @@ const NAV_LINKS = [
 
 /** 모바일 슬라이드 드로어 */
 function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: () => void; accountLink?: React.ReactNode }) {
-  const { toggle } = useLang();
   const { t } = useT();
   // usePathname은 [slug] 같은 동적 페이지를 미리 만드는 중에 빌드를 막음 → 메뉴가 열려(=브라우저일 때) 그릴 때만 주소를 읽음
   const pathname = typeof window === "undefined" ? "/" : window.location.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
@@ -140,14 +140,11 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
         </div>
 
         <nav className="shrink-0 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+2rem)]">
-          <button
-            type="button"
-            onClick={() => { toggle(); onClose(); }}
-            aria-label={t.nav.switchLangLabel}
-            className="mb-3 flex w-full items-center justify-center gap-2 rounded-md border border-line bg-surface/90 py-3 text-[15px] font-semibold text-foreground shadow-[0_1px_0_rgb(0_0_0/0.04)] transition-colors hover:border-ink-faint active:bg-surface"
-          >
-            {t.nav.switchLang}
-          </button>
+          {/* 언어는 머리말 칩으로 꺼냄. 자주 안 바꾸는 낮·밤은 메뉴 안에 이름을 붙여 둠 (모바일 머리말을 가볍게) */}
+          <div className="mb-3 flex items-center justify-between rounded-md border border-line bg-surface/90 px-3 py-2.5 shadow-[0_1px_0_rgb(0_0_0/0.04)]">
+            <span className="text-[15px] font-semibold">{t.nav.nightMode}</span>
+            <ThemeToggle />
+          </div>
           <div className="mb-4">{accountLink}</div>
           <ul className="space-y-2">
             {NAV_LINKS.map((l) => (
@@ -196,8 +193,8 @@ export function SiteMenu({ accountLink }: { accountLink?: React.ReactNode }) {
   const { t } = useT();
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label={t.nav.openMenu} aria-expanded={open} className="rounded-full p-1.5 text-muted transition-colors hover:bg-surface hover:text-foreground">
-        <LuMenu className="size-5" />
+      <button type="button" onClick={() => setOpen(true)} aria-label={t.nav.openMenu} aria-expanded={open} className="inline-flex size-9 items-center justify-center rounded-full text-foreground/80 transition-colors hover:bg-surface hover:text-foreground">
+        <LuMenu className="size-[22px]" />
       </button>
       <MobileDrawer open={open} onClose={() => setOpen(false)} accountLink={accountLink} />
     </>
@@ -209,8 +206,8 @@ export function HomeMobileHeader({ accountLink, overlay = false }: { accountLink
     // 모바일 머리 (md 미만). overlay면 홈·브리핑룸처럼 풍경 그림 위에 겹쳐 놓음
     <div className={`flex items-center justify-between gap-4 max-[319px]:gap-1 md:hidden ${overlay ? "absolute inset-x-0 top-0 z-20 px-6 pt-5" : "mb-6"}`}>
       <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-baramong-light-480.webp" alt="Wishwind" width={480} height={209} priority className="brand-logo home-brand-logo h-[3.25rem] w-auto max-[319px]:h-9 max-[239px]:h-6" /></Link>
-      <div className="flex shrink-0 items-center gap-2 max-[319px]:gap-1">
-        <ThemeToggle />
+      <div className="flex shrink-0 items-center gap-1.5 max-[319px]:gap-1">
+        <LangSwitch />
         <SiteMenu accountLink={accountLink} />
       </div>
     </div>
@@ -229,7 +226,8 @@ function HomeContentInner({ children, accountLink, top, hero }: { children: Reac
     <div className="home-scene flex min-h-screen flex-1 flex-col">
       <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-12">
         {/* PC 머리 (md 이상) */}
-        <div className="absolute top-6 right-6 z-20 hidden items-center gap-2 md:flex">
+        <div className="absolute top-6 right-6 z-20 hidden items-center gap-2.5 md:flex">
+          <LangSwitch />
           <ThemeToggle />
           <SiteMenu accountLink={accountLink} />
         </div>

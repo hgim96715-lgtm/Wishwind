@@ -17,6 +17,17 @@ export const ko = {
     /** 언어 바꾸기 버튼: 지금이 한국어면 영어로 가는 버튼 */
     switchLang: "🌐 English",
     switchLangLabel: "영어로 보기 (Switch to English)",
+    /** 머리말 언어 칩: 갈 언어를 짧게 */
+    langChip: "EN",
+    /** 브라우저 언어가 한국어가 아닌 사람에게 한 번 보여 주는 말풍선 (그래서 영어) */
+    langHint: "Read in English",
+    langHintClose: "Close",
+    nightMode: "밤 화면",
+    nightModeLabel: "밤 화면으로 보기",
+    login: "로그인",
+    myRecords: "내 기록",
+    myRecordsOf: (name: string) => `${name}님의 기록`,
+    logout: "로그아웃",
   },
   help: {
     emergency: "긴급",
