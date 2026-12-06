@@ -57,8 +57,9 @@ export class CaseTranslationSyncService implements OnApplicationBootstrap, OnApp
     const [rows, reelSlugs, withChanges] = await Promise.all([this.repo.findPublishedTranslatable(), this.repo.reelSlugs(), this.repo.caseIdsWithChanges()]);
     const contents = await this.repo.findContents(rows.map((r) => r.id), LOCALE);
     const reelRank = new Map(reelSlugs.map((slug, i) => [slug, i]));
-    // 영상 사건(최근 순) → 법·기념일이 딸린 사건(홈·/changes에 쓰임) → 나머지(최근 고친 순)
-    const rank = (row: TranslatableRow) => reelRank.get(row.slug) ?? (withChanges.has(row.id) ? 100_000 : 200_000);
+    // 영상 사건(최근 순) → 기념일이 딸린 사건 → 법·제도가 딸린 사건(홈·/changes에 쓰임) → 나머지(최근 고친 순)
+    const rank = (row: TranslatableRow) =>
+      reelRank.get(row.slug) ?? (withChanges.get(row.id) === true ? 100_000 : withChanges.has(row.id) ? 150_000 : 200_000);
     return rows
       .map((row, order) => ({ row, order, stale: staleKeys(sourceEntries(row), contents.get(row.id)).length }))
       .filter((x) => x.stale > 0 && (this.retryAfter.get(x.row.id) ?? 0) <= Date.now())

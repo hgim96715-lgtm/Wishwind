@@ -36,7 +36,7 @@ const translatableSelect = {
   },
   suspiciousCircumstances: { orderBy: byOrder, select: { id: true, title: true, description: true } },
   unsolvedQuestions: { orderBy: byOrder, select: { id: true, question: true, description: true, answer: true } },
-  changes: { orderBy: byOrder, select: { id: true, name: true, description: true } },
+  changes: { orderBy: byOrder, select: { id: true, name: true, description: true, sourceTitle: true } },
   relatedContents: { orderBy: byOrder, select: { id: true, note: true } },
 } satisfies Prisma.CaseSelect;
 
@@ -92,9 +92,12 @@ export class CaseTranslationsRepository {
   }
 
   /** 법·기념일·제도가 딸린 사건 id. 홈·/changes에 바로 쓰여 영상 사건 다음으로 먼저 옮김 */
+  /** 사건 id → 기념일(DAY)이 딸렸는지. 기념일은 홈 배너·카드에 그날 바로 걸려 법·제도보다 먼저 옮김 */
   async caseIdsWithChanges() {
-    const rows = await this.prisma.caseChange.findMany({ distinct: ['caseId'], select: { caseId: true } });
-    return new Set(rows.map((r) => r.caseId));
+    const rows = await this.prisma.caseChange.findMany({ select: { caseId: true, kind: true } });
+    const out = new Map<string, boolean>();
+    for (const r of rows) out.set(r.caseId, (out.get(r.caseId) ?? false) || r.kind === 'DAY');
+    return out;
   }
 
   // ---- 카드뉴스 ----

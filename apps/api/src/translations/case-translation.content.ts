@@ -40,7 +40,7 @@ export interface TranslatableCase {
   }[];
   suspiciousCircumstances: { id: string; title: string; description: string | null }[];
   unsolvedQuestions: { id: string; question: string; description: string | null; answer: string | null }[];
-  changes: { id: string; name: string; description: string }[];
+  changes: { id: string; name: string; description: string; sourceTitle: string }[];
   relatedContents: { id: string; note: string | null }[];
 }
 
@@ -91,6 +91,7 @@ export function sourceEntries(c: TranslatableCase): Map<string, string> {
   for (const ch of c.changes) {
     put(`change.${ch.id}.name`, ch.name);
     put(`change.${ch.id}.description`, ch.description);
+    put(`change.${ch.id}.sourceTitle`, ch.sourceTitle);
   }
   for (const r of c.relatedContents) put(`related.${r.id}.note`, r.note);
   return out;

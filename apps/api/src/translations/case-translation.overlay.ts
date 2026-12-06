@@ -19,12 +19,18 @@ interface ChangeLike {
   id: string;
   name: string;
   description: string;
+  sourceTitle: string;
 }
 
 export function overlayChange<T extends ChangeLike>(change: T, content: TranslationContent | undefined): T {
   if (!content) return change;
   const tr = translator(content);
-  return { ...change, name: tr(`change.${change.id}.name`, change.name), description: tr(`change.${change.id}.description`, change.description) };
+  return {
+    ...change,
+    name: tr(`change.${change.id}.name`, change.name),
+    description: tr(`change.${change.id}.description`, change.description),
+    sourceTitle: tr(`change.${change.id}.sourceTitle`, change.sourceTitle),
+  };
 }
 
 interface DetailLike extends ListLike {
