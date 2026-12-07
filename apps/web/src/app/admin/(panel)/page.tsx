@@ -56,7 +56,7 @@ function Ledger({ href, label, value, hint, alert }: { href: string; label: stri
           {hint && <span className="mt-0.5 block text-xs text-subtle">{hint}</span>}
         </span>
         {alert && <span className={`ad-stamp shrink-0 ${waiting ? "text-[var(--stamp)]" : "text-[var(--ok)] opacity-70"}`}>{waiting ? "대기" : "이상 없음"}</span>}
-        <span className={`w-14 shrink-0 text-right font-display text-3xl font-extrabold tabular-nums ${waiting ? "text-[var(--stamp)]" : ""}`}>{value.toLocaleString("ko-KR")}</span>
+        <span className={`min-w-14 shrink-0 whitespace-nowrap text-right font-display text-3xl font-extrabold tabular-nums ${waiting ? "text-[var(--stamp)]" : ""}`}>{value.toLocaleString("ko-KR")}</span>
       </Link>
     </li>
   );

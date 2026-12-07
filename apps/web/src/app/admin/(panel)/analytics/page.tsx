@@ -6,7 +6,7 @@ import { ThisDevice } from "@/components/admin/ThisDevice";
 import { DailyTrafficChart } from "@/components/admin/DailyTrafficChart";
 import { AnalyticsTabs } from "@/components/admin/AnalyticsTabs";
 import { AnalysisNav } from "@/components/admin/AnalysisNav";
-import { Card, ErrorBox, FilterTabs, PageTitle, Skeleton } from "@/components/admin/ui";
+import { Card, ErrorBox, FilterTabs, PageTitle, SectionLabel, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
 import type { Analytics } from "@/lib/admin/types";
 
@@ -56,12 +56,12 @@ export default function AnalyticsPage({ searchParams }: { searchParams: Promise<
 
 function Number_({ label, value, hint }: { label: string; value: number | string; hint?: string }) {
   return (
-    <div className="rounded-xl border border-line bg-surface p-5 shadow-sm">
-      <p className="text-sm font-semibold text-muted">{label}</p>
-      <p className="mt-2 text-3xl font-bold tabular-nums sm:text-4xl">
+    <div className="ad-card flex flex-col p-4 sm:p-5">
+      <p className="text-xs font-semibold text-muted break-keep sm:text-[13px]">{label}</p>
+      <p className="mt-auto pt-2 font-display text-[2rem] font-extrabold leading-none tabular-nums sm:text-4xl">
         {typeof value === "number" ? value.toLocaleString("ko-KR") : value}
       </p>
-      {hint && <p className="mt-1 text-xs text-subtle">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[11px] leading-4 text-subtle break-keep">{hint}</p>}
     </div>
   );
 }
@@ -223,6 +223,7 @@ async function Report({ days }: { days: number }) {
 
   return (
     <div className="space-y-6">
+      <SectionLabel>한눈에</SectionLabel>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Number_ label="오늘 방문자 (명)" value={a.today.visitors} hint="기기·접속 환경 기준 추정치" />
         <Number_ label={`${periodLabel} 페이지 조회 (번)`} value={a.totals.views} hint="페이지를 연 횟수 합계" />
@@ -289,6 +290,12 @@ async function Report({ days }: { days: number }) {
         </div>
       </Card>
       <Card>
+        <h2 className="mb-1 text-base font-semibold">방문 흐름</h2>
+        <p className="mb-4 text-xs text-muted">{periodLabel} · 날짜별 방문자와 페이지 조회</p>
+        <DailyTrafficChart daily={a.daily} />
+      </Card>
+      <SectionLabel>어디서 왔나</SectionLabel>
+      <Card>
         <h2 className="text-base font-semibold">인스타그램·페이스북·스레드·유튜브 유입</h2>
         <p className="mt-1 text-xs leading-5 text-muted">{periodLabel} 하루 단위로 처음 확인된 유입 경로입니다. 같은 사람이 다른 날 방문하면 다시 집계되며, 출처가 전달되지 않은 방문은 구분할 수 없습니다.</p>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
@@ -299,30 +306,7 @@ async function Report({ days }: { days: number }) {
         </div>
         <TrafficLinks />
       </Card>
-      <Card>
-        <h2 className="text-base font-semibold">어느 나라에서 찾아왔나</h2>
-        <p className="mt-2 text-xs leading-5 text-muted">{periodLabel} · 접속 IP로 추정한 국가이며 VPN 등으로 실제 위치와 다를 수 있습니다. 기능 추가 전 기록은 국가 확인 안 됨으로 표시됩니다.</p>
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          <div><h3 className="mb-3 text-sm font-semibold">국가별 페이지 이용</h3>
-            {a.countries?.length ? <div className="space-y-2">{a.countries.map((c) => {
-              const pages = c.country ? (a.countryPages ?? []).filter((p) => p.country === c.country) : [];
-              return <details key={c.country ?? "unknown"} className="rounded-lg border border-line bg-background/40 p-3"><summary className="cursor-pointer text-sm font-semibold">{countryName(c.country)} · 기기·일 {c.visitors}건 · 페이지 조회 {c.views}회</summary>
-                {c.country ? <ul className="mt-3 max-h-60 space-y-2 overflow-y-auto">{pages.map((p) => <li key={p.path} className="flex flex-wrap justify-between gap-x-3 text-sm"><span>{p.label}</span><span className="text-xs text-muted">기기·일 {p.visitors}건 · 조회 {p.views}회</span></li>)}</ul> : <p className="mt-2 text-xs text-muted">이전 기록 또는 국가를 확인하지 못한 방문입니다.</p>}
-              </details>;
-            })}</div> : <p className="text-sm text-muted">아직 기록이 없습니다.</p>}
-          </div>
-          <div className="rounded-lg border border-line bg-background/40 p-4"><h3 className="text-sm font-semibold">영어로 전환</h3><p className="mt-2 text-2xl font-bold tabular-nums">{a.languageSwitches?.find((row) => row.language === "en")?.switches ?? 0}회</p><p className="mt-2 text-xs leading-5 text-muted">영어 전환 버튼을 누른 횟수입니다. 같은 사람이 여러 번 누를 수 있으며, 저장된 영어 설정으로 다시 방문한 경우는 포함하지 않습니다. 기능 추가 이후부터 기록됩니다.</p></div>
-        </div>
-        <p className="mt-4 text-xs leading-5 text-muted">기기·일은 하루 단위 기기·접속 환경의 추정치입니다. 같은 사람도 다른 날이나 다른 기기에서는 다시 셉니다. 국가와 사용하는 언어가 같다고 단정할 수 없습니다.</p>
-      </Card>
-      <Journeys journeys={a.journeys} periodLabel={periodLabel} />
-      <Card>
-        <h2 className="mb-1 text-base font-semibold">방문 흐름</h2>
-        <p className="mb-4 text-xs text-muted">{periodLabel} · 날짜별 방문자와 페이지 조회</p>
-        <DailyTrafficChart daily={a.daily} />
-      </Card>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="lg:col-span-2">
+        <Card>
           <h2 className="text-base font-semibold">유입 분석 · 어디에서 와서 무엇을 봤나</h2>
           <p className="mt-2 text-xs leading-5 text-muted">{periodLabel} · 유입 건수는 하루 단위 기기·접속 환경 기준입니다. 같은 기기가 다른 날 방문하면 다시 셉니다. 실제 방문 종료나 방문 순서는 알 수 없습니다.</p>
           <p className="mt-2 text-xs leading-5 text-muted">연결 주소만 기록된 경우 실제 페이지 열람은 확인할 수 없습니다. 기록이 없다는 것은 보지 않았다는 뜻이 아닙니다.</p>
@@ -360,6 +344,26 @@ async function Report({ days }: { days: number }) {
             <div className="mt-4 grid gap-6 lg:grid-cols-2"><div><h3 className="mb-3 text-xs font-semibold text-muted">처음 들어온 방식</h3><Bars unit="건" rows={(Object.keys(SOURCE_LABEL) as (keyof Analytics["sources"])[]).map((k) => ({label: SOURCE_LABEL[k], value: a.sources[k], sub: sourceTotal ? `${Math.round(a.sources[k] / sourceTotal * 100)}%` : "0%"}))} /></div><div><h3 className="mb-3 text-xs font-semibold text-muted">참조 사이트 · 페이지 조회 기준</h3>{a.referrers.length ? <Bars rows={a.referrers.map((r) => ({ label: r.host, value: r.views }))} /> : <p className="text-sm text-subtle">기록이 없습니다.</p>}</div></div>
           </details>
         </Card>
+      <SectionLabel>누가 무엇을 봤나</SectionLabel>
+      <Card>
+        <h2 className="text-base font-semibold">어느 나라에서 찾아왔나</h2>
+        <p className="mt-2 text-xs leading-5 text-muted">{periodLabel} · 접속 IP로 추정한 국가이며 VPN 등으로 실제 위치와 다를 수 있습니다. 기능 추가 전 기록은 국가 확인 안 됨으로 표시됩니다.</p>
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div><h3 className="mb-3 text-sm font-semibold">국가별 페이지 이용</h3>
+            {a.countries?.length ? <div className="space-y-2">{a.countries.map((c) => {
+              const pages = c.country ? (a.countryPages ?? []).filter((p) => p.country === c.country) : [];
+              return <details key={c.country ?? "unknown"} className="rounded-lg border border-line bg-background/40 p-3"><summary className="cursor-pointer text-sm font-semibold">{countryName(c.country)} · 기기·일 {c.visitors}건 · 페이지 조회 {c.views}회</summary>
+                {c.country ? <ul className="mt-3 max-h-60 space-y-2 overflow-y-auto">{pages.map((p) => <li key={p.path} className="flex flex-wrap justify-between gap-x-3 text-sm"><span>{p.label}</span><span className="text-xs text-muted">기기·일 {p.visitors}건 · 조회 {p.views}회</span></li>)}</ul> : <p className="mt-2 text-xs text-muted">이전 기록 또는 국가를 확인하지 못한 방문입니다.</p>}
+              </details>;
+            })}</div> : <p className="text-sm text-muted">아직 기록이 없습니다.</p>}
+          </div>
+          <div className="rounded-lg border border-line bg-background/40 p-4"><h3 className="text-sm font-semibold">영어로 전환</h3><p className="mt-2 text-2xl font-bold tabular-nums">{a.languageSwitches?.find((row) => row.language === "en")?.switches ?? 0}회</p><p className="mt-2 text-xs leading-5 text-muted">영어 전환 버튼을 누른 횟수입니다. 같은 사람이 여러 번 누를 수 있으며, 저장된 영어 설정으로 다시 방문한 경우는 포함하지 않습니다. 기능 추가 이후부터 기록됩니다.</p></div>
+        </div>
+        <p className="mt-4 text-xs leading-5 text-muted">기기·일은 하루 단위 기기·접속 환경의 추정치입니다. 같은 사람도 다른 날이나 다른 기기에서는 다시 셉니다. 국가와 사용하는 언어가 같다고 단정할 수 없습니다.</p>
+      </Card>
+      <Journeys journeys={a.journeys} periodLabel={periodLabel} />
+      <SectionLabel>페이지·시간대</SectionLabel>
+      <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <h2 className="mb-1 text-sm font-semibold">처음 연 페이지</h2>
           <p className="mb-4 text-xs text-subtle">사람들이 가장 먼저 만나는 곳입니다. 첫 화면에서 다른 페이지로 이동하기 쉬운지 살펴볼 수 있습니다.</p>

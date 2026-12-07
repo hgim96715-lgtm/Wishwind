@@ -28,6 +28,82 @@
   background-image: radial-gradient(rgb(255 240 210 / 0.035) 1px, transparent 1px);
 }
 
+/* ───────── 관리실 화면 정리 (2026-12) ─────────
+   책상(바탕) · 서류(카드) · 서류 안 칸(안쪽 상자)이 한눈에 구분되도록 세 단계 색을 따로 둠.
+   카드 안 bg-background 상자는 '안쪽 칸' 색, bg-surface는 '서류' 색이 됨 */
+[data-admin] main {
+  --surface: #fffcf6;
+  --background: #f4ede0;
+  --line: #e2d6c1;
+}
+:root[data-theme="dark"] [data-admin] main {
+  --surface: #221f1a;
+  --background: #1a1814;
+  --line: #3a3329;
+  --muted: #b5aa98;
+  --subtle: #8c8272;
+}
+
+/* 서류 한 장 */
+.ad-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 12px 28px -22px rgb(40 25 10 / 0.55);
+}
+:root[data-theme="dark"] .ad-card { box-shadow: 0 1px 0 rgb(255 240 210 / 0.04) inset, 0 14px 30px -20px rgb(0 0 0 / 0.8); }
+
+/* 서류 제목: 왼쪽 놋쇠 표시 + 명조. 바로 아래 설명은 작고 흐리게 */
+.ad-card > h2:first-child,
+.ad-card > :first-child > h2:first-child,
+.ad-card-title {
+  position: relative; padding-left: .8rem;
+  font-family: var(--font-display, inherit); font-size: 1.05rem; font-weight: 800; line-height: 1.35;
+}
+.ad-card > h2:first-child::before,
+.ad-card > :first-child > h2:first-child::before,
+.ad-card-title::before {
+  content: ""; position: absolute; left: 0; top: .2em; bottom: .2em; width: 3px; border-radius: 2px;
+  background: var(--brass);
+}
+.ad-card :is(h2 + p, h2 + p + p) { max-width: 68ch; }
+
+/* 묶음 이름표: 긴 페이지를 몇 덩어리로 나눔 */
+.ad-section {
+  display: flex; align-items: center; gap: .75rem;
+  margin: 2.5rem 0 .9rem; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--brass);
+}
+.ad-section::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--brass) 35%, transparent); }
+.ad-section:first-child { margin-top: 0; }
+
+/* 페이지 안 탭 (서랍 속 서류 색인처럼 아래 선 위에 올라탄 탭) */
+.ad-tabs {
+  display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--line); margin-bottom: 1.25rem;
+}
+.ad-tabs::-webkit-scrollbar { display: none; }
+.ad-tab {
+  flex-shrink: 0; position: relative; padding: .6rem .9rem; font-size: 14px; font-weight: 600; color: var(--muted);
+  border-radius: 8px 8px 0 0; transition: color .15s, background-color .15s;
+}
+.ad-tab:hover { color: var(--foreground); background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.ad-tab[aria-current="page"] {
+  color: var(--foreground); background: var(--surface); font-weight: 800;
+  box-shadow: inset 0 0 0 1px var(--line); clip-path: inset(-2px -2px 1px -2px);
+}
+.ad-tab[aria-current="page"]::after {
+  content: ""; position: absolute; left: .9rem; right: .9rem; bottom: -1px; height: 2px; background: var(--brass); border-radius: 2px;
+}
+
+/* 기간 같은 작은 선택 칩 */
+.ad-chip {
+  display: inline-flex; align-items: center; height: 2.1rem; padding: 0 .9rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; color: var(--muted);
+  transition: border-color .15s, color .15s;
+}
+.ad-chip:hover { color: var(--foreground); border-color: color-mix(in srgb, var(--foreground) 35%, transparent); }
+.ad-chip[aria-current="page"] { background: var(--foreground); border-color: var(--foreground); color: var(--surface); }
+
 /* 좁은 화면에서 표·막대가 칸을 밀어 화면 밖으로 늘어나던 문제: 칸 안 내용의 최소 너비를 0으로 */
 [data-admin] .grid > * { min-width: 0; }
 [data-admin] main { overflow-wrap: anywhere; }

@@ -10,10 +10,9 @@ const PAGES = [
 
 export function AnalysisNav({ current }: { current?: (typeof PAGES)[number]["key"] }) {
   return (
-    <nav aria-label="성과 분석 메뉴" className="mb-6 flex flex-wrap gap-2 border-b border-line pb-4">
+    <nav aria-label="성과 분석 메뉴" className="ad-tabs -mx-4 px-4 md:mx-0 md:px-0">
       {PAGES.map((page) => (
-        <Link key={page.key} href={page.href} aria-current={page.key === current ? "page" : undefined}
-          className={`rounded-full border px-3 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${page.key === current ? "border-jade-ink bg-jade/15 text-jade-ink" : "border-line bg-surface text-muted hover:border-jade-ink hover:text-foreground"}`}>
+        <Link key={page.key} href={page.href} aria-current={page.key === current ? "page" : undefined} className="ad-tab">
           {page.label}
         </Link>
       ))}

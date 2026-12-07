@@ -14,18 +14,23 @@ export function Badge({ children, color }: { children: ReactNode; color: string 
 /** 서류 첫 장 제목: 명조 제목 + 장부 이중선 */
 export function PageTitle({ title, description }: { title: string; description?: string }) {
   return (
-    <header className="mb-8">
-      <h1 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold leading-tight tracking-[-0.01em] break-keep">{title}</h1>
-      {description && <p className="mt-2 max-w-3xl text-sm leading-6 text-muted break-keep">{description}</p>}
-      <hr className="ad-rule mt-5" />
+    <header className="mb-6 md:mb-8">
+      <h1 className="font-display text-[clamp(1.6rem,4vw,2.4rem)] font-extrabold leading-tight tracking-[-0.01em] break-keep">{title}</h1>
+      {description && <p className="mt-1.5 max-w-2xl text-[13px] leading-6 text-muted break-keep md:text-sm">{description}</p>}
+      <hr className="ad-rule mt-4 md:mt-5" />
     </header>
   );
+}
+
+/** 긴 페이지를 덩어리로 나누는 이름표 */
+export function SectionLabel({ children }: { children: ReactNode }) {
+  return <h2 className="ad-section">{children}</h2>;
 }
 
 /** 책상 위에 올려 둔 서류 한 장 */
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_0_rgb(255_255_255/0.04)_inset,0_10px_24px_-18px_rgb(30_20_10/0.45)] sm:p-6 ${className}`}>{children}</section>
+    <section className={`ad-card p-4 sm:p-6 ${className}`}>{children}</section>
   );
 }
 
@@ -74,17 +79,13 @@ export function FilterTabs({
   current: string;
 }) {
   return (
-    <nav className="mb-5 flex flex-wrap gap-2">
+    <nav className="mb-5 flex flex-wrap gap-1.5">
       {items.map((item) => (
         <a
           key={item.key}
           href={item.href}
           aria-current={item.key === current ? "page" : undefined}
-          className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
-            item.key === current
-              ? "border-foreground bg-foreground text-surface"
-              : "border-line bg-surface text-muted hover:border-foreground/40"
-          }`}
+          className="ad-chip"
         >
           {item.label}
           {item.count !== undefined && <span className="ml-1 opacity-70">{item.count}</span>}
