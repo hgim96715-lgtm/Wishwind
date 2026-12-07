@@ -56,7 +56,7 @@ export default function AnalyticsPage({ searchParams }: { searchParams: Promise<
 
 function Number_({ label, value, hint }: { label: string; value: number | string; hint?: string }) {
   return (
-    <div className="ad-card flex flex-col p-4 sm:p-5">
+    <div className="admin-paper-card flex flex-col p-4 sm:p-5">
       <p className="text-xs font-semibold text-muted break-keep sm:text-[13px]">{label}</p>
       <p className="mt-auto pt-2 font-display text-[2rem] font-extrabold leading-none tabular-nums sm:text-4xl">
         {typeof value === "number" ? value.toLocaleString("ko-KR") : value}

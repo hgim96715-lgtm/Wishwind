@@ -29,7 +29,7 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 /** 책상 위에 올려 둔 서류 한 장 */
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`ad-card p-4 sm:p-6 ${className}`}>{children}</section>
+    <section className={`admin-paper-card p-4 sm:p-6 ${className}`}>{children}</section>
   );
 }
 
