@@ -1,5 +1,7 @@
 import { InstagramAccountRepository } from './instagram/instagram-account.repository.js';
-import { GrowthController, GrowthService } from './growth/growth.controller.js';
+import { GrowthController } from './growth/growth.controller.js';
+import { GrowthService } from './growth/growth.service.js';
+import { GrowthRepository } from './growth/growth.repository.js';
 import { Module } from '@nestjs/common';
 import { AdminUsersController } from './users.controller.js';
 import { AdminUsersRepository } from './users.repository.js';
@@ -39,6 +41,7 @@ import { ReelStorageModule } from '../storage/reel-storage.module.js';
     AdminLoginLimitRepository,
     AdminLoginAttemptsRepository,
     GrowthService,
+    GrowthRepository,
     AdminUsersRepository,
     AdminUsersService,
     AdminMissingRepository,
