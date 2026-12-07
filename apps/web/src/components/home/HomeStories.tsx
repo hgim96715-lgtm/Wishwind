@@ -90,6 +90,11 @@ export function HomeStories({ story, isNewStory, change, en = false }: { story?:
           >
             {en ? "Source:" : "출처"} {change.sourceTitle} <LinkArrow direction="external" />
           </a>
+          <div className="mt-5">
+            <Link href="/changes" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-jade-ink hover:text-foreground">
+              {en ? "See all changes" : "사건이 바꾼 것들 전체 보기"} <LinkArrow />
+            </Link>
+          </div>
         </article>
       )}
     </div>
