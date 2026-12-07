@@ -192,7 +192,6 @@ const RESULT_LABEL = { success: "성공", wrong: "비밀번호 틀림", blocked:
 const ATTEMPT_DEVICE: Record<string, string> = { mobile: "휴대폰", tablet: "태블릿", pc: "PC" };
 const ATTEMPT_OS: Record<string, string> = { ios: "iOS", android: "안드로이드", windows: "윈도우", mac: "맥", linux: "리눅스", chromeos: "크롬OS" };
 
-/** 최근 관리실 로그인 시도. 실패가 몰리면 누가 비밀번호를 두드리는 중인지 알 수 있음 */
 async function LoginAttempts() {
   let data: { items: LoginAttempt[]; failed24h: number; failed30d: number };
   try {

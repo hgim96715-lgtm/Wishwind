@@ -9,16 +9,10 @@ import { GoogleTts } from './google-tts.js';
 
 const FIRST_RUN_DELAY_MS = 3 * 60_000;
 const INTERVAL_MS = 30 * 60_000;
-/** 한 번에 만드는 사건 수. 처음 쌓인 사건은 여러 번에 나눠 만듦 */
 const CASES_PER_RUN = 6;
 const LOCALE = 'ko';
-/** 실패한 사건은 하루 쉬었다 다시 (같은 사건에 계속 요금이 나가지 않게) */
 const RETRY_AFTER_MS = 24 * 60 * 60_000;
 
-/**
- * 사건 소리로 듣기. 공개 사건 글을 Google TTS로 한 번만 MP3로 만들어 R2에 저장하고, 모두가 그 파일을 들음.
- * 글이 바뀌면 hash가 달라져 다음 작업 때 다시 만듦. GOOGLE_TTS_API_KEY나 R2 설정이 없으면 쉼
- */
 @Injectable()
 export class CaseAudioService implements OnApplicationBootstrap, OnApplicationShutdown {
   private readonly logger = new Logger(CaseAudioService.name);
@@ -57,7 +51,6 @@ export class CaseAudioService implements OnApplicationBootstrap, OnApplicationSh
     for (const t of this.timers) clearTimeout(t);
   }
 
-  /** 사건 상세에 붙일 음성 버전. 지금 글과 같은 hash로 만든 파일이 있을 때만 */
   async versionFor(caseId: string, detail: ListenSource) {
     const row = await this.prisma.caseAudio.findUnique({ where: { caseId_locale: { caseId, locale: LOCALE } }, select: { hash: true } }).catch(() => null);
     return row && row.hash === listenHash(listenText(detail)) ? row.hash : null;
@@ -71,7 +64,6 @@ export class CaseAudioService implements OnApplicationBootstrap, OnApplicationSh
     return { hash: audio.hash, bytes: await this.disk.getBuffer(audio.key) };
   }
 
-  /** 음성이 없거나 글이 바뀐 공개 사건. 영상(릴스)에서 다룬 사건 → 최근에 고친 사건 순 */
   private async queue() {
     const [cases, posts] = await Promise.all([
       this.prisma.case.findMany({ where: { isPublished: true }, orderBy: { updatedAt: 'desc' }, select: { id: true, slug: true, audio: { where: { locale: LOCALE }, select: { hash: true } } } }),
@@ -105,7 +97,6 @@ export class CaseAudioService implements OnApplicationBootstrap, OnApplicationSh
     }
   }
 
-  /** 공개 화면과 같은 글(가린 이름 반영)로 만듦. 이미 같은 글로 만든 파일이 있으면 건너뜀 */
   private async ensure(caseId: string, slug: string, currentHash?: string) {
     const detail = await this.cases.findBySlug(slug);
     const text = listenText(detail as ListenSource);

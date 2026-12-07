@@ -160,7 +160,6 @@ function langName(code: string | null) {
   try { return new Intl.DisplayNames(["ko"], { type: "language" }).of(code) ?? code; } catch { return code; }
 }
 
-/** 기기·일마다 어디서 들어와 어떤 순서로 페이지를 열었는지. 출처가 없어도 무엇을 봤는지와 기기·언어로 짐작할 수 있음 */
 function Journeys({ journeys, periodLabel }: { journeys: Analytics["journeys"]; periodLabel: string }) {
   const time = (iso: string) => new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
   return (

@@ -3,7 +3,6 @@ import { ConfigService } from '@nestjs/config';
 import type { Env } from '../../config/env.js';
 import { chunkByBytes } from './case-audio.text.js';
 
-/** Google Cloud Text-to-Speech (Chirp 3: HD). 글을 나눠 만든 MP3 조각을 이어 붙여 한 파일로 돌려줌 */
 @Injectable()
 export class GoogleTts {
   constructor(private readonly config: ConfigService<Env, true>) {}

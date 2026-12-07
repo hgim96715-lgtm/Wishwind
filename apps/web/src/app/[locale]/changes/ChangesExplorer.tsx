@@ -25,7 +25,6 @@ export function ChangesExplorer({ items, initialCaseSlug, focusId }: { items: Ca
   const [caseSlug, setCaseSlug] = useState(initialCaseSlug ?? "");
   const [kind, setKind] = useState<ChangeKind | "ALL">("ALL");
   const [query, setQuery] = useState("");
-  // 홈의 기념일 줄처럼 특정 항목을 가리키고 들어오면, 그 항목이 보일 만큼 펼쳐 두고 그 자리로 이동
   const [visible, setVisible] = useState(() => {
     if (!focusId) return PAGE_SIZE;
     const order = [...items].filter((item) => !initialCaseSlug || item.case.slug === initialCaseSlug).sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999));
@@ -37,7 +36,6 @@ export function ChangesExplorer({ items, initialCaseSlug, focusId }: { items: Ca
     if (!focusId) return;
     const el = document.getElementById(`change-${focusId}`);
     if (!el) return;
-    // 위쪽(카드뉴스 등)이 뒤늦게 채워지며 길어지면 항목이 밀려 내려가므로, 3초 동안 높이가 변할 때마다 다시 맞춤 (사용자가 직접 움직이면 그만둠)
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
     setHighlightId(focusId);

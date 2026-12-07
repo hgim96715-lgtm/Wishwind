@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { LuPause, LuPlay, LuSquare, LuVolume2 } from "react-icons/lu";
 
-/**
- * 사건 소리로 듣기. 미리 AI 음성(Google Chirp 3: HD)으로 만들어 둔 MP3를 재생함.
- * 아직 음성을 만들지 않은 사건은 버튼을 보이지 않음 (기기 기본 음성은 기계음이라 쓰지 않음)
- */
 export function ListenButton({ slug, version, en = false }: { slug: string; version: string | null | undefined; en?: boolean }) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const [state, setState] = useState<"idle" | "loading" | "playing" | "paused">("idle");

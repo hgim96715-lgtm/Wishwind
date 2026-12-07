@@ -12,7 +12,6 @@ export class AdminCaseAudioController {
     return this.audio.status();
   }
 
-  /** 지금 몇 건 만들기 (오래 걸려서 기다리지 않고 바로 답함) */
   @Post('run')
   @HttpCode(202)
   run() {

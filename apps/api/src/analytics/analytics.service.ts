@@ -7,7 +7,6 @@ import type { PageViewInput } from './dto/analytics.dto.js';
 import { directKind, deviceFromUserAgent, primaryLang, stripEnPrefix, caseSlugOf, fillDays, growthTips, kstDay, kstPeriodStart, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, socialChannelOf, type TrafficSource, type SocialChannel } from './analytics.mapper.js';
 import { AnalyticsRepository } from './analytics.repository.js';
 
-// 이름에 bot이 없는 수집기도 포함 (페이스북 미리보기 externalhit, 네이버 Yeti, 다음 Daumoa, 구글 검사 도구, 자동화 도구 등)
 const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|monitor|curl|wget|python|axios|node-fetch|externalhit|inspectiontool|yeti|daumoa|scrapy|go-http|okhttp|java\/|httpclient|libwww|phantomjs|selenium|puppeteer|playwright/i;
 /** 개발 중 내 컴퓨터(localhost)·사설망에서 본 것은 방문자 분석에 넣지 않음 */
 const LOCAL_IP = /^(::1|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::ffff:127\.)/;
@@ -197,7 +196,6 @@ export class AnalyticsService {
     };
   }
 
-  /** 기기·일 단위로 처음 들어온 곳과 연 페이지 순서 (최근 순) */
   private async journeys(since: Date) {
     const rows = await this.repo.journeys(since);
     const paths = [...new Set(rows.flatMap((r) => r.paths.map(stripEnPrefix)))];
@@ -218,7 +216,6 @@ export class AnalyticsService {
   private async labelPaths<T extends { path: string }>(rows: T[]) {
     const slugs = rows.flatMap((r) => caseSlugOf(stripEnPrefix(r.path)) ?? []);
     const titles = new Map((await this.repo.caseTitles(slugs)).map((c) => [c.slug, c.title]));
-    // 영어 화면(/en/…)도 같은 페이지 이름으로, 끝에 (영어)
     return rows.map((r) => {
       const bare = stripEnPrefix(r.path);
       const label = pathLabel(bare, titles);

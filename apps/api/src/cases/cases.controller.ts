@@ -60,7 +60,6 @@ export class CasesController {
     return this.cases.homeFeatured(translationLocale(locale));
   }
 
-  /** 사건 소리로 듣기 MP3. 주소에 버전(?v=hash)을 붙여 부르므로 오래 캐시해도 됨 */
   @Get(':slug/audio')
   async audioFile(@Param('slug') slug: string, @Res() res: Response) {
     const { hash, bytes } = await this.audio.read(slug);
@@ -72,7 +71,6 @@ export class CasesController {
   async detail(@Param('slug') slug: string, @Query('locale') locale?: string) {
     const loc = translationLocale(locale);
     const detail = await this.cases.findBySlug(slug, loc);
-    // 음성은 한국어만. 지금 글과 같은 글로 만든 파일이 있을 때만 버전을 알려 줌
     const audioVersion = loc ? null : await this.audio.versionFor(detail.id, detail as unknown as ListenSource);
     return { ...detail, audioVersion };
   }

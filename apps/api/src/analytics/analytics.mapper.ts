@@ -78,20 +78,17 @@ export function pathLabel(path: string, caseTitles: Map<string, string>) {
   return base ? `${base} · ${decodeSafe(path.slice(room.length + 2))}` : decodeSafe(path);
 }
 
-/** 접속 정보에서 기기 종류와 운영체제만 뽑음 (원문은 저장하지 않음) */
 export function deviceFromUserAgent(ua: string): { device: 'mobile' | 'tablet' | 'pc'; os: string | null } {
   const os = /iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Android/i.test(ua) ? 'android' : /CrOS/i.test(ua) ? 'chromeos' : /Windows/i.test(ua) ? 'windows' : /Macintosh|Mac OS X/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : null;
   const device = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? 'tablet' : /Mobi|iPhone|iPod/i.test(ua) ? 'mobile' : 'pc';
   return { device, os };
 }
 
-/** en-US → en */
 export function primaryLang(lang: string | undefined) {
   const head = lang?.split('-')[0]?.toLowerCase();
   return head && /^[a-z]{2,3}$/.test(head) ? head : null;
 }
 
-/** /en/cases/x → /cases/x (화면 이름은 같은 페이지로 보여 주고 영어 화면 여부는 따로 표시) */
 export function stripEnPrefix(path: string) {
   return path === '/en' ? '/' : path.startsWith('/en/') ? path.slice(3) : path;
 }
@@ -151,7 +148,6 @@ const HOST_LABEL: [RegExp, string][] = [
   [/^youtu\.be$/i, '유튜브'],
 ];
 
-/** 이전 사이트·링크 표시·앱 이름이 모두 없을 때, 페이지를 연 방식으로 나눔 */
 export function directKind(fetchSite: string | undefined, navType: string | undefined) {
   if (navType === 'reload' || navType === 'back_forward') return 'direct:reload';
   if (fetchSite === 'none') return 'direct:none';

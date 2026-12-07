@@ -359,7 +359,6 @@ function CaseTechniques({ slug, locale }: { slug: string; locale: Locale }) {
       <h3 className="text-sm font-semibold">{tx.techTitle}</h3>
       {techs.map((t) => (
         <details key={t.id} className="group rounded-xl bg-background/60 p-4">
-          {/* 위 줄: 분류 · 더 보기, 아래: 제목·설명을 칸 전체 폭으로 (글자를 키워도 세로로 좁아지지 않게) */}
           <summary className="cursor-pointer list-none">
             <span className="flex items-center justify-between gap-3">
               <span className="rounded-md bg-surface px-1.5 py-0.5 text-[0.6875rem] font-semibold text-jade-ink">{t.badge}</span>

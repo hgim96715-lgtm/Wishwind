@@ -162,7 +162,6 @@ export interface CaseDetail extends CaseListItem {
   victimCountNote: string | null;
   solvedAt: string | null;
   timeline: TimelineEvent[];
-  /** 소리로 듣기 음성 버전 (없으면 아직 안 만듦) */
   audioVersion?: string | null;
   suspects: Suspect[];
   victims: Victim[];

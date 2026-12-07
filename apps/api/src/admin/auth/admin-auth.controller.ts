@@ -43,7 +43,6 @@ export class AdminAuthController {
     const proxySecret = this.config.get('ADMIN_PROXY_SECRET', { infer: true });
     const validIp = forwardedIp && forwardedIp.length <= 100 && proxySecret && signature && safeEqual(signature, createHmac('sha256', proxySecret).update(forwardedIp).digest('hex'));
     const key = createHmac('sha256', secret).update(validIp ? forwardedIp : 'unverified-direct').digest('hex');
-    // 같은 곳에서 반복했는지만 알아볼 수 있는 짧은 표시 (IP 원문은 남기지 않음)
     const { device, os } = deviceFromUserAgent(ua ?? '');
     const log = (result: LoginResult) => this.attempts.record({ result, source: key.slice(0, 8), country: country && /^[A-Z]{2}$/.test(country) ? country : null, device: ua ? device : null, os });
     if (!(await this.limits.reserve(key))) {

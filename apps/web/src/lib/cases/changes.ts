@@ -43,7 +43,6 @@ export async function getTodayChange() {
   return pickToday(await getChanges(), new Date());
 }
 
-/** 오늘(한국 시간)이 기념일이면 그 한 건, 아니면 null. 캐시 안에서 골라 첫 화면과 함께 나가게 함 (몇 분마다 다시 고름) */
 export async function getTodayMemorial(locale?: Locale) {
   "use cache";
   cacheLife("minutes");

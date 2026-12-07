@@ -21,9 +21,7 @@ export interface MissingShareTarget {
 }
 
 
-/** 인스타 스토리용 전단 저장: 실종자 자료 이용 조건 문의 중이라 잠시 숨김. 답을 받으면 true로 */
 const FLYER_ENABLED = false;
-/** 실종자 공유하기 전체: 같은 이유로 잠시 숨김 (브리핑룸 카드는 함께 놓인 버튼만 남김) */
 export const MISSING_SHARE_ENABLED = false;
 
 /**
@@ -91,7 +89,6 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
     }
   };
 
-  // 복사가 막힌 브라우저면 링크를 바로 보여 줘서 길게 눌러 복사할 수 있게 함
   const [manualUrl, setManualUrl] = useState<string | null>(null);
   const copy = async () => {
     const link = url();

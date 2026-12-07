@@ -1,6 +1,5 @@
 import { API_URL } from "@/lib/cases/api";
 
-/** 사건 소리로 듣기 MP3를 API에서 받아 전달. 주소의 ?v=(음성 버전)가 바뀌면 새 파일이라 1년 캐시 */
 export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const versioned = new URL(request.url).searchParams.has("v");

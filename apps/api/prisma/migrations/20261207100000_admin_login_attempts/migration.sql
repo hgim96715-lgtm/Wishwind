@@ -1,4 +1,3 @@
--- 관리실 로그인 시도 기록 (IP 원문 없이 날마다 바뀌지 않는 짧은 해시, 국가, 기기 종류만)
 CREATE TABLE "admin_login_attempts" (
     "id" UUID NOT NULL,
     "result" VARCHAR(10) NOT NULL,

@@ -69,7 +69,6 @@ export class AnalyticsRepository {
       LIMIT 10`;
   }
 
-  /** 기기·일마다 연 페이지 순서. 최근 방문 80건 */
   journeys(since: Date) {
     return this.prisma.$queryRaw<{ firstAt: Date; lastAt: Date; country: string | null; lang: string | null; device: string | null; os: string | null; host: string | null; paths: string[]; views: number }[]>`
       SELECT min(created_at) AS "firstAt", max(created_at) AS "lastAt",

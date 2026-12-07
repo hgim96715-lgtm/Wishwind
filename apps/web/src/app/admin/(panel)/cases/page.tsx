@@ -61,7 +61,6 @@ async function TranslationQueue() {
   );
 }
 
-/** 사건 소리로 듣기 음성(Google Chirp 3: HD) 만든 현황. 매달 100만 자까지 무료 */
 async function AudioQueue() {
   const data = await adminGet<{ configured: boolean; total: number; made: number; chars: number }>("/case-audio").catch(() => null);
   if (!data) return null;

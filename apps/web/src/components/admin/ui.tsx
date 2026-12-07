@@ -22,7 +22,6 @@ export function PageTitle({ title, description }: { title: string; description?:
   );
 }
 
-/** 긴 페이지를 덩어리로 나누는 이름표 */
 export function SectionLabel({ children }: { children: ReactNode }) {
   return <h2 className="ad-section">{children}</h2>;
 }

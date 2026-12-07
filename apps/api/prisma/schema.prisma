@@ -740,11 +740,8 @@ model PageView {
   visitorHash  String  @map("visitor_hash") @db.VarChar(64)
   referrerHost String? @map("referrer_host") @db.VarChar(200)
   country      String? @db.VarChar(2)
-  /// 브라우저 언어 앞부분 (en, de, ko …)
   lang         String? @db.VarChar(3)
-  /// mobile | tablet | pc
   device       String? @db.VarChar(8)
-  /// ios | android | windows | mac | linux | chromeos
   os           String? @db.VarChar(10)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -1085,10 +1082,8 @@ model CardStoryTranslation {
   @@map("card_story_translations")
 }
 
-/// 관리실 로그인 시도 기록. source는 IP의 짧은 해시(같은 곳에서 반복했는지만 구분), 원문 IP는 저장하지 않음
 model AdminLoginAttempt {
   id        String   @id @default(uuid(7)) @db.Uuid
-  /// success | wrong | blocked
   result    String   @db.VarChar(10)
   source    String   @db.VarChar(12)
   country   String?  @db.VarChar(2)
@@ -1100,7 +1095,6 @@ model AdminLoginAttempt {
   @@map("admin_login_attempts")
 }
 
-/// 사건 소리로 듣기 음성 파일 (R2). hash는 읽을 글의 해시라 글이 바뀌면 다시 만듦
 model CaseAudio {
   caseId    String   @map("case_id") @db.Uuid
   locale    String   @db.VarChar(5)
