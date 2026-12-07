@@ -26,6 +26,15 @@ export class AdminOverviewService {
     return { cases, moderation, inquiries, briefing, jobs: this.jobs(last) };
   }
 
+  async databaseStatus() {
+    try {
+      await this.repo.checkDatabase();
+      return { connected: true };
+    } catch {
+      return { connected: false };
+    }
+  }
+
   /** 관리실 '자동 작업' 안내: 언제, 무엇을 하는지, 마지막으로 한 때 */
   private jobs(last: { nightly: Date | null; news: Date | null; missing: Date | null }) {
     const newsOn = this.config.get('NEWS_SYNC_ENABLED', { infer: true });

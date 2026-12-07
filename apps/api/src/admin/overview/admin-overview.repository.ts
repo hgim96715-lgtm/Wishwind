@@ -18,6 +18,10 @@ const reported = { reportCount: { gt: 0 }, status: { not: UserContentStatus.BLOC
 export class AdminOverviewRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  async checkDatabase() {
+    await this.prisma.$queryRaw`SELECT 1`;
+  }
+
   caseCounts() {
     return Promise.all([
       this.prisma.case.count({ where: { reviewStatus: CaseReviewStatus.NEEDS_REVIEW } }),

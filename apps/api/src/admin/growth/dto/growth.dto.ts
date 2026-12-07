@@ -17,6 +17,11 @@ export const growthWorkspaceSchema = z.object({
       schedule: z.string().trim().min(1).max(100),
       content: z.string().trim().min(1).max(500),
     })).max(30).optional(),
+    calendarEvents: z.array(z.object({
+      id: z.uuid(),
+      date: z.iso.date(),
+      title: z.string().trim().min(1).max(200),
+    })).max(500).optional(),
     instagramMetric: z.enum(['reelViews', 'followers']).optional(),
     youtubeMetric: z.enum(['subscribers', 'views30']).optional(),
     siteMetric: z.enum(['visitors7', 'views7']).optional(),

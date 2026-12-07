@@ -42,4 +42,11 @@ describe('GrowthService', () => {
     expect(growthWorkspaceSchema.parse({ data: { ...data, publishingPlans: [] }, revision: 1 }).data.publishingPlans).toEqual([]);
     expect(growthWorkspaceSchema.safeParse({ data: { ...data, publishingPlans: [{ schedule: ' ', content: '내용' }] }, revision: 1 }).success).toBe(false);
   });
+
+  it('달력 일정의 날짜와 제목을 검증함', () => {
+    const event = { id: '8a715d16-83b6-4fb5-9083-52a044505461', date: '2026-12-07', title: '바라몽 이야기' };
+    expect(growthWorkspaceSchema.parse({ data: { ...data, calendarEvents: [event] }, revision: 1 }).data.calendarEvents).toEqual([event]);
+    expect(growthWorkspaceSchema.safeParse({ data: { ...data, calendarEvents: [{ ...event, date: '2026-02-30' }] }, revision: 1 }).success).toBe(false);
+    expect(growthWorkspaceSchema.safeParse({ data: { ...data, calendarEvents: [{ ...event, title: ' ' }] }, revision: 1 }).success).toBe(false);
+  });
 });

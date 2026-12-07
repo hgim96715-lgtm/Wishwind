@@ -11,4 +11,9 @@ export class AdminOverviewController {
   get() {
     return this.overview.get();
   }
+
+  @Get('database-status')
+  databaseStatus() {
+    return this.overview.databaseStatus();
+  }
 }

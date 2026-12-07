@@ -17,6 +17,7 @@ import "./admin.css";
 export const ADMIN_GROUPS = [
   { title: "상황판", links: [
     { href: "/admin", label: "오늘의 상황판", icon: LuLayoutDashboard },
+    { href: "/admin/records", label: "처리 대기·기록", icon: LuClipboardList },
     { href: "/admin/analytics", label: "성과 분석", icon: LuChartColumn },
     { href: "/admin/growth", label: "운영 목표·기록", icon: LuClipboardList },
   ] },
