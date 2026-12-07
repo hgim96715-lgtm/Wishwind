@@ -7,6 +7,7 @@ import { LuArrowRight, LuCheck, LuLink, LuUsers } from "react-icons/lu";
 import { caseLabels, caseRoomCountry } from "@/lib/cases/labels";
 import { useLocale } from "@/i18n/client";
 import { INSTAGRAM_URL } from "@/lib/site";
+import { copyText } from "@/lib/share/copy";
 import { percent, weekRangeLabel, type WeeklyPick, type WeeklyResponse } from "@/lib/weekly/types";
 import "./weekly.css";
 
@@ -51,14 +52,15 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
   };
 
   const copyLink = async () => {
-    try {
-      const url = `${/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? window.location.origin : "https://wishwind.org"}/?utm_source=weekly`;
-      await navigator.clipboard.writeText(`${en ? "This week's case file" : "이번 주의 사건 파일"}: ${pick.case.title}\nQ. ${pick.question}\n${url}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
+    const url = `${/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? window.location.origin : "https://wishwind.org"}/?utm_source=weekly`;
+    const ok = await copyText(`${en ? "This week's case file" : "이번 주의 사건 파일"}: ${pick.case.title}\nQ. ${pick.question}\n${url}`);
+    if (!ok) {
       setError(en ? "Couldn't copy the link." : "링크를 복사하지 못했습니다.");
+      return;
     }
+    setError(null);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
   };
 
   return (
