@@ -151,9 +151,24 @@ const HOST_LABEL: [RegExp, string][] = [
   [/^youtu\.be$/i, '유튜브'],
 ];
 
+/** 이전 사이트·링크 표시·앱 이름이 모두 없을 때, 페이지를 연 방식으로 나눔 */
+export function directKind(fetchSite: string | undefined, navType: string | undefined) {
+  if (navType === 'reload' || navType === 'back_forward') return 'direct:reload';
+  if (fetchSite === 'none') return 'direct:none';
+  if (fetchSite === 'cross-site' || fetchSite === 'same-site') return 'direct:hidden';
+  return null;
+}
+
+const DIRECT_LABEL: Record<string, string> = {
+  none: '주소 입력·즐겨찾기·앱(메신저 등)에서 연 링크',
+  hidden: '다른 사이트 링크 (출처 숨김)',
+  reload: '새로고침·뒤로 가기·탭 복원',
+};
+
 /** 저장된 들어온 곳 값(도메인, app:이름, utm:이름)을 화면에 쓸 이름으로 */
 export function referrerLabel(host: string | null) {
   if (!host) return '직접·출처 없음';
+  if (host.startsWith('direct:')) return DIRECT_LABEL[host.slice(7)] ?? '직접·출처 없음';
   if (host.startsWith('app:')) return APP_LABEL[host.slice(4)] ?? host.slice(4);
   if (host.startsWith('utm:')) {
     const name = host.slice(4);
@@ -188,6 +203,8 @@ export type TrafficSource = 'search' | 'sns' | 'direct' | 'other';
 /** 들어온 곳 분류: 검색(구글·네이버 등), SNS(인스타 등), 직접(주소 입력·북마크·앱 안 링크), 그 밖의 사이트 */
 export function sourceOf(host: string | null): TrafficSource {
   if (!host) return 'direct';
+  if (host === 'direct:hidden') return 'other';
+  if (host.startsWith('direct:')) return 'direct';
   if (socialChannelOf(host)) return 'sns';
   if (host === 'app:naver' || host === 'app:daum') return 'search';
   if (host.startsWith('app:')) return 'sns';

@@ -18,7 +18,11 @@ export function PageViewTracker() {
     const source = new URLSearchParams(window.location.search).get("utm_source") ?? undefined;
     // 사건방은 ?file=슬러그로 파일을 열기 때문에 통계에는 동일한 사건 상세 경로로 기록함.
     const path = file && /^[a-zA-Z0-9_-]{1,200}$/.test(file) ? `/cases/${file}` : pathname;
-    const body = JSON.stringify({ path, referrer: document.referrer || undefined, source, lang: navigator.language || undefined });
+    // 출처가 없을 때 어떻게 열렸는지 구분: 새로고침·뒤로 가기인지, 주소 입력·앱 링크(none)인지, 출처를 숨긴 다른 사이트 링크(cross-site)인지
+    const nav = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const fetchSite = nav?.serverTiming?.find((t) => t.name === "nav")?.description || undefined;
+    const navType = nav?.type;
+    const body = JSON.stringify({ path, referrer: document.referrer || undefined, source, lang: navigator.language || undefined, fetchSite, navType });
     const send = () => {
       const blob = new Blob([body], { type: "application/json" });
       if (!navigator.sendBeacon?.("/api/pageview", blob)) {

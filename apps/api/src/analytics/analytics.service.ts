@@ -4,7 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { processSalt } from '../admin/auth/admin-auth.js';
 import type { Env } from '../config/env.js';
 import type { PageViewInput } from './dto/analytics.dto.js';
-import { deviceFromUserAgent, primaryLang, stripEnPrefix, caseSlugOf, fillDays, growthTips, kstDay, kstPeriodStart, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, socialChannelOf, type TrafficSource, type SocialChannel } from './analytics.mapper.js';
+import { directKind, deviceFromUserAgent, primaryLang, stripEnPrefix, caseSlugOf, fillDays, growthTips, kstDay, kstPeriodStart, LOCAL_HOST, pathLabel, referrerHost, referrerLabel, appFromUserAgent, sourceOf, socialChannelOf, type TrafficSource, type SocialChannel } from './analytics.mapper.js';
 import { AnalyticsRepository } from './analytics.repository.js';
 
 // 이름에 bot이 없는 수집기도 포함 (페이스북 미리보기 externalhit, 네이버 Yeti, 다음 Daumoa, 구글 검사 도구, 자동화 도구 등)
@@ -101,7 +101,7 @@ export class AnalyticsService {
       path,
       visitorHash: this.visitorHash(ip, ua, kstDay()),
       // 링크에 출처 표시(utm_source)가 있으면 그것을 우선함. 앱 안 브라우저는 이전 사이트를 안 알려 주는 경우가 많음
-      referrerHost: input.source ? `utm:${input.source.toLowerCase()}` : (referrer ?? appFromUserAgent(ua)),
+      referrerHost: input.source ? `utm:${input.source.toLowerCase()}` : (referrer ?? appFromUserAgent(ua) ?? (input.referrer ? null : directKind(input.fetchSite, input.navType))),
     });
     return { recorded: true };
   }
