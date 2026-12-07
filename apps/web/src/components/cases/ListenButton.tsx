@@ -9,18 +9,19 @@ export function ListenButton({ slug, version, en = false }: { slug: string; vers
   const [progress, setProgress] = useState(0);
   const [failed, setFailed] = useState(false);
 
-  useEffect(() => () => { audio.current?.pause(); }, []);
+  useEffect(() => () => { const a = audio.current; if (a) { a.pause(); URL.revokeObjectURL(a.src); } }, []);
   if (!version) return null;
 
-  const ensure = () => {
+  const ensure = async () => {
     if (audio.current) return audio.current;
-    const a = new Audio(`/api/case-audio/${encodeURIComponent(slug)}?v=${version}`);
-    a.preload = "auto";
+    const res = await fetch(`/api/case-audio/${encodeURIComponent(slug)}?v=${version}`);
+    if (!res.ok) throw new Error(String(res.status));
+    const a = new Audio(URL.createObjectURL(await res.blob()));
     a.addEventListener("playing", () => setState("playing"));
     a.addEventListener("pause", () => setState((s) => (s === "idle" ? s : "paused")));
     a.addEventListener("waiting", () => setState("loading"));
     a.addEventListener("ended", () => { setState("idle"); setProgress(0); });
-    a.addEventListener("timeupdate", () => setProgress(a.duration ? a.currentTime / a.duration : 0));
+    a.addEventListener("timeupdate", () => setProgress(Number.isFinite(a.duration) && a.duration > 0 ? a.currentTime / a.duration : 0));
     a.addEventListener("error", () => { setFailed(true); setState("idle"); });
     audio.current = a;
     return a;
@@ -31,7 +32,7 @@ export function ListenButton({ slug, version, en = false }: { slug: string; vers
     if (state === "playing" || state === "loading") { a?.pause(); return; }
     setFailed(false);
     setState("loading");
-    void ensure().play().catch(() => { setFailed(true); setState("idle"); });
+    void ensure().then((a) => a.play()).catch(() => { setFailed(true); setState("idle"); });
   };
 
   const active = state !== "idle";
