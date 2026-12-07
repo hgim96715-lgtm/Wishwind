@@ -1,5 +1,6 @@
 "use client";
 
+import { copyText } from "@/lib/share/copy";
 import { useEffect, useId, useState } from "react";
 import { LuCheck, LuCopy, LuImageDown, LuSend, LuShare2, LuX } from "react-icons/lu";
 import { RiKakaoTalkFill } from "react-icons/ri";
@@ -52,7 +53,6 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
     return () => clearTimeout(t);
   }, [message]);
 
-  const domestic = person.source === "SAFE182";
   const title = s.title(person.name);
 
   const done = (channel: ShareChannel, text: string) => {
@@ -86,13 +86,12 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
     }
   };
 
+  // 복사가 막힌 브라우저면 링크를 바로 보여 줘서 길게 눌러 복사할 수 있게 함
+  const [manualUrl, setManualUrl] = useState<string | null>(null);
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url());
-      done("link", s.copyDone);
-    } catch {
-      setMessage(s.copyFailed);
-    }
+    const link = url();
+    if (await copyText(link)) { setManualUrl(null); done("link", s.copyDone); }
+    else { setManualUrl(link); setMessage(s.copyFailed); }
   };
 
   const flyer = async () => {
@@ -173,13 +172,14 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
               {sharedNow ? <LuCheck aria-hidden className="size-4" /> : <LuCopy aria-hidden className="size-4" />}
               {s.copy}
             </button>
-            {!domestic && (
-              <button type="button" onClick={() => void flyer()} disabled={busy !== null} className={`col-span-2 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors disabled:opacity-60 ${option}`}>
-                <LuImageDown aria-hidden className="size-4" />
-                {busy === "flyer" ? s.flyerMaking : s.flyer}
-              </button>
-            )}
+            <button type="button" onClick={() => void flyer()} disabled={busy !== null} className={`col-span-2 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors disabled:opacity-60 ${option}`}>
+              <LuImageDown aria-hidden className="size-4" />
+              {busy === "flyer" ? s.flyerMaking : s.flyer}
+            </button>
           </div>
+          {manualUrl && (
+            <input readOnly value={manualUrl} aria-label={s.copy} onFocus={(e) => e.currentTarget.select()} autoFocus className="mt-2 h-10 w-full rounded-lg border border-current/20 bg-white/70 px-3 text-xs" />
+          )}
         </div>
       )}
       {message && (

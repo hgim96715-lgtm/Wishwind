@@ -159,7 +159,7 @@ export const en: typeof ko = {
     nativeFailed: "Couldn't share. Copy the link instead.",
     copy: "Copy link",
     copyDone: "Link copied. Pasting it shows this person's card.",
-    copyFailed: "Couldn't copy. Copy the address bar link instead.",
+    copyFailed: "Couldn't copy. Press and hold the link below to copy it.",
     flyer: "Save flyer for Instagram Stories",
     flyerMaking: "Making the flyer…",
     flyerShared: "Flyer sent. Post it to your story to spread the word.",

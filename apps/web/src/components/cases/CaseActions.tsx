@@ -1,5 +1,6 @@
 "use client";
 
+import { copyText } from "@/lib/share/copy";
 import { FlyerPreview, type FlyerFile } from "@/components/common/FlyerPreview";
 
 import { useEffect, useState } from "react";
@@ -109,10 +110,9 @@ export function CaseActions({
       } catch {}
       return;
     }
-    try {
-      await navigator.clipboard.writeText(url);
+    if (await copyText(url)) {
       setToast(tx.copied);
-    } catch {
+    } else {
       setToast(tx.copyFailed);
     }
   };

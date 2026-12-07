@@ -86,13 +86,12 @@ function caseMeta(data: CaseDetail) {
 async function missingFlyer(id: string, origin: string, brand: Brand, assetOrigin = origin) {
   const data = await getMissing(id);
   if (!data) return Response.json({ message: "실종자 정보를 찾을 수 없습니다" }, { status: 404 });
-  if (data.source !== "FBI") {
-    return Response.json({ message: "국내 실종자 자료는 아직 전단지로 만들 수 없습니다" }, { status: 403 });
-  }
+  // 국내(경찰청 안전Dream) 자료는 사진 이용 조건 확인 전이라 사진 없이 글자만 넣음
+  const usePhoto = data.source === "FBI" && data.photoUrl;
   const [qr, baramong, photo] = await Promise.all([
     qrDataUrl(`${origin}/missing?person=${encodeURIComponent(id)}`),
     loadBaramong(assetOrigin, "missing"),
-    data.photoUrl ? imageDataUrl(data.photoUrl) : Promise.resolve(null),
+    usePhoto ? imageDataUrl(data.photoUrl!) : Promise.resolve(null),
   ]);
   const d: MissingFlyerData = {
     logo: brand.logo,

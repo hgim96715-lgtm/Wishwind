@@ -1,5 +1,6 @@
 "use client";
 
+import { copyText } from "@/lib/share/copy";
 import { useEffect, useState } from "react";
 import { LuDownload, LuEye, LuShare2 } from "react-icons/lu";
 import { fetchFileStats, fileUrl, recordFileEvent, type FileStats, type FileType, type ShareChannel } from "@/lib/files/client";
@@ -59,11 +60,10 @@ export function FileShareBar({
       }
       return;
     }
-    try {
-      await navigator.clipboard.writeText(url);
+    if (await copyText(url)) {
       setToast("링크를 복사했습니다. 원하는 곳에 붙여 넣어 주세요.");
       shared("link");
-    } catch {
+    } else {
       setToast("링크를 복사하지 못했습니다.");
     }
   };
