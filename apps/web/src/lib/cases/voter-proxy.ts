@@ -20,12 +20,12 @@ export async function forwardRead(path: string) {
 }
 
 /** 첫 참여 때 익명 ID를 발급함. 개인정보 없이 브라우저만 구분하는 용도 */
-export async function forwardAsVoter(path: string, method: "PUT" | "POST", body: string) {
+export async function forwardAsVoter(path: string, method: "PUT" | "POST" | "DELETE", body?: string) {
   const store = await cookies();
   const voterId = store.get(VOTER_COOKIE)?.value ?? crypto.randomUUID();
   const response = await forward(path, {
     method,
-    headers: { "content-type": "application/json", "x-voter-id": voterId },
+    headers: body ? { "content-type": "application/json", "x-voter-id": voterId } : { "x-voter-id": voterId },
     body,
   });
   if (response.ok) {

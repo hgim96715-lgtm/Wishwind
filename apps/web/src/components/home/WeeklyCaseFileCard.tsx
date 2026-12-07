@@ -3,7 +3,7 @@
 import Link from "@/i18n/Link";
 import { useState } from "react";
 import { FaInstagram } from "react-icons/fa";
-import { LuArrowRight, LuCheck, LuLink, LuUsers } from "react-icons/lu";
+import { LuArrowRight, LuCheck, LuLink, LuUndo2, LuUsers } from "react-icons/lu";
 import { caseLabels, caseRoomCountry } from "@/lib/cases/labels";
 import { useLocale } from "@/i18n/client";
 import { INSTAGRAM_URL } from "@/lib/site";
@@ -31,16 +31,14 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
   const caseHref = `/cases/${encodeURIComponent(pick.case.slug)}`;
   const leader = voted ? pick.votes!.indexOf(Math.max(...pick.votes!)) : -1;
 
-  const choose = async (choice: number) => {
-    if (voted || pending !== null) return;
-    setPending(choice);
+  const send = async (choice: number | null) => {
+    if (pending !== null) return;
+    setPending(choice ?? -1);
     setError(null);
     try {
-      const res = await fetch(`/api/weekly/${pick.id}/vote`, {
-        method: "PUT",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ choice }),
-      });
+      const res = await fetch(`/api/weekly/${pick.id}/vote`, choice === null
+        ? { method: "DELETE" }
+        : { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ choice }) });
       const body = (await res.json()) as WeeklyResponse & { message?: string };
       if (!res.ok || !body.pick) throw new Error(typeof body.message === "string" ? body.message : en ? "Couldn't save." : "저장하지 못했습니다.");
       setPick(body.pick);
@@ -110,7 +108,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
                 if (!voted) {
                   return (
                     <li key={i}>
-                      <button type="button" onClick={() => void choose(i)} disabled={pending !== null} className="wk-choice">
+                      <button type="button" onClick={() => void send(i)} disabled={pending !== null} className="wk-choice">
                         <span className="wk-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
                         <span className="min-w-0 flex-1">{pending === i ? (en ? "Saving…" : "남기는 중…") : choice}</span>
                       </button>
@@ -121,15 +119,24 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
                 const p = percent(n, pick.total);
                 const mine = pick.myChoice === i;
                 return (
-                  <li key={i} className={mine ? "wk-result is-mine" : i === leader ? "wk-result is-leader" : "wk-result"}>
-                    <span aria-hidden className="wk-bar" style={{ width: `${p}%` }} />
-                    <span className="wk-result-row">
-                      <span className="min-w-0 flex-1">
-                        {choice}
-                        {mine && <span className="wk-mine">{en ? "Your pick" : "내 선택"}</span>}
+                  <li key={i}>
+                    <button
+                      type="button"
+                      onClick={() => !mine && void send(i)}
+                      disabled={pending !== null}
+                      aria-pressed={mine}
+                      className={mine ? "wk-result is-mine" : i === leader ? "wk-result is-leader" : "wk-result"}
+                    >
+                      <span aria-hidden className="wk-bar" style={{ width: `${p}%` }} />
+                      <span className="wk-result-row">
+                        <span className="wk-letter" aria-hidden="true">{mine ? <LuCheck className="size-3.5" /> : String.fromCharCode(65 + i)}</span>
+                        <span className="min-w-0 flex-1">
+                          {pending === i ? (en ? "Saving…" : "바꾸는 중…") : choice}
+                          {mine && <span className="sr-only">{en ? " (your pick)" : " (내 선택)"}</span>}
+                        </span>
+                        <b className="tabular-nums">{p}%</b>
                       </span>
-                      <b className="tabular-nums">{p}%</b>
-                    </span>
+                    </button>
                   </li>
                 );
               })}
@@ -141,7 +148,14 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
               <LuUsers aria-hidden className="size-3.5" />
               {pick.total > 0 ? (en ? <><b>{fmt(pick.total)}</b> people have picked so far</> : <>지금까지 <b>{fmt(pick.total)}명</b>이 골랐어요</>) : (en ? "Be the first to pick" : "첫 번째로 골라 주세요")}
               {!voted && <span className="wk-hint">{en ? "Pick one to see what others chose" : "고르면 다른 사람들의 선택이 보여요"}</span>}
+              {voted && (
+                <button type="button" onClick={() => void send(null)} disabled={pending !== null} className="wk-undo">
+                  <LuUndo2 aria-hidden className="size-3.5" />
+                  {pending === -1 ? (en ? "Cancelling…" : "취소하는 중…") : en ? "Cancel my pick" : "선택 취소"}
+                </button>
+              )}
             </p>
+            {voted && <p className="wk-change-hint">{en ? "Tap another option to change your pick." : "다른 보기를 누르면 바꿀 수 있어요."}</p>}
 
             {voted && (
               <div className="wk-after">

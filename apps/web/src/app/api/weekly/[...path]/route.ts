@@ -15,3 +15,7 @@ export async function GET(_: Request, ctx: Context) {
 export async function PUT(request: Request, ctx: Context) {
   return forwardAsVoter(await weeklyPath(ctx), "PUT", await request.text());
 }
+
+export async function DELETE(_: Request, ctx: Context) {
+  return forwardAsVoter(await weeklyPath(ctx), "DELETE");
+}

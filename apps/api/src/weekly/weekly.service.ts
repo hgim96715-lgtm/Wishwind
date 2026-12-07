@@ -59,6 +59,12 @@ export class WeeklyService {
     return this.current(voterId);
   }
 
+  async unvote(pickId: string, voterId: string) {
+    if (!(await this.repo.isCurrent(pickId))) throw new NotFoundException('이번 주 질문이 아닙니다. 새로고침해 주세요.');
+    await this.repo.unvote(pickId, voterId);
+    return this.current(voterId);
+  }
+
   // ---- 관리실 ----
 
   async adminList() {

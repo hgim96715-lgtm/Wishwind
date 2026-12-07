@@ -62,12 +62,16 @@ export class WeeklyRepository {
     return rows[0]?.choice ?? null;
   }
 
-  /** 한 번 고르면 바꾸지 않음 (사건 질문 투표와 같은 규칙) */
   vote(pickId: string, voterId: string, choice: number) {
     return this.prisma.$executeRaw`
       INSERT INTO weekly_votes (id, pick_id, voter_id, choice)
       VALUES (gen_random_uuid(), ${pickId}::uuid, ${voterId}::uuid, ${choice})
-      ON CONFLICT (pick_id, voter_id) DO NOTHING`;
+      ON CONFLICT (pick_id, voter_id) DO UPDATE SET choice = EXCLUDED.choice`;
+  }
+
+  unvote(pickId: string, voterId: string) {
+    return this.prisma.$executeRaw`
+      DELETE FROM weekly_votes WHERE pick_id = ${pickId}::uuid AND voter_id = ${voterId}::uuid`;
   }
 
   // ---- 관리실 ----

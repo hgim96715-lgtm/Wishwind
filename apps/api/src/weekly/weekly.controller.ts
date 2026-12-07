@@ -24,6 +24,11 @@ export class WeeklyController {
   ) {
     return this.weekly.vote(id, voterId, input.choice);
   }
+
+  @Delete(':id/vote')
+  unvote(@Param('id', ParseUUIDPipe) id: string, @VoterId() voterId: string) {
+    return this.weekly.unvote(id, voterId);
+  }
 }
 
 const weekParam = z.iso.date();

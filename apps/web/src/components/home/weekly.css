@@ -35,13 +35,19 @@
 .wk-choice:disabled { opacity: .6; transform: none; }
 .wk-choice:focus-visible { outline: 3px solid #e2b35c; outline-offset: 2px; }
 .wk-letter { flex: none; display: grid; width: 1.6rem; height: 1.6rem; place-items: center; border-radius: 50%; background: #f1e3c2; color: #7a5a2a; font-size: .76rem; font-weight: 800; }
-.wk-result { position: relative; overflow: hidden; padding: .7rem .9rem; border-radius: 10px; border: 1px solid #e6d6b4; background: #fffdf7; font-size: .92rem; }
+.wk-result { position: relative; display: block; width: 100%; min-height: 50px; overflow: hidden; padding: .6rem .9rem; border-radius: 10px; border: 1px solid #e6d6b4; background: #fffdf7; text-align: left; font-size: .92rem; color: #3f3528; }
+.wk-result:not(.is-mine):hover { border-color: #c9a46a; }
+.wk-result:focus-visible { outline: 3px solid #e2b35c; outline-offset: 2px; }
+.wk-result:disabled { opacity: .7; }
+.wk-result.is-mine .wk-letter { background: #a5553a; color: #fffaf0; }
 .wk-bar { position: absolute; inset: 0 auto 0 0; background: #eadcbc; transition: width .8s cubic-bezier(.2, .8, .2, 1); }
 .wk-result.is-leader .wk-bar { background: #cfe0cf; }
 .wk-result.is-mine { border-color: #d99a7c; }
 .wk-result.is-mine .wk-bar { background: #f2cdb8; }
 .wk-result-row { position: relative; display: flex; align-items: center; gap: .7rem; }
-.wk-mine { margin-left: .4rem; padding: .05rem .45rem; border-radius: 2rem; background: #fffaf0; font-size: .7rem; font-weight: 700; color: #a5553a; }
+.wk-undo { display: inline-flex; align-items: center; gap: .3rem; margin-left: auto; padding: .25rem .7rem; border-radius: 2rem; border: 1px solid #e0cfa9; background: #fffdf7; font-size: .76rem; font-weight: 600; color: #7a5a2a; }
+.wk-undo:hover { border-color: #c9a46a; color: #3f3528; }
+.wk-change-hint { margin: .35rem 0 0; font-size: .74rem; color: #9a8c72; }
 .wk-count { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; margin: .9rem 0 0; font-size: .78rem; color: #7a6d57; }
 .wk-count b { color: #3f3528; }
 .wk-hint { margin-left: auto; }
