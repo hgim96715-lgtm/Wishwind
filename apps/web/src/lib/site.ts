@@ -1,9 +1,10 @@
 /** 검색엔진·공유 미리보기에 쓰는 사이트 기본 정보. 배포 주소는 SITE_URL로 정함 */
 /** 공식 주소. 공유 링크·QR·canonical은 항상 이 주소로 */
 export const CANONICAL_ORIGIN = "https://wishwind.org";
-// SITE_URL을 정했으면 그 값, 배포(빌드)에서는 공식 주소, 로컬 개발은 localhost
+// 운영 환경의 검색·공유 주소는 배포 환경변수의 오래된 값과 관계없이 공식 도메인으로 통일함.
+// 개발 환경에서는 SITE_URL을 지정할 수 있음.
 export const SITE_URL = (
-  process.env.SITE_URL ?? (process.env.NODE_ENV === "production" ? CANONICAL_ORIGIN : "http://localhost:3001")
+  process.env.NODE_ENV === "production" ? CANONICAL_ORIGIN : (process.env.SITE_URL ?? "http://localhost:3001")
 ).replace(/\/+$/, "");
 export const SITE_NAME = "Wishwind";
 export const SITE_DESCRIPTION =
