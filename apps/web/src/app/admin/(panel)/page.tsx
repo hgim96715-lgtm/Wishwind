@@ -17,6 +17,7 @@ export default function AdminHome() {
         <div className="space-y-6">
           <Suspense fallback={<Skeleton />}><TodayReel /></Suspense>
           <Suspense fallback={<Skeleton />}><VisitorCards /></Suspense>
+          <Suspense fallback={<Skeleton />}><LoginAttempts /></Suspense>
         </div>
       </div>
     </>
@@ -183,5 +184,43 @@ async function TodayReel() {
       <p className="mt-2 text-sm leading-6 text-[#5d4f3c] break-keep">{done ? `${reels.length}개 기록 · ${reels[0].title}` : "자동 수집이 늦거나 기록이 빠질 수 있으니 게시 여부를 함께 확인해 주세요."}</p>
       <Link href="/admin/instagram/manage" className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--paper-ink)] px-4 text-sm font-bold text-[var(--paper)]">릴스 만들기 <LinkArrow /></Link>
     </section>
+  );
+}
+
+type LoginAttempt = { createdAt: string; result: "success" | "wrong" | "blocked"; source: string; country: string | null; device: string | null; os: string | null };
+const RESULT_LABEL = { success: "성공", wrong: "비밀번호 틀림", blocked: "시도 제한으로 막힘" } as const;
+const ATTEMPT_DEVICE: Record<string, string> = { mobile: "휴대폰", tablet: "태블릿", pc: "PC" };
+const ATTEMPT_OS: Record<string, string> = { ios: "iOS", android: "안드로이드", windows: "윈도우", mac: "맥", linux: "리눅스", chromeos: "크롬OS" };
+
+/** 최근 관리실 로그인 시도. 실패가 몰리면 누가 비밀번호를 두드리는 중인지 알 수 있음 */
+async function LoginAttempts() {
+  let data: { items: LoginAttempt[]; failed24h: number; failed30d: number };
+  try {
+    data = await adminGet<typeof data>("/login-attempts");
+  } catch (e) {
+    return <ErrorBox message={e instanceof AdminApiError ? e.message : "로그인 기록을 불러오지 못했습니다."} />;
+  }
+  const region = (code: string | null) => {
+    if (!code) return "국가 확인 안 됨";
+    try { return new Intl.DisplayNames(["ko"], { type: "region" }).of(code) ?? code; } catch { return code; }
+  };
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-base font-semibold">관리실 로그인 시도</h2>
+        <span className={`ad-stamp ${data.failed24h > 0 ? "text-[var(--stamp)]" : "text-[var(--ok)] opacity-70"}`}>{data.failed24h > 0 ? `24시간 실패 ${data.failed24h}` : "이상 없음"}</span>
+      </div>
+      <p className="mt-1 text-xs leading-5 text-muted">최근 30일 실패 {data.failed30d}건 · 같은 곳에서 15분에 5번 넘게 틀리면 자동으로 막힙니다. 표시는 IP 원문이 아닌 짧은 구분 기호입니다.</p>
+      {data.items.length ? (
+        <ul className="mt-3 max-h-72 divide-y divide-line overflow-y-auto text-sm">
+          {data.items.slice(0, 30).map((a, i) => (
+            <li key={i} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 py-2">
+              <span className={a.result === "success" ? "" : "font-semibold text-[var(--stamp)]"}>{RESULT_LABEL[a.result]}</span>
+              <span className="text-xs text-muted">{kstTime(a.createdAt)} · {region(a.country)}{a.device ? ` · ${ATTEMPT_DEVICE[a.device] ?? a.device}` : ""}{a.os ? ` ${ATTEMPT_OS[a.os] ?? a.os}` : ""} · <code>{a.source}</code></span>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="mt-3 text-sm text-muted">기록이 아직 없습니다. 이 기능 추가 이후 시도부터 남습니다.</p>}
+    </Card>
   );
 }

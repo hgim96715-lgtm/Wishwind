@@ -1083,3 +1083,18 @@ model CardStoryTranslation {
   @@unique([storyId, locale])
   @@map("card_story_translations")
 }
+
+/// 관리실 로그인 시도 기록. source는 IP의 짧은 해시(같은 곳에서 반복했는지만 구분), 원문 IP는 저장하지 않음
+model AdminLoginAttempt {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  /// success | wrong | blocked
+  result    String   @db.VarChar(10)
+  source    String   @db.VarChar(12)
+  country   String?  @db.VarChar(2)
+  device    String?  @db.VarChar(8)
+  os        String?  @db.VarChar(10)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@map("admin_login_attempts")
+}

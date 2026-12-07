@@ -1,3 +1,4 @@
+import type { AdminLoginAttemptsRepository } from './admin-login-attempts.repository.js';
 import { createHmac } from 'node:crypto';
 import { ConfigService } from '@nestjs/config';
 import { AdminAuthController } from './admin-auth.controller.js';
@@ -10,7 +11,7 @@ function setup() {
   const values: Record<string, string> = { ADMIN_PASSWORD: password, ADMIN_SESSION_SECRET: 's'.repeat(32), ADMIN_PROXY_SECRET: proxySecret };
   const config = { get: (key: string) => values[key] } as unknown as ConfigService<any, true>;
   const limits = { reserve: vi.fn().mockResolvedValue(true), reset: vi.fn().mockResolvedValue(undefined) };
-  return { controller: new AdminAuthController(config, limits as unknown as AdminLoginLimitRepository), limits };
+  return { controller: new AdminAuthController(config, limits as unknown as AdminLoginLimitRepository, { record: async () => {} } as unknown as AdminLoginAttemptsRepository), limits };
 }
 
 describe('admin login proxy identity', () => {

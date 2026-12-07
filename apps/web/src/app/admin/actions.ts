@@ -1,7 +1,7 @@
 "use server";
 
 import { refresh, updateTag } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createHmac } from "node:crypto";
 import { API_URL } from "@/lib/cases/api";
@@ -59,7 +59,12 @@ export async function login(_: ActionState, form: FormData): Promise<ActionState
   try {
     res = await fetch(`${API_URL}/admin/login`, {
       method: "POST",
-      headers: { "content-type": "application/json", ...(proxySecret ? { "x-admin-ip": ip, "x-admin-ip-signature": createHmac("sha256", proxySecret).update(ip).digest("hex") } : {}) },
+      headers: {
+        "content-type": "application/json",
+        "x-admin-country": (await headers()).get("x-vercel-ip-country") ?? "",
+        "x-admin-ua": ((await headers()).get("user-agent") ?? "").slice(0, 500),
+        ...(proxySecret ? { "x-admin-ip": ip, "x-admin-ip-signature": createHmac("sha256", proxySecret).update(ip).digest("hex") } : {}),
+      },
       body: JSON.stringify({ password }),
       cache: "no-store",
     });
