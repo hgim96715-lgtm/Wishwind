@@ -20,12 +20,17 @@ export class AdminLoginAttemptsRepository {
   }
 
   /** 최근 30일 시도 (최근 순 100건) */
-  recent() {
-    return this.prisma.$queryRaw<{ createdAt: Date; result: LoginResult; source: string; country: string | null; device: string | null; os: string | null }[]>`
+  async recent() {
+    // 마이그레이션 전(테이블 없음)이면 빈 목록
+    try {
+      return await this.prisma.$queryRaw<{ createdAt: Date; result: LoginResult; source: string; country: string | null; device: string | null; os: string | null }[]>`
       SELECT created_at AS "createdAt", result, source, country, device, os
       FROM admin_login_attempts
       WHERE created_at >= now() - interval '30 days'
       ORDER BY created_at DESC
       LIMIT 100`;
+    } catch {
+      return [];
+    }
   }
 }
