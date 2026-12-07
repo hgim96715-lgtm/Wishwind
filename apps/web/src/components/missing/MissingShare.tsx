@@ -21,6 +21,9 @@ export interface MissingShareTarget {
 }
 
 
+/** 인스타 스토리용 전단 저장: 실종자 자료 이용 조건 문의 중이라 잠시 숨김. 답을 받으면 true로 */
+const FLYER_ENABLED = false;
+
 /**
  * 실종자 한 분의 정보를 나누는 버튼 + 펼침 패널.
  * "기억하기"보다 실제로 찾는 데 보탬이 되는 행동이 공유라서 카드의 첫 번째 버튼으로 둠.
@@ -172,10 +175,10 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
               {sharedNow ? <LuCheck aria-hidden className="size-4" /> : <LuCopy aria-hidden className="size-4" />}
               {s.copy}
             </button>
-            <button type="button" onClick={() => void flyer()} disabled={busy !== null} className={`col-span-2 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors disabled:opacity-60 ${option}`}>
+            {FLYER_ENABLED && <button type="button" onClick={() => void flyer()} disabled={busy !== null} className={`col-span-2 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors disabled:opacity-60 ${option}`}>
               <LuImageDown aria-hidden className="size-4" />
               {busy === "flyer" ? s.flyerMaking : s.flyer}
-            </button>
+            </button>}
           </div>
           {manualUrl && (
             <input readOnly value={manualUrl} aria-label={s.copy} onFocus={(e) => e.currentTarget.select()} autoFocus className="mt-2 h-10 w-full rounded-lg border border-current/20 bg-white/70 px-3 text-xs" />
