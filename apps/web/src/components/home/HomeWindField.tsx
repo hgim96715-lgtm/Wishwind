@@ -304,7 +304,7 @@ export function HomeWindField() {
       aria-label={lang === "en" ? "Introduction" : "소개"}
       className="relative left-1/2 w-screen -translate-x-1/2 touch-pan-y overflow-hidden"
     >
-      <div className="relative h-[clamp(36rem,88svh,40rem)] sm:h-[clamp(38rem,80svh,44rem)] min-[900px]:h-[clamp(36rem,86svh,46rem)]">
+      <div className="relative h-[clamp(32rem,74svh,34.5rem)] sm:h-[clamp(38rem,80svh,44rem)] min-[900px]:h-[clamp(36rem,86svh,46rem)]">
         <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full" />
 
         <div ref={text} className="pointer-events-none relative mx-auto max-w-5xl px-6 pt-24 md:pt-16">
