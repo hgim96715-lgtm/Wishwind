@@ -38,18 +38,18 @@ async function CalendarSection() {
     adminGet<InstagramPosts>("/instagram/posts"),
     adminGet<{ snapshot: { videos: { snippet?: { title?: string; publishedAt?: string } }[] } | null }>("/youtube"),
   ]);
-  const marks: { date: string; title: string; type: "기념일" | "릴스" | "유튜브" }[] = [];
+  const marks: { date: string; title: string; type: "기념일" | "릴스" | "인스타 피드" | "유튜브" }[] = [];
   if (changes.status === "fulfilled") for (const item of changes.value.items) {
     if (item.kind === "DAY" && item.observedOn) marks.push({ date: item.observedOn, title: item.name, type: "기념일" });
   }
   if (posts.status === "fulfilled") for (const item of posts.value.items) {
-    if (item.kind === "REEL") marks.push({ date: item.postedOn.slice(0, 10), title: item.title, type: "릴스" });
+    if (item.kind === "REEL" || item.kind === "FEED") marks.push({ date: item.postedOn.slice(0, 10), title: item.title, type: item.kind === "REEL" ? "릴스" : "인스타 피드" });
   }
   if (youtube.status === "fulfilled") for (const video of youtube.value.snapshot?.videos ?? []) {
     const date = new Date(video.snippet?.publishedAt ?? "");
     if (Number.isFinite(date.getTime())) marks.push({ date: new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(date), title: video.snippet?.title ?? "유튜브 영상", type: "유튜브" });
   }
-  const unavailable = [changes.status === "rejected" ? "기념일" : null, posts.status === "rejected" ? "릴스 기록" : null, youtube.status === "rejected" || !youtube.value.snapshot ? "유튜브 영상" : null].filter((value): value is string => value !== null);
+  const unavailable = [changes.status === "rejected" ? "기념일" : null, posts.status === "rejected" ? "인스타 기록" : null, youtube.status === "rejected" || !youtube.value.snapshot ? "유튜브 영상" : null].filter((value): value is string => value !== null);
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   return <MonthlyCalendar today={today} marks={marks} unavailable={unavailable} />;
 }
@@ -122,7 +122,7 @@ async function TodayReel() {
         <span className={`ad-stamp shrink-0 ${done ? "text-[#3f8f84]" : "text-[#c4553f]"}`}>{done ? "완료" : "미완"}</span>
       </div>
       <p className="mt-2 text-sm leading-6 text-[#5d4f3c] break-keep">{done ? `${reels.length}개 기록 · ${reels[0].title}` : "자동 수집이 늦거나 기록이 빠질 수 있으니 게시 여부를 함께 확인해 주세요."}</p>
-      <Link href="/admin/instagram/manage" className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--paper-ink)] px-4 text-sm font-bold text-[var(--paper)]">릴스 만들기 <LinkArrow /></Link>
+      <Link href="/admin/instagram/manage" className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--paper-ink)] px-4 text-sm font-bold text-[var(--paper)]">게시물 관리 <LinkArrow /></Link>
     </section>
   );
 }

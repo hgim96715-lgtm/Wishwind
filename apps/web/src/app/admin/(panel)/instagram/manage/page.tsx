@@ -8,14 +8,14 @@ import { Card, Empty, ErrorBox, PageTitle, Skeleton } from "@/components/admin/u
 import { AdminApiError, adminGet } from "@/lib/admin/session";
 import type { AdminCaseList, Analytics, InstagramPosts } from "@/lib/admin/types";
 
-export const metadata: Metadata = { title: "릴스 만들기" };
+export const metadata: Metadata = { title: "게시물 관리" };
 const KIND_LABEL = { STORY: "스토리", FEED: "피드", REEL: "릴스" } as const;
 function todayInKst() { return new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10); }
 
 export default function ManageInstagramPage() {
   return (
     <>
-      <PageTitle title="릴스 만들기" description="게시물을 직접 기록하고 기존 릴스와 사건을 연결합니다. 올린 날의 사이트 방문도 확인할 수 있습니다." />
+      <PageTitle title="게시물 관리" description="게시물을 직접 기록하고 기존 릴스와 사건을 연결합니다. 올린 날의 사이트 방문도 확인할 수 있습니다." />
       <div className="space-y-8"><Suspense fallback={<Skeleton />}><Records /></Suspense></div>
     </>
   );

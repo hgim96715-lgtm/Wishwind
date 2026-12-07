@@ -30,7 +30,7 @@ export const ADMIN_GROUPS = [
     { href: "/admin/weekly", label: "이번 주의 사건 파일", icon: LuCalendarDays },
   ] },
   { title: "채널 작업실", links: [
-    { href: "/admin/instagram/manage", label: "릴스 만들기", icon: LuClapperboard },
+    { href: "/admin/instagram/manage", label: "게시물 관리", icon: LuClapperboard },
   ] },
   { title: "민원 창구", links: [
     { href: "/admin/inquiries", label: "문의", icon: LuInbox },

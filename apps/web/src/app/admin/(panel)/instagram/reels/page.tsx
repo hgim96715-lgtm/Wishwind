@@ -18,7 +18,7 @@ export default function ReelsPage() {
     <>
       <PageTitle
         title="릴스 분석"
-        description="릴스별 인사이트를 비교합니다. 자동 수집을 연결하거나 릴스 만들기에서 직접 입력할 수 있습니다."
+        description="릴스별 인사이트를 비교합니다. 자동 수집을 연결하거나 게시물 관리에서 직접 입력할 수 있습니다."
       />
       <AnalysisNav current="reels" />
       <Suspense fallback={<Skeleton />}>
@@ -45,7 +45,7 @@ async function Charts() {
     throw error;
   }
   const reels = data.items.filter((p) => p.kind === "REEL").sort((a, b) => a.postedOn.localeCompare(b.postedOn));
-  if (reels.length === 0) return <Empty>릴스 인사이트 기록이 없습니다. 릴스 만들기에서 릴스를 기록해 주세요.</Empty>;
+  if (reels.length === 0) return <Empty>릴스 인사이트 기록이 없습니다. 게시물 관리에서 릴스를 기록해 주세요.</Empty>;
 
   const withSkip = reels.filter((r) => r.skipRate !== null);
   const withAverageWatch = reels.filter((r) => r.avgWatchSec !== null);
@@ -75,7 +75,7 @@ async function Charts() {
       <Card className="border-jade-ink/30 bg-jade/5">
         <h2 className="font-semibold">분석 전 확인</h2>
         <p className="mt-2 text-sm leading-6 text-muted">평균 시청 시간 {withAverageWatch.length}/{reels.length}개 · 영상 길이와 비교 가능 {withWatch.length}/{reels.length}개. 수치의 수집 시점은 서로 다를 수 있습니다.</p>
-        {missingWatch.length > 0 && <p className="mt-2 text-xs leading-5 text-muted">시청 시간 또는 영상 길이 확인 필요: {missingWatch.map((r) => r.postedOn.slice(5)).join(", ")} · <Link href="/admin/instagram/manage" className="font-semibold text-jade-ink underline">릴스 만들기에서 확인</Link></p>}
+        {missingWatch.length > 0 && <p className="mt-2 text-xs leading-5 text-muted">시청 시간 또는 영상 길이 확인 필요: {missingWatch.map((r) => r.postedOn.slice(5)).join(", ")} · <Link href="/admin/instagram/manage" className="font-semibold text-jade-ink underline">게시물 관리에서 확인</Link></p>}
       </Card>
 
       <ChartCard title="릴스별 조회 비교" note="게시 순서대로 각 릴스의 조회수를 비교합니다. 시간에 따른 한 영상의 조회 변화가 아니며 집계 시점은 다를 수 있습니다.">
