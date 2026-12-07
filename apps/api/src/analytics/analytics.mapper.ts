@@ -46,6 +46,7 @@ const PAGE_LABEL: Record<string, string> = {
   '/changes': '사건이 바꾼 것들',
   '/help': '도움받는 곳',
   '/privacy': '개인정보 처리방침',
+  '/principles': '운영 원칙',
   '/login': '로그인',
   '/me': '나의 기록',
 };

@@ -211,13 +211,18 @@ export class AnalyticsService {
       os: r.os,
       source: referrerLabel(r.host),
       views: r.views,
-      pages: r.paths.map((path) => ({ label: labels.get(stripEnPrefix(path)) ?? path, en: path === '/en' || path.startsWith('/en/') })),
+      pages: r.paths.map((path) => ({ label: labels.get(stripEnPrefix(path))?.replace(/ \(영어\)$/, '') ?? path, en: path === '/en' || path.startsWith('/en/') })),
     }));
   }
 
   private async labelPaths<T extends { path: string }>(rows: T[]) {
-    const slugs = rows.flatMap((r) => caseSlugOf(r.path) ?? []);
+    const slugs = rows.flatMap((r) => caseSlugOf(stripEnPrefix(r.path)) ?? []);
     const titles = new Map((await this.repo.caseTitles(slugs)).map((c) => [c.slug, c.title]));
-    return rows.map((r) => ({ ...r, label: pathLabel(r.path, titles) }));
+    // 영어 화면(/en/…)도 같은 페이지 이름으로, 끝에 (영어)
+    return rows.map((r) => {
+      const bare = stripEnPrefix(r.path);
+      const label = pathLabel(bare, titles);
+      return { ...r, label: bare === r.path ? label : `${label} (영어)` };
+    });
   }
 }
