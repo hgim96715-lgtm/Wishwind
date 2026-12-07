@@ -45,6 +45,7 @@ export async function adminFetch<T>(path: string, init: RequestInit = {}): Promi
   try {
     res = await fetch(`${API_URL}/admin${path}`, {
       ...init,
+      signal: init.signal ?? (init.method == null || init.method === "GET" ? AbortSignal.timeout(15_000) : undefined),
       cache: "no-store",
       headers: {
         ...(init.body ? { "content-type": "application/json" } : {}),
@@ -52,7 +53,10 @@ export async function adminFetch<T>(path: string, init: RequestInit = {}): Promi
         authorization: `Bearer ${value}`,
       },
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")) {
+      throw new AdminApiError("관리실 정보를 불러오는 데 시간이 걸립니다. 잠시 후 다시 시도해 주세요.", 504);
+    }
     throw new AdminApiError(
       process.env.NODE_ENV === "development"
         ? "API 서버에 연결할 수 없습니다. pnpm dev:api가 켜져 있는지 확인해 주세요."

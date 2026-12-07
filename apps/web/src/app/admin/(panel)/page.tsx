@@ -11,17 +11,21 @@ export default function AdminHome() {
       <PageTitle title="오늘의 상황판" description="처리할 일, 방문자, 자동 작업 상태를 한 판에 모았습니다. 숫자를 누르면 그 일로 바로 갑니다." />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="space-y-6">
-          <Suspense fallback={<Skeleton />}><FollowupAlert /></Suspense>
-          <Suspense fallback={<Skeleton />}><OverviewCards /></Suspense>
+          <Suspense fallback={<DashboardLoading label="후속 기사" />}><FollowupAlert /></Suspense>
+          <Suspense fallback={<DashboardLoading label="처리 대기 장부와 근무 일지" />}><OverviewCards /></Suspense>
         </div>
         <div className="space-y-6">
-          <Suspense fallback={<Skeleton />}><TodayReel /></Suspense>
-          <Suspense fallback={<Skeleton />}><VisitorCards /></Suspense>
-          <Suspense fallback={<Skeleton />}><LoginAttempts /></Suspense>
+          <Suspense fallback={<DashboardLoading label="오늘의 릴스" />}><TodayReel /></Suspense>
+          <Suspense fallback={<DashboardLoading label="방문자 현황" />}><VisitorCards /></Suspense>
+          <Suspense fallback={<DashboardLoading label="관리실 로그인 시도" />}><LoginAttempts /></Suspense>
         </div>
       </div>
     </>
   );
+}
+
+function DashboardLoading({ label }: { label: string }) {
+  return <div role="status" className="rounded-xl border border-line bg-surface p-4"><p className="mb-3 text-sm text-muted">{label} 불러오는 중입니다.</p><Skeleton /></div>;
 }
 
 async function FollowupAlert() {
