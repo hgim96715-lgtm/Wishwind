@@ -31,7 +31,7 @@ export async function GET(request: Request) {
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           {brand.logo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brand.logo} width={194} height={84} alt="" />
+            <img src={brand.logo} width={300} height={130} alt="" />
           ) : null}
         </div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginTop: 36 }}>
@@ -69,7 +69,7 @@ export async function GET(request: Request) {
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginTop: "auto" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <div style={{ display: "flex", fontSize: 34, fontWeight: 700, color: BRAND.ink }}>{footer}</div>
-            <div style={{ display: "flex", fontSize: 30, color: BRAND.subtle }}>wishwind.org</div>
+            {result ? <div style={{ display: "flex", fontSize: 30, color: BRAND.subtle }}>wishwind.org</div> : null}
           </div>
           {baramong ? (
             // eslint-disable-next-line @next/next/no-img-element
