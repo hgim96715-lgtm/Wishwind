@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LuPause, LuPlay, LuSquare, LuVolume2 } from "react-icons/lu";
+import { LuPause, LuPlay, LuVolume2 } from "react-icons/lu";
 
 export function ListenButton({ slug, version, en = false }: { slug: string; version: string | null | undefined; en?: boolean }) {
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -26,45 +26,30 @@ export function ListenButton({ slug, version, en = false }: { slug: string; vers
     return a;
   };
 
-  const play = () => {
+  const toggle = () => {
+    const a = audio.current;
+    if (state === "playing" || state === "loading") { a?.pause(); return; }
     setFailed(false);
     setState("loading");
     void ensure().play().catch(() => { setFailed(true); setState("idle"); });
   };
-  const pause = () => audio.current?.pause();
-  const stop = () => {
-    const a = audio.current;
-    if (!a) return;
-    setState("idle");
-    a.pause();
-    a.currentTime = 0;
-    setProgress(0);
-  };
 
-  const base = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors";
+  const active = state !== "idle";
+  const label = state === "loading" ? (en ? "Loading…" : "불러오는 중…") : state === "playing" ? (en ? "Pause" : "잠시 멈춤") : state === "paused" ? (en ? "Resume" : "이어 듣기") : (en ? "Listen" : "소리로 듣기");
+  const Icon = state === "playing" || state === "loading" ? LuPause : state === "paused" ? LuPlay : LuVolume2;
   return (
-    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={en ? "Listen to this case" : "사건 소리로 듣기"}>
-      {(state === "idle" || state === "paused") && (
-        <button type="button" onClick={play} className={`${base} ${state === "paused" ? "bg-foreground text-background" : "border border-line bg-surface text-foreground hover:border-foreground/40"}`}>
-          {state === "paused" ? <LuPlay aria-hidden className="size-4" /> : <LuVolume2 aria-hidden className="size-4" />}
-          {state === "paused" ? (en ? "Resume" : "이어 듣기") : (en ? "Listen" : "소리로 듣기")}
-        </button>
-      )}
-      {(state === "playing" || state === "loading") && (
-        <button type="button" onClick={pause} className={`${base} bg-foreground text-background`}>
-          <LuPause aria-hidden className="size-4" />{state === "loading" ? (en ? "Loading…" : "불러오는 중…") : (en ? "Pause" : "잠시 멈춤")}
-        </button>
-      )}
-      {state !== "idle" && (
-        <button type="button" onClick={stop} className={`${base} border border-line bg-surface text-muted hover:text-foreground`}>
-          <LuSquare aria-hidden className="size-3.5" />{en ? "Stop" : "그만 듣기"}
-        </button>
-      )}
-      {state !== "idle" && (
-        <span aria-hidden className="h-1.5 w-24 overflow-hidden rounded-full bg-line">
-          <span className="block h-full rounded-full bg-jade-ink transition-[width] duration-500" style={{ width: `${Math.round(progress * 100)}%` }} />
-        </span>
-      )}
+    <div className="flex flex-wrap items-center gap-2.5">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={state === "playing"}
+        aria-label={en ? `Listen to this case: ${label}` : `사건 소리로 듣기: ${label}`}
+        className={`relative inline-flex min-h-11 items-center justify-center gap-1.5 overflow-hidden rounded-full px-4 text-sm font-semibold transition-colors ${active ? "bg-foreground text-background" : "border border-line bg-surface text-foreground hover:border-foreground/40"}`}
+      >
+        <Icon aria-hidden className="size-4" />
+        {label}
+        {active && <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-background/25"><span className="block h-full bg-background/80 transition-[width] duration-500" style={{ width: `${Math.round(progress * 100)}%` }} /></span>}
+      </button>
       {failed && <span role="status" className="text-xs text-muted">{en ? "Couldn't play the audio." : "소리를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요."}</span>}
     </div>
   );
