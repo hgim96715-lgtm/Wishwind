@@ -31,9 +31,9 @@ export default function WeeklyAdminPage() {
       <Card className="mb-6 border-jade-ink/30 bg-jade/5">
         <p className="text-xs font-bold text-jade-ink">주간 루틴</p>
         <ol className="mt-2 grid gap-2 text-sm leading-6 text-muted sm:grid-cols-3">
-          <li><strong className="text-foreground">월</strong> · 사건과 질문을 정하고 릴스·스토리로 소개 (링크: 사이트 홈)</li>
+          <li><strong className="text-foreground">월</strong> · 사건과 질문을 정하고 &lsquo;스토리 이미지 (질문)&rsquo;으로 소개 (링크: 사이트 홈)</li>
           <li><strong className="text-foreground">수</strong> · 참여 수를 보고 스토리로 한 번 더 알리기</li>
-          <li><strong className="text-foreground">금</strong> · 아래 &lsquo;결과 문구 복사&rsquo;로 결과 공개 + 다음 주 사건 예고</li>
+          <li><strong className="text-foreground">금</strong> · &lsquo;스토리 이미지 (결과)&rsquo;와 결과 문구로 결과 공개 + 다음 주 사건 예고</li>
         </ol>
         <p className="mt-3 text-xs leading-5 text-subtle">
           보기는 &lsquo;무엇이 필요한가&rsquo;를 고르게 만들고, 특정인을 범인으로 지목하거나 피해자를 탓하는 보기는 만들지 않습니다.
@@ -144,6 +144,10 @@ function PickResult({ pick }: { pick: AdminWeeklyPick }) {
         })}
       </ul>
       <p className="mt-2 text-xs text-subtle">참여 {pick.total.toLocaleString("ko-KR")}명</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <a href={`/admin/weekly-story?week=${pick.weekStart}`} download className="ad-chip">스토리 이미지 (질문)</a>
+        <a href={`/admin/weekly-story?week=${pick.weekStart}&mode=result`} download className="ad-chip">스토리 이미지 (결과)</a>
+      </div>
       <details className="mt-3">
         <summary className="cursor-pointer text-xs font-medium text-muted">결과 문구 복사 (릴스·스토리용)</summary>
         <CopyText text={resultText(pick)} />
