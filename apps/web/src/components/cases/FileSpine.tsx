@@ -78,7 +78,7 @@ export function FileSpine({ item, fileNo }: { item: CaseListItem; fileNo: number
       className={`${pulledOut ? "-translate-y-6 ring-2 ring-white/70 " : ""}group relative flex ${width} flex-col items-center rounded-t-md rounded-b-sm bg-(--spine) px-1.5 pt-3 pb-2 text-white shadow-[inset_-6px_0_8px_rgb(0_0_0/0.18),inset_3px_0_4px_rgb(255_255_255/0.12)] outline-none transition-transform duration-300 ease-out motion-reduce:transition-none has-[[data-pending]]:-translate-y-6 has-[[data-pending]]:ring-2 has-[[data-pending]]:ring-white/70 active:-translate-y-4 active:brightness-110 [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] select-none hover:-translate-y-3 hover:shadow-[0_14px_14px_rgb(47_44_40/0.3)] focus-visible:-translate-y-3 focus-visible:ring-4 focus-visible:ring-white/50`}
     >
       <span
-        className="w-full rounded-sm bg-paper py-0.5 text-center font-mono text-[10px] font-bold"
+        className="w-full rounded-sm bg-paper py-0.5 text-center font-mono text-[0.625rem] font-bold"
         style={{ color: stamp.color }}
       >
         {stamp.label}
@@ -96,10 +96,10 @@ export function FileSpine({ item, fileNo }: { item: CaseListItem; fileNo: number
         {label}
       </span>
       <span className="mt-2 w-full border-t border-white/30 pt-1.5 text-center">
-        <span className="block font-mono text-[9px] tracking-wider opacity-80">
+        <span className="block font-mono text-[0.5625rem] tracking-wider opacity-80">
           {String(fileNo).padStart(3, "0")}
         </span>
-        <span className="block font-mono text-[9px] opacity-70">
+        <span className="block font-mono text-[0.5625rem] opacity-70">
           {formatCaseDate(item.occurredAt, "YEAR")}
         </span>
       </span>

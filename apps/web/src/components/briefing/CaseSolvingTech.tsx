@@ -40,7 +40,7 @@ export async function CaseSolvingTech() {
   return (
     <div>
       <div className="mb-3 flex items-center gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">How Cases Get Solved</span>
+        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-subtle">How Cases Get Solved</span>
         <span className="text-subtle">·</span>
         <span className="font-semibold text-sm">사건을 푸는 기술</span>
       </div>

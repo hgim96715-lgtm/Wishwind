@@ -98,7 +98,7 @@ export default async function HelpPage() {
       <div className="mt-2 flex items-center gap-4 md:mt-10">
         <Image src="/images/rooms/help-character.webp" alt="" width={256} height={256} loading="eager" unoptimized className="size-16 shrink-0 object-contain sm:size-20" />
         <div className="min-w-0">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Help</p>
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-subtle">Help</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight">{en ? "When you need help" : "도움이 필요할 때"}</h1>
         </div>
       </div>

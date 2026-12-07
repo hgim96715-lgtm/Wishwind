@@ -40,7 +40,7 @@ export default async function MePage({ searchParams }: PageProps<"/[locale]/me">
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
       <MobileSiteHeader />
       <div className="hidden md:block"><HomeLogo /></div>
-      <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Case Log</p>
+      <p className="mt-10 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-subtle">Case Log</p>
       {/* 세션 쿠키로 요청마다 불러오는 부분 (제목의 닉네임 포함) */}
       <Suspense
         fallback={

@@ -251,7 +251,7 @@ function LinkRow({
         <span className="min-w-0 flex-1">
           <span className="leading-6">
             {badge && (
-              <span className="mr-1.5 rounded bg-brand/10 px-1.5 py-px text-[11px] font-medium text-brand-fg">
+              <span className="mr-1.5 rounded bg-brand/10 px-1.5 py-px text-[0.6875rem] font-medium text-brand-fg">
                 {badge}
               </span>
             )}

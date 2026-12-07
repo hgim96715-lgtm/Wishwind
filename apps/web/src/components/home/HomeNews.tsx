@@ -95,7 +95,7 @@ export function HomeNewsLive({ news }: { news: NewsItem[] }) {
         className="block rounded-b-xl px-4 py-4 transition-opacity hover:opacity-80"
         style={{ background: "#111111" }}
       >
-        <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] text-white/50">
+        <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[0.6875rem] text-white/50">
           <span className="font-semibold text-white/70">새 소식</span>
           <span>·</span>
           {item.publishedAt && (

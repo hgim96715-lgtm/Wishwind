@@ -25,7 +25,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
       <div className="mt-2 flex items-center gap-4 md:mt-10">
         <Image src="/images/rooms/contact-character.webp" alt="" width={256} height={256} priority unoptimized className="size-16 shrink-0 object-contain sm:size-20" />
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Tip Line</p>
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-subtle">Tip Line</p>
           <h1 className="text-3xl font-semibold tracking-tight">{en ? "Contact us" : "문의·의견 보내기"}</h1>
         </div>
       </div>

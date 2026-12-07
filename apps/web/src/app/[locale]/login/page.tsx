@@ -58,7 +58,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/[locale]/l
               <p className="mt-1 text-sm text-muted">{en ? "Keep your case notes together" : "수사 노트를 모아 두는 곳"}</p>
             </div>
           </div>
-          <p className="mt-5 border-t border-dashed border-ink-faint/70 pt-5 text-[15px] leading-7 text-muted">
+          <p className="mt-5 border-t border-dashed border-ink-faint/70 pt-5 text-[0.9375rem] leading-7 text-muted">
             {en
               ? "You can browse every case and leave case notes without signing in. When you sign in, what you've left on this device moves to your account, and you can see it on any device."
               : "로그인하지 않아도 모든 사건을 둘러보고 수사 노트를 남길 수 있습니다. 로그인하면 지금까지 이 기기에서 남긴 기록이 계정으로 옮겨지고, 다른 기기에서도 내 기록을 모아 볼 수 있습니다."}
@@ -101,27 +101,27 @@ async function LoginOptions({ searchParams, locale }: { searchParams: PageProps<
         {providers.naver && (
           <a
             href={`/api/auth/naver${next}`}
-            className="relative flex h-12 items-center justify-center rounded-md bg-[#03c75a] shadow-[0_2px_0_rgb(0_0_0/0.18)] text-[15px] font-semibold text-white transition-colors hover:bg-[#02b350]"
+            className="relative flex h-12 items-center justify-center rounded-md bg-[#03c75a] shadow-[0_2px_0_rgb(0_0_0/0.18)] text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#02b350]"
           >
             <NaverLogo />
             {en ? "Continue with Naver" : "네이버로 계속하기"}
-            {lastProvider === "naver" && <span className="absolute right-3 rounded-full bg-black/15 px-2 py-0.5 text-[11px]">{en ? "Last used" : "최근 로그인"}</span>}
+            {lastProvider === "naver" && <span className="absolute right-3 rounded-full bg-black/15 px-2 py-0.5 text-[0.6875rem]">{en ? "Last used" : "최근 로그인"}</span>}
           </a>
         )}
         {providers.google && (
           <a
             href={`/api/auth/google${next}`}
-            className="relative flex h-12 items-center justify-center rounded-md border border-[#dadce0] bg-white shadow-[0_2px_0_rgb(0_0_0/0.1)] text-[15px] font-semibold text-[#1f1f1f] transition-colors hover:bg-[#f8f9fa]"
+            className="relative flex h-12 items-center justify-center rounded-md border border-[#dadce0] bg-white shadow-[0_2px_0_rgb(0_0_0/0.1)] text-[0.9375rem] font-semibold text-[#1f1f1f] transition-colors hover:bg-[#f8f9fa]"
           >
             <GoogleLogo />
             {en ? "Continue with Google" : "Google로 계속하기"}
-            {lastProvider === "google" && <span className="absolute right-3 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px]">{en ? "Last used" : "최근 로그인"}</span>}
+            {lastProvider === "google" && <span className="absolute right-3 rounded-full bg-neutral-100 px-2 py-0.5 text-[0.6875rem]">{en ? "Last used" : "최근 로그인"}</span>}
           </a>
         )}
         {providers.apple && (
-          <a href={`/api/auth/apple${next}`} className="relative flex h-12 items-center justify-center rounded-md bg-black shadow-[0_2px_0_rgb(0_0_0/0.3)] text-[15px] font-semibold text-white transition-colors hover:bg-neutral-800">
+          <a href={`/api/auth/apple${next}`} className="relative flex h-12 items-center justify-center rounded-md bg-black shadow-[0_2px_0_rgb(0_0_0/0.3)] text-[0.9375rem] font-semibold text-white transition-colors hover:bg-neutral-800">
             <FaApple aria-hidden className={LOGO_SLOT} />{en ? "Continue with Apple" : "Apple로 계속하기"}
-            {lastProvider === "apple" && <span className="absolute right-3 rounded-full bg-white/20 px-2 py-0.5 text-[11px]">{en ? "Last used" : "최근 로그인"}</span>}
+            {lastProvider === "apple" && <span className="absolute right-3 rounded-full bg-white/20 px-2 py-0.5 text-[0.6875rem]">{en ? "Last used" : "최근 로그인"}</span>}
           </a>
         )}
         {none && (

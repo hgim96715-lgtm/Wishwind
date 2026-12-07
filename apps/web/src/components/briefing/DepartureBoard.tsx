@@ -172,7 +172,7 @@ export function DepartureBoard({ items }: { items: BoardItem[] }) {
           <span key={pos} aria-hidden className={`absolute ${pos} size-1.5 rounded-full bg-[#c9bda8]/70`} />
         ))}
 
-        <div className="mb-2.5 flex items-center gap-3 border-b border-white/10 pb-2 font-mono text-[11px] tracking-[0.18em] text-ink-faint">
+        <div className="mb-2.5 flex items-center gap-3 border-b border-white/10 pb-2 font-mono text-[0.6875rem] tracking-[0.18em] text-ink-faint">
           <span className="flex items-center gap-1.5">
             <span aria-hidden className={`size-1.5 rounded-full bg-[#7fb7a8] ${running && !reduced ? "animate-pulse" : ""}`} />
             BRIEFING BOARD
@@ -183,7 +183,7 @@ export function DepartureBoard({ items }: { items: BoardItem[] }) {
           </span>
         </div>
 
-        <ul className="space-y-1.5 text-[13px] sm:text-sm">
+        <ul className="space-y-1.5 text-[0.8125rem] sm:text-sm">
           {visible.map((item, row) => {
             const baseDelay = row * 140;
             const inner = (
@@ -222,7 +222,7 @@ export function DepartureBoard({ items }: { items: BoardItem[] }) {
           })}
         </ul>
 
-        <div className="mt-3 flex items-center gap-2 font-mono text-[11px] text-ink-faint">
+        <div className="mt-3 flex items-center gap-2 font-mono text-[0.6875rem] text-ink-faint">
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}

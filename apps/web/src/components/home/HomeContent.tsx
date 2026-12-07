@@ -154,7 +154,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
                   href={l.href}
                   onClick={onClose}
                   aria-current={pathname === l.href || pathname.startsWith(l.href + "/") ? "page" : undefined}
-                  className="flex items-center gap-3 rounded-md border border-line border-l-[3px] border-l-ink-faint bg-surface/90 px-3 py-3.5 font-display text-[16px] font-bold shadow-[0_1px_0_rgb(0_0_0/0.04)] transition-colors hover:border-l-brand-fg active:bg-surface aria-[current=page]:border-l-brand-fg aria-[current=page]:bg-clay-wash"
+                  className="flex items-center gap-3 rounded-md border border-line border-l-[3px] border-l-ink-faint bg-surface/90 px-3 py-3.5 font-display text-[1rem] font-bold shadow-[0_1px_0_rgb(0_0_0/0.04)] transition-colors hover:border-l-brand-fg active:bg-surface aria-[current=page]:border-l-brand-fg aria-[current=page]:bg-clay-wash"
                 >
                   <l.icon aria-hidden className="size-[18px] shrink-0 text-jade-ink" />
                   <span className="min-w-0 flex-1">{t.nav[l.key]}</span>
@@ -169,7 +169,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
               <LuHeartHandshake aria-hidden className="size-4 shrink-0 text-jade-ink" />
               {t.nav.help}<LuArrowRight aria-hidden="true" className="ml-auto size-4 shrink-0" />
             </Link>
-            {t.help.note && <p className="mb-1 px-2.5 text-[11px] text-muted">{t.help.note}</p>}
+            {t.help.note && <p className="mb-1 px-2.5 text-[0.6875rem] text-muted">{t.help.note}</p>}
             <div className="flex flex-col gap-1.5 text-xs">
               {[
                 { label: t.help.emergency, n: "112", color: "text-[#b04a3a] dark:text-[#e59a86]" },

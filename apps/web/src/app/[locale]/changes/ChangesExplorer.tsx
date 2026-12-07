@@ -66,7 +66,7 @@ export function ChangesExplorer({ items, initialCaseSlug, focusId }: { items: Ca
         <label htmlFor="change-search" className="sr-only">{en ? "Search changes" : "관심 있는 변화를 찾아보세요"}</label>
         <div className="relative lg:w-72 lg:shrink-0">
           <LuSearch aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
-          <input id="change-search" type="search" value={query} onChange={(event) => { setQuery(event.target.value); setVisible(PAGE_SIZE); }} placeholder={en ? "Search by case, law or country" : "사건, 법, 나라 이름으로 검색"} className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-3 text-[15px] text-foreground outline-none focus:border-foreground/40" />
+          <input id="change-search" type="search" value={query} onChange={(event) => { setQuery(event.target.value); setVisible(PAGE_SIZE); }} placeholder={en ? "Search by case, law or country" : "사건, 법, 나라 이름으로 검색"} className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-3 text-[0.9375rem] text-foreground outline-none focus:border-foreground/40" />
         </div>
         <div className="inline-flex w-fit flex-wrap gap-1 rounded-full bg-surface p-1 lg:order-first" role="group" aria-label={en ? "Type of change" : "변화 유형 선택"}>
           {FILTERS.map((filter) => (

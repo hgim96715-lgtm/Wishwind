@@ -40,7 +40,7 @@ export async function CaseFiltersForm({ filters }: { filters: CaseFilters }) {
           defaultValue={filters.q}
           maxLength={100}
           placeholder={c$.searchPlaceholder}
-          className="w-full min-w-0 text-ellipsis rounded-xl border border-line bg-background py-3 pr-3 pl-10 text-[15px] outline-none placeholder:text-subtle focus:border-foreground/40"
+          className="w-full min-w-0 text-ellipsis rounded-xl border border-line bg-background py-3 pr-3 pl-10 text-[0.9375rem] outline-none placeholder:text-subtle focus:border-foreground/40"
         />
       </label>
         <button type="submit" className="shrink-0 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90">

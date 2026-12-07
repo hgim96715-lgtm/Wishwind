@@ -22,8 +22,8 @@ export function RoomCard({ room }: { room: Room }) {
         <RoomEmblem slug={room.slug} />
       </div>
       <span className="mt-5 flex min-w-0 max-w-full flex-col md:mt-0">
-        <span className="text-[13px] font-bold leading-tight tracking-tight text-foreground [overflow-wrap:anywhere] sm:text-base md:text-lg">{room.title}</span>
-        <span className="mt-1 min-[360px]:min-h-[2.75em] md:min-h-0 text-[10px] leading-snug text-muted [overflow-wrap:anywhere] sm:text-xs md:text-sm">{room.shortDesc}</span>
+        <span className="text-[0.8125rem] font-bold leading-tight tracking-tight text-foreground [overflow-wrap:anywhere] sm:text-base md:text-lg">{room.title}</span>
+        <span className="mt-1 min-[360px]:min-h-[2.75em] md:min-h-0 text-[0.625rem] leading-snug text-muted [overflow-wrap:anywhere] sm:text-xs md:text-sm">{room.shortDesc}</span>
       </span>
     </MotionLink>
   );

@@ -71,7 +71,7 @@ export function TechTabs({
           <span className="flex size-10 shrink-0 items-center justify-center rounded-lg" style={{ background: `${color}22`, color }}>
             <TechIconView name={tech.icon} className="size-5" />
           </span>
-          <span className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style={{ background: `${color}22`, color }}>
+          <span className="inline-block rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold" style={{ background: `${color}22`, color }}>
             {tech.badge}
           </span>
         </div>

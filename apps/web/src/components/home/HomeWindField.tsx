@@ -312,8 +312,8 @@ export function HomeWindField() {
           <h1 className="font-display text-[clamp(2.1rem,8.4vw,4.1rem)] font-extrabold leading-[1.22] tracking-[-0.02em] break-keep">
             {t.lines.map((l) => <span key={l} className="block">{l}</span>)}
           </h1>
-          <p className="mt-5 max-w-[28rem] text-[15px] leading-7 text-muted md:text-[17px] md:leading-8">{t.body}</p>
-          <p className="mt-3 text-[13px] text-subtle">{touch ? t.hintTouch : t.hintMouse}</p>
+          <p className="mt-5 max-w-[28rem] text-[0.9375rem] leading-7 text-muted md:text-[1.0625rem] md:leading-8">{t.body}</p>
+          <p className="mt-3 text-[0.8125rem] text-subtle">{touch ? t.hintTouch : t.hintMouse}</p>
         </div>
       </div>
     </section>

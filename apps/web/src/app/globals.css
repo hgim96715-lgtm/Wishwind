@@ -219,7 +219,7 @@ input.admin-input::-webkit-datetime-edit {
 .case-topbar-title {
   flex: 1;
   margin-left: 0.75rem;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--foreground);
   overflow: hidden;

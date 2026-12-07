@@ -51,7 +51,7 @@ export function HomeStories({ story, isNewStory, change, en = false }: { story?:
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-jade-ink">{en ? (isNewStory ? "New card story" : "Card story") : isNewStory ? "새 카드뉴스" : "카드뉴스"}</span>
             <span className="mt-2 block font-display text-2xl font-extrabold leading-snug break-keep group-hover:text-brand-fg group-focus-visible:text-brand-fg">{story.title}</span>
-            <span className="mt-3 block text-[15px] leading-7 text-muted break-keep">{story.summary}</span>
+            <span className="mt-3 block text-[0.9375rem] leading-7 text-muted break-keep">{story.summary}</span>
             <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
               {story.slides.length > 1 ? (en ? `Swipe through ${story.slides.length} cards` : `${story.slides.length}장 넘겨 보기`) : en ? "View the card story" : "카드뉴스 보기"} <LinkArrow />
             </span>

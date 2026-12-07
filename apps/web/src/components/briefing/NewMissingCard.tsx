@@ -102,7 +102,7 @@ export function NewMissingCard() {
             </button>
           )}
         </div>
-        <p className="mt-4 text-[11px] text-subtle">{en ? "Based on public records from the FBI and Korean National Police." : "FBI·경찰청 공개 정보를 바탕으로 합니다."}</p>
+        <p className="mt-4 text-[0.6875rem] text-subtle">{en ? "Based on public records from the FBI and Korean National Police." : "FBI·경찰청 공개 정보를 바탕으로 합니다."}</p>
       </div>
     </section>
   );

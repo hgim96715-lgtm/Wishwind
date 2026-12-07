@@ -31,7 +31,7 @@ const URL_RE = /(https?:\/\/[^\s)]+)/g;
 function Paragraph({ text, en }: { text: string; en: boolean }) {
   const parts = text.split(URL_RE);
   return (
-    <p className="whitespace-pre-line text-[15px] leading-[1.85] text-[#4a4033] break-keep">
+    <p className="whitespace-pre-line text-[0.9375rem] leading-[1.85] text-[#4a4033] break-keep">
       {parts.map((part, i) =>
         /^https?:\/\//.test(part) ? (
           <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="mx-0.5 inline-flex items-center gap-0.5 rounded-full bg-[#e9dfc9] px-2 py-0.5 align-middle text-xs font-semibold text-[#5a4a33] hover:bg-[#dccfb2]">

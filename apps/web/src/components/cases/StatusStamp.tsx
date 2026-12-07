@@ -18,7 +18,7 @@ export function StatusStamp({
   return (
     <span
       style={{ "--stamp": stamp.color } as React.CSSProperties}
-      className={`inline-flex rotate-6 items-center rounded-md border-2 border-(--stamp)/55 px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.15em] text-(--stamp) ${className}`}
+      className={`inline-flex rotate-6 items-center rounded-md border-2 border-(--stamp)/55 px-2 py-0.5 font-mono text-[0.6875rem] font-bold tracking-[0.15em] text-(--stamp) ${className}`}
     >
       {stamp.label}
     </span>
@@ -29,7 +29,7 @@ export function StatusStamp({
 export function ReviewStamp({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex -rotate-6 items-center rounded-md border-2 border-[#b4483a]/70 bg-paper px-1.5 py-0.5 font-mono text-[10px] font-bold whitespace-nowrap text-[#b4483a] ${className}`}
+      className={`inline-flex -rotate-6 items-center rounded-md border-2 border-[#b4483a]/70 bg-paper px-1.5 py-0.5 font-mono text-[0.625rem] font-bold whitespace-nowrap text-[#b4483a] ${className}`}
     >
       검토 필요
     </span>

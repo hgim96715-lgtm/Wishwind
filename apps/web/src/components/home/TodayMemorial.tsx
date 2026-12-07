@@ -41,7 +41,7 @@ export async function TodayMemorial() {
       <span className="min-w-0 break-keep">
         {/* 날짜 줄과 이름 줄을 나눠서, 좁은 화면에서도 이름이 어중간하게 끊기지 않게 함 */}
         <span className="block text-xs font-semibold text-muted">{en ? `Today · ${date}` : `오늘은 ${date}`}</span>
-        <strong className="mt-0.5 block font-display text-[17px] font-extrabold leading-snug text-foreground">
+        <strong className="mt-0.5 block font-display text-[1.0625rem] font-extrabold leading-snug text-foreground">
           {en ? english : <>{korean}{copula(korean)}</>}
         </strong>
       </span>

@@ -81,12 +81,12 @@ function RouteMap({ count, active, vertical, caption, dateLabel }: { count: numb
       {/* 글자는 SVG 밖(HTML)에 둠: 지도가 줄어도 글자가 같이 작아지거나 늘어나지 않게 */}
       <div className="pointer-events-none absolute inset-x-3 bottom-2 flex items-end justify-between gap-2">
         {caption ? (
-          <span className="flex min-w-0 items-center gap-1 font-display text-[13px] font-bold leading-tight text-foreground">
+          <span className="flex min-w-0 items-center gap-1 font-display text-[0.8125rem] font-bold leading-tight text-foreground">
             <LuMapPin aria-hidden className="size-3.5 shrink-0 text-brand-fg" />
             <span className="truncate">{caption}</span>
           </span>
         ) : <span />}
-        <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted">{dateLabel ? `${dateLabel} · ` : ""}{active + 1}/{count}</span>
+        <span className="shrink-0 text-[0.6875rem] font-semibold tabular-nums text-muted">{dateLabel ? `${dateLabel} · ` : ""}{active + 1}/{count}</span>
       </div>
     </div>
   );
@@ -108,7 +108,7 @@ function ClampedText({ text, expanded, onToggle }: { text: string; expanded: boo
   }, [text]);
   return (
     <>
-      <p ref={ref} className={`mt-2 text-[15px] leading-7 text-muted [overflow-wrap:anywhere] ${expanded ? "" : "line-clamp-2"}`}>{text}</p>
+      <p ref={ref} className={`mt-2 text-[0.9375rem] leading-7 text-muted [overflow-wrap:anywhere] ${expanded ? "" : "line-clamp-2"}`}>{text}</p>
       {(overflow || expanded) && (
         <button type="button" onClick={onToggle} aria-expanded={expanded} className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-semibold text-muted hover:text-foreground">
           {expanded ? (en ? "Less" : "접기") : (en ? "Read more" : "더 읽기")}

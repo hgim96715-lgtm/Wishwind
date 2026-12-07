@@ -307,7 +307,7 @@ function OverviewPanel({ data, t, locale }: { data: CaseDetail; t: Dictionary; l
       <figure className="record-card relative max-w-xl -rotate-[0.6deg] rounded-[4px] bg-[#f6efe0] px-6 pb-5 pt-7 text-[#3d3428] shadow-[0_18px_36px_-20px_rgb(30_20_10/0.6)] [background-image:linear-gradient(rgb(120_100_70/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.08)_1px,transparent_1px)] [background-size:22px_22px] motion-reduce:rotate-0 sm:px-8">
         <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-[1.5deg] rounded-[2px] bg-[#dccaa5]/85" />
         <figcaption className="font-display text-sm font-extrabold text-[#7a6a52]">{r.card}</figcaption>
-        <dl className="mt-2 divide-y divide-dashed divide-[#cdbf9f] text-[15px]">
+        <dl className="mt-2 divide-y divide-dashed divide-[#cdbf9f] text-[0.9375rem]">
           <RecordRow label={r.when} value={formatCaseDate(data.occurredAt, data.occurredAtPrecision, "UTC", locale)} />
           {data.location && <RecordRow label={r.place} value={data.location} />}
           <RecordRow label={r.country} value={L.country[caseRoomCountry(data.country)]} />
@@ -316,7 +316,7 @@ function OverviewPanel({ data, t, locale }: { data: CaseDetail; t: Dictionary; l
         </dl>
       </figure>
       {paragraphs && paragraphs.length > 0 && (
-        <div className="max-w-3xl space-y-4 text-[15px] leading-8 text-muted sm:text-base sm:leading-8">
+        <div className="max-w-3xl space-y-4 text-[0.9375rem] leading-8 text-muted sm:text-base sm:leading-8">
           {paragraphs.map((paragraph, index) => <p key={index} className="whitespace-pre-line break-words">{paragraph}</p>)}
         </div>
       )}
@@ -362,7 +362,7 @@ function CaseTechniques({ slug, locale }: { slug: string; locale: Locale }) {
           {/* 위 줄: 분류 · 더 보기, 아래: 제목·설명을 칸 전체 폭으로 (글자를 키워도 세로로 좁아지지 않게) */}
           <summary className="cursor-pointer list-none">
             <span className="flex items-center justify-between gap-3">
-              <span className="rounded-md bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-jade-ink">{t.badge}</span>
+              <span className="rounded-md bg-surface px-1.5 py-0.5 text-[0.6875rem] font-semibold text-jade-ink">{t.badge}</span>
               <span aria-hidden className="text-xs text-subtle group-open:hidden">{tx.more}</span>
               <span aria-hidden className="hidden text-xs text-subtle group-open:inline">{tx.less}</span>
             </span>

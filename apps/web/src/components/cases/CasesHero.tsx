@@ -7,7 +7,7 @@ import { getT } from "@/i18n/server";
 function Tape({ text, className, reverse = false }: { text: string; className: string; reverse?: boolean }) {
   return (
     <div aria-hidden className={`absolute left-[-10%] w-[120%] overflow-hidden bg-[#e9b949] py-1.5 shadow-[0_8px_18px_-8px_rgb(0_0_0/0.55)] ${className}`}>
-      <div className={`tape-track flex w-max whitespace-nowrap text-[13px] font-black tracking-[0.08em] text-[#1c1a12] ${reverse ? "tape-track-reverse" : ""}`}>
+      <div className={`tape-track flex w-max whitespace-nowrap text-[0.8125rem] font-black tracking-[0.08em] text-[#1c1a12] ${reverse ? "tape-track-reverse" : ""}`}>
         <span className="pr-0">{text.repeat(6)}</span>
         <span>{text.repeat(6)}</span>
       </div>
@@ -27,7 +27,7 @@ export async function CasesHero() {
         <div className="relative mx-auto max-w-5xl px-6 pb-40 pt-24 md:pb-44 md:pt-14">
           <div className="hidden md:block"><HomeLogo /></div>
           <h1 className="font-display text-[clamp(2.5rem,10vw,4.3rem)] font-extrabold leading-[1.15] tracking-[-0.02em] md:mt-12">{t.rooms.cases.title}</h1>
-          <p className="mt-4 max-w-[28rem] text-[15px] leading-7 text-muted break-keep md:text-[17px] md:leading-8">
+          <p className="mt-4 max-w-[28rem] text-[0.9375rem] leading-7 text-muted break-keep md:text-[1.0625rem] md:leading-8">
             {t.rooms.cases.description}
           </p>
         </div>

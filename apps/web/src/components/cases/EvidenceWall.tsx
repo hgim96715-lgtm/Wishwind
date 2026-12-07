@@ -48,7 +48,7 @@ function Side({ item, eager }: { item: CaseListItem; eager: boolean }) {
   return (
     <span className="flex h-full flex-col border-r border-line pr-3">
       <span className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-foreground/80 sm:text-[1.85rem]">{y ?? "—"}</span>
-      <span className="mt-1 text-[11px] text-subtle">{y ? t.cases.yearUnit : t.cases.yearUnknown}</span>
+      <span className="mt-1 text-[0.6875rem] text-subtle">{y ? t.cases.yearUnit : t.cases.yearUnknown}</span>
     </span>
   );
 }
@@ -76,7 +76,7 @@ function EvidenceCard({ item, href, eager, big = false }: { item: CaseListItem; 
             {L.category[item.category]}
           </span>
         </span>
-        <span className={`mt-2 font-display font-extrabold leading-snug break-keep group-hover:text-brand-fg ${big ? "text-lg sm:text-xl" : "line-clamp-2 text-[16px]"}`}>{item.title}</span>
+        <span className={`mt-2 font-display font-extrabold leading-snug break-keep group-hover:text-brand-fg ${big ? "text-lg sm:text-xl" : "line-clamp-2 text-[1rem]"}`}>{item.title}</span>
         <span className={`mt-1.5 text-sm leading-6 text-muted ${big ? "line-clamp-3" : "line-clamp-2"}`}>{item.summary}</span>
         <span className="mt-auto flex gap-2 pt-3 text-xs text-subtle">
           <span className="truncate">{item.location ?? L.country[caseRoomCountry(item.country)]}</span>

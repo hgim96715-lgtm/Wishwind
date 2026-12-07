@@ -48,7 +48,7 @@ async function Story({ id, en }: { id: string; en: boolean }) {
         <article className="min-w-0">
           <p className="text-sm font-semibold text-jade-ink">{en ? "Baramong's card stories" : "바라몽의 카드뉴스"}</p>
           <h1 className="mt-2 font-display text-[clamp(1.75rem,5vw,2.6rem)] font-extrabold leading-[1.25] break-keep">{story.title}</h1>
-          <p className="mt-4 text-[17px] leading-8 text-muted break-keep">{story.summary}</p>
+          <p className="mt-4 text-[1.0625rem] leading-8 text-muted break-keep">{story.summary}</p>
 
           <StoryReading body={story.body} en={en} />
 

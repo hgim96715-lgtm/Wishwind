@@ -188,7 +188,7 @@ export function MissingShare({ person, tone = "garden", children }: { person: Mi
         </div>
       )}
       {message && (
-        <p role="status" className={`text-center text-[11px] leading-5 ${muted}`}>
+        <p role="status" className={`text-center text-[0.6875rem] leading-5 ${muted}`}>
           {message}
         </p>
       )}

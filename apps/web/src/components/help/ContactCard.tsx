@@ -32,7 +32,7 @@ export function ContactCard({ contact, compact = false, locale = "ko" }: { conta
           href={contact.sourceUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="mt-2 inline-block text-[11px] text-subtle transition-colors hover:text-foreground"
+          className="mt-2 inline-block text-[0.6875rem] text-subtle transition-colors hover:text-foreground"
         >
           {en ? "Check the source" : "출처 확인"}
         </a>

@@ -81,7 +81,7 @@ export function ThemeToggle({ className = "", label = false }: { className?: str
 
   return (
     <div className={`${label ? "flex w-full justify-between" : "inline-flex"} items-center gap-2 text-xs ${className}`}>
-      {label && <span aria-hidden className="text-[15px] font-semibold text-foreground">{t.nav.nightMode}</span>}
+      {label && <span aria-hidden className="text-[0.9375rem] font-semibold text-foreground">{t.nav.nightMode}</span>}
       <button
         type="button"
         role="switch"

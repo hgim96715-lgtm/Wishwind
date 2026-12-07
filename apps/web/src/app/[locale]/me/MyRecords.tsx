@@ -129,7 +129,7 @@ export function MyRecords({ initial, counts }: { initial: Lists; counts: Me["cou
             {tab === "inquiries" &&
               lists.inquiries.map((q) => (
                 <li key={q.id} className="rounded-xl border border-line bg-surface px-4 py-3">
-                  <span className="block text-[15px] leading-6">{q.body}</span>
+                  <span className="block text-[0.9375rem] leading-6">{q.body}</span>
                   <span className="mt-1 flex items-center gap-2 text-xs text-subtle">
                     {q.reply ? (
                       <span className="rounded bg-jade-wash px-1.5 py-0.5 font-medium text-[#2f7a5b]">{en ? "Reply received" : "답변이 왔습니다"}</span>
@@ -172,7 +172,7 @@ function Item({ href, meta, status, children }: { href: string; meta: string; st
   return (
     <li>
       <Link href={href} className="block rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:bg-white">
-        <span className="block text-[15px] leading-6">{children}</span>
+        <span className="block text-[0.9375rem] leading-6">{children}</span>
         <span className="mt-1 flex items-center gap-2 text-xs text-subtle">
           {s && <span className={`rounded px-1.5 py-0.5 ${s.tone}`}>{en ? s.en : s.label}</span>}
           {meta}

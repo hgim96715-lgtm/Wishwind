@@ -29,7 +29,7 @@ export function SceneBanner({
         <div className="relative mx-auto max-w-5xl px-6 pb-28 pt-24 md:pb-32 md:pt-14">
           <div className="hidden md:block"><HomeLogo /></div>
           <h1 className="font-display text-[clamp(2.25rem,8vw,3.6rem)] font-extrabold leading-[1.2] tracking-[-0.02em] md:mt-12">{title}</h1>
-          <p className="mt-3 max-w-[30rem] text-[15px] leading-7 text-muted break-keep md:text-[17px] md:leading-8">{description}</p>
+          <p className="mt-3 max-w-[30rem] text-[0.9375rem] leading-7 text-muted break-keep md:text-[1.0625rem] md:leading-8">{description}</p>
           {children}
         </div>
 

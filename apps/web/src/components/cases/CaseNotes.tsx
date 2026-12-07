@@ -449,7 +449,7 @@ export function CaseNotes({
                     </p>
                   )}
                   {note.unlocked && others.length > 0 && (
-                    <p className="mt-2 text-[11px] text-subtle">
+                    <p className="mt-2 text-[0.6875rem] text-subtle">
                       {tx.noComments}
                     </p>
                   )}

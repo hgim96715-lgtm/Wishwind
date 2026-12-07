@@ -81,7 +81,7 @@ export function Bookshelf({
                 scroll={false}
                 className="group block rounded-2xl border border-line bg-surface p-4 transition-all hover:-translate-y-1 hover:shadow-md sm:p-5"
               >
-                <span className="inline-block whitespace-nowrap rounded-full bg-brand/10 px-2.5 py-0.5 text-[11px] font-medium text-brand-fg">
+                <span className="inline-block whitespace-nowrap rounded-full bg-brand/10 px-2.5 py-0.5 text-[0.6875rem] font-medium text-brand-fg">
                   {todayMedia.media[0].platform} · {MEDIA_KIND[todayMedia.media[0].kind]}
                 </span>
                 <span className="mt-2 line-clamp-2 block text-sm font-semibold leading-6">「{todayMedia.media[0].title}」</span>

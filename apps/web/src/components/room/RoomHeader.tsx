@@ -16,7 +16,7 @@ export function RoomHeader({ slug }: RoomHeaderProps) {
       <div className={`flex items-center gap-4 ${["cases", "briefing"].includes(slug) ? "mt-2 md:mt-10" : "mt-10"}`}>
         <span className="block size-16 shrink-0 sm:size-20"><RoomEmblem slug={slug} /></span>
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-subtle">
             {room.subtitle}
           </p>
           <h1 className="text-3xl font-semibold tracking-tight">{room.title}</h1>
