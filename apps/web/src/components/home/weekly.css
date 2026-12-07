@@ -57,3 +57,20 @@
 .wk-note-link:hover { background: #355c48; }
 .wk-insta { display: flex; align-items: center; justify-content: center; gap: .35rem; font-size: .76rem; color: #7a6d57; }
 @media (prefers-reduced-motion: reduce) { .wk-choice, .wk-bar { transition: none; } }
+
+@media (max-width: 767px) {
+  .wk { margin-bottom: 2.2rem; }
+  .wk-folder { padding: .5rem; }
+  .wk-paper { gap: 1.1rem; padding: 1.1rem 1rem 1rem; }
+  .wk-title { margin-top: .55rem; font-size: 1.45rem; }
+  .wk-summary { margin-top: .6rem; font-size: .88rem; line-height: 1.7; -webkit-line-clamp: 2; }
+  .wk-note { margin-top: .7rem; padding: .5rem .75rem; font-size: .84rem; line-height: 1.6; }
+  .wk-actions { padding-top: .9rem; }
+  .wk-open, .wk-share { min-height: 40px; }
+  .wk-q { padding: 1.1rem .9rem .9rem; }
+  .wk-question .font-display { font-size: 1.02rem; line-height: 1.5; }
+  .wk-choices { gap: .4rem; margin-top: .8rem; }
+  .wk-choice, .wk-result { min-height: 44px; padding: .45rem .75rem; font-size: .88rem; }
+  .wk-count { margin-top: .7rem; }
+  .wk-after { margin-top: .8rem; padding-top: .8rem; }
+}
