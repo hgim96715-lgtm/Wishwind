@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/i18n/Link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaInstagram } from "react-icons/fa";
 import { LuArrowRight, LuCheck, LuShare2, LuUndo2, LuUsers } from "react-icons/lu";
 import { caseLabels, caseRoomCountry } from "@/lib/cases/labels";
@@ -25,6 +25,19 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
   const [pending, setPending] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/weekly/current", { cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<WeeklyResponse>) : null))
+      .then((body) => {
+        if (alive && body?.pick?.id === initial.id) setPick(body.pick);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [initial.id]);
 
   const voted = pick.myChoice !== null && pick.votes !== null;
   const solved = pick.case.status === "SOLVED";
