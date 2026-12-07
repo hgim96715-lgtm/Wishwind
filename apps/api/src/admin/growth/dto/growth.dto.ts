@@ -13,6 +13,10 @@ export const growthWorkspaceSchema = z.object({
     mondayPlan: z.string().max(500).optional(),
     wednesdayPlan: z.string().max(500).optional(),
     dailyPlan: z.string().max(500).optional(),
+    publishingPlans: z.array(z.object({
+      schedule: z.string().trim().min(1).max(100),
+      content: z.string().trim().min(1).max(500),
+    })).max(30).optional(),
     instagramMetric: z.enum(['reelViews', 'followers']).optional(),
     youtubeMetric: z.enum(['subscribers', 'views30']).optional(),
     siteMetric: z.enum(['visitors7', 'views7']).optional(),

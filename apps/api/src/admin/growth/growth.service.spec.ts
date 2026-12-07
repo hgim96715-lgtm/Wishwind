@@ -35,4 +35,11 @@ describe('GrowthService', () => {
     expect(growthWorkspaceSchema.safeParse({ data: { ...data, mondayPlan: '가'.repeat(501) }, revision: 1 }).success).toBe(false);
     expect(growthWorkspaceSchema.safeParse({ data: { instagramGoal: '', youtubeGoal: '', siteGoal: '', experiment: '', observation: '' }, revision: 0 }).success).toBe(true);
   });
+
+  it('자유 일정의 추가와 전체 삭제를 허용하고 빈 항목은 거부함', () => {
+    const plans = [{ schedule: '목요일', content: '바라몽 이야기' }];
+    expect(growthWorkspaceSchema.parse({ data: { ...data, publishingPlans: plans }, revision: 1 }).data.publishingPlans).toEqual(plans);
+    expect(growthWorkspaceSchema.parse({ data: { ...data, publishingPlans: [] }, revision: 1 }).data.publishingPlans).toEqual([]);
+    expect(growthWorkspaceSchema.safeParse({ data: { ...data, publishingPlans: [{ schedule: ' ', content: '내용' }] }, revision: 1 }).success).toBe(false);
+  });
 });
