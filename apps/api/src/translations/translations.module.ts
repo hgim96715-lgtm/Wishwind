@@ -8,6 +8,6 @@ import { AdminTranslationsController } from './admin-translations.controller.js'
 @Module({
   controllers: [AdminTranslationsController],
   providers: [CaseTranslationsRepository, CaseTranslator, CaseTranslationSyncService],
-  exports: [CaseTranslationsRepository, CaseTranslationSyncService],
+  exports: [CaseTranslationsRepository, CaseTranslationSyncService, CaseTranslator],
 })
 export class TranslationsModule {}

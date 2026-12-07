@@ -1020,6 +1020,10 @@ model WeeklyPick {
   /// 운영자가 덧붙이는 한 줄 (선택)
   note      String?  @db.VarChar(300)
 
+  questionEn String?  @map("question_en") @db.VarChar(300)
+  choicesEn  String[] @map("choices_en") @db.VarChar(160)
+  noteEn     String?  @map("note_en") @db.VarChar(400)
+
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 

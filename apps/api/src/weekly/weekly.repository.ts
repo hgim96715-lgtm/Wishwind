@@ -7,6 +7,10 @@ export interface PickRow {
   question: string;
   choices: string[];
   note: string | null;
+  questionEn: string | null;
+  choicesEn: string[] | null;
+  noteEn: string | null;
+  caseId: string;
   slug: string;
   title: string;
   summary: string;
@@ -30,6 +34,7 @@ export class WeeklyRepository {
   async current(): Promise<PickRow | null> {
     const rows = await this.prisma.$queryRawUnsafe<PickRow[]>(
       `SELECT p.id, p.week_start AS "weekStart", p.question, p.choices, p.note,
+              p.question_en AS "questionEn", p.choices_en AS "choicesEn", p.note_en AS "noteEn", p.case_id AS "caseId",
               c.slug, c.title, c.summary, c.status::text AS status, c.category::text AS category,
               c.country::text AS country, c.occurred_at AS "occurredAt"
          FROM weekly_picks p JOIN cases c ON c.id = p.case_id
@@ -79,6 +84,7 @@ export class WeeklyRepository {
   recent(limit = 12) {
     return this.prisma.$queryRaw<PickRow[]>`
       SELECT p.id, p.week_start AS "weekStart", p.question, p.choices, p.note,
+              p.question_en AS "questionEn", p.choices_en AS "choicesEn", p.note_en AS "noteEn", p.case_id AS "caseId",
              c.slug, c.title, c.summary, c.status::text AS status, c.category::text AS category,
              c.country::text AS country, c.occurred_at AS "occurredAt"
         FROM weekly_picks p JOIN cases c ON c.id = p.case_id
@@ -114,9 +120,15 @@ export class WeeklyRepository {
                 ${input.choices}::varchar(80)[], ${input.note}, now())
         ON CONFLICT (week_start) DO UPDATE
           SET case_id = EXCLUDED.case_id, question = EXCLUDED.question, choices = EXCLUDED.choices,
-              note = EXCLUDED.note, updated_at = now()`;
+              note = EXCLUDED.note, question_en = NULL, choices_en = NULL, note_en = NULL, updated_at = now()`;
       return { resetVotes: reset };
     });
+  }
+
+  setEnglish(id: string, en: { question: string; choices: string[]; note: string | null }) {
+    return this.prisma.$executeRaw`
+      UPDATE weekly_picks SET question_en = ${en.question}, choices_en = ${en.choices}::varchar(160)[], note_en = ${en.note}
+       WHERE id = ${id}::uuid`;
   }
 
   remove(weekStart: string) {

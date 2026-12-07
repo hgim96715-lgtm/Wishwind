@@ -3,8 +3,7 @@ import { getCurrentWeekly } from "@/lib/weekly/api";
 import { WeeklyCaseFileCard } from "./WeeklyCaseFileCard";
 
 export async function WeeklyCaseFile() {
-  if ((await getLocale()) === "en") return null;
-  const pick = await getCurrentWeekly();
+  const pick = await getCurrentWeekly(await getLocale());
   if (!pick) return null;
   return <WeeklyCaseFileCard initial={pick} />;
 }

@@ -5,17 +5,18 @@ import { getCurrentWeekly } from "@/lib/weekly/api";
 import Home from "../page";
 
 export async function generateMetadata(): Promise<Metadata> {
-  if ((await getLocale()) === "en") return { alternates: { canonical: "/en" } };
-  const pick = await getCurrentWeekly();
-  if (!pick) return { alternates: { canonical: "/" } };
-  const title = `이번 주의 사건 파일: ${pick.case.title}`;
+  const locale = await getLocale();
+  const en = locale === "en";
+  const pick = await getCurrentWeekly(locale);
+  if (!pick) return { alternates: { canonical: en ? "/en" : "/" } };
+  const title = `${en ? "This week's case file" : "이번 주의 사건 파일"}: ${pick.case.title}`;
   const description = `Q. ${pick.question}`;
-  const images = [{ url: `/api/og/weekly?w=${pick.weekStart}`, width: 1200, height: 630, alt: title }];
+  const images = [{ url: `/api/og/weekly?w=${pick.weekStart}${en ? "&locale=en" : ""}`, width: 1200, height: 630, alt: title }];
   return {
     title,
     description,
-    alternates: { canonical: "/" },
-    openGraph: { ...rootMetadata.openGraph, title, description, images, url: "/weekly" },
+    alternates: { canonical: en ? "/en" : "/" },
+    openGraph: { ...rootMetadata.openGraph, title, description, images, url: en ? "/en/weekly" : "/weekly" },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }

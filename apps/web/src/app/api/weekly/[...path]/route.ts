@@ -8,14 +8,14 @@ async function weeklyPath(ctx: Context) {
   return `/weekly/${path.map(encodeURIComponent).join("/")}`;
 }
 
-export async function GET(_: Request, ctx: Context) {
-  return forwardRead(await weeklyPath(ctx));
+export async function GET(request: Request, ctx: Context) {
+  return forwardRead(await weeklyPath(ctx) + new URL(request.url).search);
 }
 
 export async function PUT(request: Request, ctx: Context) {
-  return forwardAsVoter(await weeklyPath(ctx), "PUT", await request.text());
+  return forwardAsVoter(await weeklyPath(ctx) + new URL(request.url).search, "PUT", await request.text());
 }
 
-export async function DELETE(_: Request, ctx: Context) {
-  return forwardAsVoter(await weeklyPath(ctx), "DELETE");
+export async function DELETE(request: Request, ctx: Context) {
+  return forwardAsVoter(await weeklyPath(ctx) + new URL(request.url).search, "DELETE");
 }

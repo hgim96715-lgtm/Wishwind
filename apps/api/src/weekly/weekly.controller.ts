@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Put, Query, UseGuards } from '@nestjs/common';
 import { z } from 'zod';
 import { AdminGuard } from '../admin/auth/admin.guard.js';
 import { OptionalVoterId, VoterId } from '../common/decorators/voter-id.decorator.js';
@@ -12,8 +12,8 @@ export class WeeklyController {
   constructor(private readonly weekly: WeeklyService) {}
 
   @Get('current')
-  current(@OptionalVoterId() voterId?: string) {
-    return this.weekly.current(voterId);
+  current(@OptionalVoterId() voterId?: string, @Query('locale') locale?: string) {
+    return this.weekly.current(voterId, locale);
   }
 
   @Put(':id/vote')
@@ -21,13 +21,14 @@ export class WeeklyController {
     @Param('id', ParseUUIDPipe) id: string,
     @VoterId() voterId: string,
     @Body(new ZodPipe(weeklyVoteSchema)) input: WeeklyVoteInput,
+    @Query('locale') locale?: string,
   ) {
-    return this.weekly.vote(id, voterId, input.choice);
+    return this.weekly.vote(id, voterId, input.choice, locale);
   }
 
   @Delete(':id/vote')
-  unvote(@Param('id', ParseUUIDPipe) id: string, @VoterId() voterId: string) {
-    return this.weekly.unvote(id, voterId);
+  unvote(@Param('id', ParseUUIDPipe) id: string, @VoterId() voterId: string, @Query('locale') locale?: string) {
+    return this.weekly.unvote(id, voterId, locale);
   }
 }
 

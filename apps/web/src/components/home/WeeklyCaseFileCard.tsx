@@ -28,7 +28,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
 
   useEffect(() => {
     let alive = true;
-    fetch("/api/weekly/current", { cache: "no-store" })
+    fetch(`/api/weekly/current${en ? "?locale=en" : ""}`, { cache: "no-store" })
       .then((res) => (res.ok ? (res.json() as Promise<WeeklyResponse>) : null))
       .then((body) => {
         if (alive && body?.pick?.id === initial.id) setPick(body.pick);
@@ -37,7 +37,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
     return () => {
       alive = false;
     };
-  }, [initial.id]);
+  }, [initial.id, en]);
 
   const voted = pick.myChoice !== null && pick.votes !== null;
   const solved = pick.case.status === "SOLVED";
@@ -49,7 +49,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
     setPending(choice ?? -1);
     setError(null);
     try {
-      const res = await fetch(`/api/weekly/${pick.id}/vote`, choice === null
+      const res = await fetch(`/api/weekly/${pick.id}/vote${en ? "?locale=en" : ""}`, choice === null
         ? { method: "DELETE" }
         : { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ choice }) });
       const body = (await res.json()) as WeeklyResponse & { message?: string };
@@ -63,7 +63,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
   };
 
   const copyLink = async () => {
-    const url = `${/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? window.location.origin : "https://wishwind.org"}/weekly?utm_source=weekly`;
+    const url = `${/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? window.location.origin : "https://wishwind.org"}${en ? "/en" : ""}/weekly?utm_source=weekly`;
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
       try {
         await navigator.share({ url });

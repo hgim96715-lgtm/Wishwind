@@ -9,6 +9,10 @@ const pick: PickRow = {
   question: '같은 일이 반복되지 않으려면?',
   choices: ['A', 'B', 'C'],
   note: null,
+  questionEn: null,
+  choicesEn: null,
+  noteEn: null,
+  caseId: '0194f2c0-0000-7000-8000-000000000002',
   slug: 'sample',
   title: '예시 사건',
   summary: '요약',
@@ -27,7 +31,7 @@ function setup(myChoice: number | null) {
     ]),
     myChoice: vi.fn().mockResolvedValue(myChoice),
   } as unknown as WeeklyRepository;
-  return new WeeklyService(repo);
+  return new WeeklyService(repo, { isConfigured: () => false } as never, {} as never);
 }
 
 describe('WeeklyService.current', () => {
