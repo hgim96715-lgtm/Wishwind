@@ -3,7 +3,7 @@
 import Link from "@/i18n/Link";
 import { useState } from "react";
 import { FaInstagram } from "react-icons/fa";
-import { LuArrowRight, LuCheck, LuLink, LuUndo2, LuUsers } from "react-icons/lu";
+import { LuArrowRight, LuCheck, LuShare2, LuUndo2, LuUsers } from "react-icons/lu";
 import { caseLabels, caseRoomCountry } from "@/lib/cases/labels";
 import { useLocale } from "@/i18n/client";
 import { INSTAGRAM_URL } from "@/lib/site";
@@ -51,7 +51,17 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
 
   const copyLink = async () => {
     const url = `${/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? window.location.origin : "https://wishwind.org"}${en ? "/en" : ""}/weekly?utm_source=weekly`;
-    const ok = await copyText(`${en ? "This week's case file" : "이번 주의 사건 파일"}: ${pick.case.title}\nQ. ${pick.question}\n${url}`);
+    const title = `${en ? "This week's case file" : "이번 주의 사건 파일"}: ${pick.case.title}`;
+    const text = `${title}\nQ. ${pick.question}`;
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title, text, url });
+        return;
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return;
+      }
+    }
+    const ok = await copyText(`${text}\n${url}`);
     if (!ok) {
       setError(en ? "Couldn't copy the link." : "링크를 복사하지 못했습니다.");
       return;
@@ -89,8 +99,8 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
                 <LuArrowRight aria-hidden className="size-4" />
               </Link>
               <button type="button" onClick={() => void copyLink()} className="wk-share">
-                {copied ? <LuCheck aria-hidden className="size-4" /> : <LuLink aria-hidden className="size-4" />}
-                {copied ? (en ? "Copied" : "복사했어요") : (en ? "Ask a friend" : "친구에게 묻기")}
+                {copied ? <LuCheck aria-hidden className="size-4" /> : <LuShare2 aria-hidden className="size-4" />}
+                {copied ? (en ? "Link copied" : "링크를 복사했어요") : (en ? "Share" : "친구에게 묻기")}
               </button>
             </div>
           </div>
