@@ -880,3 +880,5 @@ html[data-font="2"] { font-size: 125%; }
 .reel-first { display: none; }
 :root[data-from="ig"] .reel-first { display: block; }
 :root[data-from="ig"] .reel-normal { display: none; }
+
+html { overscroll-behavior-y: none; }
