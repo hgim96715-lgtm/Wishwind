@@ -63,7 +63,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
   };
 
   const copyLink = async () => {
-    const url = `${/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? window.location.origin : "https://wishwind.org"}${en ? "/en" : ""}/weekly?utm_source=weekly`;
+    const url = `${/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? window.location.origin : "https://wishwind.org"}/weekly?utm_source=weekly`;
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
       try {
         await navigator.share({ url });
