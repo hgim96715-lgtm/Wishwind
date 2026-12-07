@@ -23,6 +23,8 @@ export interface MissingShareTarget {
 
 /** 인스타 스토리용 전단 저장: 실종자 자료 이용 조건 문의 중이라 잠시 숨김. 답을 받으면 true로 */
 const FLYER_ENABLED = false;
+/** 실종자 공유하기 전체: 같은 이유로 잠시 숨김 (브리핑룸 카드는 함께 놓인 버튼만 남김) */
+export const MISSING_SHARE_ENABLED = false;
 
 /**
  * 실종자 한 분의 정보를 나누는 버튼 + 펼침 패널.

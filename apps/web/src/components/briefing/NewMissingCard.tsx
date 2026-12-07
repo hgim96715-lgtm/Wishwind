@@ -7,7 +7,7 @@ import { regionLabel } from "@/lib/missing/regions";
 import type { MissingSummary } from "@/lib/missing/types";
 import { useGardenLanterns } from "@/components/missing/useGardenLanterns";
 import { todayMissing } from "@/lib/missing/today";
-import { MissingShare } from "@/components/missing/MissingShare";
+import { MissingShare, MISSING_SHARE_ENABLED } from "@/components/missing/MissingShare";
 import { NoPhoto } from "@/components/missing/NoPhoto";
 import { useLocale } from "@/i18n/client";
 
@@ -75,18 +75,27 @@ export function NewMissingCard() {
         {dateText && <p className="mt-0.5 text-sm text-muted">{en ? `Missing since ${dateText}` : `${dateText} 실종`}</p>}
 
         <div className="mt-5 flex flex-col items-center gap-2">
-          <MissingShare
-            key={person.id}
-            tone="site"
-            person={{ id: person.id, name: person.name, source: person.source, missingDate: person.missingDate, place: regionText }}
-          >
-            <Link
-              href={`/missing?person=${encodeURIComponent(person.id)}`}
-              className="inline-flex min-h-10 items-center justify-center rounded-full bg-background px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line"
+          {MISSING_SHARE_ENABLED ? (
+            <MissingShare
+              key={person.id}
+              tone="site"
+              person={{ id: person.id, name: person.name, source: person.source, missingDate: person.missingDate, place: regionText }}
             >
-              {en ? "Send support" : "응원 남기기"}
-            </Link>
-          </MissingShare>
+              <Link
+                href={`/missing?person=${encodeURIComponent(person.id)}`}
+                className="inline-flex min-h-10 items-center justify-center rounded-full bg-background px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line"
+              >
+                {en ? "Send support" : "응원 남기기"}
+              </Link>
+            </MissingShare>
+          ) : (
+          <Link
+            href={`/missing?person=${encodeURIComponent(person.id)}`}
+            className="inline-flex min-h-10 items-center justify-center rounded-full bg-background px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-line"
+          >
+            {en ? "Send support" : "응원 남기기"}
+          </Link>
+          )}
           {missing.length > 1 && (
             <button type="button" onClick={next} className="mt-1 text-xs font-medium text-muted hover:text-foreground">
               {en ? "See someone else" : "다른 분 보기"}

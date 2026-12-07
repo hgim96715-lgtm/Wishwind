@@ -7,7 +7,7 @@ import "./missing-card.css";
 import { NoPhoto } from "./NoPhoto";
 import { formatMissingDate } from "@/lib/missing/regions";
 import type { MissingDetail, MissingSummary } from "@/lib/missing/types";
-import { MissingShare } from "./MissingShare";
+import { MissingShare, MISSING_SHARE_ENABLED } from "./MissingShare";
 import { useT } from "@/i18n/client";
 import { appearanceText, sourceLabel, tipLabel } from "@/lib/missing/localize";
 
@@ -65,7 +65,7 @@ function CardBody({data,thumb,regionLabel,onLighting,onSupported}:{data:MissingD
         <p className="mc-ask font-display">{t.person.ask}</p>
         <a href={data.tip.url} target="_blank" rel="noreferrer" className="mc-primary">{data.source === "SAFE182" ? t.person.policeTip : tip}<LuArrowUpRight aria-hidden="true"/></a>
         {data.source === "SAFE182" && <a href="tel:182" className="mc-soft"><LuPhone aria-hidden="true"/>{t.person.call182}</a>}
-        <MissingShare person={{id:data.id,name:data.name,source:data.source,missingDate:data.missingDate,place:data.lastSeenPlace||regionLabel,tipLabel:tip}}/>
+        {MISSING_SHARE_ENABLED && <MissingShare person={{id:data.id,name:data.name,source:data.source,missingDate:data.missingDate,place:data.lastSeenPlace||regionLabel,tipLabel:tip}}/>}
       </div>
     </div>
     {/* 바람 보내기: 바라몽이 바람개비를 들고 응원을 부탁함. 누르면 바람개비가 힘차게 돌아감 */}
