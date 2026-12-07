@@ -6,6 +6,7 @@ import { useLocale } from "@/i18n/client";
 
 const LEVELS = ["0", "1", "2"] as const;
 type Level = (typeof LEVELS)[number];
+const SIZES: Record<Level, string> = { "0": "", "1": "112.5%", "2": "125%" };
 
 /**
  * 글자 크기 버튼: 누를 때마다 기본 → 크게 → 아주 크게 → 기본.
@@ -23,8 +24,10 @@ export function FontSizeToggle() {
   const next = () => {
     const value = LEVELS[(LEVELS.indexOf(level) + 1) % LEVELS.length];
     setLevel(value);
-    if (value === "0") delete document.documentElement.dataset.font;
-    else document.documentElement.dataset.font = value;
+    // CSS 파일을 거치지 않고 html에 바로 적용 (스타일 캐시와 상관없이 즉시 바뀜)
+    const html = document.documentElement;
+    if (value === "0") { delete html.dataset.font; html.style.removeProperty("font-size"); }
+    else { html.dataset.font = value; html.style.fontSize = SIZES[value]; }
     try { if (value === "0") localStorage.removeItem(FONT_KEY); else localStorage.setItem(FONT_KEY, value); } catch {}
   };
 
