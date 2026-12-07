@@ -21,7 +21,7 @@ function MetricChart({ daily, metric, label, unit, color }: { daily: Analytics["
         pointSize={daily.length === 1 ? 11 : daily.length > 31 ? 3 : 7} pointColor={{ from: "seriesColor" }} pointBorderWidth={2} pointBorderColor="var(--surface)"
         enableGridX={false} enableGridY useMesh
         theme={{ text: { fill: "var(--muted)", fontSize: 10 }, grid: { line: { stroke: "var(--line)", strokeWidth: 1 } }, tooltip: { container: { background: "var(--surface)", color: "var(--foreground)", border: "1px solid var(--line)", borderRadius: 8 } } }}
-        tooltip={({ point }) => <div className="rounded-lg border border-line bg-surface px-3 py-2 text-xs shadow-lg"><p className="text-muted">{String(point.data.xFormatted)}</p><strong>{label} {Number(point.data.y).toLocaleString("ko-KR")}{unit}</strong></div>}
+        tooltip={({ point }) => <div className="w-max max-w-[60vw] whitespace-nowrap rounded-lg border border-line bg-surface px-3 py-2 text-xs shadow-lg"><p className="text-muted">{String(point.data.xFormatted)}</p><strong className="block">{label} {Number(point.data.y).toLocaleString("ko-KR")}{unit}</strong></div>}
       />
     </div>
   </div>;
