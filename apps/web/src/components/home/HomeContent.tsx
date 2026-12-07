@@ -142,8 +142,9 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
 
         <nav className="shrink-0 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+2rem)]">
           {/* 언어는 머리말 칩으로 꺼냄. 자주 안 바꾸는 낮·밤은 메뉴 안에 이름을 붙여 둠 (모바일 머리말을 가볍게) */}
-          <div className="mb-3 rounded-md border border-line bg-surface/90 px-3 py-2.5 shadow-[0_1px_0_rgb(0_0_0/0.04)]">
-            <ThemeToggle label />
+          <div className="mb-3 divide-y divide-line rounded-md border border-line bg-surface/90 shadow-[0_1px_0_rgb(0_0_0/0.04)]">
+            <div className="px-3 py-2.5"><ThemeToggle label /></div>
+            <div className="px-3 py-2.5"><FontSizeToggle /></div>
           </div>
           <div className="mb-4">{accountLink}</div>
           <ul className="space-y-2">
@@ -207,7 +208,6 @@ export function HomeMobileHeader({ accountLink, overlay = false }: { accountLink
     <div className={`flex items-center justify-between gap-4 max-[319px]:gap-1 md:hidden ${overlay ? "absolute inset-x-0 top-0 z-20 px-6 pt-5" : "mb-6"}`}>
       <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-baramong-light-480.webp" alt="Wishwind" width={480} height={209} priority className="brand-logo home-brand-logo h-[3.25rem] w-auto max-[319px]:h-9 max-[239px]:h-6" /></Link>
       <div className="flex shrink-0 items-center gap-1.5 max-[319px]:gap-1">
-        <FontSizeToggle />
         <LangSwitch />
         <SiteMenu accountLink={accountLink} />
       </div>
@@ -228,7 +228,6 @@ function HomeContentInner({ children, accountLink, top, hero }: { children: Reac
       <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-12">
         {/* PC 머리 (md 이상) */}
         <div className="absolute top-6 right-6 z-20 hidden items-center gap-2.5 md:flex">
-          <FontSizeToggle />
           <LangSwitch />
           <ThemeToggle />
           <SiteMenu accountLink={accountLink} />

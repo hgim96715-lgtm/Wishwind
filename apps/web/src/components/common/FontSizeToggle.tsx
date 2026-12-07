@@ -9,7 +9,7 @@ type Level = (typeof LEVELS)[number];
 const SIZES: Record<Level, string> = { "0": "", "1": "112.5%", "2": "125%" };
 
 /**
- * 글자 크기 버튼: 누를 때마다 기본 → 크게 → 아주 크게 → 기본.
+ * 글자 크기 고르기 (메뉴 안): 기본 · 크게 · 아주 크게.
  * 사이트 글자가 대부분 rem이라 html 기준 크기만 바꾸면 전체가 같이 커짐 (globals.css의 html[data-font])
  */
 export function FontSizeToggle() {
@@ -21,8 +21,7 @@ export function FontSizeToggle() {
     if (now === "1" || now === "2") setLevel(now);
   }, []);
 
-  const next = () => {
-    const value = LEVELS[(LEVELS.indexOf(level) + 1) % LEVELS.length];
+  const pick = (value: Level) => {
     setLevel(value);
     // CSS 파일을 거치지 않고 html에 바로 적용 (스타일 캐시와 상관없이 즉시 바뀜)
     const html = document.documentElement;
@@ -32,20 +31,26 @@ export function FontSizeToggle() {
   };
 
   const names = en ? ["Default", "Large", "Extra large"] : ["기본", "크게", "아주 크게"];
-  const current = Number(level);
+  // 메뉴 안 한 줄: 이름 + 세 단계 중 고르기 (지금 크기를 바로 보여 줌)
   return (
-    <button
-      type="button"
-      onClick={next}
-      aria-label={en ? `Text size: ${names[current]}. Tap to change` : `글자 크기: ${names[current]}. 눌러서 바꾸기`}
-      title={en ? "Text size" : "글자 크기"}
-      className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-surface/80 px-2.5 text-foreground backdrop-blur-sm transition-colors hover:border-ink-faint hover:bg-surface"
-    >
-      <span aria-hidden className="font-display font-extrabold leading-none" style={{ fontSize: 13 }}>{en ? "A" : "가"}</span>
-      <span aria-hidden className="font-display font-extrabold leading-none" style={{ fontSize: 17 }}>{en ? "A" : "가"}</span>
-      <span aria-hidden className="ml-0.5 flex gap-0.5">
-        {LEVELS.map((l, i) => <span key={l} className={`size-1 rounded-full ${i <= current ? "bg-jade-ink" : "bg-line"}`} />)}
-      </span>
-    </button>
+    <div className="flex items-center justify-between gap-3">
+      <span className="text-sm font-semibold text-foreground">{en ? "Text size" : "글자 크기"}</span>
+      <div role="radiogroup" aria-label={en ? "Text size" : "글자 크기"} className="inline-flex rounded-full border border-line bg-background p-0.5">
+        {LEVELS.map((l, i) => (
+          <button
+            key={l}
+            type="button"
+            role="radio"
+            aria-checked={level === l}
+            aria-label={names[i]}
+            onClick={() => pick(l)}
+            className={`inline-flex h-8 min-w-9 items-center justify-center rounded-full px-2 font-display font-extrabold leading-none transition-colors ${level === l ? "bg-foreground text-background" : "text-muted hover:text-foreground"}`}
+            style={{ fontSize: [13, 16, 19][i] }}
+          >
+            {en ? "A" : "가"}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

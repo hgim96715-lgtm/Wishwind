@@ -1,6 +1,5 @@
 "use client";
 
-import { FontSizeToggle } from "@/components/common/FontSizeToggle";
 import Link from "@/i18n/Link";
 import { usePathname } from "next/navigation";
 import { LuHeartHandshake } from "react-icons/lu";
@@ -38,7 +37,6 @@ export function HelpBar({ accountLink }: { accountLink?: React.ReactNode }) {
   return (
     <div className={`mx-auto w-full max-w-5xl items-center justify-end gap-2 px-6 pt-6 ${hasMobileHeader ? "hidden md:flex" : "flex"} ${onScene ? "absolute inset-x-0 top-0 z-30" : ""}`}>
       <HomeLangProvider>
-        <FontSizeToggle />
         <LangSwitch />
         {/* 낮·밤은 PC에서만 머리말에, 모바일은 메뉴 안에 */}
         <span className="hidden md:inline-flex"><ThemeToggle /></span>
