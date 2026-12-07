@@ -876,3 +876,7 @@ html:has(.home-scene) body { background-color: transparent; background-image: no
 
 html[data-font="1"] { font-size: 112.5%; }
 html[data-font="2"] { font-size: 125%; }
+
+.reel-first { display: none; }
+:root[data-from="ig"] .reel-first { display: block; }
+:root[data-from="ig"] .reel-normal { display: none; }

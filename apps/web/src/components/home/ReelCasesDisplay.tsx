@@ -60,7 +60,7 @@ function occurredYear(iso: string | null): string | null {
   return new Date(iso).getFullYear().toString();
 }
 
-export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
+export function ReelCasesDisplay({ items, titleId = "reel-cases-title" }: { items: ReelItem[]; titleId?: string }) {
   const { lang } = useLang();
   const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
@@ -68,10 +68,10 @@ export function ReelCasesDisplay({ items }: { items: ReelItem[] }) {
   }, [items.length]);
 
   return (
-    <section aria-labelledby="reel-cases-title" className="mb-16 md:mb-24">
+    <section aria-labelledby={titleId} className="mb-16 md:mb-24">
       <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
         <div>
-          <h2 id="reel-cases-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">
+          <h2 id={titleId} className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">
             {lang === "en" ? "Cases in our videos" : "영상으로 다룬 사건"}
           </h2>
           <p className="mt-1.5 text-sm text-muted">{lang === "en" ? "Pick up where the video left off." : "영상에서 본 사건을 이어서 읽어 보세요."}</p>

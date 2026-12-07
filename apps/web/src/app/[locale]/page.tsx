@@ -33,6 +33,11 @@ export default function Home() {
           <Suspense fallback={null}>
             <TodayMemorial />
           </Suspense>
+          <div className="reel-first">
+            <Suspense fallback={<ReelCasesSkeleton />}>
+              <ReelCases titleId="reel-cases-title-first" />
+            </Suspense>
+          </div>
           <Suspense fallback={null}>
             <WeeklyCaseFile />
           </Suspense>
@@ -40,9 +45,11 @@ export default function Home() {
       }
     >
       {/* 릴스를 보고 온 사람이 방금 본 사건을 바로 찾는 곳 */}
-      <Suspense fallback={<ReelCasesSkeleton />}>
-        <ReelCases />
-      </Suspense>
+      <div className="reel-normal">
+        <Suspense fallback={<ReelCasesSkeleton />}>
+          <ReelCases />
+        </Suspense>
+      </div>
 
       {/* 오늘의 기념일 or 대표 사건 카드 */}
       <Suspense fallback={<section aria-label="바라몽의 이야기" className="mb-16 md:mb-24"><DidYouKnowHeading isToday={false} /><DidYouKnowSkeleton /></section>}>
