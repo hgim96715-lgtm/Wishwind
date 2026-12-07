@@ -5,10 +5,12 @@ import { ZodPipe } from '../common/pipes/zod-validation.pipe.js';
 import { CasesService } from './cases.service.js';
 import { listCasesSchema, type ListCasesQuery } from './dto/cases.dto.js';
 import { translationLocale } from '../translations/case-translation.content.js';
+import { CaseAudioService } from './audio/case-audio.service.js';
+import type { ListenSource } from './audio/case-audio.text.js';
 
 @Controller('cases')
 export class CasesController {
-  constructor(private readonly cases: CasesService) {}
+  constructor(private readonly cases: CasesService, private readonly audio: CaseAudioService) {}
 
   @Get()
   list(@Query(new ZodPipe(listCasesSchema)) query: ListCasesQuery, @Query('locale') locale?: string) {
@@ -58,8 +60,20 @@ export class CasesController {
     return this.cases.homeFeatured(translationLocale(locale));
   }
 
+  /** 사건 소리로 듣기 MP3. 주소에 버전(?v=hash)을 붙여 부르므로 오래 캐시해도 됨 */
+  @Get(':slug/audio')
+  async audioFile(@Param('slug') slug: string, @Res() res: Response) {
+    const { hash, bytes } = await this.audio.read(slug);
+    res.set({ 'Content-Type': 'audio/mpeg', 'Content-Length': String(bytes.length), 'Cache-Control': 'public, max-age=86400', ETag: `"${hash}"`, 'Accept-Ranges': 'none' });
+    res.send(bytes);
+  }
+
   @Get(':slug')
-  detail(@Param('slug') slug: string, @Query('locale') locale?: string) {
-    return this.cases.findBySlug(slug, translationLocale(locale));
+  async detail(@Param('slug') slug: string, @Query('locale') locale?: string) {
+    const loc = translationLocale(locale);
+    const detail = await this.cases.findBySlug(slug, loc);
+    // 음성은 한국어만. 지금 글과 같은 글로 만든 파일이 있을 때만 버전을 알려 줌
+    const audioVersion = loc ? null : await this.audio.versionFor(detail.id, detail as unknown as ListenSource);
+    return { ...detail, audioVersion };
   }
 }

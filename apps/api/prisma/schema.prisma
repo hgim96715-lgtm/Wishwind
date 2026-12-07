@@ -201,6 +201,7 @@ model Case {
   changes                 CaseChange[]
   weeklyPicks             WeeklyPick[]
   translations            CaseTranslation[]
+  audio                   CaseAudio[]
 
   @@index([isPublished, occurredAt(sort: Desc)])
   @@index([reviewStatus])
@@ -1097,4 +1098,18 @@ model AdminLoginAttempt {
 
   @@index([createdAt])
   @@map("admin_login_attempts")
+}
+
+/// 사건 소리로 듣기 음성 파일 (R2). hash는 읽을 글의 해시라 글이 바뀌면 다시 만듦
+model CaseAudio {
+  caseId    String   @map("case_id") @db.Uuid
+  locale    String   @db.VarChar(5)
+  hash      String   @db.VarChar(16)
+  key       String   @db.VarChar(200)
+  chars     Int
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@id([caseId, locale])
+  @@map("case_audio")
 }

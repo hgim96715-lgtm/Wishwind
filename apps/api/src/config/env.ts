@@ -32,6 +32,10 @@ export const envSchema = z
     NEWS_SYNC_ENABLED: z.stringbool().default(true),
     /** 공개 사건 본문을 Claude로 영어 번역해 저장 (ANTHROPIC_API_KEY 필요). 15분마다 영상 사건부터 */
     CASE_TRANSLATION_ENABLED: z.stringbool().default(true),
+    /** 사건 소리로 듣기: Google Cloud Text-to-Speech API 키. 비우면 음성을 만들지 않음 (R2_BUCKET 필요) */
+    GOOGLE_TTS_API_KEY: optional(z.string().min(1)),
+    /** 한국어 목소리 (Chirp 3: HD) */
+    GOOGLE_TTS_VOICE_KO: z.string().default('ko-KR-Chirp3-HD-Aoede'),
     /** 예약 작업이 새 사건 파일을 넣는 폴더. API가 10분마다 비공개 초안으로 가져옴 */
     CASE_INBOX_DIR: z.string().default('prisma/imports/inbox'),
     /** '사건 파일 올리기' API 키. 비우면 그 기능은 꺼짐 (배포 서버에서 새벽 수집을 받을 때 씀) */

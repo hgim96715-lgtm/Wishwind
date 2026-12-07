@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ActionForm, Button } from "@/components/admin/ActionForm";
-import { publishCase, runTranslations } from "@/app/admin/actions";
+import { publishCase, runTranslations, runCaseAudio } from "@/app/admin/actions";
 import { Badge, Empty, ErrorBox, FilterTabs, PageTitle, Skeleton, inputClass } from "@/components/admin/ui";
 import { REVIEW_COLOR, REVIEW_LABEL, formatDateTime } from "@/lib/admin/labels";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
@@ -22,6 +22,7 @@ export default function AdminCasesPage({ searchParams }: PageProps<"/admin/cases
       />
       <Suspense fallback={null}>
         <TranslationQueue />
+          <AudioQueue />
       </Suspense>
       <Suspense fallback={<Skeleton />}>
         {searchParams.then((sp) => (
@@ -56,6 +57,29 @@ async function TranslationQueue() {
       {data.pending.length > 0 && (
         <p className="mt-2 line-clamp-2 text-xs text-subtle">다음 차례: {data.pending.slice(0, 6).map((p) => p.title).join(" · ")}</p>
       )}
+    </section>
+  );
+}
+
+/** 사건 소리로 듣기 음성(Google Chirp 3: HD) 만든 현황. 매달 100만 자까지 무료 */
+async function AudioQueue() {
+  const data = await adminGet<{ configured: boolean; total: number; made: number; chars: number }>("/case-audio").catch(() => null);
+  if (!data) return null;
+  return (
+    <section className="mb-5 rounded-lg border border-line bg-surface p-4 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p>
+          <strong>소리로 듣기</strong>{" "}
+          {!data.configured
+            ? <span className="text-clay-ink">GOOGLE_TTS_API_KEY 또는 R2 설정이 없어 음성을 만들지 않습니다.</span>
+            : <span className="text-subtle">음성 {data.made}/{data.total}건 · 지금까지 {data.chars.toLocaleString("ko-KR")}자 · 30분마다 영상 사건부터 자동으로 만듭니다</span>}
+        </p>
+        {data.configured && data.made < data.total && (
+          <ActionForm action={runCaseAudio} inline>
+            <Button>지금 10건 만들기</Button>
+          </ActionForm>
+        )}
+      </div>
     </section>
   );
 }

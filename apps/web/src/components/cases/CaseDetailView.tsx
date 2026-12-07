@@ -117,7 +117,7 @@ export async function CaseDetailView({ slug }: { slug: string }) {
           <CaseActions slug={data.slug} title={data.title} />
         </div>
         <div className="mt-3">
-          <ListenButton lang={locale === "en" ? "en" : "ko"} text={listenText(data, locale)} />
+          <ListenButton slug={data.slug} version={locale === "en" ? null : data.audioVersion} />
         </div>
       </header>
 
@@ -622,15 +622,3 @@ function Empty({ children }: { children: React.ReactNode }) {
 }
 
 
-/** 소리로 듣기에 읽을 글: 제목 → 요약 → 개요 → 타임라인 (괄호 속 출처 표시는 빼고 읽음) */
-function listenText(data: CaseDetail, locale: Locale) {
-  const en = locale === "en";
-  const timeline = data.timeline.map((e) => [formatCaseDate(e.occurredAt, e.occurredAtPrecision, "UTC", locale), e.title, e.description].filter(Boolean).join(". "));
-  return [
-    data.title,
-    data.summary,
-    data.overview,
-    timeline.length ? (en ? "Timeline." : "사건 흐름입니다.") : null,
-    ...timeline,
-  ].filter(Boolean).join("\n").replace(/\[[^\]]*\]/g, "");
-}

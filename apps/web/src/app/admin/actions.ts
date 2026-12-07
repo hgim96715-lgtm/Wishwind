@@ -159,6 +159,10 @@ export async function runTranslations() {
   return runCase(() => adminSend("/translations/run?limit=10", "POST"), "번역을 시작했습니다. 사건마다 1분 안팎 걸립니다.");
 }
 
+export async function runCaseAudio() {
+  return runCase(() => adminSend("/case-audio/run", "POST"), "음성 만들기를 시작했습니다. 사건마다 30초 안팎 걸립니다.");
+}
+
 export async function publishCase(id: string, published: boolean, slug?: string) {
   return runCase(
     () => adminSend(`/cases/${id}/publish`, "POST", { published }),
