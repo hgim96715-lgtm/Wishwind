@@ -63,7 +63,7 @@
   .wk-folder { padding: .5rem; }
   .wk-paper { gap: 1.1rem; padding: 1.1rem 1rem 1rem; }
   .wk-title { margin-top: .55rem; font-size: 1.45rem; }
-  .wk-summary { margin-top: .6rem; font-size: .88rem; line-height: 1.7; -webkit-line-clamp: 2; }
+  .wk-summary { margin-top: .6rem; font-size: .88rem; line-height: 1.7; display: block; overflow: visible; }
   .wk-note { margin-top: .7rem; padding: .5rem .75rem; font-size: .84rem; line-height: 1.6; }
   .wk-actions { padding-top: .9rem; }
   .wk-open, .wk-share { min-height: 40px; }
