@@ -64,17 +64,15 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
 
   const copyLink = async () => {
     const url = `${/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? window.location.origin : "https://wishwind.org"}${en ? "/en" : ""}/weekly?utm_source=weekly`;
-    const title = `${en ? "This week's case file" : "이번 주의 사건 파일"}: ${pick.case.title}`;
-    const text = `${title}\nQ. ${pick.question}`;
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
       try {
-        await navigator.share({ title, text, url });
+        await navigator.share({ url });
         return;
       } catch (e) {
         if (e instanceof DOMException && e.name === "AbortError") return;
       }
     }
-    const ok = await copyText(`${text}\n${url}`);
+    const ok = await copyText(url);
     if (!ok) {
       setError(en ? "Couldn't copy the link." : "링크를 복사하지 못했습니다.");
       return;
