@@ -359,14 +359,15 @@ function CaseTechniques({ slug, locale }: { slug: string; locale: Locale }) {
       <h3 className="text-sm font-semibold">{tx.techTitle}</h3>
       {techs.map((t) => (
         <details key={t.id} className="group rounded-xl bg-background/60 p-4">
-          <summary className="flex cursor-pointer list-none items-start gap-3">
-            <span className="mt-0.5 shrink-0 rounded-md bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-jade-ink">{t.badge}</span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold leading-snug">{t.title}</span>
-              <span className="mt-1 block text-sm leading-6 text-muted">{t.definition}</span>
+          {/* 위 줄: 분류 · 더 보기, 아래: 제목·설명을 칸 전체 폭으로 (글자를 키워도 세로로 좁아지지 않게) */}
+          <summary className="cursor-pointer list-none">
+            <span className="flex items-center justify-between gap-3">
+              <span className="rounded-md bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-jade-ink">{t.badge}</span>
+              <span aria-hidden className="text-xs text-subtle group-open:hidden">{tx.more}</span>
+              <span aria-hidden className="hidden text-xs text-subtle group-open:inline">{tx.less}</span>
             </span>
-            <span aria-hidden className="mt-1 text-xs text-subtle group-open:hidden">{tx.more}</span>
-            <span aria-hidden className="mt-1 hidden text-xs text-subtle group-open:inline">{tx.less}</span>
+            <span className="mt-2 block font-semibold leading-snug break-keep">{t.title}</span>
+            <span className="mt-1 block text-sm leading-6 text-muted break-keep">{t.definition}</span>
           </summary>
           <p className="mt-3 text-sm leading-7 text-muted">{t.detail}</p>
           {t.link && (
