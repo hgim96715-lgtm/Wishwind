@@ -39,7 +39,7 @@ export default function InstagramPage() {
         </Card>
         <Card>
           <h2 className="font-semibold">게시물 관리</h2>
-          <p className="mt-1 text-sm text-muted">게시물을 기록하고 수정하며 올린 날의 사이트 방문을 확인합니다.</p>
+          <p className="mt-1 text-sm text-muted">게시물을 기록하고 연도와 월별로 확인하거나 수정합니다.</p>
           <Link href="/admin/instagram/manage" className="mt-3 inline-block text-xs font-medium text-jade-ink hover:opacity-70">게시물 관리 열기</Link>
         </Card>
         <Card>

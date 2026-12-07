@@ -6,7 +6,7 @@ import { InstagramAudienceView } from "@/components/admin/InstagramAudienceView"
 import { InstagramPostFields } from "@/components/admin/InstagramPostFields";
 import { Card, Empty, ErrorBox, PageTitle, Skeleton } from "@/components/admin/ui";
 import { AdminApiError, adminGet } from "@/lib/admin/session";
-import type { AdminCaseList, Analytics, InstagramPosts } from "@/lib/admin/types";
+import type { AdminCaseList, InstagramPosts } from "@/lib/admin/types";
 
 export const metadata: Metadata = { title: "게시물 관리" };
 const KIND_LABEL = { STORY: "스토리", FEED: "피드", REEL: "릴스" } as const;
@@ -15,7 +15,7 @@ function todayInKst() { return new Date(Date.now() + 9 * 3_600_000).toISOString(
 export default function ManageInstagramPage() {
   return (
     <>
-      <PageTitle title="게시물 관리" description="게시물을 직접 기록하고 기존 릴스와 사건을 연결합니다. 올린 날의 사이트 방문도 확인할 수 있습니다." />
+      <PageTitle title="게시물 관리" description="게시물을 직접 기록하고 기존 릴스와 사건을 연결합니다. 기록은 연도와 월별로 확인할 수 있습니다." />
       <div className="space-y-8"><Suspense fallback={<Skeleton />}><Records /></Suspense></div>
     </>
   );
@@ -23,49 +23,29 @@ export default function ManageInstagramPage() {
 
 async function Records() {
   let data: InstagramPosts;
-  let daily: Analytics["daily"] = [];
   let cases: { slug: string; title: string }[] = [];
   let sync: { configured: boolean } | null = null;
   try {
     data = await adminGet<InstagramPosts>("/instagram/posts");
     sync = await adminGet<{ configured: boolean }>("/instagram/sync").catch(() => null);
-    daily = (await adminGet<Analytics>("/analytics?days=60").catch(() => null))?.daily ?? [];
     cases = ((await adminGet<AdminCaseList>("/cases?published=true").catch(() => null))?.items ?? []).map((c) => ({ slug: c.slug, title: c.title }));
   } catch (error) {
     if (error instanceof AdminApiError) return <ErrorBox message={error.message} />;
     throw error;
   }
   const today = todayInKst();
-  const viewsByDay = new Map(daily.map((d) => [d.day, d.views]));
-  const avgViews = daily.length > 0 ? daily.reduce((n, d) => n + d.views, 0) / daily.length : 0;
+  const groups = new Map<string, Map<string, InstagramPosts["items"]>>();
+  for (const post of [...data.items].sort((a, b) => b.postedOn.localeCompare(a.postedOn))) {
+    const year = post.postedOn.slice(0, 4);
+    const month = post.postedOn.slice(5, 7);
+    if (!groups.has(year)) groups.set(year, new Map());
+    const months = groups.get(year)!;
+    if (!months.has(month)) months.set(month, []);
+    months.get(month)!.push(post);
+  }
+  const years = [...groups.entries()];
   return (
     <>
-      <section>
-        <h2 className="text-lg font-semibold">올린 날 사이트 방문</h2>
-        <p className="mt-1 text-sm text-muted">게시 당일 사이트 조회수를 최근 60일 하루 평균과 비교합니다. 게시물이 방문을 일으켰다는 뜻은 아닙니다.</p>
-        <div className="mt-3 space-y-2">
-          {data.items.slice(0, 10).map((p) => {
-            const views = viewsByDay.get(p.postedOn);
-            const diff = views !== undefined && avgViews > 0 ? Math.round(((views - avgViews) / avgViews) * 100) : null;
-            return (
-              <div key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border border-line px-3 py-2 text-sm">
-                <span className="text-xs text-subtle tabular-nums">{p.postedOn}</span>
-                <span className="min-w-0 flex-1 truncate">{p.title}</span>
-                <span className="text-xs tabular-nums text-muted">
-                  {views === undefined ? "기록 없음" : `${views.toLocaleString("ko-KR")}회`}
-                  {diff !== null && (
-                    <span className={diff >= 0 ? "ml-2 text-jade-ink" : "ml-2 text-clay-ink"}>
-                      평균보다 {diff >= 0 ? "+" : ""}{diff}%
-                    </span>
-                  )}
-                </span>
-              </div>
-            );
-          })}
-          {data.items.length === 0 && <Empty>기록한 게시물이 없습니다.</Empty>}
-        </div>
-      </section>
-
       <details className="rounded-xl border border-line bg-surface p-5">
         <summary className="cursor-pointer font-semibold">게시물 직접 기록하기</summary>
         <p className="mt-1 text-sm text-muted">
@@ -82,8 +62,18 @@ async function Records() {
 
       <section>
         <h2 className="text-lg font-semibold">기록한 게시물</h2>
-        <div className="mt-3 space-y-2">
-          {data.items.map((p) => (
+        <p className="mt-1 text-sm text-muted">연도와 월을 열어 기록을 확인합니다. 최근 기록이 먼저 표시됩니다.</p>
+        {years.length === 0 && <div className="mt-3"><Empty>기록한 게시물이 없습니다.</Empty></div>}
+        <div className="mt-3 space-y-3">
+          {years.map(([year, months], yearIndex) => (
+            <details key={year} open={yearIndex === 0} className="rounded-xl border border-line bg-surface p-4">
+              <summary className="cursor-pointer font-semibold">{year}년 · {[...months.values()].reduce((sum, posts) => sum + posts.length, 0)}건</summary>
+              <div className="mt-3 space-y-3">
+                {[...months.entries()].map(([month, posts], monthIndex) => (
+                  <details key={month} open={yearIndex === 0 && monthIndex === 0} className="rounded-lg border border-line p-3">
+                    <summary className="cursor-pointer text-sm font-semibold">{Number(month)}월 · {posts.length}건</summary>
+                    <div className="mt-3 space-y-2">
+          {posts.map((p) => (
             <Card key={p.id}>
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -119,6 +109,12 @@ async function Records() {
                 </div>
               </details>
             </Card>
+          ))}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </details>
           ))}
         </div>
       </section>
