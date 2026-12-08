@@ -124,7 +124,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.3rem, 5vw, 4.6rem);
+  font-size: clamp(2.6rem, 6.4vw, 6rem);
   line-height: 1.12;
   letter-spacing: -.035em;
   word-break: keep-all;
@@ -181,7 +181,7 @@
   .story-names { inset: 63% 0 22% 0; }
   .story-names span:nth-child(2n) { display: none; }
   .story-beat { top: 6.5rem; translate: none; }
-  .story-title { font-size: clamp(2rem, 9vw, 3rem); }
+  .story-title { font-size: clamp(2.2rem, 11vw, 3.4rem); }
   .story-sub { font-size: .92rem; line-height: 1.75; }
   }
 
