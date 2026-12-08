@@ -73,4 +73,17 @@
   .wk-choice, .wk-result { min-height: 44px; padding: .45rem .75rem; font-size: .88rem; }
   .wk-count { margin-top: .7rem; }
   .wk-after { margin-top: .8rem; padding-top: .8rem; }
+  /* 모바일: 고르는 질문을 위로 올리고, 요약은 3줄로 줄임 (스크롤 한 번 안에 질문이 보이게) */
+  .wk-paper { display: flex; flex-direction: column; gap: .5rem; }
+  .wk-case { display: contents; }
+  .wk-stamp { order: 1; }
+  .wk-title { order: 2; }
+  .wk-title { margin-top: .3rem; }
+  .wk-meta { order: 3; margin-top: 0; }
+  .wk-q { order: 4; margin: 1rem 0 .6rem; }
+  .wk-summary { order: 5; margin-top: 0; display: -webkit-box; -webkit-line-clamp: 3; overflow: hidden; }
+  .wk-note { display: none; }
+  .wk-actions { order: 6; padding-top: 0; }
+  .wk-actions > * { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
 }
+
