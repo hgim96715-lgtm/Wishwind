@@ -15,3 +15,6 @@ export const INSTAGRAM_URL = "https://www.instagram.com/wishwind.official/";
 
 /** 위시윈드 공식 유튜브 채널 */
 export const YOUTUBE_URL = "https://www.youtube.com/channel/UCKQV-Y0KekWMjfVbgWLasvA";
+
+/** 후원 페이지 주소 (토스·카카오페이·Buy Me a Coffee 등). 비어 있으면 푸터에 응원 링크를 보이지 않음 */
+export const SUPPORT_URL = process.env.NEXT_PUBLIC_SUPPORT_URL ?? "";

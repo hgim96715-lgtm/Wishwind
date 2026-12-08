@@ -6,14 +6,14 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useEffect, useState } from "react";
-import { LuArrowRight, LuHeartHandshake, LuX, LuMenu, LuMail, LuFileSearch, LuSearch, LuNewspaper, LuHistory, LuBookOpen } from "react-icons/lu";
+import { LuArrowRight, LuHeart, LuHeartHandshake, LuX, LuMenu, LuMail, LuFileSearch, LuSearch, LuNewspaper, LuHistory, LuBookOpen } from "react-icons/lu";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { LangSwitch } from "@/components/common/LangSwitch";
 import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
 import { RoomBlades } from "@/components/home/RoomBlades";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
-import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
+import { INSTAGRAM_URL, SUPPORT_URL, YOUTUBE_URL } from "@/lib/site";
 import { useT } from "@/i18n/client";
 
 const KO = {
@@ -292,6 +292,12 @@ export function HomeFooter() {
             <LuMail aria-hidden="true" className="size-4" />
             <span>{t.contact}</span>
           </a>
+          {SUPPORT_URL && (
+            <a href={SUPPORT_URL} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-2 font-semibold text-brand-fg transition-colors hover:text-foreground">
+              <LuHeart aria-hidden="true" className="size-4" />
+              <span>{lang === "ko" ? "위시윈드 응원하기" : "Support Wishwind"}</span>
+            </a>
+          )}
           <Link href="/principles" className="transition-colors hover:text-foreground">{lang === "ko" ? "운영 원칙" : "Principles"}</Link>
           <Link href="/privacy" className="transition-colors hover:text-foreground">{lang === "ko" ? "개인정보처리방침" : "Privacy"}</Link>
           <p className="text-subtle md:ml-auto">© Wishwind</p>
