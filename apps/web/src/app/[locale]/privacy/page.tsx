@@ -100,6 +100,9 @@ function DefaultPrivacyPolicy() {
         권한을 철회할 수 있습니다. 권한을 철회하면 자동 수집이 중단되며 저장된 자료의 삭제는 관리실 연결 해제 또는 문의를 통해 요청할 수 있습니다.
       </p>
       <p className="mt-2 text-muted">
+        Google 사용자 데이터 보호: 인증 갱신 토큰은 AES-256-GCM으로 암호화해 저장하며 암호화 키는 데이터베이스와 분리된 서버 환경변수에 둡니다. 모든 통신은 HTTPS(전송 구간 암호화)로 이루어지고, 연결·해제와 통계 조회는 관리자 로그인을 거친 관리자만 할 수 있습니다. 받는 정보는 채널·영상 정보와 집계 통계뿐이며 시청자 개인을 식별하는 정보는 받지 않습니다. 이 정보는 광고, 판매, 일반 AI·머신러닝 모델 학습에 사용하지 않고 관리실의 성과 분석 외의 목적으로 쓰지 않습니다.
+      </p>
+      <p className="mt-2 text-muted">
         Google API를 통해 받은 정보의 사용 및 다른 앱으로의 이전은 제한적 사용 요건을 포함한{" "}
         <a href="https://developers.google.com/terms/api-services-user-data-policy" className="font-semibold text-jade-ink hover:text-foreground" target="_blank" rel="noopener noreferrer">Google API 서비스 사용자 데이터 정책</a>을 따릅니다.
       </p>
@@ -164,6 +167,9 @@ function EnglishPrivacyPolicy() {
         deletes the stored token and statistics. Access can also be revoked in your Google account&apos;s{" "}
         <a href="https://myaccount.google.com/connections" className="font-semibold text-jade-ink hover:text-foreground" target="_blank" rel="noopener noreferrer">third-party connections</a>.
         Revoking stops automatic collection; deletion of stored data can be requested by disconnecting in the admin room or by contacting us.
+      </p>
+      <p className="mt-2 text-muted">
+        Protection of Google user data: the refresh token is stored encrypted with AES-256-GCM, and the encryption key is kept in a server environment variable separate from the database. All traffic uses HTTPS (encryption in transit), and connecting, disconnecting and viewing statistics are available only to the administrator after signing in. We receive only channel and video information and aggregate statistics, never information that identifies individual viewers. This data is not used for advertising, sold, or used to train general AI or machine-learning models, and is used only for performance analysis in the admin room.
       </p>
       <p className="mt-2 text-muted">
         Use and transfer of information received from Google APIs follows the{" "}
