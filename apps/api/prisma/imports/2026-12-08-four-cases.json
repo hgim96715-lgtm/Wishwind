@@ -1,0 +1,460 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "haejun-law-seoulland-parking-accident",
+      "content": {
+        "title": "하준이 주차장 차량 미끄러짐 사고 (하준이법)",
+        "summary": "2017년 10월 서울랜드 주차장에서 경사로를 따라 굴러 내려온 빈 SUV에 다섯 살 하준이가 숨지고, 어머니의 입법 활동 끝에 경사진 주차장의 고임목 설치를 의무화한 하준이법이 만들어진 사건",
+        "overview": "2017년 10월 1일, 다섯 살 최하준 군은 아버지와 어머니 고유미 씨, 세 살배기 동생과 함께 서울랜드로 나들이를 갔습니다. 가족이 동문 주차장에 도착해 아버지가 트렁크에서 카메라를 꺼내는 사이, 경사진 주차장에 세워져 있던 SUV 한 대가 비탈을 따라 수십 미터를 굴러 내려와 하준이와 어머니를 뒤에서 들이받았습니다. 운전석은 비어 있었습니다. 하준이는 사고 한 시간쯤 뒤 숨졌습니다.\n\n어머니는 아들을 숨지게 한 사고가 다른 아이에게는 일어나지 않게 하겠다며 법을 바꾸는 일에 나섰습니다. 국민청원과 편지로 호소해 정부가 대책을 내놓았지만, 사고 뒤 2년이 가까워지도록 주차장의 안전 시설은 달라진 것이 없었습니다. 어머니는 시민단체 '정치하는엄마들'과 손을 잡고 국회를 오갔고, 다른 아이들은 친정과 지인에게 맡겨 가며 법안이 처리되기를 기다렸습니다.\n\n무소속 이용호 의원이 개정안을 대표 발의했고, 발의 넉 달 만인 2019년 11월 25일 국회 교통법안심사소위원회를 통과했습니다. 12월 10일에는 본회의에서 민식이법과 함께 처리됐습니다. 고유미 씨는 주차장에 안내판을 세우고 안전장치를 다는 일 하나에 2년이 넘게 걸렸다고 말했습니다.\n\n하준이법으로 불리는 개정 주차장법은 그해 12월 24일 공포되어 2020년 6월 25일부터 시행됐습니다. 경사진 주차장에는 고임목 같은 미끄럼 방지시설과 미끄럼 주의 안내표지를 두어야 하고, 이미 있던 경사진 주차장도 그해 12월 26일까지 갖추도록 했습니다. 시장·군수·구청장은 매년 한 번 이상 점검하고 3년마다 안전관리 실태를 조사하며, 주차 대수가 400대를 넘는 새 주차장에는 과속방지턱과 일시정지선 같은 보행 안전시설도 두어야 합니다.\n\n법이 만들어졌다고 습관이 곧바로 바뀐 것은 아니었습니다. 법이 통과된 뒤 한 매체가 인천 계양구에서 세워진 차량 486대를 직접 살폈더니 고임목을 괸 차는 단 한 대뿐이었습니다. 사이드 브레이크를 걸면 되지 않느냐고 되묻는 시민도 있었습니다. 하준이의 이름을 딴 법은 그렇게 경사진 주차장마다 놓인 고임목과 안내표지판으로 남았습니다.",
+        "victimCountNote": "사망 1명",
+        "country": "KR",
+        "category": "OTHER",
+        "status": "SOLVED",
+        "location": "서울랜드 동문 주차장",
+        "occurredAt": "2017-10-01",
+        "occurredAtPrecision": "DAY",
+        "solvedAt": "2020-06-25",
+        "timeline": [
+          {
+            "occurredAt": "2017-10-01",
+            "occurredAtPrecision": "DAY",
+            "title": "서울랜드 주차장에서 빈 SUV가 굴러 내려와 하준이 사망",
+            "description": "경사진 주차장에 세워져 있던 SUV가 수십 미터를 미끄러져 내려와 하준이와 어머니를 들이받았습니다. 운전석은 비어 있었고, 하준이는 사고 한 시간쯤 뒤 숨졌습니다."
+          },
+          {
+            "occurredAt": "2019-11-25",
+            "occurredAtPrecision": "DAY",
+            "title": "국회 교통법안심사소위원회 통과",
+            "description": "이용호 의원이 대표 발의한 주차장법 개정안이 발의 넉 달 만에 소위원회를 넘었습니다."
+          },
+          {
+            "occurredAt": "2019-12-10",
+            "occurredAtPrecision": "DAY",
+            "title": "국회 본회의 통과",
+            "description": "하준이법이 민식이법과 함께 본회의에서 처리됐습니다."
+          },
+          {
+            "occurredAt": "2020-06-25",
+            "occurredAtPrecision": "DAY",
+            "title": "하준이법 시행",
+            "description": "경사진 주차장에 고임목 등 미끄럼 방지시설과 주의 안내표지를 두는 것이 의무가 됐습니다."
+          },
+          {
+            "occurredAt": "2020-12-26",
+            "occurredAtPrecision": "DAY",
+            "title": "기존 경사진 주차장의 설치 기한",
+            "description": "이미 운영 중이던 경사진 주차장도 이날까지 미끄럼 방지시설과 안내표지를 갖춰야 했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "최하준",
+            "age": 5,
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "가족과 서울랜드에 나들이를 갔다가 주차장에서 변을 당했습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "경사진 곳에 차를 세울 때 고임목을 괴는 일이 습관이 되려면 무엇이 필요할까요?"
+          },
+          {
+            "question": "아이들이 오가는 주차장에서 사고를 줄이려면 운전자와 관리자는 각각 무엇을 할 수 있을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://futurechosun.com/archives/tag/%EA%B3%A0%EC%9C%A0%EB%AF%B8",
+          "title": "'세상 모든 하준이' 지키기 위해 싸우는 이유… \"엄마니까\"",
+          "publisher": "더나은미래(조선일보)",
+          "type": "NEWS",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://m.seoul.co.kr/news/2019/11/26/20191126500083",
+          "title": "법안으로 남은 여섯아이, 이대로 사라지나요",
+          "publisher": "서울신문",
+          "type": "NEWS",
+          "publishedAt": "2019-11-26",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://m.seoul.co.kr/news/2019/12/10/20191210500124",
+          "title": "민식이법, 하준이법 통과... \"아이들이 더이상 다치거나 사망하는 일 없길\"",
+          "publisher": "서울신문",
+          "type": "NEWS",
+          "publishedAt": "2019-12-10",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://m.boannews.com/html/detail.html?idx=89233",
+          "title": "국토부, 주차된 차량 미끄러짐 사고 미리 막는다",
+          "publisher": "보안뉴스",
+          "type": "NEWS",
+          "publishedAt": "2020-06-25",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.ibabynews.com/news/articleView.html?idxno=81694",
+          "title": "경사진 주차장 미끄럼 방지시설 의무화 등 안전기준 강화",
+          "publisher": "베이비뉴스",
+          "type": "NEWS",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.ibabynews.com/news/articleView.html?idxno=80901",
+          "title": "'하준이법' 통과 후, 운전자 인식은?…486대 중 단 1대만 고임목 설치",
+          "publisher": "베이비뉴스",
+          "type": "NEWS",
+          "accessedAt": "2026-12-08"
+        }
+      ],
+      "changes": [
+        {
+          "kind": "LAW",
+          "name": "하준이법 (주차장법 개정)",
+          "year": 2019,
+          "country": "KR",
+          "description": "경사진 주차장에 고임목 등 미끄럼 방지시설과 주의 안내표지를 두도록 의무화했습니다. 기존 주차장은 2020년 12월 26일까지 갖춰야 하고, 지방자치단체는 매년 1회 이상 점검하며 3년마다 안전관리 실태를 조사합니다.",
+          "sourceUrl": "https://m.boannews.com/html/detail.html?idx=89233",
+          "sourceTitle": "국토부, 주차된 차량 미끄러짐 사고 미리 막는다 (보안뉴스, 2020-06-25)"
+        }
+      ]
+    },
+    {
+      "slug": "dwan-sims-missing-wonderland-mall",
+      "content": {
+        "title": "디완 심스 실종 사건 (D'Wan Sims)",
+        "summary": "1994년 12월 미국 미시간주 리보니아의 쇼핑몰에서 네 살 디완 심스가 사라졌다고 신고됐지만, 보안 영상 어디에도 아이의 모습이 없었고 30년이 지난 지금까지 행방이 확인되지 않은 사건",
+        "overview": "1994년 12월 11일 일요일, 미시간주 리보니아의 원더랜드 몰은 크리스마스 쇼핑객으로 붐볐습니다. 네 살 디완 심스는 어머니 디완나 해리스와 함께 쇼핑을 나왔다고 합니다. 어머니는 타깃 매장과 몰 중앙을 잇는 복도를 걷던 중 아들이 갑자기 사라졌다고 경찰에 말했습니다.\n\n경찰은 몰과 주변 일대를 수색하고 보안 영상을 돌려 보았습니다. 그런데 영상에는 어머니가 몰 안을 걷는 모습은 있어도 디완은 어디에도 없었습니다. 당시 사건을 지켜본 경찰관은 영상을 모두 확인했지만 디완이 어머니와 함께 있는 장면은 끝내 보지 못했다고 기억합니다. 수사관들은 디완이 처음부터 몰에 들어온 적이 없다고 판단했고, 어머니는 끝까지 아들을 잃어버렸다는 이야기를 바꾸지 않았습니다.\n\n시간이 흘러 어머니는 노스캐롤라이나주 더럼으로 옮겨 살았고, 2020년 12월 7일 세상을 떠났습니다. 그보다 한 해 앞선 2019년 12월, 실종 25주기를 앞두고 한 남성이 경찰서를 찾아와 자신이 디완일지도 모른다고 말했습니다. 경찰은 실종 25주기인 12월 11일에 그의 DNA를 채취해 검사를 맡겼지만, 결과는 일치하지 않았습니다.\n\n디완이 마지막으로 입은 옷은 파란 겨울 점퍼 안에 여러 색 윈드브레이커, 짙은 남색 운동복 바지, FILA 낮은 운동화였습니다. 사건은 30년이 지난 지금도 종결되지 않았고, 디완은 미국 실종·착취 아동 센터(NCMEC)에 실종 아동으로 올라 있습니다. 리보니아 경찰은 그날의 기억이 잊히지 않았다며, 작은 단서라도 있다면 경찰서(734-466-2470)로 연락해 달라는 당부를 이어 가고 있습니다.",
+        "victimCountNote": "실종 1명",
+        "country": "US",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "미국 미시간주 리보니아 원더랜드 몰",
+        "occurredAt": "1994-12-11",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1994-12-11",
+            "occurredAtPrecision": "DAY",
+            "title": "원더랜드 몰에서 네 살 디완 실종 신고",
+            "description": "어머니는 쇼핑 도중 아들이 사라졌다고 신고했습니다. 몰 보안 영상에는 어머니의 모습만 있고 디완은 보이지 않았습니다."
+          },
+          {
+            "occurredAt": "2019-12-11",
+            "occurredAtPrecision": "DAY",
+            "title": "자신이 디완일지 모른다는 남성의 DNA 채취",
+            "description": "한 남성이 경찰을 찾아와 자신이 디완일지 모른다고 했고, 경찰은 실종 25주기에 DNA를 채취해 검사를 맡겼습니다."
+          },
+          {
+            "occurredAt": "2020-12-07",
+            "occurredAtPrecision": "DAY",
+            "title": "어머니 별세",
+            "description": "어머니는 노스캐롤라이나주 더럼에서 세상을 떠났습니다."
+          },
+          {
+            "occurredAt": "2021-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "DNA 검사 결과 일치하지 않음",
+            "description": "경찰은 2019년에 찾아온 남성의 DNA가 디완과 일치하지 않았으며 사건은 계속 열려 있다고 밝혔습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "디완 크리스천 심스",
+            "age": 4,
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "실종 당시 네 살이었고, 키 약 91센티미터에 몸무게 약 23킬로그램이었습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "쇼핑몰처럼 붐비는 곳에서 어린아이와 헤어지지 않으려면 가족은 어떤 약속을 해 둘 수 있을까요?"
+          },
+          {
+            "question": "수십 년이 지난 실종 사건에서 새 제보와 DNA 검사는 어떤 역할을 할 수 있을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/detroit/news/dwan-sims-missing-child-case-michigan-30-years-later",
+          "title": "D'Wan Sims, 4, was reported missing from Michigan mall Dec. 11, 1994. 30 years on, the case remains unsolved.",
+          "publisher": "CBS News Detroit",
+          "type": "NEWS",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://clickondetroit.com/news/local/2024/12/11/30-years-ago-dwan-sims-reported-missing-from-wonderland-mall-in-livonia",
+          "title": "29 years ago: D'Wan Sims reported missing from Wonderland Mall in Livonia",
+          "publisher": "WDIV Local 4 (ClickOnDetroit)",
+          "type": "NEWS",
+          "publishedAt": "2024-12-11",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.clickondetroit.com/news/local/2019/12/13/livonia-police-say-man-contacted-them-believing-he-could-be-dwan-sims-who-went-missing-25-years-ago/",
+          "title": "Livonia police say man contacted them believing he could be D'Wan Sims who went missing 25 years ago",
+          "publisher": "WDIV Local 4 (ClickOnDetroit)",
+          "type": "NEWS",
+          "publishedAt": "2019-12-13",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://fox2detroit.com/news/dna-doesnt-match-for-man-believing-he-was-dwan-sims-missing-for-27-years",
+          "title": "DNA doesn't match for man believing he was D'Wan Sims, missing for 27 years",
+          "publisher": "FOX 2 Detroit",
+          "type": "NEWS",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.missingkids.org/new-poster/NCMC/798503/1",
+          "title": "D'wan Christian Sims (Missing Since: December 11, 1994)",
+          "publisher": "National Center for Missing & Exploited Children",
+          "type": "OTHER",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://doenetwork.org/cases/834dmmi.html",
+          "title": "834DMMI - D'Wan Christian Sims",
+          "publisher": "Doe Network",
+          "type": "OTHER",
+          "accessedAt": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "slug": "hwaseong-third-murder-dna",
+      "content": {
+        "title": "화성 연쇄살인 3차 사건 (33년 만의 DNA)",
+        "summary": "1986년 12월 화성 태안읍에서 집 앞에서 사라진 20대 중반 주부가 넉 달 뒤 숨진 채 발견됐고, 33년이 지난 2019년 증거물에서 나온 DNA로 화성 연쇄살인의 범인이 특정된 사건",
+        "overview": "1986년 12월 12일, 경기도 화성군 태안읍 안녕리. 20대 중반의 주부 권 씨가 집 앞에서 자취를 감췄습니다. 그해 9월과 10월, 같은 읍내에서 두 여성이 잇따라 숨진 채 발견된 뒤였습니다. 권 씨가 사라지고 이틀 뒤에는 정남면 관항리 농수로에서 또 한 사람이 숨진 채 발견됐습니다.\n\n권 씨의 행방은 넉 달이 넘도록 알려지지 않았습니다. 이듬해 4월 23일, 안녕리 축대 아래에서 권 씨가 발견됐습니다. 양손은 스타킹으로 묶여 있었고 얼굴에는 속옷이 씌워져 있었습니다. 경찰은 이 사건을 화성 연쇄살인의 세 번째 사건으로 보았습니다. 이후 5년 동안 열 건이 이어졌지만 범인은 잡히지 않았고, 마지막 사건의 공소시효는 2006년 4월 2일에 끝났습니다.\n\n그리고 2019년, 33년 만에 사건이 다시 움직였습니다. 경찰은 오랜 시간이 지난 뒤 다시 감정하면 DNA가 나온 사례가 있다는 점에 주목해 그해 7월 15일 현장 증거물 일부를 국립과학수사연구원에 맡겼습니다. 9월 18일 경찰은 세 건의 증거물에서 나온 DNA와 일치하는 사람이 있다고 밝혔습니다. 그는 이미 다른 사건으로 무기징역을 살고 있던 이춘재 씨였고, 수형자의 DNA를 모아 두는 데이터베이스가 2010년부터 쌓여 온 덕분에 대조가 가능했습니다.\n\n10월 11일에는 3차 사건의 증거물에서도 같은 DNA가 검출됐다는 통보가 국과수에서 왔습니다. 그의 DNA가 나온 증거물은 3·4·5·7·9차 사건, 모두 다섯 건이 됐습니다. 그는 10월 2일 열네 건의 살인을 자백했고, 경찰은 11월 15일 화성 연쇄살인 열 건이 모두 그의 범행이라고 잠정 결론을 내렸습니다. 2020년 7월 2일 경찰은 살인 14건과 강간 9건을 최종 확인했습니다. 다만 공소시효가 모두 지나, 그는 화성 사건으로는 처벌받지 않습니다.\n\n권 씨가 사라진 지 33년 만에, 증거물에 남아 있던 DNA가 범인의 이름을 찾아냈습니다.",
+        "victimCountNote": "사망 1명",
+        "country": "KR",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "경기도 화성시 태안읍 안녕리 (당시 화성군)",
+        "occurredAt": "1986-12-12",
+        "occurredAtPrecision": "DAY",
+        "solvedAt": "2020-07-02",
+        "timeline": [
+          {
+            "occurredAt": "1986-12-12",
+            "occurredAtPrecision": "DAY",
+            "title": "태안읍 안녕리에서 주부 권 씨 실종",
+            "description": "20대 중반의 주부가 집 앞에서 사라졌고, 넉 달이 넘도록 행방을 알 수 없었습니다."
+          },
+          {
+            "occurredAt": "1987-04-23",
+            "occurredAtPrecision": "DAY",
+            "title": "안녕리 축대에서 시신 발견",
+            "description": "양손이 스타킹으로 묶이고 얼굴에 속옷이 씌워진 상태였습니다."
+          },
+          {
+            "occurredAt": "2006-04-02",
+            "occurredAtPrecision": "DAY",
+            "title": "마지막 사건의 공소시효 완성",
+            "description": "화성 연쇄살인 열 건의 공소시효가 모두 끝났습니다."
+          },
+          {
+            "occurredAt": "2019-07-15",
+            "occurredAtPrecision": "DAY",
+            "title": "현장 증거물 DNA 감정 의뢰",
+            "description": "경찰이 보관해 온 증거물 일부를 국립과학수사연구원에 다시 맡겼습니다."
+          },
+          {
+            "occurredAt": "2019-09-18",
+            "occurredAtPrecision": "DAY",
+            "title": "경찰, 세 건의 증거물과 일치하는 DNA 발표",
+            "description": "5·7·9차 사건 증거물의 DNA와 일치하는 대상자가 있다고 밝혔습니다."
+          },
+          {
+            "occurredAt": "2019-10-11",
+            "occurredAtPrecision": "DAY",
+            "title": "3차 사건 증거물에서도 같은 DNA 검출",
+            "description": "국과수가 3차 사건 증거물에서도 같은 DNA가 나왔다고 경찰에 알렸습니다."
+          },
+          {
+            "occurredAt": "2020-07-02",
+            "occurredAtPrecision": "DAY",
+            "title": "경찰, 살인 14건·강간 9건 최종 결론",
+            "description": "경찰이 수사 결과를 발표했습니다. 공소시효가 지나 화성 사건으로는 처벌할 수 없었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "권 씨",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "사건 당시 20대 중반의 주부였습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "오래된 증거물을 보관하고 다시 감정하는 일은 미제 사건 해결에 어떤 힘이 될까요?"
+          },
+          {
+            "question": "공소시효가 지난 뒤에도 사건의 진실을 밝히는 일은 유족과 사회에 어떤 의미가 있을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://www.ytn.co.kr/_ln/0301_201909190930141757",
+          "title": "화성 연쇄살인 유력 용의자 33년 만에 확인",
+          "publisher": "YTN",
+          "type": "BROADCAST",
+          "publishedAt": "2019-09-19",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://kpinews.kr/newsView/179545526171246",
+          "title": "경찰 \"화성연쇄살인 3차 사건 증거서도 이춘재 DNA\"",
+          "publisher": "KPI뉴스",
+          "type": "NEWS",
+          "publishedAt": "2019-10-11",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.newsis.com/view/NISX20200702_0001081443",
+          "title": "이춘재 연쇄살인사건, 1986년~1991년 사건일지",
+          "publisher": "뉴시스",
+          "type": "NEWS_AGENCY",
+          "publishedAt": "2020-07-02",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://m.seoul.co.kr/news/2019/10/11/20191011500180",
+          "title": "이춘재 DNA, 화성 3차사건 증거물에서 검출…\"8차 증거물도 분석\"",
+          "publisher": "서울신문",
+          "type": "NEWS",
+          "publishedAt": "2019-10-11",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.segye.com/view/20191006503828",
+          "title": "이춘재, 청주에서도 3건 연쇄살인 정황",
+          "publisher": "세계일보",
+          "type": "NEWS",
+          "publishedAt": "2019-10-06",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Lee_Choon-jae",
+          "title": "Lee Choon-jae",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "slug": "charley-ross-kidnapping",
+      "content": {
+        "title": "찰리 로스 유괴 사건 (미국에서 알려진 첫 몸값 유괴)",
+        "summary": "1874년 7월 필라델피아에서 네 살 찰리 로스가 마차를 탄 두 남자에게 끌려가 2만 달러의 몸값 요구 편지가 이어졌지만, 아이는 끝내 돌아오지 않은 미국 최초의 대중적 몸값 유괴 사건",
+        "overview": "1874년 7월 1일, 필라델피아 저먼타운의 부유한 동네. 한 저택 앞마당에서 네 살 찰리 로스와 형 월터가 놀고 있었습니다. 며칠 전부터 마차를 타고 나타나 아이들에게 사탕을 건네던 두 남자가 이날은 독립기념일에 터뜨릴 폭죽을 사러 가자고 아이들을 꾀었습니다. 두 아이가 마차에 올랐고, 마차는 낯선 거리를 한참 달려 어느 상점 앞에 멈췄습니다. 남자들은 월터에게 25센트를 쥐여 주며 폭죽을 사 오라고 했습니다. 월터가 상점에서 나왔을 때 마차와 찰리는 사라지고 없었습니다.\n\n며칠 뒤 첫 편지가 도착했습니다. 맞춤법이 엉망인 편지는 찰리를 돌려받고 싶으면 2만 달러를 내라고 했고, 경찰에 알리지 말라고 경고했습니다. 아버지 크리스천 로스는 1873년 주식 시장 폭락으로 재산이 크게 줄어 큰돈을 마련할 수 없었고, 결국 경찰을 찾았습니다. 편지는 모두 스물세 통이 이어졌습니다. 필라델피아의 유력 인사들이 핑커턴 탐정 사무소를 고용해 수백만 장의 전단을 뿌렸지만, 몸값을 건네려던 시도는 범인들이 나타나지 않아 번번이 무산됐습니다.\n\n그해 12월, 뉴욕 브루클린의 한 판사 저택에 도둑 두 명이 들었다가 총에 맞았습니다. 윌리엄 모셔는 그 자리에서 숨졌고, 조지프 더글러스는 두 시간쯤 더 살아 자신들이 찰리를 데려갔다고 털어놓았습니다. 아이가 어디에 있는지는 모셔만 안다고 했다는 말도 전해집니다. 월터는 시신을 보고 마차에 탔던 바로 그 남자들이라고 말했습니다. 단서를 쥐고 있던 두 사람이 같은 날 밤 모두 세상을 떠난 것입니다.\n\n이듬해 모셔의 처남이자 전직 경찰이던 윌리엄 웨스터벨트가 재판에 넘겨졌습니다. 법원은 유괴 혐의는 무죄로 보았지만 공모 혐의는 유죄로 판단해 징역 6년을 선고했습니다. 웨스터벨트는 끝까지 결백을 주장했고, 감옥에 가기 전 로스에게 모셔가 숨질 때까지 찰리가 살아 있었다고 말했다고 전해집니다.\n\n아버지는 평생 아들을 찾아다녔습니다. 『찰리 로스 아버지의 이야기』를 펴내 그 수익을 수색에 보탰고, 가족은 수십 년 동안 6만 달러가 넘는 돈을 쓰며 자신이 찰리라고 나선 수백 명을 확인했지만 모두 아니었습니다. 1934년에는 애리조나의 목수 거스타브 블레어가 자신이 찰리라고 주장했고, 1939년 현지 법원은 그를 찰리 로스로 인정했습니다. 그러나 로스 가족은 끝내 그를 받아들이지 않았고, 2011년 Y염색체 연구에서 블레어는 다른 가문 출신으로 확인됐습니다. 아버지는 1897년, 어머니는 1912년에 세상을 떠났습니다.\n\n찰리의 행방은 지금도 알려지지 않았습니다. 이 사건은 미국 신문에 널리 보도된 첫 몸값 유괴 사건으로 남아 있습니다.",
+        "victimCountNote": "실종 1명",
+        "country": "US",
+        "category": "KIDNAPPING",
+        "status": "UNSOLVED",
+        "location": "미국 펜실베이니아주 필라델피아 저먼타운",
+        "occurredAt": "1874-07-01",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1874-07-01",
+            "occurredAtPrecision": "DAY",
+            "title": "마차를 탄 두 남자가 찰리를 데려감",
+            "description": "폭죽을 사러 가자는 말에 형제가 마차에 올랐고, 형 월터가 상점에 들어간 사이 마차가 찰리를 태우고 떠났습니다."
+          },
+          {
+            "occurredAt": "1874-07-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "2만 달러를 요구하는 첫 편지 도착",
+            "description": "며칠 뒤 첫 편지가 왔고, 편지는 모두 스물세 통이 이어졌습니다."
+          },
+          {
+            "occurredAt": "1874-12-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "브루클린 도둑 사건, 두 용의자 사망",
+            "description": "윌리엄 모셔는 즉사했고, 조지프 더글러스는 두 시간쯤 뒤 숨지기 전 자신들이 찰리를 데려갔다고 말했습니다."
+          },
+          {
+            "occurredAt": "1875-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "웨스터벨트 재판",
+            "description": "유괴 혐의는 무죄, 공모 혐의는 유죄로 징역 6년이 선고됐습니다."
+          },
+          {
+            "occurredAt": "1939-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "애리조나 법원, 블레어를 찰리 로스로 인정",
+            "description": "로스 가족은 이를 받아들이지 않았고, 2011년 Y염색체 연구에서 블레어는 다른 가문 출신으로 확인됐습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "찰리 로스 (찰스 브루스터 로스)",
+            "age": 4,
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "필라델피아의 부유한 동네 저먼타운에서 형 월터와 놀다 사라졌습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "아이에게 낯선 사람의 호의를 거절하는 법을 가르치려면 어떤 방식이 가장 오래 기억될까요?"
+          },
+          {
+            "question": "아이가 사라졌을 때 여러 기관이 정보를 나눠 함께 찾는 체계는 어떻게 만들어질 수 있을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://blogs.loc.gov/loc/2019/05/annals-of-true-crime-the-kidnapping-of-charley-ross/",
+          "title": "Annals of True Crime: The Kidnapping of Charley Ross",
+          "publisher": "미국 의회도서관 (Library of Congress)",
+          "type": "GOVERNMENT",
+          "publishedAt": "2019-05-01",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.smithsonianmag.com/legacy_blog/the-story-behind-the-first-ransom-note-in-american-history/",
+          "title": "The Story Behind the First Ransom Note in American History",
+          "publisher": "Smithsonian Magazine",
+          "type": "NEWS",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.history.com/this-day-in-history/an-unsatisfactory-end-to-a-kidnapping",
+          "title": "Burglar confesses to high-profile kidnapping case",
+          "publisher": "HISTORY",
+          "type": "OTHER",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Charles_Brewster_Ross",
+          "title": "Kidnapping of Charley Ross",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}
