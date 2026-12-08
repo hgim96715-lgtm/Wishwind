@@ -78,6 +78,8 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
   const namesOpacity = useTransform(scrollYProgress, [0, 0.3, 0.62, 0.78], [0.3, 0.5, 0.85, 0.18]);
   const cueOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const wheelScale = useTransform(scrollYProgress, [0, 1], [0.94, 1.06]);
+  const mascotOpacity = useTransform(scrollYProgress, [0.68, 0.8], [0, 1]);
+  const mascotY = useTransform(scrollYProgress, [0.68, 0.8], [30, 0]);
 
   useEffect(() => {
     const el = wrap.current;
@@ -162,6 +164,10 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
             <Pinwheel rotor={rotor} />
           </button>
           <span className="story-pole" aria-hidden />
+        </motion.div>
+
+        <motion.div className="story-mascot" aria-hidden style={reduced ? undefined : { opacity: mascotOpacity, y: mascotY }}>
+          <Image src="/images/rooms/missing-character.webp" alt="" width={256} height={256} unoptimized />
         </motion.div>
 
         <svg className="story-hills" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden>

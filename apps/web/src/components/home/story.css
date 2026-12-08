@@ -258,5 +258,20 @@
 .room-card:focus-visible { box-shadow: 0 0 0 2px var(--room); border-radius: .5rem; }
 .room-card::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--room); transition: width .4s ease; }
 .room-card:hover::after { width: 100%; }
-@media (max-width: 420px) { .room-card { grid-template-columns: 3.2rem 1fr; } .room-blade { width: 3.2rem; height: 3.2rem; } .room-card__mascot { display: none; } }
 @media (prefers-reduced-motion: reduce) { .room-blade__turn, .room-card__mascot, .room-card::after { transition: none; } }
+
+.story-mascot { position: absolute; z-index: 3; left: 74%; bottom: 3%; width: clamp(6rem, 11vw, 10rem); translate: -118% 0; pointer-events: none; }
+.story-mascot img { width: 100%; height: auto; filter: drop-shadow(0 10px 16px rgb(0 0 0 / .35)); }
+@media (max-width: 899px) { .story-mascot { width: min(30vw, 8.5rem); bottom: 2%; translate: -125% 0; } }
+@media (max-width: 420px) {
+  .room-card { grid-template-columns: 3rem 1fr 3.6rem; gap: .9rem; }
+  .room-blade { width: 3rem; height: 3rem; }
+  .room-card__mascot { display: block; width: 3.6rem; height: 3.6rem; }
+}
+
+/* 바라몽의 이야기: 넓은 화면은 두 칸, 좁은 화면은 옆으로 넘기는 카드 */
+@media (max-width: 1023px) {
+  .home-stories { display: flex !important; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1.5rem; padding: .3rem 1.5rem 1.2rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .home-stories::-webkit-scrollbar { display: none; }
+  .home-stories > * { flex: 0 0 min(84vw, 26rem); scroll-snap-align: start; border-radius: 1.25rem; background: var(--surface); padding: 1.5rem 1.3rem; }
+}
