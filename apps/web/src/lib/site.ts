@@ -18,3 +18,5 @@ export const YOUTUBE_URL = "https://www.youtube.com/channel/UCKQV-Y0KekWMjfVbgWL
 
 /** 후원 페이지 주소 (토스·카카오페이·Buy Me a Coffee 등). 비어 있으면 푸터에 응원 링크를 보이지 않음 */
 export const SUPPORT_URL = process.env.NEXT_PUBLIC_SUPPORT_URL ?? "";
+/** 한국어 화면에서만 따로 쓸 후원 주소 (예: 토스아이디). 비어 있으면 SUPPORT_URL을 씀 */
+export const SUPPORT_URL_KO = process.env.NEXT_PUBLIC_SUPPORT_URL_KO || SUPPORT_URL;

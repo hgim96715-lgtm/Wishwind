@@ -13,7 +13,7 @@ import { LangSwitch } from "@/components/common/LangSwitch";
 import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
 import { RoomBlades } from "@/components/home/RoomBlades";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
-import { INSTAGRAM_URL, SUPPORT_URL, YOUTUBE_URL } from "@/lib/site";
+import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO, YOUTUBE_URL } from "@/lib/site";
 import { useT } from "@/i18n/client";
 
 const KO = {
@@ -292,8 +292,8 @@ export function HomeFooter() {
             <LuMail aria-hidden="true" className="size-4" />
             <span>{t.contact}</span>
           </a>
-          {SUPPORT_URL && (
-            <a href={SUPPORT_URL} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-2 font-semibold text-brand-fg transition-colors hover:text-foreground">
+          {(lang === "ko" ? SUPPORT_URL_KO : SUPPORT_URL) && (
+            <a href={lang === "ko" ? SUPPORT_URL_KO : SUPPORT_URL} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-2 font-semibold text-brand-fg transition-colors hover:text-foreground">
               <LuHeart aria-hidden="true" className="size-4" />
               <span>{lang === "ko" ? "위시윈드 응원하기" : "Support Wishwind"}</span>
             </a>
