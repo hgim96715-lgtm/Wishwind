@@ -8,6 +8,7 @@ import { getChanges } from "@/lib/cases/changes";
 import { ChangesExplorer } from "./ChangesExplorer";
 import { StoryFan } from "@/components/home/HomeStories";
 import { SceneBanner } from "@/components/scene/SceneBanner";
+import { HashScroll } from "@/components/common/HashScroll";
 import type { CardStory } from "@/lib/card-stories";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,6 +23,7 @@ export default async function ChangesPage({ searchParams }: { searchParams: Prom
     <div className="home-scene flex flex-1 flex-col">
       <main className="relative mx-auto w-full max-w-5xl flex-1 px-6 pb-20">
         <MobileSiteHeader overlay />
+        <HashScroll />
         <SceneBanner
           title={t.rooms.changes.title}
           description={t.rooms.changes.description}
