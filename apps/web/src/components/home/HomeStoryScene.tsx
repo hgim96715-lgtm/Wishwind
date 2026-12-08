@@ -75,7 +75,7 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
   const visible = useRef(true);
   const motionState = useRef({ angle: 18, speed: 6, gust: 0 });
 
-  const namesOpacity = useTransform(scrollYProgress, [0, 0.3, 0.62, 0.78], [0.3, 0.5, 0.85, 0.18]);
+  const namesOpacity = useTransform(scrollYProgress, [0, 0.25, 0.55, 0.72], [0.3, 0.5, 0.85, 0.18]);
   const cueOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
@@ -86,10 +86,10 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
     return () => mq.removeEventListener("change", on);
   }, []);
   // 좁은 화면에서는 마지막 문장·버튼과 겹치지 않게, 바람개비가 작아지며 언덕 쪽으로 내려감
-  const wheelScale = useTransform(scrollYProgress, narrow ? [0, 0.66, 0.8] : [0, 1], narrow ? [0.96, 1, 0.7] : [0.94, 1.06]);
-  const wheelShift = useTransform(scrollYProgress, [0.66, 0.8], narrow ? ["0svh", "11svh"] : ["0svh", "0svh"]);
-  const mascotOpacity = useTransform(scrollYProgress, [0.68, 0.8], [0, 1]);
-  const mascotY = useTransform(scrollYProgress, [0.68, 0.8], [30, 0]);
+  const wheelScale = useTransform(scrollYProgress, narrow ? [0, 0.6, 0.74] : [0, 1], narrow ? [0.96, 1, 0.7] : [0.94, 1.06]);
+  const wheelShift = useTransform(scrollYProgress, [0.6, 0.74], narrow ? ["0svh", "11svh"] : ["0svh", "0svh"]);
+  const mascotOpacity = useTransform(scrollYProgress, [0.62, 0.74], [0, 1]);
+  const mascotY = useTransform(scrollYProgress, [0.62, 0.74], [30, 0]);
 
   useEffect(() => {
     const el = wrap.current;
@@ -121,7 +121,7 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
     if (!g || reduced || !visible.current || document.hidden) return;
     const s = motionState.current;
     const dt = Math.min(delta, 64) / 1000;
-    const target = 6 + scrollYProgress.get() * 420 + Math.min(Math.abs(velocity.get()), 4000) * 0.3 + s.gust;
+    const target = 6 + scrollYProgress.get() * 520 + Math.min(Math.abs(velocity.get()), 4000) * 0.3 + s.gust;
     s.speed += (target - s.speed) * Math.min(1, dt * 2.2);
     s.gust *= Math.pow(0.25, dt);
     s.angle = (s.angle + s.speed * dt) % 360;
@@ -191,15 +191,15 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
             <div className="story-beat" style={{ opacity: 1 }}>{final}</div>
           ) : (
             <>
-              <Beat i={0} progress={scrollYProgress} ranges={[0, 0.02, 0.26, 0.34]} first>
+              <Beat i={0} progress={scrollYProgress} ranges={[0, 0.02, 0.22, 0.3]} first>
                 <p className="story-title story-title--quiet">{t.beats[0].lines.map((l) => <span key={l}>{l}</span>)}</p>
                 <p className="story-sub">{t.beats[0].sub}</p>
               </Beat>
-              <Beat i={1} progress={scrollYProgress} ranges={[0.34, 0.42, 0.58, 0.66]}>
+              <Beat i={1} progress={scrollYProgress} ranges={[0.3, 0.38, 0.52, 0.6]}>
                 <p className="story-title story-title--quiet">{t.beats[1].lines.map((l) => <span key={l}>{l}</span>)}</p>
                 <p className="story-sub">{t.beats[1].sub}</p>
               </Beat>
-              <Beat i={2} progress={scrollYProgress} ranges={[0.66, 0.76, 0.9, 1]} last>{final}</Beat>
+              <Beat i={2} progress={scrollYProgress} ranges={[0.6, 0.7, 0.9, 1]} last>{final}</Beat>
             </>
           )}
         </div>

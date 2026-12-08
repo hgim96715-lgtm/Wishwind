@@ -6,7 +6,7 @@
   --hill-near: #34493f;
   --story-ink: #f3ecdf;
   --story-mist: #b9c6bf;
-  height: 330svh;
+  height: 210svh;
   color: var(--story-ink);
 }
 :root[data-theme="dark"] .story {
@@ -195,6 +195,7 @@
 
 @media (min-width: 900px) { .story-names { inset: 10% 0 26% 46%; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 18%); } }
 @media (max-width: 899px) {
+  .story { height: 200svh; }
   .story-stage { --wheel-y: 70%; }
   .story-wheel { width: min(56vw, 34vh); }
   .story-names { inset: 52% 0 24% 0; }
