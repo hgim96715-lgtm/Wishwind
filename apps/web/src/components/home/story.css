@@ -253,7 +253,8 @@
 
 /* 바라몽의 이야기: 넓은 화면은 두 칸, 좁은 화면은 옆으로 넘기는 카드 */
 @media (max-width: 1023px) {
-  .home-stories { display: flex !important; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1.5rem; padding: .3rem 1.5rem 1.2rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .home-stories { display: flex !important; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.5rem; margin: 0 -1.5rem; padding: .3rem 1.5rem 1.2rem; scrollbar-width: none; overscroll-behavior-x: contain; }
   .home-stories::-webkit-scrollbar { display: none; }
+  .home-stories::after { content: ""; flex: 0 0 .6rem; }
   .home-stories > * { flex: 0 0 min(84vw, 26rem); scroll-snap-align: start; border-radius: 1.25rem; background: var(--surface); padding: 1.5rem 1.3rem; }
 }
