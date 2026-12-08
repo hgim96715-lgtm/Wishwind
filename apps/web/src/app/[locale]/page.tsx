@@ -8,7 +8,8 @@ import { HomeNewsServer } from "@/components/home/HomeNewsServer";
 import { HomeNewsSkeleton } from "@/components/home/HomeNews";
 import { AccountLinkSkeleton, DidYouKnowSkeleton, ReelCasesSkeleton } from "@/components/home/HomeSkeletons";
 import { HomeContent, HomeFooter } from "@/components/home/HomeContent";
-import { HomeWindField } from "@/components/home/HomeWindField";
+import { HomeStory } from "@/components/home/HomeStory";
+import { HomeStoryScene } from "@/components/home/HomeStoryScene";
 import { TodayMemorial } from "@/components/home/TodayMemorial";
 import { WeeklyCaseFile } from "@/components/home/WeeklyCaseFile";
 
@@ -18,14 +19,13 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
-      <link rel="preload" as="image" href="/wishwind-baramong-dark-480.webp" fetchPriority="high" />
     <HomeContent
       accountLink={
         <Suspense fallback={<AccountLinkSkeleton />}>
           <AccountLink />
         </Suspense>
       }
-      hero={<HomeWindField />}
+      hero={<Suspense fallback={<HomeStoryScene />}><HomeStory /></Suspense>}
       top={
         // 이번 주 사건을 정하지 않은 주에는 빈 상자가 깜빡이지 않도록 자리를 잡지 않음
         <>

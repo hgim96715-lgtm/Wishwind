@@ -11,7 +11,7 @@ import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { LangSwitch } from "@/components/common/LangSwitch";
 import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
-import { RoomDoors } from "@/components/home/RoomDoors";
+import { RoomBlades } from "@/components/home/RoomBlades";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
 import { useT } from "@/i18n/client";
@@ -205,7 +205,7 @@ export function SiteMenu({ accountLink }: { accountLink?: React.ReactNode }) {
 export function HomeMobileHeader({ accountLink, overlay = false }: { accountLink?: React.ReactNode; overlay?: boolean }) {
   return (
     // 모바일 머리 (md 미만). overlay면 홈·브리핑룸처럼 풍경 그림 위에 겹쳐 놓음
-    <div className={`flex items-center justify-between gap-4 max-[319px]:gap-1 md:hidden ${overlay ? "absolute inset-x-0 top-0 z-20 px-6 pt-5" : "mb-6"}`}>
+    <div data-on-night={overlay || undefined} className={`flex items-center justify-between gap-4 max-[319px]:gap-1 md:hidden ${overlay ? "absolute inset-x-0 top-0 z-20 px-6 pt-5" : "mb-6"}`}>
       <Link href="/" aria-label="Wishwind 홈으로"><Image src="/wishwind-baramong-light-480.webp" alt="Wishwind" width={480} height={209} priority className="brand-logo home-brand-logo h-[3.25rem] w-auto max-[319px]:h-9 max-[239px]:h-6" /></Link>
       <div className="flex shrink-0 items-center gap-1.5 max-[319px]:gap-1">
         <LangSwitch />
@@ -227,7 +227,7 @@ function HomeContentInner({ children, accountLink, top, hero }: { children: Reac
     <div className="home-scene flex min-h-screen flex-1 flex-col">
       <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-12">
         {/* PC 머리 (md 이상) */}
-        <div className="absolute top-6 right-6 z-20 hidden items-center gap-2.5 md:flex">
+        <div data-on-night className="absolute top-6 right-6 z-20 hidden items-center gap-2.5 md:flex">
           <LangSwitch />
           <ThemeToggle />
           <SiteMenu accountLink={accountLink} />
@@ -239,7 +239,7 @@ function HomeContentInner({ children, accountLink, top, hero }: { children: Reac
 
         <HomeConnectionNotice />
         {top}
-        <RoomDoors lang={lang} />
+        <RoomBlades lang={lang} />
 
         {children}
 
