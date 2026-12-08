@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "@/i18n/Link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useAnimationFrame, useReducedMotion, useScroll, useTransform, useVelocity, type MotionValue } from "motion/react";
 import { useLang } from "@/components/home/HomeLangContext";
 import "./story.css";
@@ -77,7 +77,17 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
 
   const namesOpacity = useTransform(scrollYProgress, [0, 0.3, 0.62, 0.78], [0.3, 0.5, 0.85, 0.18]);
   const cueOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
-  const wheelScale = useTransform(scrollYProgress, [0, 1], [0.94, 1.06]);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 899px)");
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  // 좁은 화면에서는 마지막 문장·버튼과 겹치지 않게, 바람개비가 작아지며 언덕 쪽으로 내려감
+  const wheelScale = useTransform(scrollYProgress, narrow ? [0, 0.66, 0.8] : [0, 1], narrow ? [0.96, 1, 0.7] : [0.94, 1.06]);
+  const wheelShift = useTransform(scrollYProgress, [0.66, 0.8], narrow ? ["0svh", "11svh"] : ["0svh", "0svh"]);
   const mascotOpacity = useTransform(scrollYProgress, [0.68, 0.8], [0, 1]);
   const mascotY = useTransform(scrollYProgress, [0.68, 0.8], [30, 0]);
 
@@ -159,11 +169,11 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
           ))}
         </motion.div>
 
-        <motion.div className="story-wheel" style={{ scale: reduced ? 1 : wheelScale }}>
+        <motion.div className="story-pole" aria-hidden style={reduced ? undefined : { y: wheelShift }} />
+        <motion.div className="story-wheel" style={reduced ? undefined : { scale: wheelScale, y: wheelShift }}>
           <button type="button" className="story-wheel__hit" onClick={tap} aria-label={lang === "en" ? "Blow on the pinwheel" : "바람개비에 바람 보내기"}>
             <Pinwheel rotor={rotor} />
           </button>
-          <span className="story-pole" aria-hidden />
         </motion.div>
 
         <motion.div className="story-mascot" aria-hidden style={reduced ? undefined : { opacity: mascotOpacity, y: mascotY }}>
