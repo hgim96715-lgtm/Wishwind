@@ -66,7 +66,7 @@ export function WeeklyCaseFolder({ initial }: { initial: WeeklyPick }) {
         className="wk-modal"
         aria-label={en ? "This week's case file" : "이번 주의 사건 파일"}
         onClose={() => setOpen(false)}
-        onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
+        onClick={(e) => { const t = e.target as HTMLElement; if (t === e.currentTarget || t.classList.contains("wk-modal__body")) setOpen(false); }}
       >
         {open && (
           <div className="wk-modal__body">
