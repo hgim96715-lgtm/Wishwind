@@ -85,7 +85,7 @@ export function GardenHero({ grouped, covered = false, weather = null, onSelect 
               <button type="button" onClick={() => onSelect?.(p.id)} aria-label={`${p.name} 님 상세와 제보처 보기`}>
                 <span className="gate-today-tape" aria-hidden="true" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.thumbUrl ?? ""} alt="" loading="eager" referrerPolicy="no-referrer" />
+                <img src={p.thumbUrl ?? ""} alt="" loading="eager" fetchPriority="high" referrerPolicy="no-referrer" />
                 <strong>{p.name}</strong>
                 <small>{p.missingDate ? p.missingDate.slice(0, 4) + "년" : ""} {regionLabel(p.region)}</small>
               </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { retryPhoto } from "@/lib/missing/photo";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LuMapPin, LuX, LuChevronDown, LuArrowUpRight, LuPhone } from "react-icons/lu";
@@ -99,9 +100,9 @@ function CardHead({name,thumb,photo,missingDate,age,place}:{name:string;thumb:st
       <span aria-hidden="true" className="mc-tape"/>
       <div className="mc-photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {hasThumb&&<img src={thumb!} alt={hasPhoto&&photoReady?"":t.person.photoAlt(name)} referrerPolicy="no-referrer" onError={()=>setThumbFailed(true)}/>}
+        {hasThumb&&<img src={thumb!} alt={hasPhoto&&photoReady?"":t.person.photoAlt(name)} referrerPolicy="no-referrer" onError={retryPhoto(()=>setThumbFailed(true))}/>}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {hasPhoto&&<img className={photoReady?"mc-full is-ready":"mc-full"} src={photo!} alt={t.person.photoAlt(name)} referrerPolicy="no-referrer" onLoad={()=>setPhotoReady(true)} onError={()=>setPhotoFailed(true)}/>}
+        {hasPhoto&&<img className={photoReady?"mc-full is-ready":"mc-full"} src={photo!} alt={t.person.photoAlt(name)} referrerPolicy="no-referrer" onLoad={()=>setPhotoReady(true)} onError={retryPhoto(()=>setPhotoFailed(true))}/>}
         {!hasThumb&&!(hasPhoto&&photoReady)&&<NoPhoto name={name} failed={thumbFailed||photoFailed} small/>}
       </div>
     </figure>

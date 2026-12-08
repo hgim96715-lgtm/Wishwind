@@ -1,5 +1,6 @@
 "use client";
 
+import { retryPhoto } from "@/lib/missing/photo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LuMapPin, LuWind, LuX } from "react-icons/lu";
 import { WEATHER_LABEL } from "@/lib/weather/types";
@@ -265,7 +266,7 @@ export function GardenField({ total, today, loading = false, onSelect }: { total
                     <span className="gf-photo">
                     {p.thumbUrl && !broken.has(p.id)
                       // eslint-disable-next-line @next/next/no-img-element
-                      ? <img src={p.thumbUrl} alt="" referrerPolicy="no-referrer" ref={el => { if (el?.complete && el.naturalWidth) el.classList.add("is-ready"); }} onLoad={e => e.currentTarget.classList.add("is-ready")} onError={() => setBroken(b => new Set(b).add(p.id))} />
+                      ? <img src={p.thumbUrl} alt="" referrerPolicy="no-referrer" ref={el => { if (el?.complete && el.naturalWidth) el.classList.add("is-ready"); }} onLoad={e => e.currentTarget.classList.add("is-ready")} onError={retryPhoto(() => setBroken(b => new Set(b).add(p.id)))} />
                       : <NoPhoto name={p.name} failed={broken.has(p.id)} small />}
                     </span>
                     <strong className="font-display">{p.name}</strong>

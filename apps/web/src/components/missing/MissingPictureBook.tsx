@@ -1,5 +1,6 @@
 "use client";
 
+import { retryPhoto } from "@/lib/missing/photo";
 import { useEffect, useMemo, useState } from "react";
 import { LuArrowRight, LuSearch } from "react-icons/lu";
 import { GARDEN_PATHS, gardenPathOf, type GardenPathKey } from "@/lib/missing/garden-paths";
@@ -38,7 +39,7 @@ function Polaroid({ person, remembered, onRemember, onSelect }: { person: Missin
       <button type="button" className="gp-photo" onClick={onSelect} aria-label={t.garden.openPerson(person.name)}>
         {photo
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img src={person.thumbUrl!} alt={t.person.publicPhotoAlt(person.name)} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+          ? <img src={person.thumbUrl!} alt={t.person.publicPhotoAlt(person.name)} loading="lazy" referrerPolicy="no-referrer" onError={retryPhoto(() => setFailed(true))} />
           : <NoPhoto name={person.name} failed={failed} />}
       </button>
       <div className="gp-cap">
