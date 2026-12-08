@@ -21,6 +21,8 @@ export const AUTO_IMPORT_NOTE = '자동 수집';
 export type InboxResult = {
   file: string;
   created: string[];
+  /** update 옵션으로 내용을 고친 기존 사건 */
+  updated?: string[];
   /** 이미 있는 사건에 관련 콘텐츠(영화·다큐 등)만 더한 것 */
   relatedAdded?: string[];
   skipped: { slug: string; reason: string }[];
@@ -101,8 +103,8 @@ export class InboxImportService implements OnApplicationBootstrap, OnApplication
    * 사건 파일 내용을 비공개 초안으로 가져옴. inbox 파일과 '사건 파일 올리기' API(배포 서버)가 함께 씀.
    * name은 결과 기록용 이름(앞 10자가 날짜면 검토 메모에 그 날짜를 씀)
    */
-  async importData(name: string, data: unknown): Promise<InboxResult> {
-    const result: InboxResult = { file: name, created: [], relatedAdded: [], skipped: [] };
+  async importData(name: string, data: unknown, options: { update?: boolean } = {}): Promise<InboxResult> {
+    const result: InboxResult = { file: name, created: [], updated: [], relatedAdded: [], skipped: [] };
     const parsed = importFileSchema.safeParse(data);
     if (!parsed.success) {
       result.error = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
@@ -120,6 +122,20 @@ export class InboxImportService implements OnApplicationBootstrap, OnApplication
     );
     const day = /^\d{4}-\d{2}-\d{2}/.test(name) ? name.slice(0, 10) : new Date().toISOString().slice(0, 10);
     for (const entry of parsed.data.cases) {
+      if (existing.has(entry.slug) && options.update && entry.content) {
+        const { errors } = checkEntry(entry);
+        if (errors.length > 0) {
+          result.skipped.push({ slug: entry.slug, reason: errors.join(' / ') });
+          continue;
+        }
+        try {
+          await this.prisma.$transaction((tx) => importEntry(tx, entry, { keepReview: true }), { timeout: 30_000 });
+          result.updated?.push(entry.slug);
+        } catch (error) {
+          result.skipped.push({ slug: entry.slug, reason: error instanceof Error ? error.message : String(error) });
+        }
+        continue;
+      }
       if (existing.has(entry.slug)) {
         // 이미 있는 사건은 덮어쓰지 않음. 단 관련 콘텐츠(영화·다큐 등)나 '바뀐 것'(법·기념일·제도)만 담긴 항목은 그것만 더함
         // (내용·출처·공개 상태는 그대로. 둘 다 검토 상태에 영향 없음)
@@ -175,7 +191,7 @@ export class InboxImportService implements OnApplicationBootstrap, OnApplication
       }
     }
     this.logger.log(
-      `사건 가져오기 ${name}: 새 초안 ${result.created.length}건, 관련 콘텐츠 추가 ${result.relatedAdded?.length ?? 0}건, 건너뜀 ${result.skipped.length}건`,
+      `사건 가져오기 ${name}: 새 초안 ${result.created.length}건, 내용 수정 ${result.updated?.length ?? 0}건, 관련 콘텐츠 추가 ${result.relatedAdded?.length ?? 0}건, 건너뜀 ${result.skipped.length}건`,
     );
     return result;
   }

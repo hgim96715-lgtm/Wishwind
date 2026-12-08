@@ -271,6 +271,7 @@ async function syncChanges(tx: Prisma.TransactionClient, caseId: string, entry: 
 export async function importEntry(
   tx: Prisma.TransactionClient,
   entry: ImportEntry,
+  options: { keepReview?: boolean } = {},
 ): Promise<ImportResult> {
   const existing = await tx.case.findUnique({ where: { slug: entry.slug } });
   if (!existing && !entry.content) {
@@ -298,7 +299,7 @@ export async function importEntry(
 
   // 내용이나 출처가 바뀌면 이전 검토 결과는 더 이상 유효하지 않음 (관련 콘텐츠만 바뀐 경우는 그대로 둠)
   const factsChanged = Boolean(entry.content) || entry.sources.length > 0;
-  if (existing && factsChanged && existing.reviewStatus !== CaseReviewStatus.DRAFT) {
+  if (existing && factsChanged && !options.keepReview && existing.reviewStatus !== CaseReviewStatus.DRAFT) {
     await tx.case.update({
       where: { id: saved.id },
       data: {
