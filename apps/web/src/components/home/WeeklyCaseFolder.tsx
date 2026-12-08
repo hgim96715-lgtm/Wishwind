@@ -11,9 +11,23 @@ import "./weekly.css";
 export function WeeklyCaseFolder({ initial }: { initial: WeeklyPick }) {
   const en = useLocale() === "en";
   const dialog = useRef<HTMLDialogElement>(null);
+  const folder = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const solved = initial.case.status === "SOLVED";
   const fmt = (n: number) => n.toLocaleString(en ? "en-US" : "ko-KR");
+
+  // 손가락 화면에는 hover가 없으니, 서류철이 화면에 들어올 때 한 번 살짝 열렸다 닫힘
+  useEffect(() => {
+    const el = folder.current;
+    if (!el || !window.matchMedia("(hover: none)").matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      el.classList.add("is-peek");
+      io.disconnect();
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const d = dialog.current;
@@ -29,7 +43,7 @@ export function WeeklyCaseFolder({ initial }: { initial: WeeklyPick }) {
 
   return (
     <>
-      <button type="button" className="wkf" onClick={() => setOpen(true)} aria-haspopup="dialog">
+      <button ref={folder} type="button" className="wkf" onClick={() => setOpen(true)} aria-haspopup="dialog">
         <span className="wkf-tab">
           <span className="font-display">{en ? "This week's case file" : "이번 주의 사건 파일"}</span>
           <small>{weekRangeLabel(initial.weekStart, initial.weekEnd, en ? "en" : "ko")}</small>

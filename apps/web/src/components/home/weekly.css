@@ -137,5 +137,11 @@
   .wk-modal .wk-summary { display: -webkit-box; -webkit-line-clamp: 3; overflow: hidden; order: 5; margin-top: 0; }
   .wk-modal .wk-share { display: inline-flex !important; }
 }
+.wkf.is-peek .wkf-cover { animation: wkf-peek 1.4s cubic-bezier(.2, .8, .2, 1) .2s; }
+.wkf.is-peek .wkf-paper { animation: wkf-paper 1.4s cubic-bezier(.2, .8, .2, 1) .2s; }
+.wkf.is-peek .wkf-open::after { animation: wkf-nudge 1s ease-in-out 1.4s 2; }
+@keyframes wkf-peek { 0%, 100% { transform: none; } 40% { transform: rotateY(-9deg) translateY(-4px); } }
+@keyframes wkf-paper { 0%, 100% { translate: 0 0; } 40% { translate: 0 -.9rem; } }
+@keyframes wkf-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 4px 0; } }
 @keyframes wk-sheet { from { opacity: .4; transform: translateY(40%); } }
-@media (prefers-reduced-motion: reduce) { .wkf-cover, .wkf-paper, .wk-modal[open], .wk-modal[open]::backdrop { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wkf-cover, .wkf-paper, .wkf-open::after, .wk-modal[open], .wk-modal[open]::backdrop { transition: none; animation: none !important; } }
