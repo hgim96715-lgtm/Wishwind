@@ -14,18 +14,16 @@ const FOLDS = ["#9d5a40", "#55836a", "#ad853a", "#5f7a95"];
 
 const COPY = {
   ko: {
-    kicker: "어떤 이름은 바람이 멈추면 잊힙니다.",
     title: ["작은 바람이 모이면,", "바람개비가 돕니다."],
-    sub: "지난 사건을 함께 기억하고, 실종된 사람이 돌아오기를, 같은 일이 다시 없기를 바랍니다.",
+    sub: "함께 기억하고, 돌아오기를 바랍니다.",
     cases: (n: number) => `기록된 사건 ${n.toLocaleString("ko-KR")}건`,
     missing: (n: number) => `돌아오기를 기다리는 사람 ${n.toLocaleString("ko-KR")}명`,
     ctaCases: "사건 기록 보기",
     ctaMissing: "기다리는 사람들",
   },
   en: {
-    kicker: "Some names fade when the wind stops.",
     title: ["When small wishes gather,", "the windmill turns."],
-    sub: "We remember past incidents together, and wish for the missing to return — and for such things never to happen again.",
+    sub: "Remember together. Wish them home.",
     cases: (n: number) => `${n.toLocaleString("en-US")} cases on record`,
     missing: (n: number) => `${n.toLocaleString("en-US")} people still awaited`,
     ctaCases: "Read the case files",
@@ -148,7 +146,6 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
 
         <div className="story-copy">
           <div className="story-beat">
-            <p className="story-kicker">{t.kicker}</p>
             <h1 className="story-title">{t.title.map((l) => <span key={l}>{l}</span>)}</h1>
             <p className="story-sub">{t.sub}</p>
             {counts.length > 0 && <p className="story-counts">{counts.map((c) => <span key={c}>{c}</span>)}</p>}
