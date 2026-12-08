@@ -14,7 +14,7 @@ const FOLDS = ["#9d5a40", "#55836a", "#ad853a", "#5f7a95"];
 
 const COPY = {
   ko: {
-    title: ["작은 바람이 모이면,", "바람개비가 돕니다."],
+    title: ["잊지 않는 바람."],
     sub: "함께 기억하고, 돌아오기를 바랍니다.",
     cases: (n: number) => `기록된 사건 ${n.toLocaleString("ko-KR")}건`,
     missing: (n: number) => `돌아오기를 기다리는 사람 ${n.toLocaleString("ko-KR")}명`,
@@ -22,7 +22,7 @@ const COPY = {
     ctaMissing: "기다리는 사람들",
   },
   en: {
-    title: ["When small wishes gather,", "the windmill turns."],
+    title: ["A wind that remembers."],
     sub: "Remember together. Wish them home.",
     cases: (n: number) => `${n.toLocaleString("en-US")} cases on record`,
     missing: (n: number) => `${n.toLocaleString("en-US")} people still awaited`,
