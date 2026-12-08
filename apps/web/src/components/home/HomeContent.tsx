@@ -32,7 +32,7 @@ const KO = {
   emergencyLabel: "긴급",
   missingLabel: "실종",
   mentalLabel: "마음",
-  instagram: "인스타그램 @wishwind.official",
+  instagram: "인스타그램 @wishwind.log",
   contact: "문의",
 };
 
@@ -52,7 +52,7 @@ const EN = {
   emergencyLabel: "Emergency",
   missingLabel: "Missing",
   mentalLabel: "Crisis",
-  instagram: "Instagram @wishwind.official",
+  instagram: "Instagram @wishwind.log",
   contact: "Contact",
 };
 
@@ -180,7 +180,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           </div>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={onClose} aria-label="위시윈드 인스타그램 (새 창)" className="mt-5 inline-flex items-center gap-2 px-3 py-2 text-xs text-muted transition-colors hover:text-foreground">
             <FaInstagram aria-hidden="true" className="size-4" />
-            <span>@wishwind.official</span>
+            <span>@wishwind.log</span>
           </a>
         </nav>
       </div>}
@@ -282,7 +282,7 @@ export function HomeFooter() {
         <footer className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" aria-label={t.instagram} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
             <FaInstagram aria-hidden="true" className="size-4" />
-            <span>@wishwind.official</span>
+            <span>@wishwind.log</span>
           </a>
           <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" aria-label={lang === "ko" ? "위시윈드 유튜브" : "Wishwind YouTube"} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
             <FaYoutube aria-hidden="true" className="size-4" />

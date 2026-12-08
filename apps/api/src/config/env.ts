@@ -55,7 +55,7 @@ export const envSchema = z
     YOUTUBE_REDIRECT_URI: optional(z.url()),
     INSTAGRAM_ACCESS_TOKEN: optional(z.string().min(1)),
     INSTAGRAM_API_MODE: z.enum(['instagram', 'unified']).default('instagram'),
-    INSTAGRAM_ACCOUNT_USERNAME: z.string().min(1).default('wishwind.official'),
+    INSTAGRAM_ACCOUNT_USERNAME: z.string().min(1).default('wishwind.log'),
     INSTAGRAM_SYNC_ENABLED: z.stringbool().default(false),
     INSTAGRAM_SYNC_INTERVAL_HOURS: z.coerce.number().min(1).max(168).default(6),
 
