@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { WeeklyCaseFileCard } from "@/components/home/WeeklyCaseFileCard";
+import { WeeklyCaseFolder } from "@/components/home/WeeklyCaseFolder";
 import type { WeeklyPick } from "@/lib/weekly/types";
 
 /** 개발 모드 전용 미리보기: 관리실에서 이번 주 사건을 정하면 홈 맨 위에 이렇게 보임 (고르기 전 / 고른 뒤) */
@@ -29,6 +30,10 @@ export default function WeeklyPreviewPage() {
   return (
     <div className="home-scene min-h-dvh">
       <main className="mx-auto max-w-5xl space-y-16 px-6 py-16">
+        <div>
+          <p className="text-sm text-muted">홈 (닫힌 서류철, 누르면 모달)</p>
+          <WeeklyCaseFolder initial={SAMPLE} />
+        </div>
         <div>
           <p className="mb-6 text-sm text-muted">고르기 전</p>
           <WeeklyCaseFileCard initial={SAMPLE} />
