@@ -49,12 +49,12 @@ export function WeeklyCaseFolder({ initial }: { initial: WeeklyPick }) {
           <small>{weekRangeLabel(initial.weekStart, initial.weekEnd, en ? "en" : "ko")}</small>
         </span>
         <span className="wkf-cover">
-          <span className="wkf-paper" aria-hidden />
           <span className="wkf-tape" aria-hidden />
           <span className={solved ? "wk-stamp wk-stamp-solved" : "wk-stamp"} aria-hidden>{solved ? (en ? "Solved" : "해결") : (en ? "Unsolved" : "미제")}</span>
           <span className="wkf-title font-display">{initial.case.title}</span>
           <span className="wkf-q"><b aria-hidden>Q</b>{initial.question}</span>
           <span className="wkf-foot">
+            <span className="wkf-date">{weekRangeLabel(initial.weekStart, initial.weekEnd, en ? "en" : "ko")}</span>
             <span>{initial.total > 0 ? (en ? `${fmt(initial.total)} people picked` : `${fmt(initial.total)}명이 골랐어요`) : (en ? "Be the first to pick" : "첫 번째로 골라 주세요")}</span>
             <span className="wkf-open">{en ? "Open the file" : "파일 열어 보기"}</span>
           </span>
