@@ -29,7 +29,8 @@
 .wk-question { display: flex; gap: .6rem; align-items: flex-start; margin: 0; }
 .wk-question .font-display { font-size: 1.12rem; font-weight: 800; line-height: 1.6; color: #2f261b; word-break: keep-all; }
 .wk-q-mark { flex: none; display: grid; width: 1.8rem; height: 1.8rem; place-items: center; border-radius: 50%; border: 2px solid #b4573a; color: #b4573a; font-family: Georgia, serif; font-weight: 700; rotate: -8deg; }
-.wk-choices { display: grid; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.wk-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.wk-choice, .wk-result, .wk-question, .wkf-q, .wkf-title { overflow-wrap: anywhere; }
 .wk-choice { display: flex; width: 100%; min-height: 50px; align-items: center; gap: .7rem; padding: .6rem .9rem; border-radius: 10px; border: 1px solid #e6d6b4; background: #fffdf7; text-align: left; font-size: .92rem; color: #3f3528; transition: transform .2s, border-color .2s, box-shadow .2s; }
 .wk-choice:hover { transform: translateY(-1px) rotate(-.3deg); border-color: #c9a46a; box-shadow: 0 6px 14px -10px rgb(80 56 20 / .5); }
 .wk-choice:disabled { opacity: .6; transform: none; }
@@ -86,7 +87,8 @@
   .wk-note { display: none; }
   .wk-actions { order: 6; padding-top: 0; }
   .wk-share { display: none !important; }
-  .wk-choices:has(.wk-choice) { grid-template-columns: 1fr 1fr; }
+  .wk-choices:has(.wk-choice):not(.wk-choices--long) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-choices--long .wk-choice { flex-direction: row; align-items: center; min-height: 48px; }
   .wk-choice { min-height: 72px; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: .6rem .7rem; font-size: .86rem; line-height: 1.4; gap: .35rem; }
   .wk-choice .wk-letter { width: 1.4rem; height: 1.4rem; font-size: .7rem; }
   .wk-hint { display: none; }

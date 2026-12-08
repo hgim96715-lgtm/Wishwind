@@ -124,7 +124,7 @@ export function WeeklyCaseFileCard({ initial }: { initial: WeeklyPick }) {
               <span className="font-display">{pick.question}</span>
             </p>
 
-            <ul className="wk-choices" aria-live="polite">
+            <ul className={pick.choices.some((c) => c.length > 14) ? "wk-choices wk-choices--long" : "wk-choices"} aria-live="polite">
               {pick.choices.map((choice, i) => {
                 if (!voted) {
                   return (
