@@ -167,7 +167,7 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
         </motion.div>
 
         <motion.div className="story-mascot" aria-hidden style={reduced ? undefined : { opacity: mascotOpacity, y: mascotY }}>
-          <Image src="/images/rooms/missing-character.webp" alt="" width={256} height={256} unoptimized />
+          <Image src="/images/brand/baramong-sns.png" alt="" width={656} height={678} />
         </motion.div>
 
         <svg className="story-hills" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden>
