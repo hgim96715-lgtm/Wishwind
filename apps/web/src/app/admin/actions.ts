@@ -4,6 +4,7 @@ import { refresh, updateTag } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createHmac } from "node:crypto";
+import sharp from "sharp";
 import { API_URL } from "@/lib/cases/api";
 import {
   ADMIN_COOKIE,
@@ -18,6 +19,17 @@ import {
 import type { ActionState, BriefingPost } from "@/lib/admin/types";
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
+
+async function thumbnailAsWebp(value: string): Promise<string> {
+  if (!value.startsWith("data:image/jpeg;base64,")) return value;
+  if (value.length > 340_000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)) throw new Error("이미지 크기나 형식을 확인해 주세요.");
+  const bytes = Buffer.from(value.slice("data:image/jpeg;base64,".length), "base64");
+  if (bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) throw new Error("이미지 형식을 확인해 주세요.");
+  const image = sharp(bytes, { limitInputPixels: 480 * 480 });
+  const converted = await image.webp({ quality: 78 }).toBuffer();
+  if (converted.length > 256_000) throw new Error("이미지가 너무 큽니다. 다른 이미지를 선택해 주세요.");
+  return `data:image/webp;base64,${converted.toString("base64")}`;
+}
 
 export async function saveCardStory(id: string, _: ActionState, form: FormData): Promise<ActionState> {
   let slides: unknown;
@@ -106,7 +118,9 @@ export async function logout() {
 export async function updateCase(id: string, _: ActionState, form: FormData) {
   const nullable = (key: string) => text(form, key) || null;
   if (text(form, "caseImageState") !== "idle") return { error: "이미지 처리가 끝난 뒤 다시 저장해 주세요." };
-  const image = text(form, "caseImageData");
+  let image: string;
+  try { image = await thumbnailAsWebp(text(form, "caseImageData")); }
+  catch { return { error: "이미지를 변환하지 못했습니다. 다른 이미지를 선택해 주세요." }; }
   return runCase(
     () =>
       adminSend(`/cases/${id}`, "PATCH", {
@@ -473,13 +487,14 @@ function instagramAudience(form: FormData) {
   return groups.some((group) => result[group].length) ? result : null;
 }
 
-function instagramBody(form: FormData) {
+async function instagramBody(form: FormData) {
+  const thumbnail = await thumbnailAsWebp(text(form, "thumbnailData"));
   return {
     postedOn: text(form, "postedOn"),
     kind: text(form, "kind"),
     title: text(form, "title"),
     caseSlug: text(form, "caseSlug") || null,
-    ...(text(form, "thumbnailData") === "remove" ? { thumbnailData: null } : text(form, "thumbnailData") ? { thumbnailData: text(form, "thumbnailData") } : {}),
+    ...(thumbnail === "remove" ? { thumbnailData: null } : thumbnail ? { thumbnailData: thumbnail } : {}),
     reach: num(form, "reach"),
     likes: num(form, "likes"),
     saves: num(form, "saves"),
@@ -504,12 +519,16 @@ function instagramBody(form: FormData) {
 
 export async function addInstagramPost(_: ActionState, form: FormData) {
   if (text(form, "thumbnailState") === "processing" || text(form, "thumbnailState") === "error") return { error: "이미지 처리를 완료하거나 다시 선택해 주세요." };
-  return run(() => adminSend("/instagram/posts", "POST", instagramBody(form)), "게시물을 기록했습니다.");
+  let body: Awaited<ReturnType<typeof instagramBody>>;
+  try { body = await instagramBody(form); } catch { return { error: "이미지를 변환하지 못했습니다. 다른 이미지를 선택해 주세요." }; }
+  return run(() => adminSend("/instagram/posts", "POST", body), "게시물을 기록했습니다.");
 }
 
 export async function updateInstagramPost(id: string, _: ActionState, form: FormData) {
   if (text(form, "thumbnailState") === "processing" || text(form, "thumbnailState") === "error") return { error: "이미지 처리를 완료하거나 다시 선택해 주세요." };
-  return run(() => adminSend(`/instagram/posts/${id}`, "PATCH", instagramBody(form)), "수정했습니다.");
+  let body: Awaited<ReturnType<typeof instagramBody>>;
+  try { body = await instagramBody(form); } catch { return { error: "이미지를 변환하지 못했습니다. 다른 이미지를 선택해 주세요." }; }
+  return run(() => adminSend(`/instagram/posts/${id}`, "PATCH", body), "수정했습니다.");
 }
 
 export async function deleteInstagramPost(id: string, _: ActionState, __: FormData) {

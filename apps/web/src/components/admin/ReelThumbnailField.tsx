@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 
-/** 원본을 작은 WebP로 바꿔 저장한다. 원본 파일은 서버로 전송하지 않는다. */
+/** WebP를 지원하지 않는 브라우저에서는 작은 JPEG를 서버에서 변환한다. */
 export async function makeThumbnail(file: File): Promise<string> {
   if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) throw new Error("10MB 이하의 이미지 파일을 선택해 주세요.");
   const url = URL.createObjectURL(file);
@@ -20,7 +20,13 @@ export async function makeThumbnail(file: File): Promise<string> {
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
     for (const quality of [0.78, 0.65, 0.5, 0.4, 0.3]) {
       const result = canvas.toDataURL("image/webp", quality);
-      if (!result.startsWith("data:image/webp;base64,")) throw new Error("이 브라우저에서는 이미지를 처리할 수 없습니다.");
+      if (!result.startsWith("data:image/webp;base64,")) {
+        for (const fallbackQuality of [0.78, 0.65, 0.5, 0.4, 0.3]) {
+          const fallback = canvas.toDataURL("image/jpeg", fallbackQuality);
+          if (fallback.startsWith("data:image/jpeg;base64,") && fallback.length <= 340_000) return fallback;
+        }
+        throw new Error("이미지를 처리할 수 없습니다. 다른 이미지를 선택해 주세요.");
+      }
       if (result.length <= 340_000) return result;
     }
     throw new Error("이미지가 너무 큽니다. 다른 이미지를 선택해 주세요.");
