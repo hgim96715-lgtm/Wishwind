@@ -38,6 +38,7 @@ const PAGE_LABEL: Record<string, string> = {
   '/ig': '인스타그램 링크 경유 · 홈 열람 확인 안 됨',
   '/fb': '페이스북 링크 경유 · 홈 열람 확인 안 됨',
   '/threads': '스레드 링크 경유 · 홈 열람 확인 안 됨',
+  '/x': 'X 링크 경유 · 홈 열람 확인 안 됨',
   '/yt': '유튜브 링크 경유 · 홈 열람 확인 안 됨',
   '/cases': '사건방',
   '/missing': '실종자들의 정원',
@@ -124,6 +125,8 @@ const UTM_LABEL: Record<string, string> = {
   fb: '페이스북 (링크)',
   facebook: '페이스북 (링크)',
   threads: '스레드 (링크)',
+  x: 'X (링크)',
+  twitter: 'X (링크)',
   kakao: '카카오톡 (링크)',
   youtube: '유튜브 (링크)',
   yt: '유튜브 (링크)',
@@ -141,6 +144,7 @@ const HOST_LABEL: [RegExp, string][] = [
   [/(^|\.)facebook\.com$/i, '페이스북'],
   [/(^|\.)fb\.(com|me)$/i, '페이스북'],
   [/^t\.co$/i, 'X(트위터)'],
+  [/(^|\.)(x|twitter)\.com$/i, 'X(트위터)'],
   [/(^|\.)google\./i, '구글'],
   [/(^|\.)naver\.com$/i, '네이버'],
   [/(^|\.)daum\.net$/i, '다음'],
@@ -174,7 +178,7 @@ export function referrerLabel(host: string | null) {
 }
 
 /** 유튜브 전체와 쇼츠 전용 태그를 구분함. 일반 유튜브 도메인만으로는 쇼츠인지 알 수 없음 */
-export type SocialChannel = 'instagram' | 'facebook' | 'threads' | 'youtube' | 'youtubeShorts';
+export type SocialChannel = 'instagram' | 'facebook' | 'threads' | 'x' | 'youtube' | 'youtubeShorts';
 export function socialChannelOf(host: string | null): SocialChannel | null {
   if (!host) return null;
   const value = host.toLowerCase();
@@ -183,6 +187,7 @@ export function socialChannelOf(host: string | null): SocialChannel | null {
     if (['ig', 'instagram'].includes(source)) return 'instagram';
     if (['fb', 'facebook'].includes(source)) return 'facebook';
     if (source === 'threads') return 'threads';
+    if (source === 'x' || source === 'twitter') return 'x';
     if (['youtube_shorts', 'youtube-shorts', 'yt_shorts'].includes(source)) return 'youtubeShorts';
     if (['youtube', 'yt'].includes(source)) return 'youtube';
     return null;
@@ -190,6 +195,7 @@ export function socialChannelOf(host: string | null): SocialChannel | null {
   if (value === 'app:instagram' || /(^|\.)instagram\.com$/.test(value)) return 'instagram';
   if (value === 'app:facebook' || /(^|\.)facebook\.com$/.test(value) || /(^|\.)fb\.(com|me)$/.test(value)) return 'facebook';
   if (/(^|\.)threads\.(net|com)$/.test(value)) return 'threads';
+  if (value === 't.co' || /(^|\.)(x|twitter)\.com$/.test(value)) return 'x';
   if (/(^|\.)youtube\.com$/.test(value) || value === 'youtu.be') return 'youtube';
   return null;
 }

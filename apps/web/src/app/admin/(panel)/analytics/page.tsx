@@ -295,12 +295,13 @@ async function Report({ days }: { days: number }) {
       </Card>
       <SectionLabel>어디서 왔나</SectionLabel>
       <Card>
-        <h2 className="text-base font-semibold">인스타그램·페이스북·스레드·유튜브 유입</h2>
+        <h2 className="text-base font-semibold">인스타그램·페이스북·스레드·X·유튜브 유입</h2>
         <p className="mt-1 text-xs leading-5 text-muted">{periodLabel} 하루 단위로 처음 확인된 유입 경로입니다. 같은 사람이 다른 날 방문하면 다시 집계되며, 출처가 전달되지 않은 방문은 구분할 수 없습니다.</p>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           <Number_ label="인스타그램" value={a.socialChannels ? `${a.socialChannels.instagram.toLocaleString("ko-KR")}명` : "확인 중"} />
           <Number_ label="페이스북" value={a.socialChannels?.facebook == null ? "확인 중" : `${a.socialChannels.facebook.toLocaleString("ko-KR")}명`} />
           <Number_ label="스레드" value={a.socialChannels?.threads == null ? "확인 중" : `${a.socialChannels.threads.toLocaleString("ko-KR")}명`} />
+          <Number_ label="X (구 트위터)" value={a.socialChannels?.x == null ? "확인 중" : `${a.socialChannels.x.toLocaleString("ko-KR")}명`} />
           <Number_ label="유튜브" value={a.socialChannels ? `${(a.socialChannels.youtube + a.socialChannels.youtubeShorts).toLocaleString("ko-KR")}명` : "확인 중"} hint="기존 쇼츠 링크 포함" />
         </div>
         <TrafficLinks />
@@ -312,7 +313,7 @@ async function Report({ days }: { days: number }) {
           <div className="mt-5 grid gap-4 xl:grid-cols-2">
             {a.bounceBySource?.map((source) => {
               const pages = a.sourcePages?.find((row) => row.host === source.host)?.pages ?? [];
-              const actualPages = pages.filter((page) => !["/ig", "/fb", "/threads", "/yt"].includes(page.path));
+              const actualPages = pages.filter((page) => !["/ig", "/fb", "/threads", "/x", "/yt"].includes(page.path));
               const otherSingle = Math.max(0, source.single - source.homeOnly);
               const unknown = source.unknown;
               const multiple = source.multiple;

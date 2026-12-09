@@ -90,6 +90,14 @@ describe('유튜브·쇼츠 유입 구분', () => {
     expect(referrerLabel('threads.net')).toBe('스레드 (링크)');
     expect(socialChannelOf('notthreads.net')).toBeNull();
   });
+  it('X 태그와 참조 도메인을 X 유입으로 분류한다', () => {
+    for (const value of ['utm:x', 'utm:twitter', 't.co', 'x.com', 'www.twitter.com']) {
+      expect(socialChannelOf(value)).toBe('x');
+      expect(sourceOf(value)).toBe('sns');
+    }
+    expect(referrerLabel('utm:x')).toBe('X (링크)');
+    expect(socialChannelOf('notx.com')).toBeNull();
+  });
   it('인스타와 유튜브 경로가 SNS로 분류된다', () => {
     for (const value of ['utm:ig', 'app:instagram', 'l.instagram.com', 'utm:youtube_shorts', 'utm:youtube', 'youtu.be']) {
       expect(sourceOf(value)).toBe('sns');

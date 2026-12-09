@@ -20,14 +20,14 @@ export class AnalyticsRepository {
   countries(since: Date) {
     return this.prisma.$queryRaw<{ country: string | null; visitors: number; views: number }[]>`
       SELECT country, count(DISTINCT visitor_hash)::int AS visitors, count(*)::int AS views
-      FROM page_views WHERE created_at >= ${since} AND path NOT IN ('/ig', '/fb', '/threads', '/yt')
+      FROM page_views WHERE created_at >= ${since} AND path NOT IN ('/ig', '/fb', '/threads', '/x', '/yt')
       GROUP BY country ORDER BY visitors DESC, views DESC`;
   }
 
   countryPages(since: Date) {
     return this.prisma.$queryRaw<{ country: string; path: string; visitors: number; views: number }[]>`
       SELECT country, path, count(DISTINCT visitor_hash)::int AS visitors, count(*)::int AS views
-      FROM page_views WHERE created_at >= ${since} AND country IS NOT NULL AND path NOT IN ('/ig', '/fb', '/threads', '/yt')
+      FROM page_views WHERE created_at >= ${since} AND country IS NOT NULL AND path NOT IN ('/ig', '/fb', '/threads', '/x', '/yt')
       GROUP BY country, path ORDER BY views DESC, visitors DESC`;
   }
 
@@ -53,7 +53,7 @@ export class AnalyticsRepository {
     return this.prisma.$queryRaw<PathRow[]>`
       SELECT path, count(*)::int AS views, count(DISTINCT visitor_hash)::int AS visitors
       FROM page_views
-      WHERE created_at >= ${since} AND path NOT LIKE '/cases/%' AND path NOT IN ('/ig', '/fb', '/threads', '/yt')
+      WHERE created_at >= ${since} AND path NOT LIKE '/cases/%' AND path NOT IN ('/ig', '/fb', '/threads', '/x', '/yt')
       GROUP BY path
       ORDER BY views DESC
       LIMIT 15`;
@@ -107,7 +107,7 @@ export class AnalyticsRepository {
     const rows = await this.prisma.$queryRaw<{ n: number }[]>`
       SELECT count(*)::int AS n FROM (
         SELECT visitor_hash FROM page_views WHERE created_at >= ${since}
-        GROUP BY visitor_hash HAVING count(DISTINCT path) FILTER (WHERE path NOT IN ('/ig', '/fb', '/threads', '/yt')) = 1
+        GROUP BY visitor_hash HAVING count(DISTINCT path) FILTER (WHERE path NOT IN ('/ig', '/fb', '/threads', '/x', '/yt')) = 1
       ) t`;
     return rows[0]?.n ?? 0;
   }
@@ -117,9 +117,9 @@ export class AnalyticsRepository {
     return this.prisma.$queryRaw<{ host: string; visitors: number; single: number; homeOnly: number; unknown: number; multiple: number }[]>`
       WITH v AS (
         SELECT visitor_hash,
-               (array_agg(path ORDER BY created_at, id) FILTER (WHERE path NOT IN ('/ig', '/fb', '/threads', '/yt')))[1] AS landing,
+               (array_agg(path ORDER BY created_at, id) FILTER (WHERE path NOT IN ('/ig', '/fb', '/threads', '/x', '/yt')))[1] AS landing,
                coalesce((array_agg(referrer_host ORDER BY created_at, id))[1], '') AS host,
-               count(DISTINCT path) FILTER (WHERE path NOT IN ('/ig', '/fb', '/threads', '/yt'))::int AS distinct_paths
+               count(DISTINCT path) FILTER (WHERE path NOT IN ('/ig', '/fb', '/threads', '/x', '/yt'))::int AS distinct_paths
         FROM page_views
         WHERE created_at >= ${since}
         GROUP BY visitor_hash
@@ -167,7 +167,7 @@ export class AnalyticsRepository {
     return this.prisma.$queryRaw<{ room: string; views: number }[]>`
       SELECT coalesce(nullif(split_part(path, '/', 2), ''), 'home') AS room, count(*)::int AS views
       FROM page_views
-      WHERE created_at >= ${since} AND path NOT IN ('/ig', '/fb', '/threads', '/yt')
+      WHERE created_at >= ${since} AND path NOT IN ('/ig', '/fb', '/threads', '/x', '/yt')
       GROUP BY 1
       ORDER BY views DESC`;
   }

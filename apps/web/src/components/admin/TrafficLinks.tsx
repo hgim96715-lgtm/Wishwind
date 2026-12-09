@@ -6,6 +6,7 @@ const links = [
   { label: "인스타그램", path: "/ig" },
   { label: "페이스북", path: "/fb" },
   { label: "스레드", path: "/threads" },
+  { label: "X (구 트위터)", path: "/x" },
   { label: "유튜브", path: "/yt" },
 ];
 
