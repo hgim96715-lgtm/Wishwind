@@ -1,9 +1,8 @@
 import { getLocale } from "@/i18n/server";
 import { getCurrentWeekly } from "@/lib/weekly/api";
-import { WeeklyCaseFolder } from "./WeeklyCaseFolder";
+import { WeeklyCaseLive } from "./WeeklyCaseLive";
 
 export async function WeeklyCaseFile() {
   const pick = await getCurrentWeekly(await getLocale());
-  if (!pick) return null;
-  return <WeeklyCaseFolder initial={pick} />;
+  return <WeeklyCaseLive initial={pick} />;
 }

@@ -903,3 +903,23 @@
 .video-feature__channels .video-feature__social { display: inline-grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: rgb(238 233 218 / .08); color: #f2eddf; }
 .video-feature__channels .video-feature__social:hover { background: rgb(238 233 218 / .17); }
 .video-feature__channels .video-feature__social svg { width: 1.2rem; height: 1.2rem; }
+
+/* 실제 세로 영상 비율을 유지해 재생 영역의 검은 여백을 줄인다. */
+.video-feature--preview { grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr); align-items: center; gap: clamp(.8rem, 2vw, 1.5rem); padding: clamp(.75rem, 2vw, 1.25rem); }
+.video-feature--preview .video-feature__preview { align-self: center; min-height: 0; width: 100%; aspect-ratio: 9 / 16; border-radius: .7rem; }
+.video-feature--preview .video-feature__preview video { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.video-feature--preview .video-feature__body { padding: .75rem .5rem; }
+@media (max-width: 600px) {
+  .video-feature--preview { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: .7rem; padding: .7rem; }
+  .video-feature--preview .video-feature__body { padding: .35rem .15rem; }
+  .video-feature--preview .video-feature__eyebrow { font-size: .6rem; }
+  .video-feature--preview .video-feature__intro { margin-top: .55rem; font-size: .75rem; }
+  .video-feature--preview h3 { font-size: clamp(1rem, 4vw, 1.25rem); line-height: 1.35; }
+  .video-feature--preview .video-feature__meta { margin-top: .4rem; font-size: .7rem; }
+  .video-feature--preview .video-feature__case { margin-top: .8rem; }
+  .video-feature--preview .reel-actions { margin-top: .6rem; }
+  .video-feature--preview .reel-actions__button { width: 2.5rem; height: 2.5rem; padding: 0; justify-content: center; }
+  .video-feature--preview .reel-actions__button span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .video-feature--preview .video-feature__channels { margin-top: .55rem; }
+}
+@media (max-width: 350px) { .video-feature--preview { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); } .video-feature--preview .video-feature__preview { height: auto; } }
