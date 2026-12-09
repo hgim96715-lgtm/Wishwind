@@ -3,12 +3,11 @@
 import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useEffect, useRef } from "react";
-import { LuArrowUpRight } from "react-icons/lu";
 
 const ROOMS = {
   ko: {
-    title: "날개 하나가 방 하나입니다",
-    intro: "네 날개가 함께 돌아야 바람개비가 돕니다. 들어가고 싶은 방을 골라 주세요.",
+    title: "어떤 이야기를 만나볼까요?",
+    intro: "기억하고 싶은 곳에서 천천히 시작해 보세요.",
     items: [
       { slug: "cases", href: "/cases", title: "사건방", text: "끝난 사건과 미제 사건의 흐름을 기록으로 따라가는 곳" },
       { slug: "missing", href: "/missing", title: "실종자들의 정원", text: "지금도 누군가 돌아오기를 기다리는 사람들의 이야기" },
@@ -17,8 +16,8 @@ const ROOMS = {
     ],
   },
   en: {
-    title: "Each blade is a room",
-    intro: "The pinwheel only turns when all four blades move together. Pick a room to enter.",
+    title: "Where would you like to begin?",
+    intro: "Choose a place to explore, at your own pace.",
     items: [
       { slug: "cases", href: "/cases", title: "Case Files", text: "Follow solved and unsolved cases through the record" },
       { slug: "missing", href: "/missing", title: "Garden of the Missing", text: "People someone is still waiting to see come home" },
@@ -66,16 +65,18 @@ export function RoomBlades({ lang = "ko" }: { lang?: "ko" | "en" }) {
   return (
     <nav aria-labelledby="room-blades-title" className="room-blades">
       <div className="room-blades__head">
+        <span className="room-blades__eyebrow">{lang === "en" ? "EXPLORE WISHWIND" : "WISHWIND 둘러보기"}</span>
         <h2 id="room-blades-title">{t.title}</h2>
         <p>{t.intro}</p>
       </div>
       <ul ref={list}>
-        {t.items.map((room) => (
+        {t.items.map((room, index) => (
           <li key={room.slug}>
             <Link href={room.href} className="room-card" style={{ "--room": COLORS[room.slug][0] } as React.CSSProperties}>
+              <span className="room-card__number" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
               <Blade slug={room.slug} />
               <span className="room-card__body">
-                <span className="room-card__title">{room.title}<LuArrowUpRight aria-hidden /></span>
+                <span className="room-card__title">{room.title}</span>
                 <span className="room-card__text">{room.text}</span>
               </span>
               <Image src={`/images/rooms/${room.slug}-character.webp`} alt="" width={256} height={256} unoptimized className="room-card__mascot" />
@@ -83,6 +84,22 @@ export function RoomBlades({ lang = "ko" }: { lang?: "ko" | "en" }) {
           </li>
         ))}
       </ul>
+      <div className="home-index">
+        <div className="home-index__heading">
+          <span>THE WORLD ARCHIVE</span>
+          <h3>{lang === "en" ? "Explore by country" : "나라별 사건 기록"}</h3>
+          <p>{lang === "en" ? "Follow stories across borders." : "세계 곳곳의 기록을 찾아보세요."}</p>
+        </div>
+        <div className="home-index__links" aria-label={lang === "en" ? "Browse by country" : "나라별 사건 보기"}>
+          {([
+            ["KR", "한국", "South Korea"], ["US", "미국", "United States"],
+            ["JP", "일본", "Japan"], ["GB", "영국", "United Kingdom"], ["OTHER", "그 밖의 나라", "Other countries"],
+          ] as const).map(([code, ko, en]) => (
+            <Link key={code} href={`/cases?country=${code}`}><span>{lang === "en" ? en : ko}</span><small>{code}</small></Link>
+          ))}
+          <Link href="/cases">{lang === "en" ? "All countries" : "전체 사건"}<span aria-hidden>→</span></Link>
+        </div>
+      </div>
     </nav>
   );
 }

@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { InstagramReelService } from './instagram-reel.service.js';
+import { InstagramReelController } from './instagram-reel.controller.js';
 import { CasesController } from './cases.controller.js';
 import { CasesRepository } from './cases.repository.js';
 import { CasesService } from './cases.service.js';
@@ -10,7 +12,7 @@ import { AdminCaseAudioController } from './audio/admin-case-audio.controller.js
 
 @Module({
   imports: [ReelStorageModule, TranslationsModule],
-  controllers: [CasesController, AdminCaseAudioController],
-  providers: [CasesService, CasesRepository, GoogleTts, CaseAudioService],
+  controllers: [InstagramReelController, CasesController, AdminCaseAudioController],
+  providers: [InstagramReelService, CasesService, CasesRepository, GoogleTts, CaseAudioService],
 })
 export class CasesModule {}

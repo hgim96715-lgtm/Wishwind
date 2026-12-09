@@ -7,7 +7,7 @@ import { useLang } from "@/components/home/HomeLangContext";
 export function DidYouKnowHeading({ isToday }: { isToday: boolean }) {
   const { lang } = useLang();
   return (
-    <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+    <div className="home-story-heading mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
       <div className="flex items-center gap-3">
         <Image src="/images/rooms/changes-character.webp" alt="" width={128} height={128} unoptimized className="size-14 shrink-0 object-contain md:size-16" />
         <div>

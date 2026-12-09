@@ -152,3 +152,29 @@
   .wkf-tab, .wk-tab { padding: .5rem .95rem .45rem; }
   .wkf-tab .font-display, .wk-tab .font-display { font-size: .95rem; }
 }
+
+/* 주간 파일: 오래 보관한 종이와 서류철의 결 */
+.wkf { width: 100%; max-width: 52rem; margin: 1rem 0 4.5rem; }
+.wkf-tab { margin-left: 1.2rem; padding: .65rem 1.1rem .55rem; border-radius: .55rem .55rem 0 0; background: #bda980; color: #352e23; box-shadow: 0 -2px 0 rgb(244 228 190 / .24) inset; }
+.wkf-tab small { color: #5f503b; }
+.wkf-cover { isolation: isolate; overflow: hidden; gap: .8rem; padding: clamp(1.45rem, 4vw, 2.5rem); border-radius: .2rem .8rem .8rem .8rem; background: linear-gradient(115deg, rgb(255 250 233 / .2), transparent 55%), repeating-linear-gradient(0deg, rgb(92 66 32 / .018) 0 1px, transparent 1px 4px), #d8c49d; box-shadow: 0 4px 0 #a99470, 0 8px 0 #c5b28d, 0 20px 28px -16px rgb(0 0 0 / .55); }
+.wkf-cover::after { content: ""; position: absolute; z-index: -1; right: -3rem; top: -3rem; width: 14rem; height: 14rem; border-radius: 50%; background: radial-gradient(circle, rgb(255 247 223 / .32), transparent 70%); pointer-events: none; }
+.wkf-tape { display: block; right: 2rem; top: .25rem; width: 3.8rem; height: 1.2rem; rotate: 7deg; background: rgb(242 232 199 / .68); box-shadow: 0 1px 2px rgb(81 65 40 / .12); }
+.wkf .wk-stamp { border: 1.5px solid currentColor; border-radius: .2rem; padding: .16rem .55rem; rotate: -4deg; background: transparent; color: #a2553e; font-size: .72rem; }
+.wkf .wk-stamp-solved { color: #4d725e; }
+.wkf-title { max-width: 38rem; color: #30291e; font-size: clamp(1.55rem, 4vw, 2.45rem); }
+.wkf-q { color: #544738; font-family: var(--font-display); font-size: 1rem; }
+.wkf-foot { margin-top: .7rem; border-top: 1px dashed rgb(89 68 42 / .3); color: #66563f; }
+.wkf-open { background: #40372b; color: #fff9ec; }
+.wkf:hover .wkf-cover, .wkf:focus-visible .wkf-cover { box-shadow: 0 4px 0 #a99470, 0 8px 0 #c5b28d, 0 25px 32px -17px rgb(0 0 0 / .55); }
+.wkf:focus-visible { outline: 2px solid var(--brand-fg); outline-offset: 5px; }
+:root[data-theme="dark"] .wkf-tab, :root[data-theme="dark"] .wkf-cover { filter: none; }
+@media (max-width: 600px) {
+  .wkf { margin: .5rem 0 3.5rem; }
+  .wkf-tab { max-width: calc(100% - 1.2rem); margin-left: .8rem; }
+  .wkf-tab small { display: none; }
+  .wkf-date { display: inline; width: 100%; color: #66563f; }
+  .wkf-cover { padding: 1.3rem 1.2rem; }
+  .wkf-tape { right: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wkf:hover, .wkf:focus-visible { transform: none; } }

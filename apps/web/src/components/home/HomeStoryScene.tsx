@@ -14,16 +14,18 @@ const FOLDS = ["#9d5a40", "#55836a", "#ad853a", "#5f7a95"];
 
 const COPY = {
   ko: {
-    title: ["잊지 않는 바람."],
-    sub: "함께 기억하고, 돌아오기를 바랍니다.",
+    eyebrow: "WISHWIND · 잊지 않는 바람",
+    title: ["잊지 않도록,", "함께 기억합니다."],
+    sub: "한 사람의 이야기에서 시작해, 더 나은 내일을 바라는 기록장.",
     cases: (n: number) => `기록된 사건 ${n.toLocaleString("ko-KR")}건`,
     missing: (n: number) => `돌아오기를 기다리는 사람 ${n.toLocaleString("ko-KR")}명`,
     ctaCases: "사건 기록 보기",
     ctaMissing: "기다리는 사람들",
   },
   en: {
-    title: ["A wind that remembers."],
-    sub: "Remember together. Wish them home.",
+    eyebrow: "WISHWIND · A WIND THAT REMEMBERS",
+    title: ["So no story", "is forgotten."],
+    sub: "A place to remember each story and wish for a kinder tomorrow.",
     cases: (n: number) => `${n.toLocaleString("en-US")} cases on record`,
     missing: (n: number) => `${n.toLocaleString("en-US")} people still awaited`,
     ctaCases: "Read the case files",
@@ -103,7 +105,6 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
     const s = motionState.current;
     s.gust = Math.min(900, s.gust + Math.hypot(e.movementX, e.movementY) * 4);
   };
-  const tap = () => { motionState.current.gust = Math.min(900, motionState.current.gust + 500); };
 
   const names = data?.names ?? [];
   const counts = [
@@ -120,6 +121,7 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
     >
       <div className="story-stage">
         <div className="story-sky" aria-hidden />
+        <div className="story-frame" aria-hidden />
         <Link href="/" className="story-logo" aria-label="Wishwind 홈으로"><Image src="/wishwind-baramong-dark-480.webp" alt="Wishwind" width={480} height={209} priority /></Link>
         <div className="story-names" aria-hidden>
           {names.map((n, i) => (
@@ -129,9 +131,9 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
 
         <div className="story-pole" aria-hidden />
         <div className="story-wheel">
-          <button type="button" className="story-wheel__hit" onClick={tap} aria-label={lang === "en" ? "Blow on the pinwheel" : "바람개비에 바람 보내기"}>
+          <Link href="/cases" className="story-wheel__hit" aria-label={lang === "en" ? "Explore case files" : "바람개비를 눌러 사건방으로 가기"}>
             <Pinwheel rotor={rotor} />
-          </button>
+          </Link>
         </div>
 
         <div className="story-mascot" aria-hidden>
@@ -146,14 +148,20 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
 
         <div className="story-copy">
           <div className="story-beat">
+            <p className="story-eyebrow">{t.eyebrow}</p>
             <h1 className="story-title">{t.title.map((l) => <span key={l}>{l}</span>)}</h1>
             <p className="story-sub">{t.sub}</p>
             {counts.length > 0 && <p className="story-counts">{counts.map((c) => <span key={c}>{c}</span>)}</p>}
-            <div className="story-ctas">
-              <Link href="/cases" className="story-cta story-cta--solid">{t.ctaCases}</Link>
-              <Link href="/missing" className="story-cta">{t.ctaMissing}</Link>
-            </div>
           </div>
+        </div>
+        <div className="story-ctas">
+          <Link href="/cases" className="story-cta story-cta--solid">{t.ctaCases}</Link>
+          <Link href="/missing" className="story-cta">{t.ctaMissing}</Link>
+        </div>
+        <div className="story-signature" aria-hidden>
+          <span>WISH</span><span>·</span><span>WIND</span>
+          <span className="story-signature__line" />
+          <span>{lang === "ko" ? "기억을 이어가는 작은 바람" : "A little wind carrying our memories"}</span>
         </div>
       </div>
     </section>

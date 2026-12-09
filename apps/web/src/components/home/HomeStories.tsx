@@ -15,9 +15,13 @@ export interface HomeChange {
 }
 
 /** 카드뉴스 앞 장 세 장을 손에 쥔 카드처럼 겹쳐 둠. 마우스를 올리면 부채처럼 펼쳐짐 */
-export function StoryFan({ story, className = "relative ml-14 mb-6 aspect-[4/5] w-36 shrink-0 sm:mb-0 sm:w-40 lg:w-44" }: { story: CardStory; className?: string }) {
+export function StoryFan({ story, className = "relative ml-14 mb-6 aspect-[4/5] w-36 shrink-0 sm:mb-0 sm:w-40 lg:w-44", compact = false }: { story: CardStory; className?: string; compact?: boolean }) {
   const slides = story.slides.slice(0, 3);
-  const pose = [
+  const pose = compact ? [
+    "z-30 rotate-0",
+    "z-20 -rotate-[3deg] -translate-x-1",
+    "z-10 -rotate-[6deg] -translate-x-2",
+  ] : [
     "z-30 rotate-0 lg:group-hover:-translate-y-1",
     "z-20 -rotate-[5deg] -translate-x-2 lg:group-hover:-rotate-[12deg] lg:group-hover:-translate-x-7",
     "z-10 -rotate-[10deg] -translate-x-4 lg:group-hover:-rotate-[22deg] lg:group-hover:-translate-x-14",
@@ -44,10 +48,13 @@ export function StoryFan({ story, className = "relative ml-14 mb-6 aspect-[4/5] 
 /** 홈 '바라몽의 이야기': 왼쪽은 카드뉴스, 오른쪽은 사건이 남긴 변화 한 가지. 상자 없이 가는 선으로만 나눔 */
 export function HomeStories({ story, isNewStory, change, en = false }: { story?: CardStory; isNewStory: boolean; change?: HomeChange; en?: boolean }) {
   return (
+    <>
+    {story && change && <p className="home-stories__hint">{en ? "Swipe to explore" : "옆으로 넘겨 보기"} <span aria-hidden>→</span></p>}
     <div className={`home-stories grid gap-10 ${story && change ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-0" : ""}`}>
       {story && (
-        <Link href={`/changes/cards/${story.id}`} className="group flex flex-col gap-6 outline-none lg:flex-row lg:items-center lg:gap-10 lg:pr-12">
-          <StoryFan story={story} className="relative mx-auto mt-2 aspect-[4/5] w-32 shrink-0 lg:mx-0 lg:ml-14 lg:mt-0 lg:w-44" />
+        <Link href={`/changes/cards/${story.id}`} className="home-story-feature group flex flex-col gap-6 outline-none lg:flex-row lg:items-center lg:gap-10 lg:pr-12">
+          <span className="home-story-feature__label">WISHWIND · PAPER STORIES</span>
+          <StoryFan story={story} compact className="relative aspect-[4/5] w-32 shrink-0 lg:w-44" />
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-jade-ink">{en ? (isNewStory ? "New card story" : "Card story") : isNewStory ? "새 카드뉴스" : "카드뉴스"}</span>
             <span className="mt-2 block font-display text-2xl font-extrabold leading-snug break-keep group-hover:text-brand-fg group-focus-visible:text-brand-fg">{story.title}</span>
@@ -60,7 +67,8 @@ export function HomeStories({ story, isNewStory, change, en = false }: { story?:
       )}
 
       {change && (
-        <article className={`min-w-0 ${story ? "lg:border-l lg:border-line lg:pl-12" : ""}`}>
+        <article className={`home-change-feature min-w-0 ${story ? "lg:border-l lg:border-line lg:pl-12" : ""}`}>
+          <span className="home-change-feature__label" aria-hidden>ARCHIVE / AFTER THE CASE</span>
           <p className="text-sm font-semibold text-brand-fg">{en ? "What cases changed" : "사건이 바꾼 것들"}</p>
           {change.year && (
             <p className="mt-2 font-display text-[clamp(2.75rem,8vw,4.25rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums text-foreground/90">
@@ -98,5 +106,6 @@ export function HomeStories({ story, isNewStory, change, en = false }: { story?:
         </article>
       )}
     </div>
+    </>
   );
 }

@@ -3,7 +3,9 @@
 
 import Link from "@/i18n/Link";
 import { useEffect, useRef, useState } from "react";
-import { LuPlay } from "react-icons/lu";
+import { FaInstagram } from "react-icons/fa";
+import { INSTAGRAM_URL } from "@/lib/site";
+import { ReelCaseActions } from "@/components/home/ReelCaseActions";
 import { useLang } from "@/components/home/HomeLangContext";
 import { CATEGORY_COLOR, CASE_STAMP, caseLabels } from "@/lib/cases/labels";
 import type { CaseCategory, CaseStatus } from "@/lib/cases/types";
@@ -60,34 +62,121 @@ function occurredYear(iso: string | null): string | null {
   return new Date(iso).getFullYear().toString();
 }
 
+type InstagramReel = { id: string; title: string; videoUrl: string; thumbnailUrl: string | null; permalink: string; postedAt: string; caseSlug: string | null; caseTitle: string | null };
+
+function InstagramVideo({ reel, lang }: { reel: InstagramReel; lang: "ko" | "en" }) {
+  const video = useRef<HTMLVideoElement>(null);
+  // 사용자가 확인한 릴스에 한해 운영 사이트의 공개 사건 기록을 연결한다.
+  const beverly = reel.id === "18576740926077416";
+  const knownCase = beverly ? { title: lang === "en" ? "Beverly Lynn Smith murder" : "베벌리 린 스미스 살인 사건", meta: lang === "en" ? "Unsolved · 1974 · Ontario, Canada" : "미제 · 1974 · 캐나다 온타리오주", url: "https://wishwind.org/cases/beverly-lynn-smith-murder" } : null;
+  const [failed, setFailed] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+    setPlaying(false);
+    const el = video.current;
+    if (!el) return;
+    const touch = window.matchMedia("(hover: none)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (touch.matches && !reduced.matches && inView && !document.hidden) void el.play().catch(() => {});
+      else if (!inView) el.pause();
+    }, { threshold: .65 });
+    const visibility = () => {
+      if (document.hidden) el.pause();
+      else if (touch.matches && !reduced.matches && inView) void el.play().catch(() => {});
+    };
+    observer.observe(el);
+    document.addEventListener("visibilitychange", visibility);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", visibility); el.pause(); };
+  }, [reel.id, reel.videoUrl]);
+  const playOnHover = () => {
+    if (window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) void video.current?.play().catch(() => {});
+  };
+  return (
+    <div className="video-feature video-feature--preview">
+      <div className="video-feature__preview" onPointerEnter={playOnHover} onPointerLeave={(e) => { if (e.pointerType === "mouse") video.current?.pause(); }}>
+        {failed ? <a className="video-feature__error" href={reel.permalink} target="_blank" rel="noopener noreferrer">{lang === "en" ? "Watch on Instagram" : "인스타그램에서 영상 보기"}</a> : <video ref={video} src={reel.videoUrl} poster={reel.thumbnailUrl ?? undefined} muted loop playsInline controls preload="none" onError={() => setFailed(true)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label={lang === "en" ? "Instagram reel preview" : "인스타그램 릴스 미리보기"} />}
+        {!failed && !playing && <button type="button" className="video-feature__play" onClick={() => void video.current?.play().catch(() => {})} aria-label={lang === "en" ? "Play video" : "영상 재생"}>▶</button>}
+      </div>
+      <div className="video-feature__body">
+        <span className="video-feature__eyebrow">WISHWIND · INSTAGRAM REEL</span>
+        <p className="video-feature__intro">{lang === "en" ? "The latest from Wishwind" : "위시윈드의 새로운 영상"}</p>
+        <h3>{reel.caseTitle || knownCase?.title || reel.title}</h3>
+        {knownCase && <p className="video-feature__meta">{knownCase.meta}</p>}
+        {reel.caseSlug ? <Link className="video-feature__case" href={`/cases/${encodeURIComponent(reel.caseSlug)}`}>{lang === "en" ? "Explore the full record" : "사건 기록 펼쳐 보기"} <span aria-hidden>→</span></Link> : knownCase && <a className="video-feature__case" href={knownCase.url}>{lang === "en" ? "Explore the full record" : "사건 기록 펼쳐 보기"} <span aria-hidden>→</span></a>}
+        {(reel.caseSlug || knownCase) && <ReelCaseActions slug={reel.caseSlug || "beverly-lynn-smith-murder"} title={reel.caseTitle || knownCase!.title} external={!reel.caseSlug} lang={lang} />}
+        <div className="video-feature__channels"><a className="video-feature__social" href={reel.permalink} target="_blank" rel="noopener noreferrer" aria-label={lang === "en" ? "View reel on Instagram (opens in a new tab)" : "인스타그램에서 릴스 보기 (새 창)"}><FaInstagram aria-hidden /></a></div>
+      </div>
+    </div>
+  );
+}
+
 export function ReelCasesDisplay({ items, titleId = "reel-cases-title" }: { items: ReelItem[]; titleId?: string }) {
   const { lang } = useLang();
   const listRef = useRef<HTMLUListElement>(null);
+  const [reel, setReel] = useState<InstagramReel | null>(null);
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+    const refresh = async () => {
+      if (document.hidden) return;
+      try {
+        const res = await fetch("/api/instagram-reel", { cache: "no-store", signal: controller.signal });
+        if (!res.ok) return;
+        const next = await res.json() as InstagramReel | null;
+        if (active) setReel((prev) => next && prev?.id === next.id && prev.videoUrl === next.videoUrl ? prev : next);
+      } catch { /* 기존 기록을 계속 보여 준다 */ }
+    };
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 5 * 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => { active = false; controller.abort(); clearInterval(timer); document.removeEventListener("visibilitychange", refresh); };
+  }, []);
   useEffect(() => {
     if (items.length === 0 && listRef.current) listRef.current.scrollLeft = 0;
   }, [items.length]);
 
   return (
-    <section aria-labelledby={titleId} className="mb-16 md:mb-24">
+    <section aria-labelledby={titleId} className="home-reel-section mb-16 md:mb-24">
       <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
         <div>
           <h2 id={titleId} className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">
             {lang === "en" ? "Cases in our videos" : "영상으로 다룬 사건"}
           </h2>
-          <p className="mt-1.5 text-sm text-muted">{lang === "en" ? "Pick up where the video left off." : "영상에서 본 사건을 이어서 읽어 보세요."}</p>
+          <p className="mt-1.5 text-sm text-muted">{lang === "en" ? "Continue beyond the video, into the full story." : "영상으로 만난 사건, 그 뒤의 이야기까지."}</p>
         </div>
         <Link href="/reels" className="inline-flex min-h-9 shrink-0 items-center gap-1 self-start whitespace-nowrap rounded-full bg-surface px-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background sm:self-auto">
           {lang === "en" ? "All videos" : "영상 모두 보기"}
         </Link>
       </div>
 
-      <ul ref={listRef} className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden">
+      {reel && <InstagramVideo key={`${reel.id}:${reel.videoUrl}`} reel={reel} lang={lang} />}
+      {!reel && items[0] && (
+        <div className="video-feature">
+          <Link href={`/cases/${items[0].slug}`} className="video-feature__cover" aria-label={lang === "en" ? `Read ${items[0].title}` : `${items[0].title} 사건 기록 보기`}>
+            {items[0].thumbnailUrl ? <ReelThumbnail url={items[0].thumbnailUrl} category={items[0].category} eager highPriority /> : <ArchivePlaceholder category={items[0].category} />}
+            <span className="video-feature__cover-label">{lang === "en" ? "FROM THE ARCHIVE" : "영상으로 만난 기록"}</span>
+          </Link>
+          <div className="video-feature__body">
+            <span className="video-feature__eyebrow">WISHWIND · VIDEO ARCHIVE</span>
+            <p className="video-feature__intro">{lang === "en" ? "A story beyond the screen" : "짧은 영상 뒤에 남은 이야기"}</p>
+            <h3>{items[0].title}</h3>
+            <p className="video-feature__meta">{[occurredYear(items[0].occurredAt), items[0].location].filter(Boolean).join(" · ")}</p>
+            <Link className="video-feature__case" href={`/cases/${items[0].slug}`}>{lang === "en" ? "Explore the full record" : "사건 기록 펼쳐 보기"} <span aria-hidden>→</span></Link>
+            <div className="video-feature__channels"><a className="video-feature__social" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={lang === "en" ? "Wishwind Instagram (opens in a new tab)" : "위시윈드 인스타그램 (새 창)"}><FaInstagram aria-hidden /></a></div>
+          </div>
+        </div>
+      )}
+      <ul ref={listRef} className="home-reel-list -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden">
         {items.length === 0 && [0, 1, 2, 3].map((slot) => (
           <li key={slot} aria-hidden="true" className="aspect-[3/4] w-[11.5rem] shrink-0 snap-start rounded-2xl bg-surface md:w-[13.5rem]" />
         ))}
-        {items.map((c, index) => (
-          <li key={c.slug} className="w-[11.5rem] shrink-0 snap-start md:w-[13.5rem]">
-            <HomeReelCard c={c} eager={index < 4} highPriority={index === 0} latest={index === 0} />
+        {items.slice(reel ? 0 : 1).map((c, index) => (
+          <li key={c.slug} className="home-reel-item w-[11.5rem] shrink-0 snap-start md:w-[13.5rem]">
+            <HomeReelCard c={c} eager={index < 4} highPriority={index === 0} latest={false} />
           </li>
         ))}
       </ul>

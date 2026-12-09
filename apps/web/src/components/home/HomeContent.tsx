@@ -236,10 +236,16 @@ function HomeContentInner({ children, accountLink, top, hero }: { children: Reac
 
         {/* 첫 화면: 사건 하나가 바람개비 하나인 언덕 */}
         {hero}
-
         <HomeConnectionNotice />
-        {top}
+        <section className="home-note" aria-label={lang === "ko" ? "위시윈드의 마음" : "The heart of Wishwind"}>
+          <div>
+            <span className="home-note__label">OUR WISH</span>
+            <p>{lang === "ko" ? "기억은 잊힌 이야기를 다시 세상과 잇는 일." : "Remembering brings a forgotten story back into the world."}</p>
+          </div>
+          <Link href="/principles">{lang === "ko" ? "우리가 기록하는 이유" : "Why we keep records"}</Link>
+        </section>
         <RoomBlades lang={lang} />
+        {top}
 
         {children}
 
