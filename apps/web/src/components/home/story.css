@@ -757,7 +757,7 @@
 .home-index__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
 .home-index__links a { display: flex; align-items: center; gap: .5rem; min-height: 2.8rem; padding: .45rem .7rem; border-radius: .35rem; background: rgb(255 250 234 / .45); color: #352e23; font-size: .83rem; font-weight: 700; }
 .home-index__links a small { color: #8d7860; font-size: .65rem; }
-.home-index__links a span:last-child { margin-left: auto; }
+.home-index__links a span[aria-hidden="true"] { margin-left: auto; }
 .home-index__links a:hover { background: rgb(255 250 234 / .75); }
 .home-index__links a:focus-visible { outline: 2px solid #594633; outline-offset: 2px; }
 @media (max-width: 767px) { .home-index { grid-template-columns: 1fr; gap: 1rem; } .home-index__links { grid-template-columns: repeat(3, minmax(0,1fr)); } }
@@ -923,3 +923,7 @@
   .video-feature--preview .video-feature__channels { margin-top: .55rem; }
 }
 @media (max-width: 350px) { .video-feature--preview { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); } .video-feature--preview .video-feature__preview { height: auto; } }
+
+/* 작은 화면에서도 국가명과 영문 표기가 서로 겹치지 않는다. */
+.home-index__links a { flex-wrap: wrap; column-gap: .3rem; }
+@media (max-width: 480px) { .home-index__links a { padding-inline: .5rem; } .home-index__links a small { font-size: .6rem; } }

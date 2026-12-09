@@ -93,9 +93,9 @@ export function RoomBlades({ lang = "ko" }: { lang?: "ko" | "en" }) {
         <div className="home-index__links" aria-label={lang === "en" ? "Browse by country" : "나라별 사건 보기"}>
           {([
             ["KR", "한국", "South Korea"], ["US", "미국", "United States"],
-            ["JP", "일본", "Japan"], ["GB", "영국", "United Kingdom"], ["OTHER", "기타", "Other"],
+            ["JP", "일본", "Japan"], ["GB", "영국", "United Kingdom"], ["OTHER", "기타 국가", "Other countries"],
           ] as const).map(([code, ko, en]) => (
-            <Link key={code} href={`/cases?country=${code}`}><span>{lang === "en" ? en : ko}</span>{code !== "OTHER" && <small>{code}</small>}</Link>
+            <Link key={code} href={`/cases?country=${code}`}><span>{lang === "en" ? en : ko}</span><small>{code}</small></Link>
           ))}
           <Link href="/cases">{lang === "en" ? "All countries" : "전체 사건"}<span aria-hidden>→</span></Link>
         </div>
