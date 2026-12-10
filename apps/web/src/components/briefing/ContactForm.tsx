@@ -111,7 +111,7 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
                 : "어느 사건(또는 어느 분의 정보)인지, 어떤 부분을 내리거나 가려 주기를 바라는지 적어 주세요. 신분을 증명할 서류는 받지 않으며, 확인이 끝날 때까지 해당 내용을 먼저 비공개로 돌리는 것을 원칙으로 합니다."}
             </p>
             <p className="mt-1">
-              {en ? <>If you'd rather get a reply somewhere other than this page, you can also <a href="mailto:hgim96715@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">email us</a>.</> : <>답변을 이 페이지가 아닌 곳에서 받기를 원하시면 <a href="mailto:hgim96715@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">메일</a>로 보내 주셔도 됩니다.</>}
+              {en ? <>If you'd rather get a reply somewhere other than this page, you can also <a href="mailto:wishwind.log@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">email us</a>.</> : <>답변을 이 페이지가 아닌 곳에서 받기를 원하시면 <a href="mailto:wishwind.log@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">메일</a>로 보내 주셔도 됩니다.</>}
             </p>
           </div>
         )}

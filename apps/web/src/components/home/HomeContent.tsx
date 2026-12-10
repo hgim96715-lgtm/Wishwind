@@ -294,7 +294,7 @@ export function HomeFooter() {
             <FaYoutube aria-hidden="true" className="size-4" />
             <span>YouTube</span>
           </a>
-          <a href="mailto:hgim96715@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
+          <a href="mailto:wishwind.log@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
             <LuMail aria-hidden="true" className="size-4" />
             <span>{t.contact}</span>
           </a>
