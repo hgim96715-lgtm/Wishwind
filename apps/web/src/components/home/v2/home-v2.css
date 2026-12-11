@@ -616,3 +616,15 @@ html:has(.hv2) body { background: transparent; }
 :root:not([data-theme="dark"]) .rt-btn--ghost { color: #2b2620; background: rgb(255 253 248 / 0.6); box-shadow: inset 0 0 0 1px rgb(43 38 32 / 0.35); }
 :root:not([data-theme="dark"]) .rt-btn--ghost:hover { background: rgb(255 253 248 / 0.9); }
 :root:not([data-theme="dark"]) .rt-timer { background: #c67b5c; }
+
+/* 섹션 머리 오른쪽 '모두 보기': 한 줄짜리 작은 알약 링크 */
+.hv2-more--pill { white-space: nowrap; padding: 0 1rem; min-height: 2.5rem; border-radius: 999px; border: 1px solid var(--hair); background: color-mix(in oklab, var(--card-solid) 70%, transparent); color: var(--ink); font-size: 0.88rem; }
+.hv2-more--pill svg { color: var(--accent); }
+@media (hover: hover) { .hv2-more--pill:hover { border-color: color-mix(in oklab, var(--ink) 35%, transparent); } }
+
+/* 극장: 편이 넘어갈 때 겹쳐 흐려 보이지 않게 빨리 바뀌고, 사진 없는 편의 큰 연도는 오른쪽에 옅게 */
+.rt-shot { transition: opacity .45s ease; }
+.rt-shot__paper b { font-size: clamp(4rem, 14vw, 8rem); }
+@media (max-width: 639px) { .rt-shot__paper { place-items: start end; padding: 1.2rem 1.2rem 0 0; } }
+:root:not([data-theme="dark"]) .rt-shot__paper b { color: rgb(43 38 32 / 0.05); }
+.rt-poster__paper { background-image: none; background: linear-gradient(170deg, color-mix(in oklab, var(--gold) 16%, var(--card-solid)), var(--card-solid)); }

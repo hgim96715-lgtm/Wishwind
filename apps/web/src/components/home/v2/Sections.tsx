@@ -37,7 +37,7 @@ export function Gallery({ reels, total, lang }: { reels: ReelCaseItem[]; total: 
           <h2 id="hv2-reels-title" className="hv2-h2 mt-3">{en ? "Cases in our videos" : "영상으로 다룬 사건"}</h2>
           <p className="hv2-lead">{en ? "Pick a poster, watch the short film, then read the full record." : "포스터를 골라 짧은 영상으로 만나고, 그 뒤의 기록까지 이어 읽어 보세요."}</p>
         </div>
-        <Link href="/reels" className="hv2-cta hv2-cta--ghost self-start sm:self-auto">{en ? "All videos" : `영상 모두 보기${total ? ` (${total})` : ""}`} <LuArrowRight aria-hidden /></Link>
+        <Link href="/reels" className="hv2-more hv2-more--pill self-start sm:self-auto">{en ? `All videos${total ? ` · ${total}` : ""}` : `영상 모두 보기${total ? ` · ${total}편` : ""}`} <LuArrowRight aria-hidden /></Link>
       </div>
       <ReelTheater items={reels} lang={lang} total={total} />
     </section>
