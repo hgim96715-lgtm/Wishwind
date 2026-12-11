@@ -69,8 +69,8 @@ export default async function ReelCasesPage() {
 
 function ReelGridSkeleton() {
   return (
-    <><div aria-hidden className="mt-4 h-5 w-20 rounded bg-line/50 motion-safe:animate-pulse" /><ul aria-hidden className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
-      {Array.from({ length: 8 }, (_, i) => <li key={i} className="aspect-[3/4] animate-pulse rounded-2xl bg-surface" />)}
+    <><span aria-hidden className="sk-line" style={{ display: "block", width: "5rem", marginTop: "1rem" }} /><ul aria-hidden className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
+      {Array.from({ length: 8 }, (_, i) => <li key={i} className="sk" style={{ aspectRatio: "3 / 4", borderRadius: "1rem" }} />)}
     </ul></>
   );
 }

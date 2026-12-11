@@ -484,3 +484,23 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 :root[data-theme="dark"] .hv2-folder__meta { color: color-mix(in oklab, var(--ink) 70%, var(--ink-soft)); }
 :root[data-theme="dark"] .pv2-fileno { color: color-mix(in oklab, var(--ink) 55%, var(--ink-soft)); }
 :root[data-theme="dark"] .pv2-badge, :root[data-theme="dark"] .hv2-stamp { filter: brightness(1.75) saturate(0.85); }
+
+/* 로딩 자리표시: 종이·서류철 모양 그대로, 은은한 결이 한 번씩 지나감 */
+.sk, .sk-line, .sk-blob { position: relative; overflow: hidden; background: color-mix(in oklab, var(--ink, #2b2620) 9%, transparent); border-radius: 0.5rem; }
+.sk-line { height: 0.8rem; border-radius: 999px; }
+.sk-line--lg { height: 1.7rem; }
+.sk-line--xl { height: 3rem; border-radius: 0.8rem; }
+.sk-blob { border-radius: 50%; }
+.sk::after, .sk-line::after, .sk-blob::after, .sk-folder::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%); background: linear-gradient(100deg, transparent 20%, color-mix(in oklab, var(--ink, #2b2620) 9%, transparent) 50%, transparent 80%); animation: sk-sweep 2.2s ease-in-out infinite; }
+@keyframes sk-sweep { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(120%); } }
+:root[data-theme="dark"] .sk, :root[data-theme="dark"] .sk-line, :root[data-theme="dark"] .sk-blob { background: rgb(246 238 217 / 0.08); }
+:root[data-theme="dark"] .sk::after, :root[data-theme="dark"] .sk-line::after, :root[data-theme="dark"] .sk-blob::after, :root[data-theme="dark"] .sk-folder::after { background: linear-gradient(100deg, transparent 20%, rgb(246 238 217 / 0.09) 50%, transparent 80%); }
+.sk-folder { position: relative; overflow: hidden; min-height: 9.5rem; padding: 2.3rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; border-radius: 0.3rem 0.9rem 0.9rem 0.9rem; border: 1px solid var(--hair, rgb(0 0 0 / 0.1)); background: color-mix(in oklab, var(--card-solid, #fff) 70%, transparent); }
+.sk-folder::before { content: ""; position: absolute; top: 0; left: 1rem; width: 6.5rem; height: 1.3rem; border-radius: 0.5rem 0.5rem 0 0; background: color-mix(in oklab, var(--ink, #2b2620) 10%, transparent); }
+:root[data-theme="dark"] .sk-folder { background: rgb(22 46 43 / 0.7); }
+:root[data-theme="dark"] .sk-folder::before { background: rgb(246 238 217 / 0.1); }
+.sk-stack { display: flex; flex-direction: column; gap: 0.7rem; }
+.sk-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.sk-panel { padding: 1.2rem; border-radius: 1rem; border: 1px solid var(--hair, rgb(0 0 0 / 0.1)); background: color-mix(in oklab, var(--card-solid, #fff) 70%, transparent); }
+:root[data-theme="dark"] .sk-panel { background: rgb(22 46 43 / 0.6); }
+@media (prefers-reduced-motion: reduce) { .sk::after, .sk-line::after, .sk-blob::after, .sk-folder::after { animation: none; display: none; } }

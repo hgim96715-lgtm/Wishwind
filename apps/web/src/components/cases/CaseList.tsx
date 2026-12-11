@@ -64,13 +64,22 @@ export async function CaseList({ filters }: { filters: CaseFilters }) {
 }
 
 export function CaseListSkeleton({ filtered = false, label = "사건 목록을 불러오는 중" }: { filtered?: boolean; label?: string }) {
-  const card = (i: number) => <div key={i} className="flex min-h-36 gap-4 rounded-2xl bg-surface p-4 sm:p-5"><div className="w-16 shrink-0 rounded-lg bg-line/60 sm:w-20" /><div className="flex flex-1 flex-col gap-3 py-1"><div className="h-3 w-24 max-w-full rounded bg-line/70" /><div className="h-5 w-3/4 rounded bg-line/70" /><div className="h-3 w-full rounded bg-line/50" /><div className="h-3 w-1/2 rounded bg-line/50" /></div></div>;
+  const folder = (i: number) => (
+    <li key={i} className="sk-folder">
+      <span className="sk-line" style={{ width: "40%" }} />
+      <span className="sk-line sk-line--lg" style={{ width: "78%" }} />
+      <span className="sk-line" style={{ width: "92%" }} />
+      <span className="sk-line" style={{ width: "55%" }} />
+    </li>
+  );
   return (
-    <div role="status" aria-label={label} className="motion-safe:animate-pulse">
-      {!filtered && <div className="mb-16"><div className="h-8 w-48 rounded bg-line/70" /><div className="mt-2 h-4 w-64 max-w-full rounded bg-line/50" /><div className="mt-6 grid gap-3 lg:grid-cols-3 lg:gap-4">{[0, 1, 2].map(card)}</div></div>}
-      <div className="h-8 w-48 rounded bg-line/70" /><div className="mt-2 h-4 w-64 max-w-full rounded bg-line/50" />
-      <div className="mt-5 flex flex-wrap gap-3"><div className="h-11 w-56 rounded-full bg-surface" /><div className="h-11 w-44 rounded-full bg-surface" /></div>
-      <div className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4">{[0, 1, 2, 3].map(card)}</div>
+    <div role="status" aria-label={label}>
+      <div className="sk-stack">
+        <span className="sk-line sk-line--lg" style={{ width: "12rem" }} />
+        <span className="sk-line" style={{ width: "min(100%, 18rem)" }} />
+        <div className="sk-row" style={{ marginTop: "0.6rem" }}><span className="sk" style={{ width: "min(100%, 15rem)", height: "2.8rem", borderRadius: "999px" }} /><span className="sk" style={{ width: "9rem", height: "2.8rem", borderRadius: "999px" }} /></div>
+      </div>
+      <ul className="pv2-cabinet" aria-hidden>{Array.from({ length: filtered ? 4 : 6 }, (_, i) => folder(i))}</ul>
     </div>
   );
 }

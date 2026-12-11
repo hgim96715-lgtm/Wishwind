@@ -14,7 +14,6 @@ import { BaramongChat } from "@/components/baramong/BaramongChat";
 import "@/components/home/v2/home-v2.css";
 import "@/components/v2/page-v2.css";
 import { AccountLink } from "@/components/home/AccountLink";
-import { DevViewerSwitch } from "@/components/dev/DevViewerSwitch";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
 const geistSans = Geist({
@@ -141,10 +140,6 @@ export function RootDocument({ lang, children }: { lang: Locale; children: React
         </Suspense>
         <Suspense fallback={null}>
           <PageViewTracker />
-        </Suspense>
-        {/* 개발 모드에서만: 다른 사람 눈에 보이는 화면 확인 */}
-        <Suspense fallback={null}>
-          <DevViewerSwitch />
         </Suspense>
         </LocaleProvider>
       </body>

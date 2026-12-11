@@ -42,8 +42,19 @@ async function HomeBody() {
 
 function HomeSkeleton() {
   return (
-    <div className="hv2-wrap" aria-hidden>
-      <div className="hv2-hero"><div className="h-64 w-full max-w-md rounded-3xl bg-[color:var(--hair)] opacity-40" /></div>
+    <div className="hv2-wrap" role="status" aria-label="불러오는 중">
+      <div className="hv2-hero">
+        <div className="hv2-hero__copy sk-stack">
+          <span className="sk-line" style={{ width: "9rem" }} />
+          <span className="sk-line sk-line--xl" style={{ width: "min(100%, 22rem)" }} />
+          <span className="sk-line sk-line--xl" style={{ width: "min(80%, 17rem)" }} />
+          <span className="sk-line" style={{ width: "min(100%, 24rem)" }} />
+        </div>
+        <div className="hv2-hero__facts sk-row" style={{ marginTop: "1.6rem" }}>
+          {[0, 1, 2].map((i) => <span key={i} className="sk" style={{ width: "5.2rem", height: "3.2rem" }} />)}
+        </div>
+        <div className="sk-blob" style={{ width: "min(70vw, 16rem)", aspectRatio: "1", margin: "2.2rem auto 0" }} />
+      </div>
     </div>
   );
 }

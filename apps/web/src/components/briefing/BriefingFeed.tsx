@@ -43,11 +43,14 @@ function SectionHead({ id, title, sub, link }: { id: string; title: string; sub?
 
 export function BriefingSkeleton({ label = "브리핑을 불러오는 중" }: { label?: string }) {
   return (
-    <div className="mt-4 motion-safe:animate-pulse" role="status" aria-label={label}>
-      <div className="mb-5"><div className="h-8 w-36 rounded bg-line/70" /><div className="mt-2 h-4 w-64 max-w-full rounded bg-line/50" /></div>
+    <div role="status" aria-label={label} className="mt-4">
+      <div className="sk-stack" style={{ marginBottom: "1.2rem" }}><span className="sk-line sk-line--lg" style={{ width: "9rem" }} /><span className="sk-line" style={{ width: "min(100%, 16rem)" }} /></div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
-        <div className="overflow-hidden rounded-2xl bg-surface p-6"><div className="h-6 w-3/4 rounded bg-line/70" /><div className="mt-3 h-4 w-full rounded bg-line/50" />{[0, 1, 2].map((i) => <div key={i} className="mt-6 h-12 border-t border-line pt-4"><div className="h-4 w-4/5 rounded bg-line/60" /></div>)}</div>
-        <div className="h-72 rounded-2xl bg-surface" />
+        <div className="sk-panel sk-stack">
+          <span className="sk-line sk-line--lg" style={{ width: "70%" }} /><span className="sk-line" style={{ width: "95%" }} />
+          {[0, 1, 2, 3].map((i) => <span key={i} className="sk-line" style={{ width: `${88 - i * 7}%`, height: "1rem", marginTop: "0.9rem" }} />)}
+        </div>
+        <ul className="pv2-cabinet" style={{ gridTemplateColumns: "1fr", marginTop: 0 }} aria-hidden>{[0, 1].map((i) => <li key={i} className="sk-folder"><span className="sk-line" style={{ width: "50%" }} /><span className="sk-line" style={{ width: "85%" }} /></li>)}</ul>
       </div>
     </div>
   );
