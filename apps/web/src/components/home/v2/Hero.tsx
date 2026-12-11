@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "@/i18n/Link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LuArrowRight } from "react-icons/lu";
 
 type Stats = { cases: number | null; missing: number | null; unsolved: number | null };
 
@@ -12,9 +10,6 @@ const COPY = {
     title: ["잊지 않도록,", "함께 기억합니다."],
     sub: "잊힌 실화와 미제 사건, 돌아오지 못한 사람들의 이야기를 수채화처럼 차분하게 기록합니다.",
     stats: ["기록된 사건", "돌아오기를 기다리는 사람", "미제 사건"],
-    unit: ["건", "명", "건"],
-    cta: "사건 기록 둘러보기",
-    cta2: "기다리는 사람들",
     hint: "바람개비를 눌러 보세요",
     pin: "바람개비 돌리기",
     mascot: "탐정 모자를 쓰고 새싹이 돋은 기록 책을 안고 있는 바라몽 캐릭터",
@@ -24,9 +19,6 @@ const COPY = {
     title: ["So no story", "is forgotten."],
     sub: "A quiet, watercolor archive of forgotten true stories, unsolved cases and the people still awaited.",
     stats: ["Cases on record", "People still awaited", "Unsolved"],
-    unit: ["", "", ""],
-    cta: "Explore the case files",
-    cta2: "The people we wait for",
     hint: "Tap the pinwheel",
     pin: "Spin the pinwheel",
     mascot: "Baramong in a detective hat, hugging a record book with a sprout growing from it",
@@ -334,16 +326,12 @@ export function Hero({ stats, lang }: { stats: Stats; lang: "ko" | "en" }) {
             <div key={i} className="hv2-stat">
               <dt className="sr-only">{t.stats[i]}</dt>
               <dd>
-                <span className="hv2-stat__n">{v === null ? "—" : <CountUp value={v} locale={locale} />}<small className="ml-0.5 text-[0.55em] font-semibold">{v === null ? "" : t.unit[i]}</small></span>
+                <span className="hv2-stat__n">{v === null ? "—" : <CountUp value={v} locale={locale} />}</span>
                 <span className="hv2-stat__l" aria-hidden>{t.stats[i]}</span>
               </dd>
             </div>
           ))}
         </dl>
-        <div className="hv2-hero__ctas">
-          <Link href="/cases" className="hv2-cta">{t.cta} <LuArrowRight aria-hidden /></Link>
-          <Link href="/missing" className="hv2-cta hv2-cta--ghost">{t.cta2}</Link>
-        </div>
       </div>
       <div className="hv2-stage" onPointerDown={() => setHint(false)}>
         <InteractivePinwheel label={t.pin} />
