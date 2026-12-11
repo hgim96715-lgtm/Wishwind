@@ -43,6 +43,14 @@ export interface HomeData {
   stories: { id: string; title: string; summary: string; count: number; slides: string[] }[];
 }
 
+/** 홈에는 두 편만: 가장 최근 공개한 한 편 + 나머지 중 날마다 바뀌는 한 편 */
+function homeStories<T extends { id: string; publishedAt: string }>(all: T[]): T[] {
+  const sorted = [...all].sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0));
+  if (sorted.length <= 2) return sorted;
+  const day = Math.floor((Date.now() + 9 * 3_600_000) / 86_400_000);
+  return [sorted[0], sorted[1 + (day % (sorted.length - 1))]];
+}
+
 const shortTitle = (t: string) => t.replace(/\s*\([^)]*\)\s*$/, "").trim();
 
 function toHomeCase(c: Awaited<ReturnType<typeof getCases>>["items"][number]): HomeCase {
@@ -109,6 +117,6 @@ export async function loadHomeData(locale: Locale): Promise<HomeData> {
       .map((c) => ({ caseTitle: shortTitle(c.case.title), name: c.name, year: c.year })),
     briefing: briefingLines,
     reels: reelList.slice(0, 6),
-    stories: (stories.status === "fulfilled" ? stories.value : []).slice(0, 4).map((s) => ({ id: s.id, title: s.title, summary: s.summary, count: s.slides.length, slides: s.slides.slice(0, 3).map((x) => x.url) })),
+    stories: homeStories(stories.status === "fulfilled" ? stories.value : []).map((s) => ({ id: s.id, title: s.title, summary: s.summary, count: s.slides.length, slides: s.slides.slice(0, 3).map((x) => x.url) })),
   };
 }
