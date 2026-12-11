@@ -6,6 +6,7 @@ export const STATUS_LABEL: Record<CaseStatus, string> = {
   UNSOLVED: '미제',
   IN_PROGRESS: '수사 중',
   ON_TRIAL: '재판 중',
+  SEARCHING: '수사·수색 중',
   SOLVED: '종결',
 };
 

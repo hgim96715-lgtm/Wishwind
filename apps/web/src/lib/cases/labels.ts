@@ -60,6 +60,7 @@ export const CASE_STAMP: Record<CaseStampKey, { label: string; color: string }> 
   UNSOLVED: { label: "미제", color: "#c46a4b" },
   IN_PROGRESS: { label: "수사 중", color: "#b0832f" },
   ON_TRIAL: { label: "재판 중", color: "#967041" },
+  SEARCHING: { label: "수사·수색 중", color: "#a3703f" },
   VERDICT: { label: "판결 확정", color: "#3f8f84" },
   CLOSED: { label: "수사 종결", color: "#5f7d8a" },
 };
@@ -89,6 +90,7 @@ export const STATUS_STAMP: Record<CaseStatus, { label: string; color: string }> 
   UNSOLVED: CASE_STAMP.UNSOLVED,
   IN_PROGRESS: CASE_STAMP.IN_PROGRESS,
   ON_TRIAL: CASE_STAMP.ON_TRIAL,
+  SEARCHING: CASE_STAMP.SEARCHING,
   SOLVED: { label: "종결 (판결 확정·수사 종결 자동)", color: CASE_STAMP.VERDICT.color },
 };
 
@@ -153,6 +155,7 @@ const CASE_STAMP_EN: Record<CaseStampKey, { label: string; color: string }> = {
   UNSOLVED: { label: "Unsolved", color: CASE_STAMP.UNSOLVED.color },
   IN_PROGRESS: { label: "Under investigation", color: CASE_STAMP.IN_PROGRESS.color },
   ON_TRIAL: { label: "On trial", color: CASE_STAMP.ON_TRIAL.color },
+  SEARCHING: { label: "Search ongoing", color: CASE_STAMP.SEARCHING.color },
   VERDICT: { label: "Verdict final", color: CASE_STAMP.VERDICT.color },
   CLOSED: { label: "Investigation closed", color: CASE_STAMP.CLOSED.color },
 };

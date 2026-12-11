@@ -119,7 +119,7 @@ async function CaseTable({ q, review, published, status }: { q: string; review: 
           <option value="false">비공개</option>
         </select>
         <select name="status" defaultValue={status} aria-label="사건 상태" className={`${inputClass} w-auto`}>
-          <option value="">사건 상태 전체</option><option value="IN_PROGRESS">수사 중</option><option value="ON_TRIAL">재판 중</option><option value="UNSOLVED">미제</option><option value="VERDICT">판결 확정</option><option value="CLOSED">수사 종결</option>
+          <option value="">사건 상태 전체</option><option value="IN_PROGRESS">수사 중</option><option value="ON_TRIAL">재판 중</option><option value="SEARCHING">수사·수색 중</option><option value="UNSOLVED">미제</option><option value="VERDICT">판결 확정</option><option value="CLOSED">수사 종결</option>
         </select>
         <button className="rounded-md border border-line bg-surface px-3 text-sm">찾기</button>
       </form>

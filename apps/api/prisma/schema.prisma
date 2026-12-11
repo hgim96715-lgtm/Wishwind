@@ -34,6 +34,7 @@ enum CaseStatus {
   UNSOLVED
   IN_PROGRESS
   ON_TRIAL
+  SEARCHING
   SOLVED
 }
 

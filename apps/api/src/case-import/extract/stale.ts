@@ -27,7 +27,7 @@ export interface StaleCandidate {
 
 export function recheckStage(candidate: StaleCandidate): RecheckStage | null {
   if (candidate.status === CaseStatus.SOLVED) return null;
-  if (candidate.status === CaseStatus.UNSOLVED) return 'unsolved';
+  if (candidate.status === CaseStatus.UNSOLVED || candidate.status === CaseStatus.SEARCHING) return 'unsolved';
   if (candidate.status === CaseStatus.ON_TRIAL) return 'trial';
   const onTrial = candidate.suspects.some(
     (s) => s.status === SuspectStatus.INDICTED || s.sentences.length > 0,

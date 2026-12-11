@@ -10,11 +10,10 @@
         "victimCountNote": "1명 가족 상봉, 1명 아직 실종",
         "country": "KR",
         "category": "MISSING",
-        "status": "SOLVED",
+        "status": "SEARCHING",
         "location": "경상남도 김해",
         "occurredAt": "1984-01-01",
         "occurredAtPrecision": "YEAR",
-        "solvedAt": "2024-03-18",
         "timeline": [
           {
             "occurredAt": "1980-01-01",
