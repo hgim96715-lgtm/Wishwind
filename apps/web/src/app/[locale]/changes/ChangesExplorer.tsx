@@ -4,7 +4,7 @@ import { LinkArrow } from "@/components/common/LinkArrow";
 
 import Link from "@/i18n/Link";
 import { useEffect, useMemo, useState } from "react";
-import { LuChevronDown, LuSearch } from "react-icons/lu";
+import { LuCalendarHeart, LuChevronDown, LuGavel, LuLandmark, LuSearch } from "react-icons/lu";
 import { RelatedDescription } from "@/components/cases/RelatedDescription";
 import { CHANGE_KIND_LABEL, CHANGE_KIND_LABEL_EN, observedLabel } from "@/lib/cases/change-labels";
 import { caseLabels } from "@/lib/cases/labels";
@@ -64,12 +64,13 @@ export function ChangesExplorer({ items, initialCaseSlug, focusId }: { items: Ca
         <label htmlFor="change-search" className="sr-only">{en ? "Search changes" : "관심 있는 변화를 찾아보세요"}</label>
         <div className="relative lg:w-72 lg:shrink-0">
           <LuSearch aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
-          <input id="change-search" type="search" value={query} onChange={(event) => { setQuery(event.target.value); setVisible(PAGE_SIZE); }} placeholder={en ? "Search by case, law or country" : "사건, 법, 나라 이름으로 검색"} className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-3 text-[0.9375rem] text-foreground outline-none focus:border-foreground/40" />
+          <input id="change-search" type="search" value={query} onChange={(event) => { setQuery(event.target.value); setVisible(PAGE_SIZE); }} placeholder={en ? "Search by case, law or country" : "사건, 법, 나라 이름으로 검색"} className="pv2-search-input h-12 w-full rounded-full border border-line bg-surface pl-10 pr-3 text-[0.9375rem] text-foreground outline-none focus:border-foreground/40" />
         </div>
-        <div className="inline-flex w-fit flex-wrap gap-1 rounded-full bg-surface p-1 lg:order-first" role="group" aria-label={en ? "Type of change" : "변화 유형 선택"}>
+        <div className="pv2-jump lg:order-first" role="group" aria-label={en ? "Type of change" : "변화 유형 선택"}>
           {FILTERS.map((filter) => (
-            <button key={filter.value} type="button" aria-pressed={kind === filter.value} onClick={() => { setKind(filter.value); setVisible(PAGE_SIZE); }} className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${kind === filter.value ? "bg-foreground font-semibold text-background" : "text-muted hover:text-foreground"}`}>
-              {en ? filter.en : filter.label} <span className="ml-1 tabular-nums text-xs">{items.filter((item) => (!caseSlug || item.case.slug === caseSlug) && (filter.value === "ALL" || item.kind === filter.value)).length}</span>
+            <button key={filter.value} type="button" aria-pressed={kind === filter.value} onClick={() => { setKind(filter.value); setVisible(PAGE_SIZE); }} className="hv2-chip" style={filter.value !== "ALL" ? { ["--k" as string]: KIND_COLOR[filter.value] } : undefined}>
+              {filter.value !== "ALL" && <span aria-hidden className="size-2 rounded-full" style={{ background: KIND_COLOR[filter.value] }} />}
+              {en ? filter.en : filter.label} <small className="tabular-nums">{items.filter((item) => (!caseSlug || item.case.slug === caseSlug) && (filter.value === "ALL" || item.kind === filter.value)).length}</small>
             </button>
           ))}
         </div>
@@ -79,7 +80,7 @@ export function ChangesExplorer({ items, initialCaseSlug, focusId }: { items: Ca
       {filtered.length === 0 ? <div className="mt-4 rounded-2xl bg-surface px-4 py-12 text-center text-sm leading-6 text-muted">{en ? <>Nothing found.<br />Try another search or category.</> : <>찾는 이야기가 없습니다.<br />다른 검색어나 분류로 찾아보세요.</>}</div> : (
         <>
           <ChangeChronicle items={filtered.slice(0, visible)} en={en} highlightId={highlightId} />
-          {visible < filtered.length && <button type="button" onClick={() => setVisible((count) => count + PAGE_SIZE)} className="mx-auto mt-8 flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background">{en ? "Show more" : "이어서 보기"} <span className="text-muted">({Math.min(visible, filtered.length)} / {filtered.length})</span><LuChevronDown aria-hidden className="size-4" /></button>}
+          {visible < filtered.length && <button type="button" onClick={() => setVisible((count) => count + PAGE_SIZE)} className="hv2-cta hv2-cta--ghost mx-auto mt-8 flex">{en ? "Show more" : "이어서 보기"} <span className="text-muted">({Math.min(visible, filtered.length)} / {filtered.length})</span><LuChevronDown aria-hidden className="size-4" /></button>}
         </>
       )}
     </section>
@@ -88,7 +89,12 @@ export function ChangesExplorer({ items, initialCaseSlug, focusId }: { items: Ca
 
 const KIND_COLOR: Record<ChangeKind, string> = { LAW: "#b4643f", SYSTEM: "#4f8a6c", DAY: "#b58a35" };
 
-/** 연대기: 해마다 한 칸, 왼쪽에 연도를 크게 세우고 오른쪽 선 위에 그해 생긴 변화를 이어 적음 */
+const KIND_ICON = { LAW: LuGavel, SYSTEM: LuLandmark, DAY: LuCalendarHeart } as const;
+
+/**
+ * 바람의 연대기: 가운데로 점선 바람 줄기가 흐르고, 해마다 고운 바탕 연도 위에 그해 생긴 변화가 종이 카드로 놓임.
+ * 카드는 화면에 들어올 때 바람에 실려 오듯 떠오름 (동작 줄이기면 그대로)
+ */
 function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase[]; en: boolean; highlightId: string | null }) {
   // 연도가 없는 기념일은 그 사건이 일어난 해에 묶음 (사건 날짜까지 없을 때만 '연도 미상')
   const yearOf = (item: CaseChangeWithCase) => item.year ?? (item.case.occurredAt ? Number(item.case.occurredAt.slice(0, 4)) : null);
@@ -99,12 +105,22 @@ function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase
     const key = y ? String(y) : en ? "Year unknown" : "연도 미상";
     groups.set(key, [...(groups.get(key) ?? []), item]);
   }
+  const keys = items.map((i) => i.id).join(",");
+  useEffect(() => {
+    const els = [...document.querySelectorAll<HTMLElement>(".pv2-change:not([data-in])")];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { els.forEach((e) => e.setAttribute("data-in", "")); return; }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, [keys]);
   return (
-    <ol className="mt-8">
+    <ol className="pv2-chron">
       {[...groups.entries()].map(([year, list]) => (
-        <li key={year} className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-8">
-          <p className="sticky top-20 self-start pt-0.5 font-display text-[1.6rem] font-extrabold leading-none tabular-nums text-foreground/85 sm:text-[2.2rem]">{year}</p>
-          <ul className="space-y-9 border-l border-line pb-12 pl-6 sm:pl-8">
+        <li key={year} className="pv2-chron__group">
+          <p className="pv2-chron__year"><span>{year}</span></p>
+          <ul className="pv2-chron__list">
             {list.map((item) => <ChangeEntry key={item.id} item={item} en={en} highlighted={item.id === highlightId} />)}
           </ul>
         </li>
@@ -115,22 +131,30 @@ function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase
 
 function ChangeEntry({ item, en, highlighted }: { item: CaseChangeWithCase; en: boolean; highlighted: boolean }) {
   const color = KIND_COLOR[item.kind];
+  const Icon = KIND_ICON[item.kind];
+  const day = item.kind === "DAY" && item.observedOn ? item.observedOn.split("-").map(Number) : null;
   const meta = [item.country ? caseLabels(en ? "en" : "ko").country[item.country] : null, observedLabel(item.observedOn, en ? "en" : "ko")].filter(Boolean);
   return (
-    <li id={`change-${item.id}`} className={`relative scroll-mt-28 rounded-xl transition-colors duration-700 ${highlighted ? "bg-jade-wash/70 ring-8 ring-jade-wash/70" : ""}`}>
-      <span aria-hidden className="absolute -left-[1.86rem] top-1.5 size-3 rounded-full border-2 border-background sm:-left-[2.36rem]" style={{ backgroundColor: color }} />
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-        <span className="font-semibold" style={{ color }}>{en ? CHANGE_KIND_LABEL_EN[item.kind] : CHANGE_KIND_LABEL[item.kind] === "기념일" ? "기억하는 날" : CHANGE_KIND_LABEL[item.kind]}</span>
-        {meta.map((m) => <span key={m} className="text-subtle">{m}</span>)}
-      </p>
-      <h3 className="mt-1.5 font-display text-xl font-extrabold leading-snug break-keep [overflow-wrap:anywhere]">{item.name}</h3>
+    <li id={`change-${item.id}`} className="pv2-change pv2-card scroll-mt-28" data-hl={highlighted || undefined} style={{ ["--k" as string]: color }}>
+      <span aria-hidden className="pv2-change__dot" />
+      <div className="pv2-change__head">
+        <span className="pv2-change__badge"><Icon aria-hidden /> {en ? CHANGE_KIND_LABEL_EN[item.kind] : CHANGE_KIND_LABEL[item.kind] === "기념일" ? "기억하는 날" : CHANGE_KIND_LABEL[item.kind]}</span>
+        {meta.map((m) => <span key={m} className="text-xs text-subtle">{m}</span>)}
+        {day && day.length === 2 && (
+          <span className="pv2-change__cal" aria-hidden>
+            <small>{en ? new Date(2000, day[0] - 1, 1).toLocaleString("en", { month: "short" }) : `${day[0]}월`}</small>
+            <b>{day[1]}</b>
+          </span>
+        )}
+      </div>
+      <h3 className="pv2-change__name">{item.name}</h3>
       <p className="mt-1.5 text-sm text-muted">
         {en && "Came out of "}
-        <Link href={`/cases/${item.case.slug}`} className="font-semibold text-jade-ink hover:text-foreground">{item.case.title}</Link>
+        <Link href={`/cases/${item.case.slug}`} className="pv2-change__case">{item.case.title}</Link>
         {!en && "에서 비롯됐어요"}
       </p>
       <div className="max-w-xl"><RelatedDescription text={item.description} /></div>
-      <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex items-center gap-1 text-xs text-subtle hover:text-foreground">{en ? "Source" : "출처"} {item.sourceTitle} <LinkArrow direction="external" /></a>
+      <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-xs text-subtle hover:text-foreground">{en ? "Source" : "출처"} {item.sourceTitle} <LinkArrow direction="external" /></a>
     </li>
   );
 }

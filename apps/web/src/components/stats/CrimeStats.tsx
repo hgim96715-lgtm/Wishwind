@@ -69,7 +69,7 @@ function change(points: readonly (readonly [number, number])[]) {
 const pctText = (pct: number) => `${pct > 0 ? "+" : pct < 0 ? "−" : ""}${Math.abs(pct).toFixed(0)}%`;
 
 /** 바람 브리핑 '숫자로 보기': 공식 통계로 범죄가 늘었는지 줄었는지, 재범은 얼마나 되는지 */
-export function CrimeStats({ ourCases, police }: { ourCases?: ReactNode; /** 경찰청 발생 건수. API에서 못 받으면 null이고 그 기준 전환 버튼은 숨김 */ police?: PoliceCounts | null }) {
+export function CrimeStats({ ourCases, police, bare = false }: { ourCases?: ReactNode; /** 제목·설명 없이 (바깥에서 제목을 붙일 때) */ bare?: boolean; /** 경찰청 발생 건수. API에서 못 받으면 null이고 그 기준 전환 버튼은 숨김 */ police?: PoliceCounts | null }) {
   const en = useLocale() === "en";
   const fmt = (v: number) => v.toLocaleString(en ? "en-US" : "ko-KR", { maximumFractionDigits: 1 });
   const lab = (c: { id: string; label: string }) => (en ? LABEL_EN[c.id] ?? c.label : c.label);
@@ -87,9 +87,11 @@ export function CrimeStats({ ourCases, police }: { ourCases?: ReactNode; /** 경
   const recLast = rec.points[rec.points.length - 1];
 
   return (
-    <section aria-labelledby="numbers-title">
+    <section aria-labelledby={bare ? undefined : "numbers-title"} aria-label={bare ? (en ? "By the numbers" : "숫자로 보기") : undefined}>
+      {!bare && <>
       <h2 id="numbers-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{en ? "By the numbers" : "숫자로 보기"}</h2>
       <p className="mt-1.5 text-sm text-muted">{en ? "Official South Korean statistics: is crime rising or falling, and how many people reoffend?" : "공식 통계로 범죄가 늘었는지 줄었는지, 다시 죄를 짓는 사람이 얼마나 되는지 봅니다."}</p>
+      </>}
 
       <div role="tablist" aria-label={en ? "Statistic" : "통계 종류"} className="mt-5 inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1">
         <button type="button" role="tab" aria-selected={tab === "trend"} onClick={() => setTab("trend")} className={seg(tab === "trend")}>

@@ -3,6 +3,7 @@ import { CaseSheetClose, CaseSheetEsc } from "./CaseSheetClose";
 import { ScrollLock } from "./ScrollLock";
 import { StuckWatch } from "./StuckWatch";
 import { getT } from "@/i18n/server";
+import { v2Fonts } from "@/components/v2/fonts";
 
 /**
  * 사건 파일 서류철 틀.
@@ -65,16 +66,22 @@ export async function CaseSheet({
   }
 
   return (
-    <div data-case-sheet className="home-scene fixed inset-x-0 top-0 z-[70] h-lvh overflow-y-auto overscroll-contain bg-background sm:bg-transparent" role="dialog" aria-modal="true" aria-label={title ? c$.sheetLabel(title) : c$.sheetDefault}>
+    <div data-case-sheet className={`home-scene hv2-tokens cs2 ${v2Fonts} fixed inset-x-0 top-0 z-[70] h-lvh overflow-y-auto overscroll-contain bg-background sm:bg-transparent`} role="dialog" aria-modal="true" aria-label={title ? c$.sheetLabel(title) : c$.sheetDefault}>
       <ScrollLock />
       <CaseSheetEsc href={closeHref} back={back} />
-      <CaseSheetClose href={closeHref} back={back} label={c$.sheetClose} className="fixed inset-0 hidden cursor-default bg-[#2b2218]/45 backdrop-blur-[2px] sm:block">{null}</CaseSheetClose>
+      <CaseSheetClose href={closeHref} back={back} label={c$.sheetClose} className="cs2-backdrop fixed inset-0 hidden cursor-default sm:block">{null}</CaseSheetClose>
       <div
-        className="relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>[data-sheet-bar]]:sm:rounded-t-3xl"
+        className="cs2-paper relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>[data-sheet-bar]]:sm:rounded-t-3xl"
         style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}
       >
+        {/* 서류철 장식: 위쪽 색인 탭, 클립, 옅은 바람개비 물자국 (넓은 화면) */}
+        <span aria-hidden className="cs2-tab">Wishwind · Case File</span>
+        <span aria-hidden className="cs2-clip" />
+        <svg aria-hidden viewBox="-60 -60 120 120" className="cs2-mark">
+          {[0, 90, 180, 270].map((r) => <path key={r} transform={`rotate(${r})`} d="M0 0 L0 -54 Q35 -51 39 -15 Z" />)}
+        </svg>
         {bar}
-        <div className="px-5 pb-20 pt-8 sm:px-10">{children}</div>
+        <div className="relative px-5 pb-20 pt-8 sm:px-10">{children}</div>
       </div>
     </div>
   );

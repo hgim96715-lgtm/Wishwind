@@ -1,6 +1,8 @@
 import Link from "@/i18n/Link";
 import { LuPin } from "react-icons/lu";
 import { CrimeStats } from "@/components/stats/CrimeStats";
+import { CRIME_RATE } from "@/lib/stats/crime";
+import { BriefingMast } from "@/components/briefing/BriefingMast";
 import { getPoliceCounts } from "@/lib/stats/api";
 import { getBriefing, type Briefing, type BriefingKind, type BriefingPost } from "@/lib/briefing/api";
 import { ApiUnavailableError } from "@/lib/cases/api";
@@ -68,6 +70,7 @@ export async function BriefingFeed() {
     <div className="mt-4 space-y-20 md:space-y-24">
       {data.notices.length > 0 && <Notices notices={data.notices} locale={locale} />}
       <div>
+        <BriefingMast />
         <SectionHead id="feed-title" title={en ? "Today's news" : "오늘의 소식"} sub={en ? "Crime and missing-person news from Korea and abroad, plus our briefing posts." : "국내외 사건·실종 기사와 바람 브리핑 글을 모았어요."} />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
           <LiveNewsWire initial={{ news: data.news, posts: data.posts }} />
@@ -107,12 +110,57 @@ export async function BriefingFeed() {
         </section>
       </div>
       <RecentCases cases={data.recentCases} locale={locale} />
-      <CrimeStats ourCases={<CaseStats stats={data.stats} embedded locale={locale} />} police={police} />
+      <NumbersFold en={en}>
+        <CrimeStats bare ourCases={<CaseStats stats={data.stats} embedded locale={locale} />} police={police} />
+      </NumbersFold>
     </div>
   );
 }
 
 
+
+/**
+ * 숫자로 보기: 처음엔 한 장짜리 요약(전체·가장 많이 준 것·가장 많이 는 것)만 보이고,
+ * 펼치면 공식 통계 전체(추이·재범·우리 사건 기록)가 나옴. 숫자는 모두 원본 통계에서 계산만 함
+ */
+function NumbersFold({ en, children }: { en: boolean; children: React.ReactNode }) {
+  const rows = CRIME_RATE.map((c) => {
+    const first = c.points[0], last = c.points[c.points.length - 1];
+    return { id: c.id, label: c.label, from: first[0], to: last[0], pct: ((last[1] - first[1]) / first[1]) * 100 };
+  });
+  const LABEL_EN: Record<string, string> = { all: "All criminal offenses", murder: "Murder", robbery: "Robbery", sexual: "Sexual violence", assault: "Assault", theft: "Theft" };
+  const all = rows.find((r) => r.id === "all")!;
+  const rest = rows.filter((r) => r.id !== "all");
+  const down = rest.reduce((a, b) => (b.pct < a.pct ? b : a));
+  const up = rest.reduce((a, b) => (b.pct > a.pct ? b : a));
+  const pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(0)}%`;
+  const tile = (r: typeof all, tone: "flat" | "down" | "up") => (
+    <span className="pv2-num" data-tone={tone}>
+      <b>{pct(r.pct)}</b>
+      <span>{en ? LABEL_EN[r.id] ?? r.label : r.label}</span>
+    </span>
+  );
+  return (
+    <section aria-labelledby="numbers-fold-title">
+      <details className="pv2-card pv2-fold group">
+        <summary className="pv2-fold__sum">
+          <span className="block">
+            <span className="hv2-eyebrow">By the numbers</span>
+            <span id="numbers-fold-title" className="pv2-h2 block">{en ? "Crime, by the numbers" : "숫자로 보는 범죄"}</span>
+            <span className="pv2-sub block">{en ? `Official statistics per 100,000 people, ${all.from} → ${all.to}.` : `공식 통계, 인구 10만 명당 ${all.from}년 → ${all.to}년 변화예요.`}</span>
+          </span>
+          <span className="pv2-nums">
+            {tile(all, Math.abs(all.pct) < 5 ? "flat" : all.pct < 0 ? "down" : "up")}
+            {tile(down, "down")}
+            {tile(up, "up")}
+          </span>
+          <span className="pv2-fold__open"><span className="group-open:hidden">{en ? "Open full statistics" : "통계 자세히 펼치기"}</span><span className="hidden group-open:inline">{en ? "Fold" : "접기"}</span></span>
+        </summary>
+        <div className="pv2-fold__body">{children}</div>
+      </details>
+    </section>
+  );
+}
 
 function RecentCases({ cases, locale }: { cases: Briefing["recentCases"]; locale: Locale }) {
   if (cases.length === 0) return null;

@@ -101,3 +101,86 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 .pv2-folder__photo { float: left; width: 2.6rem; height: 3.3rem; margin: 0 0.6rem 0.2rem 0; border-radius: 0.3rem; object-fit: cover; transform: rotate(-3deg); box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.35); border: 2px solid #fffdf8; }
 .pv2-folder__tape { position: absolute; z-index: 3; top: 1rem; right: 1.4rem; width: 3.4rem; height: 1rem; transform: rotate(4deg); border-radius: 2px; background: color-mix(in oklab, var(--gold) 55%, transparent); opacity: 0.8; }
 .pv2-chip-on { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
+
+/* 새 틀 본문이 쌓임 맥락을 만들지 않게 (사건 파일 창이 머리말 위로 오도록) */
+.pv2-main.hv2-wrap { z-index: auto; }
+
+/* ── 사건 파일 창: 서류철에서 한 장 꺼내 펼친 종이 ── */
+.cs2 { font-family: var(--sans); }
+.cs2 .font-display { font-family: var(--serif-ko); font-weight: 700; }
+.cs2-backdrop { background: radial-gradient(120% 90% at 50% 0%, rgb(60 40 20 / 0.28), rgb(30 20 12 / 0.55)); -webkit-backdrop-filter: blur(6px) saturate(1.1); backdrop-filter: blur(6px) saturate(1.1); animation: cs2-fade .45s ease both; }
+:root[data-theme="dark"] .cs2-backdrop { background: radial-gradient(120% 90% at 50% 0%, rgb(15 27 45 / 0.55), rgb(5 10 20 / 0.78)); }
+.cs2-paper { background: var(--card) !important; animation: cs2-rise .7s var(--spring) both; background-image: radial-gradient(40rem 22rem at 100% 0%, color-mix(in oklab, var(--terra) 9%, transparent), transparent 70%), radial-gradient(30rem 20rem at 0% 100%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 70%) !important; }
+.cs2-paper [data-sheet-bar] { background: color-mix(in oklab, var(--card) 78%, transparent) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+.cs2-paper .sticky.border-b { background: color-mix(in oklab, var(--card) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.cs2-tab, .cs2-clip, .cs2-mark { display: none; }
+@media (min-width: 640px) {
+  .cs2-paper { margin-top: 3.25rem !important; border: 1px solid var(--hair); box-shadow: 0 2px 2px rgb(60 40 20 / 0.06), 0 30px 60px -24px rgb(40 25 10 / 0.45), 0 80px 120px -60px rgb(40 25 10 / 0.5) !important; }
+  .cs2-tab { display: flex; align-items: center; position: absolute; top: -2.05rem; left: 2.5rem; height: 2.1rem; padding: 0 1.1rem; border-radius: 0.8rem 0.8rem 0 0; background: color-mix(in oklab, var(--gold) 34%, var(--card)); border: 1px solid var(--hair); border-bottom: 0; font-family: var(--serif-en); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
+  .cs2-clip { display: block; position: absolute; z-index: 40; top: -1.1rem; right: 7rem; width: 1.15rem; height: 3.4rem; border: 2.5px solid color-mix(in oklab, var(--gold) 80%, var(--ink-faint)); border-radius: 0.6rem; transform: rotate(8deg); box-shadow: 1px 2px 3px rgb(0 0 0 / 0.15); }
+  .cs2-mark { display: block; position: absolute; top: 4.5rem; right: 0.5rem; width: 13rem; height: 13rem; fill: var(--terra); opacity: 0.06; pointer-events: none; animation: hv2-spin 60s linear infinite; }
+}
+/* 탭: 서류 색인처럼 */
+.cs2 nav button[aria-current="true"] { box-shadow: 0 6px 14px -8px rgb(40 25 10 / 0.6); transform: translateY(-1px); }
+.cs2 nav button { transition: transform .45s var(--spring), background .3s, color .3s; }
+.cs2 nav button:active { transform: scale(0.95); }
+@keyframes cs2-fade { from { opacity: 0; } }
+@keyframes cs2-rise { from { opacity: 0; transform: translateY(2.5rem) rotate(0.6deg) scale(0.985); } }
+@media (prefers-reduced-motion: reduce) { .cs2-backdrop, .cs2-paper, .cs2-mark { animation: none !important; } }
+
+/* ── 사건이 바꾼 것들: 바람의 연대기 ── */
+.pv2-search-input { box-shadow: var(--shadow-1); background: var(--card); }
+.pv2-chron { position: relative; margin-top: 2.25rem; padding-left: 1.6rem; }
+.pv2-chron::before { content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0; width: 2px; background-image: linear-gradient(to bottom, color-mix(in oklab, var(--terra) 70%, transparent) 50%, transparent 50%); background-size: 2px 12px; opacity: 0.6; animation: pv2-flow 1.4s linear infinite; }
+@media (min-width: 768px) { .pv2-chron { padding-left: 0; } .pv2-chron::before { left: 8.2rem; } }
+.pv2-chron__group { position: relative; padding-bottom: 2.25rem; }
+@media (min-width: 768px) { .pv2-chron__group { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 2.75rem; } }
+.pv2-chron__year { position: sticky; top: 1rem; z-index: 2; align-self: start; margin-bottom: 0.9rem; }
+.pv2-chron__year span { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 1rem; margin-left: -1.6rem; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--hair); box-shadow: var(--shadow-1); font-family: var(--serif-en); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { .pv2-chron__year { top: 1.5rem; text-align: right; margin: 0; } .pv2-chron__year span { margin: 0; font-size: 1.9rem; min-height: 3rem; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; } }
+.pv2-chron__list { display: grid; gap: 1rem; }
+.pv2-change { --k: #b4643f; position: relative; padding: 1.15rem 1.2rem 1.1rem 1.35rem; overflow: hidden; opacity: 0; transform: translateY(16px) rotate(0.4deg); transition: opacity .8s ease, transform .9s var(--spring), box-shadow .5s var(--spring); }
+.pv2-change[data-in] { opacity: 1; transform: none; }
+.pv2-change::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--k); opacity: 0.85; }
+.pv2-change::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 9rem; height: 9rem; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--k) 16%, transparent), transparent); pointer-events: none; }
+.pv2-change:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+.pv2-change[data-hl] { box-shadow: 0 0 0 3px color-mix(in oklab, var(--k) 45%, transparent), var(--shadow-2); }
+.pv2-change__dot { position: absolute; display: none; }
+.pv2-change__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; padding-right: 3.5rem; }
+.pv2-change__badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: var(--k); background: color-mix(in oklab, var(--k) 12%, transparent); }
+:root[data-theme="dark"] .pv2-change__badge { color: color-mix(in oklab, var(--k) 55%, #fff); }
+.pv2-change__badge svg { width: 0.9rem; height: 0.9rem; }
+.pv2-change__cal { position: absolute; top: 1rem; right: 1rem; display: flex; flex-direction: column; align-items: center; width: 2.9rem; border-radius: 0.55rem; overflow: hidden; background: var(--card); border: 1px solid var(--hair); box-shadow: var(--shadow-1); transform: rotate(4deg); }
+.pv2-change__cal small { width: 100%; text-align: center; font-size: 0.62rem; font-weight: 700; color: #fff; background: var(--k); padding: 0.1rem 0; }
+.pv2-change__cal b { font-family: var(--serif-en); font-size: 1.3rem; line-height: 1.5; }
+.pv2-change__name { margin-top: 0.55rem; font-family: var(--serif-ko); font-weight: 700; font-size: 1.28rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.pv2-change__case { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--k) 55%, transparent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.pv2-change__case:hover { color: var(--k); }
+@keyframes pv2-flow { to { background-position: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .pv2-change { opacity: 1; transform: none; } }
+
+/* ── 바람 브리핑: 신문 제호 ── */
+.pv2-mast { margin-bottom: 2rem; text-align: center; }
+.pv2-mast__rule { display: block; height: 4px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); opacity: 0.55; }
+.pv2-mast__name { margin: 0.7rem 0 0.2rem; font-family: var(--serif-en); font-weight: 700; font-size: clamp(1.9rem, 8.5vw, 3.4rem); letter-spacing: 0.02em; line-height: 1.05; }
+.pv2-mast__line { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 1.2rem; padding-bottom: 0.6rem; font-size: 0.75rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+@media (min-width: 768px) { .pv2-mast__line { justify-content: space-between; } }
+
+/* 숫자로 보기: 접힌 한 장 */
+.pv2-fold { padding: 1.3rem; }
+@media (min-width: 768px) { .pv2-fold { padding: 2rem 2.2rem; } }
+.pv2-fold__sum { list-style: none; cursor: pointer; display: grid; gap: 1.2rem; }
+.pv2-fold__sum::-webkit-details-marker { display: none; }
+.pv2-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.pv2-num { display: block; padding: 0.95rem 0.3rem 0.85rem; min-width: 0; }
+.pv2-num + .pv2-num { border-left: 1px solid var(--hair); padding-left: 0.85rem; }
+.pv2-num b { display: block; font-family: var(--serif-en); font-weight: 700; font-size: clamp(1.7rem, 7.5vw, 2.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.pv2-num[data-tone="down"] b { color: #3f8f84; }
+.pv2-num[data-tone="up"] b { color: var(--terra); }
+:root[data-theme="dark"] .pv2-num[data-tone="down"] b { color: #8fd1c3; }
+.pv2-num span { display: block; margin-top: 0.4rem; font-size: 0.75rem; color: var(--ink-soft); word-break: keep-all; }
+.pv2-fold__open { display: inline-flex; width: fit-content; align-items: center; min-height: 2.6rem; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--hair); font-size: 0.88rem; font-weight: 600; color: var(--accent); transition: transform .45s var(--spring), background .3s; }
+.pv2-fold__sum:hover .pv2-fold__open { background: color-mix(in oklab, var(--accent) 10%, transparent); }
+.pv2-fold__sum:active .pv2-fold__open { transform: scale(0.95); }
+.pv2-fold__body { margin-top: 1.4rem; animation: cs2-rise .6s var(--spring) both; }
+.pv2-fold__body > section > .mt-4 { background: color-mix(in oklab, var(--bg) 60%, var(--card)); }
