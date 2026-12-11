@@ -54,6 +54,12 @@ export function ReelPlayButton({ item, lang, variant = "photo" }: { item: ReelPl
   );
 }
 
+/** https://www.instagram.com/reel/ID/ → https://www.instagram.com/reel/ID/embed/ */
+export function reelEmbedUrl(permalink: string) {
+  const u = permalink.split("?")[0].replace(/\/?$/, "/");
+  return `${u}embed/`;
+}
+
 export function ReelPlayer({ item, lang, onClose }: { item: ReelPlayable; lang: "ko" | "en"; onClose: () => void }) {
   const en = lang === "en";
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -87,6 +93,9 @@ export function ReelPlayer({ item, lang, onClose }: { item: ReelPlayable; lang: 
             <a href={instagram} target="_blank" rel="noopener noreferrer" className="absolute inset-0 grid place-items-center p-6 text-center text-sm font-semibold underline underline-offset-4">
               {en ? "This video can't play here. Watch it on Instagram." : "여기서 영상을 재생하지 못했어요. 인스타그램에서 볼 수 있어요."}
             </a>
+          ) : !item.reelVideoUrl && item.reelPermalink ? (
+            // 영상 파일 주소는 없고 릴스 주소만 있을 때: 인스타그램 공식 임베드로 이 자리에서 재생
+            <iframe src={reelEmbedUrl(item.reelPermalink)} title={en ? `Instagram reel: ${item.title}` : `인스타그램 릴스: ${item.title}`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" className="absolute inset-0 h-full w-full border-0 bg-white" />
           ) : (
             <video src={item.reelVideoUrl ?? undefined} poster={item.reelPosterUrl ?? undefined} controls autoPlay playsInline preload="metadata" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-contain" />
           )}

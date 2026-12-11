@@ -121,7 +121,7 @@ export function ReelTheater({ items, lang, total, layout = "row" }: { items: Ree
           <h3 className="rt-title">{c.title}</h3>
           {c.summary && <p className="rt-sum">{c.summary}</p>}
           <div className="rt-actions">
-            {c.reelVideoUrl ? (
+            {c.reelVideoUrl || c.reelPermalink ? (
               <button type="button" className="rt-btn rt-btn--play" onClick={() => setPlaying(true)} aria-haspopup="dialog">
                 <LuPlay aria-hidden /> {en ? "Play" : "재생"}
               </button>
@@ -133,7 +133,6 @@ export function ReelTheater({ items, lang, total, layout = "row" }: { items: Ree
             <Link href={`/cases/${c.slug}`} className="rt-btn rt-btn--ghost">{en ? "Read the case file" : "사건 기록 읽기"} <LuArrowRight aria-hidden /></Link>
           </div>
         </div>
-        {count > 1 && <span className="rt-timer" aria-hidden data-run={auto || undefined} key={`${active}-${auto}`} />}
       </div>
 
       {count > 1 && (
@@ -184,7 +183,7 @@ export function ReelTheater({ items, lang, total, layout = "row" }: { items: Ree
         </div>
       )}
 
-      {playing && c.reelVideoUrl && <ReelPlayer item={c} lang={lang} onClose={() => setPlaying(false)} />}
+      {playing && (c.reelVideoUrl || c.reelPermalink) && <ReelPlayer item={c} lang={lang} onClose={() => setPlaying(false)} />}
     </div>
   );
 }
