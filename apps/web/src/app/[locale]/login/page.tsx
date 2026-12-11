@@ -62,7 +62,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/[locale]/l
         </section>
 
         <section className="me-card lg-card" aria-labelledby="lg-card-title">
-          <Image src="/images/brand/baramong-detective.png" alt="" width={240} height={284} priority className="lg-mascot" />
+          <Image src="/images/rooms/login-character.webp" alt="" width={256} height={256} priority className="lg-mascot" />
           <h2 id="lg-card-title" className="lg-card__h">{en ? "Sign in / Join" : "로그인 · 가입"}</h2>
           <p className="lg-card__sub">{en ? "First time? Your account is made when you continue." : "처음이면 계속하기를 누르는 순간 가입돼요. 비밀번호는 따로 만들지 않아요."}</p>
           <Suspense fallback={<div className="mt-6 h-40 animate-pulse rounded-md bg-line/50" />}>
