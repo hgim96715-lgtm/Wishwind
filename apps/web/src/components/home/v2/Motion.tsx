@@ -1,0 +1,82 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * 바람의 길: 히어로 바람개비에서 시작한 가는 곡선이, 스크롤한 만큼 그려지며
+ * 바라몽 가이드 → OUR WISH → 둘러보기 4개 공간을 하나로 이음 (data-trail 표시가 붙은 곳을 지나감)
+ */
+export function WindTrail() {
+  const svg = useRef<SVGSVGElement>(null);
+  const path = useRef<SVGPathElement>(null);
+  const ghost = useRef<SVGPathElement>(null);
+  useEffect(() => {
+    const el = svg.current, p = path.current, g = ghost.current;
+    const host = el?.parentElement;
+    if (!el || !p || !g || !host) return;
+    let len = 1, raf = 0;
+    const build = () => {
+      const box = host.getBoundingClientRect();
+      const w = box.width, h = host.scrollHeight;
+      el.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const start = host.querySelector<HTMLElement>("[data-trail-start]");
+      const anchors = [...host.querySelectorAll<HTMLElement>("[data-trail]")];
+      const pts: [number, number][] = [];
+      if (start) { const r = start.getBoundingClientRect(); pts.push([r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]); }
+      anchors.forEach((a, i) => {
+        const r = a.getBoundingClientRect();
+        // 좌우를 번갈아 흔들리며 내려감 (글자 위를 지나지 않게 가장자리 가까이)
+        const side = i % 2 === 0 ? 0.08 : 0.92;
+        pts.push([w * side, r.top - box.top + Math.min(40, r.height / 2)]);
+      });
+      if (pts.length < 2) return;
+      let d = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+        const my = (y1 - y0) * 0.55;
+        d += ` C${x0},${y0 + my} ${x1},${y1 - my} ${x1},${y1}`;
+      }
+      p.setAttribute("d", d); g.setAttribute("d", d);
+      len = p.getTotalLength();
+      p.style.strokeDasharray = `${len}`;
+      draw();
+    };
+    const draw = () => {
+      raf = 0;
+      if (reduced()) { p.style.strokeDashoffset = "0"; return; }
+      const r = host.getBoundingClientRect();
+      // 화면 위에서 70% 지점까지 내려온 만큼 그려짐
+      const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.7 - r.top) / r.height));
+      p.style.strokeDashoffset = `${len * (1 - progress)}`;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    build();
+    const ro = new ResizeObserver(() => build());
+    ro.observe(host);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const t = window.setTimeout(build, 1200); // 글꼴·그림이 늦게 자리 잡은 뒤 한 번 더
+    return () => { ro.disconnect(); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); clearTimeout(t); };
+  }, []);
+  return (
+    <svg ref={svg} className="hv2-trail" aria-hidden preserveAspectRatio="none">
+      <path ref={ghost} className="hv2-trail__ghost" />
+      <path ref={path} />
+    </svg>
+  );
+}
+
+/** 화면에 들어오면 data-in을 붙여 부드럽게 떠오르게 함 (.hv2-reveal) */
+export function RevealOnView() {
+  useEffect(() => {
+    const els = [...document.querySelectorAll<HTMLElement>(".hv2-reveal:not([data-in])")];
+    if (reduced()) { els.forEach((e) => e.setAttribute("data-in", "")); return; }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -10% 0px" });
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+  return null;
+}
