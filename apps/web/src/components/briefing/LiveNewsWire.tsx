@@ -85,10 +85,14 @@ function WireRow({ it, en }: { it: BoardItem; en: boolean }) {
 /** 오늘의 소식: 맨 위 한 건은 크게, 이어지는 소식은 시각 순 목록. 나머지 기사는 펼쳐 봄 */
 function NewsWire({ items, news, en }: { items: BoardItem[]; news: Briefing["news"]; en: boolean }) {
   if (items.length === 0) return null;
-  const [lead, ...rest] = items;
+  const hangul = /[가-힣]/;
+  const li = en ? 0 : Math.max(0, items.findIndex((i) => hangul.test(i.title)));
+  const lead = items[li];
+  const koFirst = (a: BoardItem, b: BoardItem) => (en ? 0 : Number(!hangul.test(a.title)) - Number(!hangul.test(b.title)));
+  const rest = items.filter((_, i) => i !== li).sort(koFirst);
   // 처음엔 세 건만 보이고, 나머지 소식과 판에 오르지 않은 기사는 '더 보기'로 펼침
   const onBoard = new Set(items.map((i) => i.href));
-  const more = [...rest.slice(VISIBLE), ...news.filter((n) => !onBoard.has(n.url)).map((n) => newsItem(n, en))];
+  const more = [...rest.slice(VISIBLE), ...news.filter((n) => !onBoard.has(n.url)).map((n) => newsItem(n, en))].sort(koFirst);
   return (
     <div className="pv2-wire min-w-0 overflow-hidden rounded-3xl bg-surface">
       <a href={lead.href} {...ext(lead)} className="pv2-wire__lead group block px-6 pb-7 pt-6 sm:px-8 sm:pt-8">
