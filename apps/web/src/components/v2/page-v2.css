@@ -512,3 +512,8 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .cs2-paper { overflow-x: clip; }
 .cs2-mark { right: 0 !important; }
 @media (max-width: 639px) { .cs2-paper [data-sheet-bar][data-stuck] { border-radius: 0; } }
+
+/* 모눈종이·테이프·삐딱한 기울기 걷어 내고 다른 카드와 같은 면+머리카락선으로 */
+.story-memo__tape, .cq-tape, .record-card > span[aria-hidden] { display: none !important; }
+.story-memo, .record-card, .cq-card { background-image: none !important; rotate: none !important; transform: none !important; border-radius: 1rem !important; border: 1px solid var(--hair); box-shadow: 0 10px 22px -18px rgb(40 25 10 / .4) !important; }
+:root[data-theme="dark"] .story-memo, :root[data-theme="dark"] .cs2 .record-card, :root[data-theme="dark"] .cs2 .cq-card { box-shadow: none !important; }
