@@ -19,7 +19,7 @@ async function HomeBody() {
   const data = await loadHomeData(locale);
   return (
     <>
-      {/* 바람의 길이 지나가는 구간: 히어로 → 바라몽 가이드 → OUR WISH → 둘러보기 */}
+      {/* 바람의 길이 지나가는 구간: 히어로부터 '도움이 필요할 때'까지 */}
       <div className="hv2-flow">
         <WindTrail />
         <div className="hv2-wrap">
@@ -27,12 +27,12 @@ async function HomeBody() {
           <div data-trail><Guide data={data} lang={lang} /></div>
           <Wish lang={lang} />
           <Rooms lang={lang} recent={data.recent} missing={data.stats.missing} changes={data.changes} briefing={data.briefing} />
+          <Drawers drawers={data.drawers} counts={data.drawerCounts} lang={lang} />
+          <Gallery reels={data.reels} total={data.stats.videos} lang={lang} />
+          <StoriesAndHelp stories={data.stories} lang={lang} />
         </div>
       </div>
       <div className="hv2-wrap">
-        <Drawers drawers={data.drawers} counts={data.drawerCounts} lang={lang} />
-        <Gallery reels={data.reels} total={data.stats.videos} lang={lang} />
-        <StoriesAndHelp stories={data.stories} lang={lang} />
         <Footer lang={lang} />
       </div>
       <RevealOnView />

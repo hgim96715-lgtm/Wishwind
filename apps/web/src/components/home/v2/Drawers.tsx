@@ -39,7 +39,7 @@ export function Drawers({ drawers, counts, lang }: { drawers: Record<Key, HomeCa
 
   return (
     <section className="hv2-section" aria-labelledby="hv2-drawers-title">
-      <div className="hv2-reveal">
+      <div className="hv2-reveal" data-trail>
         <p className="hv2-eyebrow">The world archive</p>
         <h2 id="hv2-drawers-title" className="hv2-h2 mt-3">{en ? "Case drawers by country" : "나라별 사건 서랍"}</h2>
         <p className="hv2-lead">{en ? "Open a drawer and pull out a file." : "서랍을 열고, 서류철 하나를 꺼내 보세요."}</p>

@@ -6,7 +6,7 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 /**
  * 바람의 길: 히어로 바람개비에서 시작한 가는 곡선이, 스크롤한 만큼 그려지며
- * 바라몽 가이드 → OUR WISH → 둘러보기 4개 공간을 하나로 이음 (data-trail 표시가 붙은 곳을 지나감)
+ * 바라몽 가이드 → OUR WISH → 둘러보기 → 서랍 → 영상 → 이야기 → 도움까지 하나로 이음 (data-trail 표시가 붙은 곳을 지나감)
  */
 export function WindTrail() {
   const svg = useRef<SVGSVGElement>(null);
@@ -33,10 +33,10 @@ export function WindTrail() {
         pts.push([w * side, r.top - box.top + Math.min(40, r.height / 2)]);
       });
       if (pts.length < 2) return;
-      // 마지막 카드 옆에서 뚝 끊기지 않게: 가운데 아래로 흘러가며 작은 소용돌이로 맺고, CSS가 끝을 흐리게 지움
-      const ly = pts[pts.length - 1][1];
-      const endY = Math.min(h - 8, ly + 260);
-      pts.push([w * 0.5, endY]);
+      // 끝: '도움이 필요할 때' 카드 위 가운데로 내려앉아 작은 소용돌이로 맺음 (없으면 마지막 표시 아래 가운데)
+      const end = host.querySelector<HTMLElement>("[data-trail-end]");
+      if (end) { const r = end.getBoundingClientRect(); pts.push([r.left - box.left + r.width * 0.5, r.top - box.top - 18]); }
+      else pts.push([w * 0.5, Math.min(h - 8, pts[pts.length - 1][1] + 260)]);
       let d = `M${pts[0][0]},${pts[0][1]}`;
       for (let i = 1; i < pts.length; i++) {
         const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];

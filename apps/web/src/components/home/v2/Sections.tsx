@@ -31,7 +31,7 @@ export function Gallery({ reels, total, lang }: { reels: ReelCaseItem[]; total: 
   if (reels.length === 0) return null;
   return (
     <section className="hv2-section" aria-labelledby="hv2-reels-title">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between hv2-reveal">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between hv2-reveal" data-trail>
         <div>
           <p className="hv2-eyebrow">On screen{total ? ` · ${total}` : ""}</p>
           <h2 id="hv2-reels-title" className="hv2-h2 mt-3">{en ? "Cases in our videos" : "영상으로 다룬 사건"}</h2>
@@ -56,7 +56,7 @@ export function StoriesAndHelp({ stories, lang }: { stories: HomeData["stories"]
     <>
       <Tales stories={stories} lang={lang} />
       <section aria-labelledby="hv2-help-title">
-      <div className="hv2-help hv2-reveal" aria-labelledby="hv2-help-title">
+      <div className="hv2-help hv2-reveal" aria-labelledby="hv2-help-title" data-trail-end>
         <Link href="/help" className="flex items-center gap-3">
           <Image src="/images/rooms/help-character.webp" alt="" width={128} height={128} unoptimized className="size-14 shrink-0 object-contain" />
           <span>

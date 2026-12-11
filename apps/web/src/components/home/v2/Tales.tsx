@@ -16,7 +16,7 @@ export function Tales({ stories, lang }: { stories: HomeData["stories"]; lang: "
   const cur = stories[active];
   return (
     <section className="hv2-section" aria-labelledby="hv2-tales-title">
-      <div className="hv2-tales hv2-reveal">
+      <div className="hv2-tales hv2-reveal" data-trail>
         <span className="hv2-tales__tab" aria-hidden />
         <div className="hv2-tales__copy">
           <p className="hv2-eyebrow">Baramong&apos;s stories</p>
