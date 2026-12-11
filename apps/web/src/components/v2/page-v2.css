@@ -378,6 +378,19 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 
 /* ── 마이페이지 ── */
 .me { max-width: 40rem; margin: 0 auto; padding-top: 5.5rem; display: grid; gap: 1.6rem; }
+.me-main, .me-side { display: grid; gap: 1.6rem; align-content: start; min-width: 0; }
+/* 넓은 화면: 왼쪽 프로필·기록, 오른쪽 설정·도움 (오른쪽은 따라 내려옴) */
+@media (min-width: 900px) {
+  .me { max-width: 68rem; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 2rem; align-items: start; }
+  .me-side { position: sticky; top: 6rem; }
+  .me-profile { padding: 2rem 2rem 1.8rem; column-gap: 1.5rem; }
+  .me-avatar { width: 7rem; height: 7rem; }
+  .me-name { font-size: 2rem; }
+  .me-sub { font-size: 0.92rem; }
+  .me-perks li { padding: 1.3rem 1.2rem; }
+  .me-perks b { font-size: 1.1rem; }
+  .me-perks span { font-size: 0.84rem; }
+}
 @media (min-width: 768px) { .me { padding-top: 7rem; } }
 .me-card { border-radius: 1.2rem; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-1); padding: 1.3rem; }
 :root[data-theme="dark"] .me-card, :root[data-theme="dark"] .me-list { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
@@ -417,3 +430,20 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 /* 사건 기록실 서류철: 종이 줄 없이 (글자와 줄이 어긋나 보여서), 상태 도장은 탭 배지 하나만 */
 .pv2-cabinet .hv2-folder__paper { background-image: none; }
 .pv2-cabinet .hv2-folder__paper .hv2-stamp { display: none; }
+
+/* ── 로그인: 넓은 화면은 소개 + 로그인 카드 두 칸 ── */
+.lg { padding: 5.5rem 0 1rem; display: grid; gap: 2rem; max-width: 64rem; margin: 0 auto; }
+@media (min-width: 900px) { .lg { padding-top: 8rem; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 4rem; align-items: center; } }
+.lg-title { margin-top: 0.9rem; font-family: var(--serif-ko); font-weight: 700; font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.2; letter-spacing: -0.03em; word-break: keep-all; }
+.lg-lede { margin-top: 1rem; max-width: 30rem; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.8; word-break: keep-all; }
+.lg-perks { margin-top: 1.6rem; display: grid; gap: 0.6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lg-perks li { display: grid; gap: 0.25rem; padding: 0.95rem 0.9rem; border-radius: 1rem; border: 1px solid var(--hair); background: var(--card); }
+.lg-perks b { font-family: var(--serif-ko); font-size: 0.98rem; }
+.lg-perks span { font-size: 0.78rem; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+@media (max-width: 899px) { .lg-card { order: -1; } }
+.lg-card { position: relative; padding: 2rem 1.5rem 1.6rem; }
+@media (min-width: 900px) { .lg-card { padding: 2.6rem 2.4rem 2rem; } }
+.lg-mascot { position: absolute; right: 1.2rem; top: -2.6rem; width: 5.6rem; height: auto; object-fit: contain; filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.22)); animation: hv2-bob 6s ease-in-out infinite; }
+.lg-card__h { font-family: var(--serif-ko); font-weight: 700; font-size: 1.6rem; }
+.lg-card__sub { margin-top: 0.4rem; padding-right: 4rem; font-size: 0.85rem; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
+.lg-privacy { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--hair); font-size: 0.75rem; line-height: 1.7; color: var(--ink-faint); word-break: keep-all; }

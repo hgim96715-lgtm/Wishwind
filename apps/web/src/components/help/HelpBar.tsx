@@ -10,7 +10,7 @@ import { LangSwitch } from "@/components/common/LangSwitch";
 import { useT } from "@/i18n/client";
 import { stripLocale } from "@/i18n/config";
 
-const V2_PAGES = ["/cases", "/briefing", "/reels", "/changes", "/help", "/me"];
+const V2_PAGES = ["/cases", "/briefing", "/reels", "/changes", "/help", "/me", "/login"];
 
 /** 모든 페이지 위쪽에 늘 보이는 '도움이 필요할 때' 링크 */
 export function HelpLink({ className = "" }: { className?: string }) {
