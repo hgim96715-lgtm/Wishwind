@@ -26,7 +26,7 @@ const postSelect = {
 
 const withCase = { case: { select: { slug: true, title: true } } } as const;
 
-/** 브리핑 글(관리자 작성)과 브리핑룸 집계에 쓰는 공개 데이터 */
+/** 브리핑 글(관리자 작성)과 바람 브리핑 집계에 쓰는 공개 데이터 */
 @Injectable()
 export class BriefingRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -102,7 +102,7 @@ export class BriefingRepository {
     });
   }
 
-  // ---- 브리핑룸 (공개) ----
+  // ---- 바람 브리핑 (공개) ----
 
   notices() {
     return this.prisma.briefingPost.findMany({

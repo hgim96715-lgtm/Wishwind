@@ -7,7 +7,7 @@ const POSTS = 30;
 const TOP = 5;
 const NOTES = 3;
 
-/** 브리핑룸에 보이는 것은 모두 공개(PUBLISHED) 데이터만 */
+/** 바람 브리핑에 보이는 것은 모두 공개(PUBLISHED) 데이터만 */
 @Injectable()
 export class BriefingService {
   constructor(private readonly repo: BriefingRepository) {}

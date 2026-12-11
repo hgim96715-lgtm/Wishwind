@@ -45,7 +45,7 @@ function boardItems(data: Pick<Briefing, "news" | "posts">, en = false): BoardIt
       kindColor: KIND[p.kind].color,
       title: p.title,
       region: "",
-      source: en ? "Briefing Room" : "브리핑룸",
+      source: en ? "Wind Briefing" : "바람 브리핑",
       href: p.case ? `/cases/${p.case.slug}` : `#post-${p.id}`,
       external: false,
     },

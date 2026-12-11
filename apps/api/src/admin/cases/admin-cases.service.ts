@@ -27,7 +27,7 @@ export class AdminCasesService {
     return found;
   }
 
-  /** 공개 사건의 상태가 바뀌면 브리핑룸 '사건 변경' 초안을 만듦 */
+  /** 공개 사건의 상태가 바뀌면 바람 브리핑 '사건 변경' 초안을 만듦 */
   async update(id: string, edit: CaseEdit) {
     const before = await this.findOrThrow(id);
     const linkLabel = edit.overviewLinkLabel === undefined ? before.overviewLinkLabel : edit.overviewLinkLabel;

@@ -1,0 +1,103 @@
+/* ─────────────────────────────────────────────────────────────
+   새 방 페이지 (사건 기록실·바람 브리핑·영상·바라몽의 이야기·도움)
+   홈(.hv2) 팔레트·글꼴을 그대로 쓰고, 방마다 --room 색만 바뀜
+   ───────────────────────────────────────────────────────────── */
+
+/* 탭바: 모든 페이지 공통. 창(대화상자)이 열리면 가리지 않게 숨김 */
+.hv2-tabbar { z-index: 45; }
+body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; transform: translate(-50%, 140%); }
+@media (max-width: 767px) {
+  /* 새 틀이 아닌 페이지는 탭바 높이만큼 바닥을 띄움 (새 틀은 바닥글이 이미 띄움) */
+  body:has(.hv2-tabbar):not(:has(.hv2)) { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+
+.pv2-main { padding-bottom: 1rem; }
+
+/* ── 첫머리 ── */
+.pv2-hero { --room: #c67b5c; --room-2: #9d5a40; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 7.25rem; grid-template-areas: "copy stage" "facts facts"; column-gap: 0.75rem; align-items: start; padding: 5.75rem 0 1.5rem; }
+.pv2-hero__copy { grid-area: copy; min-width: 0; }
+.pv2-stage { grid-area: stage; }
+.pv2-facts { grid-area: facts; }
+@media (min-width: 768px) {
+  .pv2-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); grid-template-areas: "copy stage" "facts stage"; column-gap: 2.5rem; padding: 8rem 0 3rem; align-items: center; }
+}
+.pv2-title { margin-top: 0.55rem; font-family: var(--serif-ko); font-weight: 700; font-size: clamp(1.95rem, 8.2vw, 3.9rem); line-height: 1.18; letter-spacing: -0.035em; word-break: keep-all; }
+.pv2-lede { margin-top: 0.85rem; max-width: 33rem; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.8; word-break: keep-all; grid-column: 1 / -1; }
+@media (max-width: 767px) {
+  /* 휴대폰: 제목 옆에 작은 무대, 설명·버튼은 그 아래 전체 폭 */
+  .pv2-hero { grid-template-areas: none; }
+  .pv2-hero__copy { display: contents; }
+  .pv2-hero__copy > *, .pv2-facts { grid-column: 1 / -1; grid-row: auto; }
+  .pv2-hero__copy > .hv2-eyebrow { grid-column: 1; grid-row: 1; align-self: end; }
+  .pv2-hero__copy > .pv2-title { grid-column: 1; grid-row: 2; }
+  .pv2-stage { grid-column: 2; grid-row: 1 / span 2; align-self: end; aspect-ratio: 1 / 1; margin-top: -1rem; }
+}
+
+/* 바람개비·바라몽 무대 */
+.pv2-stage { position: relative; width: 100%; aspect-ratio: 1 / 1.1; }
+@media (min-width: 768px) { .pv2-stage { width: min(100%, 17.5rem); justify-self: center; } }
+.pv2-stage__wash { position: absolute; inset: 6% 0 4% 4%; border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--room) 30%, transparent), transparent 72%), radial-gradient(60% 50% at 30% 70%, color-mix(in oklab, var(--gold) 22%, transparent), transparent 70%); filter: blur(2px); animation: pv2-breathe 9s ease-in-out infinite; }
+.pv2-stage__wind { position: absolute; left: -12%; top: 8%; width: 110%; overflow: visible; fill: none; stroke: color-mix(in oklab, var(--room) 70%, var(--ink-faint)); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 4 9; opacity: 0.55; }
+.pv2-stage__wind path { animation: hv2-dash 1.6s linear infinite; }
+.pv2-stage__wind path + path { animation-duration: 2.3s; opacity: 0.7; }
+.pv2-stage__pin { position: absolute; left: 50%; top: 6%; width: 58%; translate: -50% 0; overflow: visible; filter: drop-shadow(0 6px 10px rgb(60 40 20 / 0.18)); animation: hv2-spin 14s linear infinite; }
+.pv2-stage__stick { position: absolute; left: 50%; top: 35%; width: 3px; height: 40%; translate: -50% 0; border-radius: 2px; background: linear-gradient(var(--gold), color-mix(in oklab, var(--gold) 50%, var(--ink-faint))); z-index: -1; }
+.pv2-stage__char { position: absolute; right: -2%; bottom: 0; width: 58%; height: auto; filter: drop-shadow(0 10px 14px rgb(40 30 20 / 0.22)); animation: hv2-bob 5.5s ease-in-out infinite; }
+:root[data-theme="dark"] .pv2-stage__pin path { fill-opacity: 0.25; stroke: var(--terra); stroke-width: 1.4; }
+:root[data-theme="dark"] .pv2-stage__pin path:nth-child(even) { stroke: var(--gold); }
+
+/* 첫머리 아래 숫자·바로가기 줄 */
+.pv2-facts { margin-top: 1.25rem; }
+.pv2-jump { display: flex; gap: 0.45rem; overflow-x: auto; scrollbar-width: none; margin: 0 -1.25rem; padding: 0.2rem 1.25rem 0.4rem; }
+.pv2-jump::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { .pv2-jump { margin: 0; padding: 0.2rem 0 0.4rem; flex-wrap: wrap; } }
+
+/* ── 구역 ── */
+.pv2-section { position: relative; padding: 3rem 0 0; scroll-margin-top: 1.5rem; }
+@media (min-width: 768px) { .pv2-section { padding-top: 5rem; } }
+.pv2-sechead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.pv2-h2 { margin-top: 0.35rem; font-family: var(--serif-ko); font-weight: 700; font-size: clamp(1.55rem, 6vw, 2.3rem); line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+.pv2-sub { margin-top: 0.45rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.7; word-break: keep-all; }
+
+/* 종이 카드 */
+.pv2-card { position: relative; border-radius: 1.5rem; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-1); }
+.pv2-note { margin-top: 3.5rem; padding: 1.3rem; display: grid; gap: 1rem; }
+@media (min-width: 768px) { .pv2-note { grid-template-columns: 1fr auto; align-items: center; padding: 1.6rem 1.9rem; } }
+.pv2-note h2 { font-family: var(--serif-ko); font-weight: 700; font-size: 1.25rem; line-height: 1.4; word-break: keep-all; }
+.pv2-note p { margin-top: 0.35rem; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; word-break: keep-all; }
+.pv2-note__ctas { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* 기존 굵은 고딕 제목을 이 틀 안에서는 고운 바탕으로 */
+.pv2 .font-display { font-family: var(--serif-ko); font-weight: 700; }
+
+@keyframes pv2-breathe { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.05); opacity: 1; } }
+
+/* 카드뉴스 묶음: 살짝 기울어진 종이, 누르면 탄성 있게 */
+.pv2-story { transition: transform .6s var(--spring), box-shadow .6s var(--spring); }
+.pv2-story:hover { transform: translateY(-4px) rotate(-0.4deg); box-shadow: var(--shadow-2); }
+.pv2-story:active { transform: scale(0.98); }
+
+/* ── 사건 기록실: 서류철 캐비닛 ── */
+.pv2-search form[role="search"] { border-radius: 1.4rem; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-2); }
+.pv2-drawers { margin-top: 1.1rem; }
+.pv2-status { display: inline-flex; width: fit-content; margin-top: 0.4rem; padding: 0.25rem; gap: 0.2rem; border-radius: 999px; border: 1px solid var(--hair); background: color-mix(in oklab, var(--card) 70%, transparent); }
+.pv2-status__b { min-height: 2.25rem; padding: 0 0.95rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); transition: background .3s, color .3s, transform .4s var(--spring); }
+.pv2-status__b[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.pv2-status__b:active { transform: scale(0.94); }
+
+.pv2-cabinet { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 1.4rem 1rem; padding: 0.6rem 0.2rem 0.4rem; }
+@media (min-width: 768px) { .pv2-cabinet { gap: 1.8rem 1.25rem; } }
+.pv2-cabinet--picks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.pv2-cabinet > li { min-width: 0; }
+.pv2-cabinet .hv2-folder { width: auto; }
+.pv2-folder { outline: none; }
+.pv2-folder .hv2-folder__body { height: 12rem; transition: transform .6s var(--spring), box-shadow .6s var(--spring); }
+.pv2-folder--pick .hv2-folder__body { height: 13.5rem; }
+.pv2-folder:hover .hv2-folder__paper, .pv2-folder:focus-visible .hv2-folder__paper { transform: translateY(-0.95rem) rotate(-1deg); }
+.pv2-folder:hover .hv2-folder__body { box-shadow: var(--shadow-2); }
+.pv2-folder:focus-visible .hv2-folder__body { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pv2-folder:active .hv2-folder__body { transform: scale(0.985); }
+.pv2-folder:hover .hv2-folder__title { color: var(--brand-fg); }
+.pv2-folder__photo { float: left; width: 2.6rem; height: 3.3rem; margin: 0 0.6rem 0.2rem 0; border-radius: 0.3rem; object-fit: cover; transform: rotate(-3deg); box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.35); border: 2px solid #fffdf8; }
+.pv2-folder__tape { position: absolute; z-index: 3; top: 1rem; right: 1.4rem; width: 3.4rem; height: 1rem; transform: rotate(4deg); border-radius: 2px; background: color-mix(in oklab, var(--gold) 55%, transparent); opacity: 0.8; }
+.pv2-chip-on { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }

@@ -3,9 +3,9 @@ import type { ko } from "./ko";
 /** English UI strings. Must keep the same shape as ko. */
 export const en: typeof ko = {
   nav: {
-    cases: "Case Room",
+    cases: "Case Archive",
     missing: "Garden of the Missing",
-    briefing: "Briefing Room",
+    briefing: "Wind Briefing",
     changes: "What Cases Changed",
     reels: "Cases on Video",
     contact: "Contact",
@@ -37,13 +37,13 @@ export const en: typeof ko = {
   },
   rooms: {
     briefing: {
-      title: "Briefing Room",
+      title: "Wind Briefing",
       description: "The latest case news and statistics, and one missing person to remember together.",
       meta: "Today's news, newly registered missing persons, recent case files and official crime statistics in one place.",
     },
     cases: {
-      title: "Case Room",
-      description: "Records of solved and unsolved cases pinned to the wall. Open them one photo at a time and remember what happened.",
+      title: "Case Archive",
+      description: "Records of solved and unsolved cases, filed in drawers by country. Pull out one file at a time and remember what happened.",
       meta: "Browse solved and unsolved cases by country, and open each case file to remember what happened.",
       tape: "CASE ROOM · RECORDS TO REMEMBER · DO NOT CROSS · REOPENING PAST CASES · ",
     },
@@ -176,7 +176,7 @@ export const en: typeof ko = {
     other: "Elsewhere",
   },
   cases: {
-    apiDown: "We've lost connection to the case room for a moment",
+    apiDown: "We've lost connection to the case archive for a moment",
     retryLater: "Please refresh in a little while.",
     badQuery: "Please check your search",
     noMatch: "No case files match",

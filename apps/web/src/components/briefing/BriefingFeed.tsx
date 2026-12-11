@@ -22,16 +22,16 @@ const dateFmt = { ko: new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul",
 const formatDate = (iso: string | null, locale: Locale = "ko") => (iso ? dateFmt[locale].format(new Date(iso)) : "");
 const POSTS_SHOWN = 3;
 
-/** 홈과 같은 모양의 구역 제목 */
+/** 홈과 같은 모양의 구역 제목 (새 틀의 고운 바탕 제목) */
 function SectionHead({ id, title, sub, link }: { id: string; title: string; sub?: string; link?: { href: string; label: string } }) {
   return (
     <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
       <div>
-        <h2 id={id} className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{title}</h2>
-        {sub && <p className="mt-1.5 text-sm text-muted">{sub}</p>}
+        <h2 id={id} className="pv2-h2">{title}</h2>
+        {sub && <p className="pv2-sub">{sub}</p>}
       </div>
       {link && (
-        <Link href={link.href} className="inline-flex min-h-9 shrink-0 items-center gap-1 self-start whitespace-nowrap rounded-full bg-surface px-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background sm:self-auto">
+        <Link href={link.href} className="hv2-chip self-start sm:self-auto">
           {link.label}
         </Link>
       )}
@@ -58,17 +58,17 @@ export async function BriefingFeed() {
   try {
     data = await getBriefing();
   } catch (error) {
-    // 브리핑룸은 부가 페이지라 API 오류가 나도 페이지 전체를 깨뜨리지 않고 안내만 보여 줌
+    // 바람 브리핑은 부가 페이지라 API 오류가 나도 페이지 전체를 깨뜨리지 않고 안내만 보여 줌
     console.error(error instanceof ApiUnavailableError ? error.message : error);
     return <p className="mt-10 text-sm text-muted">{en ? "Couldn't load the briefing. Please come back in a little while." : "브리핑을 불러오지 못했습니다. 잠시 뒤 다시 와 주세요."}</p>;
   }
-  // 경찰청 통계는 곁들이는 정보라 못 받아도 브리핑룸은 그대로 보여 줌 (그 기준 전환 버튼만 빠짐)
+  // 경찰청 통계는 곁들이는 정보라 못 받아도 바람 브리핑은 그대로 보여 줌 (그 기준 전환 버튼만 빠짐)
   const police = await getPoliceCounts();
   return (
     <div className="mt-4 space-y-20 md:space-y-24">
       {data.notices.length > 0 && <Notices notices={data.notices} locale={locale} />}
       <div>
-        <SectionHead id="feed-title" title={en ? "Today's news" : "오늘의 소식"} sub={en ? "Crime and missing-person news from Korea and abroad, plus our briefing posts." : "국내외 사건·실종 기사와 브리핑룸 글을 모았어요."} />
+        <SectionHead id="feed-title" title={en ? "Today's news" : "오늘의 소식"} sub={en ? "Crime and missing-person news from Korea and abroad, plus our briefing posts." : "국내외 사건·실종 기사와 바람 브리핑 글을 모았어요."} />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
           <LiveNewsWire initial={{ news: data.news, posts: data.posts }} />
             <div className="min-w-0 lg:sticky lg:top-6 lg:self-start">
@@ -120,7 +120,7 @@ function RecentCases({ cases, locale }: { cases: Briefing["recentCases"]; locale
   const L = caseLabels(locale);
   return (
     <section aria-labelledby="recent-title">
-      <SectionHead id="recent-title" title={en ? "New case files" : "최근 들어온 사건 파일"} sub={en ? "Cases recently added to the case room." : "사건방에 새로 정리된 사건이에요."} link={{ href: "/cases", label: en ? "Open the case room" : "사건방 전체 보기" }} />
+      <SectionHead id="recent-title" title={en ? "New case files" : "최근 들어온 사건 파일"} sub={en ? "Cases recently added to the case archive." : "사건 기록실에 새로 정리된 사건이에요."} link={{ href: "/cases", label: en ? "Open the case archive" : "사건 기록실 전체 보기" }} />
       <ul className="grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {cases.slice(0, 3).map((c) => {
           const color = CATEGORY_COLOR[c.category];
@@ -214,7 +214,7 @@ function PostCard({ post, locale }: { post: BriefingPost; locale: Locale }) {
   );
 }
 
-/** 사건방과 같게 중국은 기타로 합쳐 셈 */
+/** 사건 기록실과 같게 중국은 기타로 합쳐 셈 */
 function countryCounts(rows: { key: Country; count: number }[]) {
   const merged = new Map<Country, number>();
   for (const r of rows) {

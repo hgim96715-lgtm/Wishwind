@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * 서류철 닫기. 가로채기 경로(/cases/[slug]를 사건방 위에 띄운 경우)는 주소만 바꾸면
+ * 서류철 닫기. 가로채기 경로(/cases/[slug]를 사건 기록실 위에 띄운 경우)는 주소만 바꾸면
  * 겹친 서류철이 남아 있으므로 뒤로 가기로 닫음. 주소로 바로 들어와 돌아갈 곳이 없으면 목록으로 이동
  */
 export function useCloseSheet(rawHref: string, back: boolean) {
@@ -19,7 +19,7 @@ export function useCloseSheet(rawHref: string, back: boolean) {
     document.documentElement.style.overflow = "";
     if (back && window.history.length > 1) router.back();
     else if (new URLSearchParams(window.location.search).has("file")) {
-      // 사건방 위 서류철(?file=)은 서버 응답을 기다리지 않고 주소에서 file을 바로 지움.
+      // 사건 기록실 위 서류철(?file=)은 서버 응답을 기다리지 않고 주소에서 file을 바로 지움.
       // (router.push는 목록을 다시 받아 온 뒤에야 주소를 바꿔서, 그 사이 또는 실패 시 &file=이 남아 있었음)
       // Next가 기록 변경을 라우터에 반영하므로 CaseFileGate가 서류철을 내림
       window.history.pushState(null, "", href);

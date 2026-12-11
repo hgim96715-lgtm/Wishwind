@@ -18,7 +18,7 @@ export default function BriefingAdminPage({ searchParams }: PageProps<"/admin/br
     <>
       <PageTitle
         title="브리핑 글·공지"
-        description="브리핑룸에 올라가는 공지사항, 새 소식, 사건 변경, 의견 요약을 씁니다. 초안은 사이트에 보이지 않습니다."
+        description="바람 브리핑에 올라가는 공지사항, 새 소식, 사건 변경, 의견 요약을 씁니다. 초안은 사이트에 보이지 않습니다."
       />
       <div className="mb-6 flex flex-wrap gap-3">
         <Link href="/admin/briefing/new" className="rounded-md bg-foreground px-4 py-2 text-sm font-medium text-surface">

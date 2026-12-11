@@ -15,7 +15,7 @@ function Tape({ text, className, reverse = false }: { text: string; className: s
   );
 }
 
-/** 사건방 첫머리: 밤의 수사 현장. 폴리스 라인 두 줄과 돋보기를 든 바라몽 */
+/** 사건 기록실 첫머리: 밤의 수사 현장. 폴리스 라인 두 줄과 돋보기를 든 바라몽 */
 export async function CasesHero() {
   const { t } = await getT();
   return (

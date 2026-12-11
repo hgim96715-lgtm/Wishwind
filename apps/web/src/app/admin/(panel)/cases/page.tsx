@@ -18,7 +18,7 @@ export default function AdminCasesPage({ searchParams }: PageProps<"/admin/cases
     <>
       <PageTitle
         title="사건 검토·수정"
-        description="검토 상태를 바꾸고 사건 내용을 고칩니다. 공개하려면 서로 다른 출처 2곳 이상이 필요합니다. 수사 중·재판 중 사건은 공개 설정과 관계없이 사건방에서 숨겨집니다."
+        description="검토 상태를 바꾸고 사건 내용을 고칩니다. 공개하려면 서로 다른 출처 2곳 이상이 필요합니다. 수사 중·재판 중 사건은 공개 설정과 관계없이 사건 기록실에서 숨겨집니다."
       />
       <Suspense fallback={null}>
         <TranslationQueue />

@@ -123,7 +123,7 @@ export class NewsAdminService {
 
   /**
    * 기사를 사건에 붙임: 출처로 기록하고, 타임라인에 한 줄 추가하고,
-   * 공개 사건이면 재확인 필요로 바꾸고 브리핑룸 '사건 변경' 초안을 만듦 (관리자가 확인 후 공개)
+   * 공개 사건이면 재확인 필요로 바꾸고 바람 브리핑 '사건 변경' 초안을 만듦 (관리자가 확인 후 공개)
    */
   private async attachToCase(news: NewsRow, caseId: string, timelineTitle: string | undefined, tx: Db) {
     const target = await this.repo.findCaseForAttach(caseId, tx);

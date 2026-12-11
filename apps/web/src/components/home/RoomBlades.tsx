@@ -9,10 +9,10 @@ const ROOMS = {
     title: "어떤 이야기를 만나볼까요?",
     intro: "기억하고 싶은 곳에서 천천히 시작해 보세요.",
     items: [
-      { slug: "cases", href: "/cases", title: "사건방", text: "끝난 사건과 미제 사건의 흐름을 기록으로 따라가는 곳" },
+      { slug: "cases", href: "/cases", title: "사건 기록실", text: "끝난 사건과 미제 사건의 흐름을 기록으로 따라가는 곳" },
       { slug: "missing", href: "/missing", title: "실종자들의 정원", text: "지금도 누군가 돌아오기를 기다리는 사람들의 이야기" },
       { slug: "changes", href: "/changes#case-changes", title: "사건이 바꾼 것들", text: "사건 이후 달라진 법과 제도, 남은 사람들이 바꾼 것" },
-      { slug: "briefing", href: "/briefing", title: "브리핑룸", text: "새 사건 소식과 통계, 오늘 함께 기억할 한 사람" },
+      { slug: "briefing", href: "/briefing", title: "바람 브리핑", text: "새 사건 소식과 통계, 오늘 함께 기억할 한 사람" },
     ],
   },
   en: {
@@ -22,7 +22,7 @@ const ROOMS = {
       { slug: "cases", href: "/cases", title: "Case Files", text: "Follow solved and unsolved cases through the record" },
       { slug: "missing", href: "/missing", title: "Garden of the Missing", text: "People someone is still waiting to see come home" },
       { slug: "changes", href: "/changes#case-changes", title: "What Changed", text: "Laws and systems that changed after each case" },
-      { slug: "briefing", href: "/briefing", title: "Briefing Room", text: "New case reports, statistics, and one person to remember today" },
+      { slug: "briefing", href: "/briefing", title: "Wind Briefing", text: "New case reports, statistics, and one person to remember today" },
     ],
   },
 } as const;

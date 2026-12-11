@@ -12,7 +12,7 @@ import {
 import { NewsAdminService } from './news-admin.service.js';
 import { NewsSyncService } from './news-sync.service.js';
 
-/** 새 뉴스 (자동 수집 → 관리자 확인 → 브리핑룸 공개·사건 연결) */
+/** 새 뉴스 (자동 수집 → 관리자 확인 → 바람 브리핑 공개·사건 연결) */
 @Controller('admin/news')
 @UseGuards(AdminGuard)
 export class NewsAdminController {

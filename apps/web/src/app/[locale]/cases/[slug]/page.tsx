@@ -66,7 +66,7 @@ async function CaseJsonLd({ slug }: { slug: string }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "사건방", item: `${SITE_URL}/cases` },
+          { "@type": "ListItem", position: 2, name: "사건 기록실", item: `${SITE_URL}/cases` },
           { "@type": "ListItem", position: 3, name: data.title, item: url },
         ],
       },

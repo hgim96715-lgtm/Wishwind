@@ -71,7 +71,7 @@ export interface ReelCaseItem extends CaseListItem {
   reelPermalink?: string | null;
 }
 
-/** 다큐·방송·영화로 다뤄진 사건 (사건방 '영상으로 본 사건') */
+/** 다큐·방송·영화로 다뤄진 사건 (사건 기록실 '영상으로 본 사건') */
 export interface MediaCaseItem extends CaseListItem {
   media: { kind: RelatedKind; platform: string; title: string }[];
 }

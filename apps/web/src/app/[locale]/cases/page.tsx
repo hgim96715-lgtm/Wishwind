@@ -6,10 +6,9 @@ import { Suspense } from "react";
 import { CaseDetailView, CaseDetailSkeleton } from "@/components/cases/CaseDetailView";
 import { CaseFiltersForm } from "@/components/cases/CaseFilters";
 import { CaseList, CaseListSkeleton } from "@/components/cases/CaseList";
-import { CasesHero } from "@/components/cases/CasesHero";
 import { CaseSheet } from "@/components/cases/CaseSheet";
 import { CaseFileGate } from "@/components/cases/CaseFileGate";
-import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
+import { PageHero, PageShell } from "@/components/v2/PageShell";
 import { hasActiveFilters, parseCaseFilters } from "@/lib/cases/filters";
 import { getCase } from "@/lib/cases/api";
 
@@ -56,21 +55,18 @@ export default async function CasesPage({ searchParams }: PageProps<"/[locale]/c
         const closeHref = localizePath(`/cases${closeParams.size ? `?${closeParams}` : ""}`, locale);
 
         return (
-          <div className="home-scene flex flex-1 flex-col">
-            <main className="relative mx-auto w-full max-w-5xl flex-1 px-6 pb-24">
-              <MobileSiteHeader overlay />
-              <CasesHero />
-              <section className="relative z-10 -mt-6">
-                <CaseFiltersForm filters={filters} />
-              </section>
-              <section className="mt-16 md:mt-20">
-                <Suspense key={JSON.stringify(filters)} fallback={<CaseListSkeleton filtered={hasActiveFilters(filters)} label={t.cases.listLoading} />}>
-                  <CaseList filters={filters} />
-                </Suspense>
-              </section>
-            </main>
+          <PageShell room="cases">
+            <PageHero room="cases" eyebrow="Case Archive" title={t.rooms.cases.title} lede={t.rooms.cases.description} character="cases" />
+            <section className="pv2-search relative z-10">
+              <CaseFiltersForm filters={filters} />
+            </section>
+            <section className="pv2-section">
+              <Suspense key={JSON.stringify(filters)} fallback={<CaseListSkeleton filtered={hasActiveFilters(filters)} label={t.cases.listLoading} />}>
+                <CaseList filters={filters} />
+              </Suspense>
+            </section>
             {file && <CaseFileGate key={file} slug={file}><CaseFileOverlay slug={file} closeHref={closeHref} /></CaseFileGate>}
-          </div>
+          </PageShell>
         );
       })}
     </Suspense>

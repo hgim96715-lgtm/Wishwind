@@ -9,7 +9,7 @@ export default async function CaseNotFound() {
       <p className="font-mono text-sm text-subtle">404</p>
       <h1 className="mt-2 text-2xl font-bold">{en ? "We couldn't find this case file" : "이 사건 파일은 찾을 수 없습니다"}</h1>
       <Link href="/cases" className="mt-6 inline-block font-semibold text-brand-fg">
-        {en ? "Back to the Case Room" : "사건방으로 돌아가기"}
+        {en ? "Back to the Case Archive" : "사건 기록실로 돌아가기"}
       </Link>
     </main>
   );

@@ -86,7 +86,7 @@ export async function OverviewCards() {
           <Ledger href="/admin/moderation?filter=reported" label="신고된 글" value={data.moderation.reported} alert />
           <Ledger href="/admin/moderation?filter=held" label="보류된 글" value={data.moderation.held} hint="AI 검사가 애매하거나 꺼져 있던 글" alert />
           <Ledger href="/admin/feedback?status=OPEN" label="새 의견" value={data.inquiries.newFeedback} alert />
-          <Ledger href="/admin/news" label="확인 안 한 새 뉴스" value={data.briefing.newNews} hint="공개한 기사만 브리핑룸에 보입니다" />
+          <Ledger href="/admin/news" label="확인 안 한 새 뉴스" value={data.briefing.newNews} hint="공개한 기사만 바람 브리핑에 보입니다" />
           <Ledger href="/admin/moderation?filter=voters" label="참여 제한한 사람" value={data.moderation.blockedVoters} />
         </ul>
       </Card>

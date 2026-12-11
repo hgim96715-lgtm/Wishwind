@@ -9,7 +9,7 @@ import { AdminCardStoriesController, CardStoriesController } from './card-storie
 import { CardStoriesRepository } from './card-stories.repository.js';
 import { TranslationsModule } from '../translations/translations.module.js';
 
-/** 브리핑룸(공개)과 브리핑 글 관리 */
+/** 바람 브리핑(공개)과 브리핑 글 관리 */
 @Module({
   imports: [TranslationsModule],
   controllers: [BriefingController, BriefingAdminController, CardStoriesController, AdminCardStoriesController],

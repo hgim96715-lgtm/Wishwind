@@ -48,7 +48,7 @@ export function PostForm({
       </Field>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="isPinned" defaultChecked={post?.isPinned} />
-        브리핑룸 맨 위에 고정
+        바람 브리핑 맨 위에 고정
       </label>
       <input type="hidden" name="status" value={post?.status ?? "DRAFT"} />
       <Button tone="primary">{submitLabel}</Button>

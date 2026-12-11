@@ -180,7 +180,7 @@ export async function runCaseAudio() {
 export async function publishCase(id: string, published: boolean, slug?: string) {
   return runCase(
     () => adminSend(`/cases/${id}/publish`, "POST", { published }),
-    published ? "공개했습니다. 브리핑룸 초안에 ‘새 사건 파일’ 글이 생겼습니다." : "비공개로 바꿨습니다.",
+    published ? "공개했습니다. 바람 브리핑 초안에 ‘새 사건 파일’ 글이 생겼습니다." : "비공개로 바꿨습니다.",
     slug,
   );
 }
@@ -278,7 +278,7 @@ export async function removeCaseRelated(id: string, relatedId: string) {
   return runCase(() => adminSend(`/cases/${id}/related/${relatedId}`, "DELETE"), "관련 콘텐츠를 지웠습니다.");
 }
 
-/** 사건방에 넣을 필요가 없는 초안을 지움. 공개 중이면 API가 막음 */
+/** 사건 기록실에 넣을 필요가 없는 초안을 지움. 공개 중이면 API가 막음 */
 export async function deleteCase(id: string): Promise<ActionState> {
   try {
     await adminSend(`/cases/${id}`, "DELETE");
@@ -347,7 +347,7 @@ export async function updatePost(id: string, _: ActionState, form: FormData) {
 export async function setPostStatus(id: string, status: "DRAFT" | "PUBLISHED") {
   return run(
     () => adminSend(`/briefing/${id}`, "PATCH", { status }),
-    status === "PUBLISHED" ? "브리핑룸에 공개했습니다." : "초안으로 내렸습니다.",
+    status === "PUBLISHED" ? "바람 브리핑에 공개했습니다." : "초안으로 내렸습니다.",
   );
 }
 
@@ -400,7 +400,7 @@ export async function setNewsStatus(id: string, status: "PUBLISHED" | "DISMISSED
         ...(typeof titleKo === "string" && titleKo.trim() && { titleKo: titleKo.trim() }),
         ...(text(form, "timelineTitle") && { timelineTitle: text(form, "timelineTitle") }),
       }),
-    { PUBLISHED: "브리핑룸에 올렸습니다.", DISMISSED: "숨겼습니다.", NEW: "확인 전으로 돌렸습니다." }[status],
+    { PUBLISHED: "바람 브리핑에 올렸습니다.", DISMISSED: "숨겼습니다.", NEW: "확인 전으로 돌렸습니다." }[status],
   );
 }
 

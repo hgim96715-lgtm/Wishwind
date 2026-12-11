@@ -129,7 +129,7 @@ export class AdminCasesRepository {
     return this.prisma.case.update({ where: { id }, data: edit });
   }
 
-  /** 브리핑룸에 바로 공개하지 않고 초안으로 남김. 관리자가 문장을 확인한 뒤 공개함 */
+  /** 바람 브리핑에 바로 공개하지 않고 초안으로 남김. 관리자가 문장을 확인한 뒤 공개함 */
   createCaseUpdateDraft(caseId: string, title: string, body: string) {
     return this.prisma.briefingPost.create({
       data: { kind: BriefingKind.CASE_UPDATE, status: BriefingStatus.DRAFT, caseId, title, body },

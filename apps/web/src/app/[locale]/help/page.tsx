@@ -3,9 +3,7 @@ import { getT } from "@/i18n/server";
 import { pageMeta } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/config";
 import { COUNTRY_NAME_EN, SITUATIONS_EN, localizeContact } from "@/lib/help/contacts-en";
-import Image from "next/image";
-import { HomeLogo } from "@/components/common/HomeLogo";
-import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
+import { PageHero, PageShell } from "@/components/v2/PageShell";
 import { LuHeartHandshake, LuPhone } from "react-icons/lu";
 import { ContactCard } from "@/components/help/ContactCard";
 import {
@@ -52,16 +50,16 @@ const FAQ_EN = [
 
 const ABROAD: HelpCountry[] = ["US", "GB", "JP"];
 
-/** 영어 화면: 해외 번호를 먼저(사건방의 해외 사건·FBI 실종자 자료와 맞춤), 한국 번호는 그 아래 */
+/** 영어 화면: 해외 번호를 먼저(사건 기록실의 해외 사건·FBI 실종자 자료와 맞춤), 한국 번호는 그 아래 */
 function AbroadSection({ locale, open = false }: { locale: Locale; open?: boolean }) {
   const en = locale === "en";
   return (
     <section aria-labelledby="abroad-title" className={en ? "mt-8" : "mt-12"}>
-      <h2 id="abroad-title" className="text-lg font-semibold">
+      <h2 id="abroad-title" className="pv2-h2 !text-[1.4rem]">
         {en ? "Outside South Korea" : "해외에 있다면"}
       </h2>
       <p className="mt-1 text-sm text-muted">
-        {en ? "Numbers for countries covered in our case room. Call them from inside that country." : "사건방에 있는 나라의 번호입니다. 그 나라 안에서 걸 수 있습니다."}
+        {en ? "Numbers for countries covered in our case archive. Call them from inside that country." : "사건 기록실에 있는 나라의 번호입니다. 그 나라 안에서 걸 수 있습니다."}
       </p>
       <div className="mt-3 space-y-2">
         {ABROAD.map((country) => {
@@ -91,22 +89,16 @@ export default async function HelpPage() {
   const en = locale === "en";
   const faq = en ? FAQ_EN : FAQ;
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-12 pt-6 md:py-16">
-      <MobileSiteHeader />
-      <div className="hidden md:block"><HomeLogo /></div>
-
-      <div className="mt-2 flex items-center gap-4 md:mt-10">
-        <Image src="/images/rooms/help-character.webp" alt="" width={256} height={256} loading="eager" unoptimized className="size-16 shrink-0 object-contain sm:size-20" />
-        <div className="min-w-0">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-subtle">Help</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">{en ? "When you need help" : "도움이 필요할 때"}</h1>
-        </div>
-      </div>
-      <p className="mt-3 leading-7 text-muted">
-        {en
+    <PageShell room="help">
+      <PageHero
+        room="help"
+        eyebrow="When You Need Help"
+        title={en ? "When you need help" : "도움이 필요할 때"}
+        lede={en
           ? "No one should go without help because they didn't know who to call. These are emergency and support numbers, grouped by situation. On a phone, tap a number to call."
           : "어디에 연락해야 할지 몰라서 도움을 받지 못하는 일이 없도록, 신고·상담 번호를 상황별로 모았습니다. 휴대폰에서는 번호를 누르면 바로 전화가 걸립니다."}
-      </p>
+        character="help"
+      />
 
       {en ? (
         <div className="mt-6 flex items-center gap-3 rounded-2xl border border-[#c4473b]/30 bg-[#c4473b]/8 px-5 py-4">
@@ -133,9 +125,9 @@ export default async function HelpPage() {
       </a>
       )}
 
-      <section className="mt-6 rounded-2xl bg-[#fbf3d9] px-6 py-6 text-center shadow-[0_1px_3px_rgb(47_44_40/0.08)]">
+      <section className="pv2-card pv2-wish mt-6 px-6 py-7 text-center">
         <LuHeartHandshake aria-hidden className="mx-auto size-6 text-brand-fg" />
-        <p className="mt-3 space-y-1 leading-7 text-foreground [word-break:keep-all] sm:leading-8">
+        <p className="mt-3 space-y-1 font-[family-name:var(--serif-ko)] text-[1.05rem] leading-8 text-foreground [word-break:keep-all]">
           <span className="block">{en ? "Some people say victims share the blame." : "누군가는 피해자에게도 잘못이 있다고 말합니다."}</span>
           <span className="block">{en ? "You did nothing wrong." : "하지만 당신은 아무것도 잘못하지 않았습니다."}</span>
           <span className="block">{en ? "Reaching out for help is a brave first step, and we're behind you." : "도움을 청하는 그 첫걸음을 진심으로 응원합니다."}</span>
@@ -146,17 +138,17 @@ export default async function HelpPage() {
 
       {en && (
         <div className="mt-12">
-          <h2 className="text-xl font-semibold">In South Korea</h2>
+          <h2 className="pv2-h2">In South Korea</h2>
           <p className="mt-1 text-sm text-muted">These numbers work only from inside South Korea, and many lines answer in Korean.</p>
         </div>
       )}
 
-      <nav aria-label={en ? "Jump to a situation" : "상황 바로가기"} className="mt-8 flex flex-wrap gap-2">
+      <nav aria-label={en ? "Jump to a situation" : "상황 바로가기"} className="pv2-jump mt-8">
         {SITUATIONS.map((s) => (
           <a
             key={s.key}
             href={`#${s.key}`}
-            className="rounded-full border border-line bg-surface px-3 py-1 text-sm text-muted hover:text-foreground"
+            className="hv2-chip"
           >
             {en ? SITUATIONS_EN[s.key].title : s.title}
           </a>
@@ -168,8 +160,8 @@ export default async function HelpPage() {
           const list = contactsFor(s.key, "KR");
           if (list.length === 0) return null;
           return (
-            <section key={s.key} id={s.key} aria-labelledby={`${s.key}-title`} className="scroll-mt-6">
-              <h2 id={`${s.key}-title`} className="text-lg font-semibold">
+            <section key={s.key} id={s.key} aria-labelledby={`${s.key}-title`} className="scroll-mt-6 pv2-help-sec">
+              <h2 id={`${s.key}-title`} className="pv2-h2 !text-[1.4rem]">
                 {en ? SITUATIONS_EN[s.key].title : s.title}
               </h2>
               <p className="mt-1 text-sm text-muted">{en ? SITUATIONS_EN[s.key].lead : s.lead}</p>
@@ -185,7 +177,7 @@ export default async function HelpPage() {
       </div>
 
       <section aria-labelledby="faq-title" className="mt-12">
-        <h2 id="faq-title" className="text-lg font-semibold">
+        <h2 id="faq-title" className="pv2-h2 !text-[1.4rem]">
           {en ? "Common questions" : "자주 묻는 것"}
         </h2>
         <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-surface">
@@ -211,6 +203,6 @@ export default async function HelpPage() {
           ? `Numbers checked on ${HELP_VERIFIED_AT}. Tap “Check the source” under each number for the official page. If a number or its hours have changed, please let us know through Contact.`
           : <>번호 확인일 {HELP_VERIFIED_AT}. 각 번호 아래 &lsquo;출처 확인&rsquo;에서 공식 자료를 볼 수 있습니다. 운영 시간이나 번호가 바뀌었다면 문의하기로 알려 주세요.</>}
       </p>
-    </main>
+    </PageShell>
   );
 }

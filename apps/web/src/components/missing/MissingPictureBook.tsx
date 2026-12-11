@@ -116,7 +116,7 @@ export function MissingPictureBook() {
     .filter(p => (!region || p.region === region) && [p.name, p.lastSeenPlace, regionLabel(p.region), regionLabel(p.region, "en")].join(" ").toLowerCase().includes(q))
     .slice().sort((a, b) => (a.thumbUrl ? 0 : 1) - (b.thumbUrl ? 0 : 1))), [lights.grouped, region, q]);
 
-  // 브리핑룸과 같은 오늘의 인물을 고름
+  // 바람 브리핑과 같은 오늘의 인물을 고름
   const today = useMemo(() => todayMissing(lights.people, lights.day), [lights.people, lights.day]);
 
   const remember = (id: string) => {

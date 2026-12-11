@@ -100,7 +100,7 @@ export function Drawers({ drawers, lang }: { drawers: Record<Key, HomeCase[]>; l
           );
         })}
       </div>
-      <Link href={moreHref} className="hv2-more">{en ? "Open the whole cabinet" : "사건방에서 모두 보기"} <LuArrowRight aria-hidden /></Link>
+      <Link href={moreHref} className="hv2-more">{en ? "Open the whole cabinet" : "사건 기록실에서 모두 보기"} <LuArrowRight aria-hidden /></Link>
     </section>
   );
 }

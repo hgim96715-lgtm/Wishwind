@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { EB_Garamond, Gowun_Batang } from "next/font/google";
 import { getLocale } from "@/i18n/server";
 import { AccountLink } from "@/components/home/AccountLink";
 import { HomeLogo } from "@/components/common/HomeLogo";
@@ -12,13 +11,11 @@ import { Hero } from "./Hero";
 import { Guide } from "./Guide";
 import { Rooms } from "./Rooms";
 import { Drawers } from "./Drawers";
-import { Footer, Gallery, StoriesAndHelp, TabBar, Wish } from "./Sections";
+import { Footer, Gallery, StoriesAndHelp, Wish } from "./Sections";
+import { v2Fonts } from "@/components/v2/fonts";
 import { RevealOnView, WindTrail } from "./Motion";
 import "./home-v2.css";
 
-// 확정 글꼴: 한글 제목 고운 바탕, 영문 제목 EB Garamond (둘 다 무료 OFL). 본문은 사이트 공통 프리텐다드
-const gowun = Gowun_Batang({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-gowun", display: "swap", preload: false });
-const garamond = EB_Garamond({ weight: ["400", "600", "700"], subsets: ["latin"], variable: "--font-garamond", display: "swap" });
 
 async function HomeBody() {
   const locale = await getLocale();
@@ -42,7 +39,6 @@ async function HomeBody() {
         <StoriesAndHelp stories={data.stories} lang={lang} />
         <Footer lang={lang} />
       </div>
-      <TabBar lang={lang} />
       <RevealOnView />
     </>
   );
@@ -60,7 +56,7 @@ function HomeSkeleton() {
 export function HomeV2() {
   return (
     <HomeLangProvider>
-      <div className={`hv2 ${gowun.variable} ${garamond.variable}`}>
+      <div className={`hv2 ${v2Fonts}`}>
         <header className="hv2-head">
           <HomeLogo className="hv2-head__logo" />
           <div className="hv2-head__tools">

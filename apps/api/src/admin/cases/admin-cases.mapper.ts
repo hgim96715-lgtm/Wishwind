@@ -29,6 +29,6 @@ export function statusChangedDraft(title: string, before: CaseStatus, after: Cas
 export function newCaseDraft(title: string) {
   return {
     title: `새 사건 파일: ${title}`,
-    body: `‘${title}’ 사건 기록이 사건방에 새로 추가되었습니다.`,
+    body: `‘${title}’ 사건 기록이 사건 기록실에 새로 추가되었습니다.`,
   };
 }

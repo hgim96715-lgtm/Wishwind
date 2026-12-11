@@ -131,7 +131,7 @@ export function HomeStoryScene({ data }: { data?: StoryData }) {
 
         <div className="story-pole" aria-hidden />
         <div className="story-wheel">
-          <Link href="/cases" className="story-wheel__hit" aria-label={lang === "en" ? "Explore case files" : "바람개비를 눌러 사건방으로 가기"}>
+          <Link href="/cases" className="story-wheel__hit" aria-label={lang === "en" ? "Explore case files" : "바람개비를 눌러 사건 기록실로 가기"}>
             <Pinwheel rotor={rotor} />
           </Link>
         </div>

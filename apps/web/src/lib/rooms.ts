@@ -21,7 +21,7 @@ export const ROOMS: readonly Room[] = [
   {
     slug: "cases",
     href: "/cases",
-    title: "사건방",
+    title: "사건 기록실",
     subtitle: "Case Files",
     description: "끝난 사건과 미제 사건을 함께 살펴보는 곳",
     shortDesc: "사건의 흐름과 기록 보기",
@@ -43,8 +43,8 @@ export const ROOMS: readonly Room[] = [
   {
     slug: "briefing",
     href: "/briefing",
-    title: "브리핑룸",
-    subtitle: "Briefing Room",
+    title: "바람 브리핑",
+    subtitle: "Wind Briefing",
     description: "새로운 사건 소식과 통계를 살펴보고, 실종된 한 사람을 함께 기억하는 곳",
     shortDesc: "새 소식과 오늘 기억할 사람",
     icon: LuClipboardList,
@@ -79,8 +79,8 @@ export const ROOMS_EN: readonly Room[] = [
   {
     slug: "briefing",
     href: "/briefing",
-    title: "Briefing Room",
-    subtitle: "Briefing Room",
+    title: "Wind Briefing",
+    subtitle: "Wind Briefing",
     description: "Today's news, new cases, and crime statistics in one place",
     shortDesc: "News and people to remember",
     icon: LuClipboardList,

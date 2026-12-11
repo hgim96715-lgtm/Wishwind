@@ -13,10 +13,10 @@ describe('fillDays', () => {
 describe('pathLabel', () => {
   const titles = new Map([['hwaseong', '화성 연쇄살인 사건']]);
   it('주소를 방 이름·사건 제목으로 바꿈', () => {
-    expect(pathLabel('/briefing', titles)).toBe('브리핑룸');
+    expect(pathLabel('/briefing', titles)).toBe('바람 브리핑');
     expect(pathLabel('/', titles)).toBe('홈');
-    expect(pathLabel('/cases/hwaseong', titles)).toBe('사건방 · 화성 연쇄살인 사건');
-    expect(pathLabel('/cases/unknown', titles)).toBe('사건방 · 사건 파일');
+    expect(pathLabel('/cases/hwaseong', titles)).toBe('사건 기록실 · 화성 연쇄살인 사건');
+    expect(pathLabel('/cases/unknown', titles)).toBe('사건 기록실 · 사건 파일');
   });
 });
 

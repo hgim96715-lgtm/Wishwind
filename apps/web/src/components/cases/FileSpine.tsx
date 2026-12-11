@@ -48,7 +48,7 @@ function spineLayout(text: string, available: number) {
 
 /**
  * 책장에 꽂힌 서류철 하나 (책등만 보이는 상태).
- * 사건방의 file 쿼리로 시트를 열어 첫 클릭도 가로채기 라우트 캐시에 의존하지 않음.
+ * 사건 기록실의 file 쿼리로 시트를 열어 첫 클릭도 가로채기 라우트 캐시에 의존하지 않음.
  * scroll={false}: 시트가 열려도 책장 스크롤 위치를 유지함.
  */
 export function FileSpine({ item, fileNo }: { item: CaseListItem; fileNo: number }) {

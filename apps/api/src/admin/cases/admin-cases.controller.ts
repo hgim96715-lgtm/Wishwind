@@ -56,14 +56,14 @@ export class AdminCasesController {
     return this.cases.publish(id, body.published);
   }
 
-  /** 사건방 '오늘의 사건 파일'에 고정·해제 (공개 사건만, 최대 3건) */
+  /** 사건 기록실 '오늘의 사건 파일'에 고정·해제 (공개 사건만, 최대 3건) */
   @Post(':id/file-pick')
   @HttpCode(200)
   filePick(@Param('id', ParseUUIDPipe) id: string, @Body(new ZodPipe(filePickSchema)) body: FilePickInput) {
     return this.cases.setFilePick(id, body.picked);
   }
 
-  /** 사건방에 넣지 않을 초안을 지움. 공개 중인 사건은 먼저 비공개로 바꿔야 함 */
+  /** 사건 기록실에 넣지 않을 초안을 지움. 공개 중인 사건은 먼저 비공개로 바꿔야 함 */
   @Delete(':id')
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.cases.remove(id);

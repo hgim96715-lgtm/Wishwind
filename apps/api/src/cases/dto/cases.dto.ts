@@ -6,7 +6,7 @@ import {
 } from '../../generated/prisma/enums.js';
 import { CaseClosure } from '../closure.js';
 
-/** 사건방 '관련 콘텐츠' 필터: 종류(영화·다큐·유튜브·도서) 또는 플랫폼(넷플릭스·프라임·디즈니+) */
+/** 사건 기록실 '관련 콘텐츠' 필터: 종류(영화·다큐·유튜브·도서) 또는 플랫폼(넷플릭스·프라임·디즈니+) */
 export const RelatedFilter = {
   any: 'any',
   movie: 'movie',

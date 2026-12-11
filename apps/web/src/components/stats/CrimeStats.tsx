@@ -68,7 +68,7 @@ function change(points: readonly (readonly [number, number])[]) {
 
 const pctText = (pct: number) => `${pct > 0 ? "+" : pct < 0 ? "−" : ""}${Math.abs(pct).toFixed(0)}%`;
 
-/** 브리핑룸 '숫자로 보기': 공식 통계로 범죄가 늘었는지 줄었는지, 재범은 얼마나 되는지 */
+/** 바람 브리핑 '숫자로 보기': 공식 통계로 범죄가 늘었는지 줄었는지, 재범은 얼마나 되는지 */
 export function CrimeStats({ ourCases, police }: { ourCases?: ReactNode; /** 경찰청 발생 건수. API에서 못 받으면 null이고 그 기준 전환 버튼은 숨김 */ police?: PoliceCounts | null }) {
   const en = useLocale() === "en";
   const fmt = (v: number) => v.toLocaleString(en ? "en-US" : "ko-KR", { maximumFractionDigits: 1 });

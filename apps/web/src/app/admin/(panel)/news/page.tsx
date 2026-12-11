@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "새 뉴스 확인" };
 
 const TABS: { key: NewsStatus; label: string }[] = [
   { key: "NEW", label: "확인 전" },
-  { key: "PUBLISHED", label: "브리핑룸에 공개" },
+  { key: "PUBLISHED", label: "바람 브리핑에 공개" },
   { key: "DISMISSED", label: "숨김" },
 ];
 
@@ -29,7 +29,7 @@ export default function NewsPage({
     <>
       <PageTitle
         title="새 뉴스 확인"
-        description="수집된 사건·실종 기사를 검토하고 브리핑룸에 공개합니다. 사건에 연결하거나 새 사건 초안을 만들 수 있습니다."
+        description="수집된 사건·실종 기사를 검토하고 바람 브리핑에 공개합니다. 사건에 연결하거나 새 사건 초안을 만들 수 있습니다."
       />
       <div className="mb-5 flex flex-wrap items-start gap-3">
         <ActionForm action={syncNews}>
@@ -173,7 +173,7 @@ async function NewsList({ status, scope }: { status: NewsStatus; scope: "kr" | "
                       placeholder="타임라인 제목 (비우면 기사 제목)"
                       className={`${inputClass} w-64 py-1.5`}
                     />
-                    <Button tone="ok">브리핑룸에 공개</Button>
+                    <Button tone="ok">바람 브리핑에 공개</Button>
                   </ActionForm>
                 )}
                 {n.status !== "DISMISSED" && (
@@ -232,7 +232,7 @@ function CaseSelect({ item, cases, required = false }: { item: NewsItem; cases: 
 
 const CATEGORIES = Object.entries(CATEGORY_LABEL) as [CaseCategory, string][];
 
-/** 사건방에 아직 없는 사건이면 이 기사로 '수사 중' 초안을 만듦 */
+/** 사건 기록실에 아직 없는 사건이면 이 기사로 '수사 중' 초안을 만듦 */
 function NewCaseForm({ item }: { item: NewsItem }) {
   return (
     <details className="mt-3 rounded-md border border-dashed border-line p-3">

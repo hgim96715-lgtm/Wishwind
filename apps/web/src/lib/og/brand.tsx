@@ -40,7 +40,7 @@ export async function loadBrand(origin: string) {
   return { logo, icon };
 }
 
-/** 전단지 아래에 서는 바라몽 (사건방 탐정 바라몽 / 정원 바라몽). PNG여야 그려짐 */
+/** 전단지 아래에 서는 바라몽 (사건 기록실 탐정 바라몽 / 정원 바라몽). PNG여야 그려짐 */
 export async function loadBaramong(origin: string, kind: "case" | "missing") {
   return asset(origin, `/images/flyer/baramong-${kind}.png`);
 }

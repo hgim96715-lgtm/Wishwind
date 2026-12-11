@@ -9,6 +9,9 @@ import { LocaleProvider } from "@/i18n/client";
 import type { Locale } from "@/i18n/config";
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/site";
 import { HelpBar } from "@/components/help/HelpBar";
+import { SiteTabBar } from "@/components/v2/SiteTabBar";
+import "@/components/home/v2/home-v2.css";
+import "@/components/v2/page-v2.css";
 import { AccountLink } from "@/components/home/AccountLink";
 import { DevViewerSwitch } from "@/components/dev/DevViewerSwitch";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -125,6 +128,10 @@ export function RootDocument({ lang, children }: { lang: Locale; children: React
           <HelpBar accountLink={<Suspense fallback={null}><AccountLink /></Suspense>} />
         </Suspense>
         {children}
+        {/* 휴대폰 하단 유리 탭바 (관리실에서는 그리지 않음) */}
+        <Suspense fallback={null}>
+          <SiteTabBar />
+        </Suspense>
         <Suspense fallback={null}>
           <ThemeColorSync />
         </Suspense>

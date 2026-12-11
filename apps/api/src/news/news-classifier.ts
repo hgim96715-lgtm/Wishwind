@@ -35,7 +35,7 @@ UNCONFIRMED: 의혹, 누군가의 주장, 재호소·제보 요청, 체포·구�
 NONE: 사건 하나를 가리키지 않는 기사 (제도, 통계, 칼럼, 여러 사건 묶음) 또는 DISMISS.
 
 draft: caseEvent가 FACT이고 verdict가 PUBLISH일 때만 채웁니다. 그 밖에는 title·summary·location은 빈 문자열, category는 OTHER.
-- title: 사건방 제목. "지역 + 무엇" 형태의 짧은 사건 이름 (예: "남양주 낚시터 흉기 난동 사건", "미국 ○○주 남성 실종 사건"). 기사 제목을 그대로 쓰지 않음. 피해자 실명은 넣지 않음.
+- title: 사건 기록실 제목. "지역 + 무엇" 형태의 짧은 사건 이름 (예: "남양주 낚시터 흉기 난동 사건", "미국 ○○주 남성 실종 사건"). 기사 제목을 그대로 쓰지 않음. 피해자 실명은 넣지 않음.
 - summary: 제목에 나온 사실만으로 쓴 한두 문장, 존댓말이 아닌 "~한 사건" 형태. 제목에 없는 내용을 지어내지 않음. 재판 중이면 "~한 혐의로 재판 중" 처럼 단정하지 않음.
 - category: MURDER, MISSING, KIDNAPPING, SEXUAL_CRIME, ROBBERY, ARSON, TERROR, FRAUD, OTHER 중 하나 (흉기 난동·폭행은 OTHER).
 - location: 제목에 나온 지역 (없으면 빈 문자열).`;

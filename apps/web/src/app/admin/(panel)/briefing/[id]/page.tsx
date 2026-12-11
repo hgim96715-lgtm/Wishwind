@@ -54,11 +54,11 @@ async function EditPost({ id }: { id: string }) {
           {published ? (
             <ActionForm action={setPostStatus.bind(null, post.id, "DRAFT")}>
               <Button>초안으로 내리기</Button>
-              <p className="text-xs text-subtle">브리핑룸에서 사라집니다.</p>
+              <p className="text-xs text-subtle">바람 브리핑에서 사라집니다.</p>
             </ActionForm>
           ) : (
             <ActionForm action={setPostStatus.bind(null, post.id, "PUBLISHED")}>
-              <Button tone="ok">브리핑룸에 공개</Button>
+              <Button tone="ok">바람 브리핑에 공개</Button>
               <p className="text-xs text-subtle">공개 전에 내용을 저장했는지 확인해 주세요.</p>
             </ActionForm>
           )}
@@ -66,7 +66,7 @@ async function EditPost({ id }: { id: string }) {
             <Button tone="danger">지우기</Button>
           </ActionForm>
           <Link href="/briefing" className="block text-sm underline">
-            브리핑룸 보기
+            바람 브리핑 보기
           </Link>
         </Card>
       </div>

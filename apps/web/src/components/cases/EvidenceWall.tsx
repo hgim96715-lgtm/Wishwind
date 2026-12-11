@@ -36,55 +36,71 @@ function recommended(items: CaseListItem[], dayIndex: number, pinnedSlugs: strin
   return [...pinned, ...filled];
 }
 
-/** 왼쪽 칸: 사진이 있으면 사진, 없으면 일어난 해 */
-function Side({ item, eager }: { item: CaseListItem; eager: boolean }) {
-  const { t } = useT();
-  const [failed, setFailed] = useState(false);
-  const y = year(item.occurredAt);
-  if (item.thumbnailUrl && !failed) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={item.thumbnailUrl} alt="" loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setFailed(true)} className="aspect-[3/4] w-full rounded-lg object-cover" />;
-  }
-  return (
-    <span className="flex h-full flex-col border-r border-line pr-3">
-      <span className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-foreground/80 sm:text-[1.85rem]">{y ?? "—"}</span>
-      <span className="mt-1 text-[0.6875rem] text-subtle">{y ? t.cases.yearUnit : t.cases.yearUnknown}</span>
-    </span>
-  );
-}
+const TAB: Partial<Record<Country, string>> = { KR: "#c67b5c", US: "#7f99b2", JP: "#d3a654", GB: "#76a487" };
 
-/** 사건 기록 카드: 상태 도장·종류, 제목, 두 줄 요약, 장소 */
+/**
+ * 서류철 한 장: 탭에 일어난 해·나라, 안쪽 종이에 상태 도장·종류·요약, 앞 덮개에 제목.
+ * 화면 가운데로 오거나(휴대폰) 마우스를 올리면 종이가 살짝 빠져나옴
+ */
 function EvidenceCard({ item, href, eager, big = false }: { item: CaseListItem; href: string; eager: boolean; big?: boolean }) {
-  const { locale } = useT();
+  const { t, locale } = useT();
   const L = caseLabels(locale);
   const stamp = caseStamp(item, locale);
+  const y = year(item.occurredAt);
+  const country = caseRoomCountry(item.country);
   return (
     <Link
       href={href}
       scroll={false}
-      className="group relative flex h-full gap-4 rounded-2xl bg-surface p-4 outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-22px_rgb(5_8_20/0.7)] focus-visible:ring-2 focus-visible:ring-foreground motion-reduce:transition-none sm:p-5"
+      className={`hv2-folder pv2-folder${big ? " pv2-folder--pick" : ""}`}
+      style={{ ["--tab" as string]: TAB[country] ?? "#b9975b" }}
+      onPointerDown={(e) => e.currentTarget.setAttribute("data-focus", "")}
     >
-      {big && <span aria-hidden className="absolute -top-2 left-6 h-4 w-14 -rotate-3 rounded-[2px] bg-[var(--tape)] opacity-80" />}
-      <span className="w-16 shrink-0 sm:w-20">
-        <Side item={item} eager={eager} />
+      {big && <span aria-hidden className="pv2-folder__tape" />}
+      <span className="hv2-folder__tab">
+        <span>{y ?? t.cases.yearUnknown}</span>
+        <span aria-hidden>·</span>
+        <span>{L.country[country]}</span>
       </span>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
-          <span className="rounded-[4px] border px-1.5 py-px font-bold" style={{ color: stamp.color, borderColor: `${stamp.color}80` }}>{stamp.label}</span>
-          <span className="flex items-center gap-1.5 text-muted">
+      <span className="hv2-folder__body">
+        <span className="hv2-folder__paper">
+          {item.thumbnailUrl && <Thumb src={item.thumbnailUrl} eager={eager} />}
+          <span className="hv2-stamp" style={{ color: stamp.color }}>{stamp.label}</span>
+          <span className="flex items-center gap-1.5 text-[0.68rem] font-semibold text-[color:var(--ink-faint)]">
             <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: CATEGORY_COLOR[item.category] }} />
             {L.category[item.category]}
           </span>
+          <span className="hv2-folder__sum">{item.summary}</span>
         </span>
-        <span className={`mt-2 font-display font-extrabold leading-snug break-keep group-hover:text-brand-fg ${big ? "text-lg sm:text-xl" : "line-clamp-2 text-[1.125rem]"}`}>{item.title}</span>
-        <span className={`mt-1.5 text-sm leading-6 text-muted ${big ? "line-clamp-3" : "line-clamp-2"}`}>{item.summary}</span>
-        <span className="mt-auto flex gap-2 pt-3 text-xs text-subtle">
-          <span className="truncate">{item.location ?? L.country[caseRoomCountry(item.country)]}</span>
+        <span className="hv2-folder__front">
+          <span className="hv2-folder__title">{item.title}</span>
+          <span className="hv2-folder__meta line-clamp-1">{item.location ?? L.country[country]}</span>
         </span>
       </span>
       <SheetPending />
     </Link>
   );
+}
+
+/** 종이에 클립으로 끼운 작은 사진 (불러오지 못하면 숨김) */
+function Thumb({ src, eager }: { src: string; eager: boolean }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setFailed(true)} className="pv2-folder__photo" />;
+}
+
+/** 휴대폰: 화면 가운데 띠에 들어온 서류철만 종이를 빼냄 */
+function useFolderFocus(dep: unknown) {
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return;
+    const els = [...document.querySelectorAll<HTMLElement>(".pv2-cabinet .hv2-folder")];
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.toggleAttribute("data-focus", e.isIntersecting);
+    }, { rootMargin: "-42% 0px -42% 0px" });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [dep]);
 }
 
 type StatusFilter = "all" | "unsolved" | "closed";
@@ -121,17 +137,17 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
       (status === "all" || (status === "unsolved" ? i.status === "UNSOLVED" : i.status !== "UNSOLVED")),
   );
   useEffect(() => setShown(PAGE), [country, status]);
+  useFolderFocus(`${country}|${status}|${shown}|${picks.length}`);
 
-  const chip = (on: boolean) =>
-    `inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm transition-colors ${on ? "bg-foreground font-semibold text-background" : "text-muted hover:text-foreground"}`;
 
   return (
     <div>
       {picks.length > 0 && (
         <section aria-labelledby="picks-title" className="mb-16">
-          <h2 id="picks-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{c$.picksTitle}</h2>
-          <p className="mt-1.5 text-sm text-muted">{mediaItems[0] ? c$.picksFromMedia(mediaItems[0].media[0]?.title ?? "") : c$.picksDaily}</p>
-          <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3 lg:gap-4">
+          <p className="hv2-eyebrow">Today&apos;s files</p>
+          <h2 id="picks-title" className="pv2-h2">{c$.picksTitle}</h2>
+          <p className="pv2-sub">{mediaItems[0] ? c$.picksFromMedia(mediaItems[0].media[0]?.title ?? "") : c$.picksDaily}</p>
+          <ul className="pv2-cabinet pv2-cabinet--picks">
             {picks.map((item) => (
               <li key={item.slug} className="min-w-0">
                 <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager big />
@@ -143,24 +159,25 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
 
       <section aria-labelledby="wall-title">
         <div className="flex flex-col gap-1">
-          <h2 id="wall-title" className="font-display text-2xl font-extrabold tracking-[-0.01em] md:text-3xl">{filtered ? c$.found : c$.allRecords}</h2>
-          <p className="text-sm text-muted">{c$.recordsLead(items.length, unsolved)}</p>
+          <p className="hv2-eyebrow">The cabinet</p>
+          <h2 id="wall-title" className="pv2-h2">{filtered ? c$.found : c$.allRecords}</h2>
+          <p className="pv2-sub">{c$.recordsLead(items.length, unsolved)}</p>
         </div>
 
         <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label={c$.countryGroup} className="-mx-6 flex gap-1 overflow-x-auto px-6 [scrollbar-width:none] lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden">
-            <span className="inline-flex gap-1 rounded-full bg-surface p-1">
-              <button type="button" aria-pressed={country === "all"} onClick={() => setCountry("all")} className={chip(country === "all")}>
-                {c$.all} <span className="tabular-nums opacity-60">{items.length}</span>
+          <div role="group" aria-label={c$.countryGroup} className="pv2-jump pv2-drawers">
+            <span className="contents">
+              <button type="button" aria-pressed={country === "all"} onClick={() => setCountry("all")} className="hv2-chip">
+                {c$.all} <small className="tabular-nums">{items.length}</small>
               </button>
               {COUNTRY_ORDER.filter((c) => counts.get(c)).map((c) => (
-                <button key={c} type="button" aria-pressed={country === c} onClick={() => setCountry(c)} className={chip(country === c)}>
-                  {L.country[c]} <span className="tabular-nums opacity-60">{counts.get(c)}</span>
+                <button key={c} type="button" aria-pressed={country === c} onClick={() => setCountry(c)} className="hv2-chip">
+                  {L.country[c]} <small className="tabular-nums">{counts.get(c)}</small>
                 </button>
               ))}
             </span>
           </div>
-          <div role="group" aria-label={c$.statusGroup} className="inline-flex w-fit gap-1 rounded-full bg-surface p-1">
+          <div role="group" aria-label={c$.statusGroup} className="pv2-status">
             {(
               [
                 ["all", c$.any],
@@ -168,7 +185,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
                 ["closed", c$.closed],
               ] as const
             ).map(([k, label]) => (
-              <button key={k} type="button" aria-pressed={status === k} onClick={() => setStatus(k)} className={chip(status === k)}>
+              <button key={k} type="button" aria-pressed={status === k} onClick={() => setStatus(k)} className="pv2-status__b">
                 {label}
               </button>
             ))}
@@ -178,7 +195,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
         {visible.length === 0 ? (
           <p className="mt-10 rounded-2xl bg-surface px-6 py-12 text-center text-sm text-muted">{c$.wallEmpty}</p>
         ) : (
-          <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 md:gap-4">
+          <ul className="pv2-cabinet">
             {visible.slice(0, shown).map((item, i) => (
               <li key={item.id} className="min-w-0">
                 <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager={i < 8} />
@@ -192,7 +209,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
             <button
               type="button"
               onClick={() => setShown((n) => n + PAGE)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
+              className="hv2-cta hv2-cta--ghost"
             >
               {c$.more(Math.min(PAGE, visible.length - shown))}
               <LuChevronDown aria-hidden className="size-4" />

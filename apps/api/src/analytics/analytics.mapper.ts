@@ -40,9 +40,9 @@ const PAGE_LABEL: Record<string, string> = {
   '/threads': '스레드 링크 경유 · 홈 열람 확인 안 됨',
   '/x': 'X 링크 경유 · 홈 열람 확인 안 됨',
   '/yt': '유튜브 링크 경유 · 홈 열람 확인 안 됨',
-  '/cases': '사건방',
+  '/cases': '사건 기록실',
   '/missing': '실종자들의 정원',
-  '/briefing': '브리핑룸',
+  '/briefing': '바람 브리핑',
   '/contact': '문의·의견 보내기',
   '/changes': '사건이 바꾼 것들',
   '/help': '도움받는 곳',
@@ -72,7 +72,7 @@ export function pathLabel(path: string, caseTitles: Map<string, string>) {
   const slug = caseSlugOf(path);
   if (slug) {
     const title = caseTitles.get(slug);
-    return title ? `사건방 · ${title}` : '사건방 · 사건 파일';
+    return title ? `사건 기록실 · ${title}` : '사건 기록실 · 사건 파일';
   }
   const room = path.split('/')[1];
   const base = room ? PAGE_LABEL[`/${room}`] : undefined;

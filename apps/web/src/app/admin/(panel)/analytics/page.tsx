@@ -14,9 +14,9 @@ export const metadata: Metadata = { title: "방문자 분석" };
 
 const ROOM_LABEL: Record<string, string> = {
   home: "홈",
-  cases: "사건방",
+  cases: "사건 기록실",
   missing: "실종자들의 정원",
-  briefing: "브리핑룸",
+  briefing: "바람 브리핑",
   contact: "문의하기",
   changes: "알고 계셨나요?",
   help: "도움받는 곳",
@@ -247,7 +247,7 @@ async function Report({ days }: { days: number }) {
           </div>
           <div className="min-w-0 rounded-lg border border-line/80 bg-background/50 p-4">
             <p className="text-xs text-muted">사건 상세 조회</p>
-            <p className="mt-2 break-words text-sm leading-6 [overflow-wrap:anywhere]">{a.topCases.length ? a.topCases.slice(0, 3).map((row) => `${row.label.replace(/^사건방 · /, "")} ${row.views}회`).join(" · ") : "기록된 사건 상세 조회가 없습니다."}</p>
+            <p className="mt-2 break-words text-sm leading-6 [overflow-wrap:anywhere]">{a.topCases.length ? a.topCases.slice(0, 3).map((row) => `${row.label.replace(/^사건 기록실 · /, "")} ${row.views}회`).join(" · ") : "기록된 사건 상세 조회가 없습니다."}</p>
           </div>
         </div>
         <p className="mt-4 text-xs leading-5 text-muted">출처가 전달되지 않으면 유입 경로를 알 수 없으며, 기록이 없다고 실제 열람이 없었다고 단정할 수 없습니다. 이전 파일 형태 열람은 누락됐을 수 있습니다.</p>
@@ -326,7 +326,7 @@ async function Report({ days }: { days: number }) {
                   <p className="mt-3 text-xs leading-5 text-muted">같은 날 같은 기기에서 확인된 페이지를 기준으로 나눴습니다.</p>
                   <dl className="mt-3 space-y-3 text-sm">
                     <div className="flex items-start justify-between gap-4"><div><dt>홈 한 페이지만 확인</dt><dd className="mt-0.5 text-xs leading-5 text-muted">홈을 열었고 다른 페이지는 기록되지 않음</dd></div><dd className="shrink-0 font-semibold tabular-nums">{source.homeOnly}건</dd></div>
-                    <div className="flex items-start justify-between gap-4"><div><dt>홈이 아닌 한 페이지만 확인</dt><dd className="mt-0.5 text-xs leading-5 text-muted">사건방 등 한 페이지만 기록됨</dd></div><dd className="shrink-0 font-semibold tabular-nums">{otherSingle}건</dd></div>
+                    <div className="flex items-start justify-between gap-4"><div><dt>홈이 아닌 한 페이지만 확인</dt><dd className="mt-0.5 text-xs leading-5 text-muted">사건 기록실 등 한 페이지만 기록됨</dd></div><dd className="shrink-0 font-semibold tabular-nums">{otherSingle}건</dd></div>
                     <div className="flex items-start justify-between gap-4"><div><dt>두 페이지 이상 확인</dt><dd className="mt-0.5 text-xs leading-5 text-muted">서로 다른 페이지를 둘 이상 연 기록이 있음</dd></div><dd className="shrink-0 font-semibold tabular-nums">{multiple}건</dd></div>
                     <div className="flex items-start justify-between gap-4"><div><dt>연 페이지 확인 불가</dt><dd className="mt-0.5 text-xs leading-5 text-muted">연결 링크만 기록돼 실제로 본 페이지는 알 수 없음</dd></div><dd className="shrink-0 font-semibold tabular-nums">{unknown}건</dd></div>
                   </dl>
@@ -413,7 +413,7 @@ async function Report({ days }: { days: number }) {
           {a.topCases.length ? (
             <Bars
               rows={a.topCases.map((r) => ({
-                label: r.label.replace(/^사건방 · /, ""),
+                label: r.label.replace(/^사건 기록실 · /, ""),
                 value: r.views,
                 sub: `${r.visitors}명`,
                 title: safeDecode(r.path),

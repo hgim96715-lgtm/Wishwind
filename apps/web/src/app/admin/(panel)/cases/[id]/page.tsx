@@ -197,7 +197,7 @@ async function CaseEditor({ id }: { id: string }) {
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-semibold tracking-tight">{c.title}</h1>
           <Badge color={REVIEW_COLOR[c.reviewStatus]}>{REVIEW_LABEL[c.reviewStatus]}</Badge>
-          <Badge color={c.isPublished ? "#3f8f84" : "#9a9389"}>{c.isPublished ? (c.status === "IN_PROGRESS" || c.status === "ON_TRIAL" ? "공개 설정 · 사건방 숨김" : "공개 중") : "비공개"}</Badge>
+          <Badge color={c.isPublished ? "#3f8f84" : "#9a9389"}>{c.isPublished ? (c.status === "IN_PROGRESS" || c.status === "ON_TRIAL" ? "공개 설정 · 사건 기록실 숨김" : "공개 중") : "비공개"}</Badge>
         </div>
         <p className="mt-1 text-xs text-subtle">
           {c.slug} · 마지막 확인 {formatDateTime(c.lastVerifiedAt)} · 수정 {formatDateTime(c.updatedAt)}
@@ -257,7 +257,7 @@ async function CaseEditor({ id }: { id: string }) {
             <CaseImageField image={{ data: c.imageData, alt: c.imageAlt, sourceUrl: c.imageSourceUrl, credit: c.imageCredit }} />
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label="나라">
-                {/* 사건방처럼 중국은 기타로 묶음. 예전 중국(CN) 사건은 기타로 보이고, 저장하면 기타로 바뀜 */}
+                {/* 사건 기록실처럼 중국은 기타로 묶음. 예전 중국(CN) 사건은 기타로 보이고, 저장하면 기타로 바뀜 */}
                 <select name="country" defaultValue={caseRoomCountry(c.country)} className={inputClass}>
                   {COUNTRY_ORDER.map((k) => (
                     <option key={k} value={k}>{COUNTRY_LABEL[k]}</option>
@@ -347,7 +347,7 @@ async function CaseEditor({ id }: { id: string }) {
                   confirmMessage="이 사건을 삭제할까요? 타임라인·출처·가해자·질문도 함께 지워지며 되돌릴 수 없습니다."
                 >
                   <Button tone="danger">사건 삭제</Button>
-                  <p className="text-xs text-subtle">사건방에 넣지 않을 초안만 지워 주세요. 연결된 기사는 남고 사건 연결만 끊깁니다.</p>
+                  <p className="text-xs text-subtle">사건 기록실에 넣지 않을 초안만 지워 주세요. 연결된 기사는 남고 사건 연결만 끊깁니다.</p>
                 </ActionForm>
               )}
             </div>

@@ -176,7 +176,7 @@ export class AnalyticsService {
         visitorDays,
         sources,
         singlePageVisitors,
-        topCase: labeledCases[0]?.label.replace(/^사건방 · /, ''),
+        topCase: labeledCases[0]?.label.replace(/^사건 기록실 · /, ''),
         topLanding: landing[0]?.label,
         peakHour: peak.views > 0 ? peak.hour : undefined,
       }),

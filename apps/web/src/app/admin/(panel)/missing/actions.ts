@@ -9,5 +9,5 @@ export async function saveMissingVisibility(_: ActionState, form: FormData): Pro
   catch (error) { if (error instanceof AdminApiError) return { error: error.message }; throw error; }
   updateTag("briefing");
   revalidatePath("/admin/missing");
-  return { ok: "브리핑룸 노출 설정을 저장했습니다." };
+  return { ok: "바람 브리핑 노출 설정을 저장했습니다." };
 }

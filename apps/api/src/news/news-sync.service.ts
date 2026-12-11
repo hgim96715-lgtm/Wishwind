@@ -49,7 +49,7 @@ export function msUntilNextSync(now: Date) {
 
 /**
  * 새 기사를 모아 NEW로 저장한 뒤, NEWS_AUTO_PUBLISH가 켜져 있으면 Claude가 제목을 분류함.
- * - PUBLISH: 바로 브리핑룸에 공개 (reviewedAt은 비워 둬 '자동 공개'로 구분)
+ * - PUBLISH: 바로 바람 브리핑에 공개 (reviewedAt은 비워 둬 '자동 공개'로 구분)
  * - DISMISS: 사건과 무관한 기사라 숨김
  * - HOLD: 피해자 보호·단정 우려가 있거나 애매해서 NEW로 남겨 관리자가 확인
  * 키가 없거나 분류가 실패한 기사도 NEW로 남음 (예전처럼 사람이 확인)
@@ -162,7 +162,7 @@ export class NewsSyncService implements OnApplicationBootstrap, OnApplicationShu
    * 해외 기사의 한국어 제목을 채움.
    * 1) 아직 없는 제목은 Papago로 번역 (키가 없으면 건너뜀)
    * 2) Papago가 한자·가나·영어 단어를 그대로 남긴 제목(깨진 번역)과, 이미 저장돼 있는 깨진 제목은 Claude로 다시 번역
-   * 관리실 목록과 브리핑룸에서 바로 한국어로 읽을 수 있게 하기 위함
+   * 관리실 목록과 바람 브리핑에서 바로 한국어로 읽을 수 있게 하기 위함
    */
   async translateMissing(limit = TRANSLATE_LIMIT) {
     type Pending = { id: string; title: string; lang: string; fallback: string | null };
@@ -202,7 +202,7 @@ export class NewsSyncService implements OnApplicationBootstrap, OnApplicationShu
     const counts = { published: 0, dismissed: 0, held: 0, drafted: 0 };
     if (!this.config.get('NEWS_AUTO_PUBLISH', { infer: true }) || !this.classifier.isConfigured()) return counts;
     const rows = await this.repo.unclassifiedNew(CLASSIFY_LIMIT);
-    // 사건방(초안 포함)에 이미 있는 사건과 겹치는지 보려고 한 번만 읽음. 이번에 만든 초안도 계속 추가함
+    // 사건 기록실(초안 포함)에 이미 있는 사건과 겹치는지 보려고 한 번만 읽음. 이번에 만든 초안도 계속 추가함
     const known: CaseCandidate[] = rows.length ? await this.repo.caseCandidates() : [];
     for (let i = 0; i < rows.length; i += CLASSIFY_BATCH) {
       const batch = rows.slice(i, i + CLASSIFY_BATCH);
@@ -223,7 +223,7 @@ export class NewsSyncService implements OnApplicationBootstrap, OnApplicationShu
           autoVerdict: NewsAutoVerdict[verdict],
           autoReason: v.reasonKo.slice(0, 300),
         });
-        // 사건방은 기억할 만한 사건을 골라 정리하는 곳이라, 새 뉴스로 사건 초안을 만드는 것은 기본으로 꺼 둠 (뉴스는 브리핑룸에만)
+        // 사건 기록실은 기억할 만한 사건을 골라 정리하는 곳이라, 새 뉴스로 사건 초안을 만드는 것은 기본으로 꺼 둠 (뉴스는 바람 브리핑에만)
         if (verdict === 'PUBLISH' && this.config.get('NEWS_DRAFT_CASES', { infer: true }) && counts.drafted < DRAFT_LIMIT) {
           const created = await this.draftCase({ ...row, titleKo }, v, known);
           if (created) counts.drafted += 1;
@@ -237,7 +237,7 @@ export class NewsSyncService implements OnApplicationBootstrap, OnApplicationShu
   }
 
   /**
-   * 사실로 확인된 단계(실종·발견·기소·구형·선고 등)를 전하는 기사이고 사건방에 비슷한 사건이 없으면
+   * 사실로 확인된 단계(실종·발견·기소·구형·선고 등)를 전하는 기사이고 사건 기록실에 비슷한 사건이 없으면
    * '수사 중' 비공개 초안을 만듦. 의혹·주장·재호소·체포 직후 기사는 만들지 않음.
    * 출처가 기사 1곳뿐이라 검증 완료(출처 2곳)가 안 되므로 관리실에서 확인·출처 보강 후 공개함
    */

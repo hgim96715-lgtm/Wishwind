@@ -116,7 +116,7 @@ export class CasesRepository {
     });
   }
 
-  /** 관리실에서 사건방 '오늘의 사건 파일'로 고정한 사건 */
+  /** 관리실에서 사건 기록실 '오늘의 사건 파일'로 고정한 사건 */
   findFilePicks(preview: boolean) {
     return this.prisma.case.findMany({
       where: { ...visibilityWhere(preview), isFilePick: true },
@@ -127,7 +127,7 @@ export class CasesRepository {
   }
 
   /**
-   * 다큐·방송·영화 등으로 다뤄진 공개 사건(책 제외) 중 오늘(한국 날짜)의 한 건. 사건방 맨 위 '영상으로 먼저 본 그 사건'용.
+   * 다큐·방송·영화 등으로 다뤄진 공개 사건(책 제외) 중 오늘(한국 날짜)의 한 건. 사건 기록실 맨 위 '영상으로 먼저 본 그 사건'용.
    * 날짜로 정하는 의사 난수라 하루 동안 같은 사건이고, 사건이 늘어도 한 건만 내려보냄
    */
   async findTodayMediaCase(preview: boolean) {
@@ -245,7 +245,7 @@ function listWhere(
 ): Prisma.CaseWhereInput {
   const where: Prisma.CaseWhereInput = {
     ...visibilityWhere(preview),
-    // 사건방에서 중국(CN)은 기타로 묶어 보여 주므로, 기타를 고르면 둘 다 찾음 (?country=CN도 같음)
+    // 사건 기록실에서 중국(CN)은 기타로 묶어 보여 주므로, 기타를 고르면 둘 다 찾음 (?country=CN도 같음)
     country: country === Country.OTHER || country === Country.CN ? { in: [Country.OTHER, Country.CN] } : country,
     category,
     status,

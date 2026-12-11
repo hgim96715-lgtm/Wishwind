@@ -19,7 +19,7 @@ export const envSchema = z
 
     MISSING_SYNC_ENABLED: z.stringbool().default(true),
     MISSING_SYNC_INTERVAL_HOURS: z.coerce.number().min(1).max(168).default(6),
-    /** 공공데이터포털 인증키. 경찰청 5대 범죄 발생건수(브리핑룸 통계)에 씀. 없으면 그 통계만 빠짐 */
+    /** 공공데이터포털 인증키. 경찰청 5대 범죄 발생건수(바람 브리핑 통계)에 씀. 없으면 그 통계만 빠짐 */
     DATA_GO_KR_KEY: optional(z.string().min(1)),
     SAFE182_ESNTL_ID: optional(z.string().min(1)),
     SAFE182_AUTH_KEY: optional(z.string().min(1)),
@@ -42,7 +42,7 @@ export const envSchema = z
     NEWS_FOREIGN_ENABLED: z.stringbool().default(true),
     /** 새 기사를 Claude가 분류해 바로 공개함 (ANTHROPIC_API_KEY 필요, 없으면 예전처럼 관리자 확인) */
     NEWS_AUTO_PUBLISH: z.stringbool().default(true),
-    /** 새 뉴스로 '수사 중' 사건 초안까지 만들지. 기본 꺼짐 (뉴스는 브리핑룸에만, 사건방은 직접 고른 사건만) */
+    /** 새 뉴스로 '수사 중' 사건 초안까지 만들지. 기본 꺼짐 (뉴스는 바람 브리핑에만, 사건 기록실은 직접 고른 사건만) */
     NEWS_DRAFT_CASES: z.stringbool().default(false),
     PAPAGO_CLIENT_ID: optional(z.string().min(1)),
     PAPAGO_CLIENT_SECRET: optional(z.string().min(1)),

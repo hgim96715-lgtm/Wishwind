@@ -15,7 +15,7 @@ export function PageViewTracker() {
     if (!pathname || pathname.startsWith("/admin")) return;
     if (navigator.webdriver) return;
     const source = new URLSearchParams(window.location.search).get("utm_source") ?? undefined;
-    // 사건방은 ?file=슬러그로 파일을 열기 때문에 통계에는 동일한 사건 상세 경로로 기록함.
+    // 사건 기록실은 ?file=슬러그로 파일을 열기 때문에 통계에는 동일한 사건 상세 경로로 기록함.
     const path = file && /^[a-zA-Z0-9_-]{1,200}$/.test(file) ? `/cases/${file}` : pathname;
     const nav = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
     const fetchSite = nav?.serverTiming?.find((t) => t.name === "nav")?.description || undefined;

@@ -197,12 +197,12 @@ input.admin-input::-webkit-datetime-edit {
   }
 }
 
-/* 사건방 패널: 모바일은 페이지 스크롤만, 데스크톱도 내부 스크롤 없음 (이중 스크롤 방지) */
+/* 사건 기록실 패널: 모바일은 페이지 스크롤만, 데스크톱도 내부 스크롤 없음 (이중 스크롤 방지) */
 .cases-panel-content {
   /* 내부 스크롤 없음 — 페이지가 스크롤됨 */
 }
 
-/* 사건방 하단 네비 */
+/* 사건 기록실 하단 네비 */
 .cases-tab-nav {
   position: sticky;
   bottom: 0;
@@ -841,7 +841,7 @@ html[data-expo-phase="night"] .garden-theme-scope .brand-logo {
   }
 }
 
-/* 사건방 폴리스 라인: 천천히 흐름 (움직임 줄이기 설정이면 멈춤) */
+/* 사건 기록실 폴리스 라인: 천천히 흐름 (움직임 줄이기 설정이면 멈춤) */
 @keyframes tape-scroll {
   to { transform: translateX(-50%); }
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/home/HomeLangContext";
 
-/** 날개 4색 = 사건방·실종자들의 정원·바람(노랑)·브리핑룸 */
+/** 날개 4색 = 사건 기록실·실종자들의 정원·바람(노랑)·바람 브리핑 */
 const BLADES = ["#c9785a", "#76a487", "#d3a654", "#7f99b2"];
 /** 날개 접힌 쪽 그늘 */
 const SHADE = ["#a75e44", "#5b8a6d", "#b38a3e", "#647e98"];

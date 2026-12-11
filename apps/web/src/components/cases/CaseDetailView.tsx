@@ -348,7 +348,7 @@ function RecordRow({ label, value }: { label: string; value: string }) {
 /** 철자를 고치기 전 slug로도 같은 기술을 찾음 */
 const TECH_SLUG_ALIAS: Record<string, string> = { "jacqueline-dunlevy-murder": "jacqueline-dunleavy-murder" };
 
-/** 이 사건과 이어진 수사 기술 (사건방 '사건을 푸는 기술'에 있던 설명을 해당 사건 안으로 옮김) */
+/** 이 사건과 이어진 수사 기술 (사건 기록실 '사건을 푸는 기술'에 있던 설명을 해당 사건 안으로 옮김) */
 function CaseTechniques({ slug, locale }: { slug: string; locale: Locale }) {
   const tx = detailText(locale);
   const key = TECH_SLUG_ALIAS[slug] ?? slug;

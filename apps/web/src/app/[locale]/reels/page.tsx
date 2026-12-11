@@ -3,10 +3,9 @@ import { getT } from "@/i18n/server";
 import { pageMeta } from "@/i18n/metadata";
 import { Suspense } from "react";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
-import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { HomeLangProvider } from "@/components/home/HomeLangContext";
 import { HomeReelCard } from "@/components/home/ReelCasesDisplay";
-import { SceneBanner } from "@/components/scene/SceneBanner";
+import { PageHero, PageShell, SectionHead } from "@/components/v2/PageShell";
 import { getReelCases } from "@/lib/cases/api";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
@@ -41,34 +40,30 @@ export default async function ReelCasesPage() {
   const { t, locale } = await getT();
   const tx = TEXT[locale === "en" ? "en" : "ko"];
   return (
-    <div className="home-scene flex flex-1 flex-col">
-      <main className="relative mx-auto w-full max-w-5xl flex-1 px-6 pb-20">
-        <MobileSiteHeader overlay />
-        <SceneBanner
-          title={t.rooms.reels.title}
-          description={t.rooms.reels.description}
-          character="video"
-        />
+    <PageShell room="reels">
+      <PageHero room="reels" eyebrow="On Screen" title={t.rooms.reels.title} lede={t.rooms.reels.description} character="video" />
+      <section className="pv2-section !pt-4" aria-labelledby="reels-title">
+        <SectionHead id="reels-title" eyebrow="Latest first" title={locale === "en" ? "Watch, then read the full record" : "영상을 보고, 기록을 이어 읽기"} />
         <Suspense fallback={<ReelGridSkeleton />}>
           <ReelCaseList tx={tx} locale={locale} />
         </Suspense>
+      </section>
 
-        <section className="mt-20 flex flex-col gap-5 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="font-display text-xl font-extrabold">{tx.channelTitle}</h2>
-            <p className="mt-1.5 text-sm text-muted">{tx.channelBody}</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90">
-              <FaInstagram aria-hidden className="size-4" /> {tx.instagram}
-            </a>
-            <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background">
-              <FaYoutube aria-hidden className="size-4" /> {tx.youtube}
-            </a>
-          </div>
-        </section>
-      </main>
-    </div>
+      <section className="pv2-card pv2-note">
+        <div>
+          <h2>{tx.channelTitle}</h2>
+          <p>{tx.channelBody}</p>
+        </div>
+        <div className="pv2-note__ctas">
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className="hv2-cta">
+            <FaInstagram aria-hidden /> {tx.instagram}
+          </a>
+          <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" className="hv2-cta hv2-cta--ghost">
+            <FaYoutube aria-hidden /> {tx.youtube}
+          </a>
+        </div>
+      </section>
+    </PageShell>
   );
 }
 

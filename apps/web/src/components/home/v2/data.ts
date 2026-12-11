@@ -28,13 +28,13 @@ export interface HomeData {
   stats: { cases: number | null; missing: number | null; unsolved: number | null; videos: number | null };
   /** 나라별 서랍: 나라마다 대표 서류철 5장 + 전체 */
   drawers: Record<Country | "ALL", HomeCase[]>;
-  /** 사건방 카드 티커: 최근 기록된 사건 제목 */
+  /** 사건 기록실 카드 티커: 최근 기록된 사건 제목 */
   recent: string[];
   /** 날짜가 정해진 사건 (오늘의 기억 고르기용, 가벼운 칸만) */
   dated: Pick<HomeCase, "slug" | "title" | "category" | "year" | "mmdd" | "country">[];
   /** '사건 → 바뀐 것' 짧은 줄 */
   changes: { caseTitle: string; name: string; year: number | null }[];
-  /** 브리핑룸 한 줄 소식 */
+  /** 바람 브리핑 한 줄 소식 */
   briefing: string[];
   reels: ReelCaseItem[];
   stories: { id: string; title: string; image: string | null }[];
