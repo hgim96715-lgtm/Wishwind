@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "ikebukuro-runaway-car-crash",
+      "changes": [
+        {
+          "kind": "LAW",
+          "name": "고령 운전자 대책 개정 도로교통법 (2022년 5월 13일 시행)",
+          "year": 2022,
+          "country": "JP",
+          "description": "75세 이상 운전자가 면허를 갱신할 때 일정한 위반 이력이 있으면 운전 실기 시험을 봐야 하고, 불합격하면 갱신할 수 없게 됐습니다. 인지 검사는 3개 항목에서 2개로 줄고, 안전 운전 지원 장치가 달린 '서포트카'만 몰 수 있는 조건부 면허도 생겼습니다.",
+          "sourceUrl": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/kaisei.html",
+          "sourceTitle": "令和4年5月13日施行改正道路交通法について (警視庁)"
+        }
+      ]
+    },
+    {
+      "slug": "victoria-climbie-death",
+      "changes": [
+        {
+          "kind": "SYSTEM",
+          "name": "클림비에 조사 보고서 후속 대책 (래밍 보고서)",
+          "year": 2003,
+          "country": "GB",
+          "description": "2003년 1월 28일 래밍 경이 이끈 조사위원회가 약 400쪽 분량의 보고서와 108개 권고를 내놓았습니다. 정부는 아동 보호를 경찰 활동의 우선 과제로 올리고, 사회복지 예산과 사회복지사 인력을 늘리며, 보건·경찰·사회복지 기관을 함께 점검하는 방안을 발표했습니다.",
+          "sourceUrl": "https://api.parliament.uk/historic-hansard/commons/2003/jan/28/victoria-climbie-inquiry",
+          "sourceTitle": "Victoria Climbié Inquiry (영국 하원 의사록, 2003년 1월 28일)"
+        }
+      ]
+    }
+  ]
+}
