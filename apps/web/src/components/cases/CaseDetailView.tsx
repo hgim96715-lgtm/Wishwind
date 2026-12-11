@@ -304,7 +304,7 @@ function OverviewPanel({ data, t, locale }: { data: CaseDetail; t: Dictionary; l
   const rest = folded ? blocks.slice(FOLD_AT) : [];
   const renderBlock = (block: { heading?: string; text: string }, index: number) => (
     <div key={index} className="space-y-2">
-      {block.heading && <h3 className="font-display text-base font-extrabold leading-7 text-foreground sm:text-lg">{block.heading}</h3>}
+      {block.heading && <h3 className="font-display text-base font-extrabold leading-7 text-brand-fg sm:text-lg">{block.heading}</h3>}
       <p className="whitespace-pre-line break-words">{block.text}</p>
     </div>
   );
