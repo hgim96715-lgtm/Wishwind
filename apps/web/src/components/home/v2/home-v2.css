@@ -330,3 +330,6 @@ html:has(.hv2) body { background: transparent; }
   .hv2-reveal { opacity: 1; transform: none; }
   .hv2-room { transform: none; filter: none; }
 }
+
+/* 공간 카드의 바라몽과 한 줄 글이 겹치지 않게 오른쪽을 비워 둠 */
+.hv2-feed, .hv2-swap { margin-right: 5.75rem; }
