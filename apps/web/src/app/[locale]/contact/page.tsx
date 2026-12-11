@@ -42,7 +42,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
         <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">our principles</Link>.</> : <>어떤 기준으로 기록하고, 요청을 어떻게 처리하는지는{" "}
         <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">운영 원칙</Link>에 정리해 두었습니다.</>}
       </p>
-      <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-xl bg-line/50" />}>
+      <Suspense fallback={<div className="sk-panel mt-8" style={{ height: "16rem" }} aria-hidden />}>
         {searchParams.then((sp) => (
           <ContactForm
             initialCase={typeof sp.case === "string" ? sp.case : ""}

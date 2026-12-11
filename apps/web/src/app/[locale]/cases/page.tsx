@@ -42,8 +42,17 @@ function CaseFileOverlay({ slug, closeHref }: { slug: string; closeHref: string 
 
 export default async function CasesPage({ searchParams }: PageProps<"/[locale]/cases">) {
   const { t, locale } = await getT();
+  const frame = (filters: ReturnType<typeof parseCaseFilters>, body: React.ReactNode) => (
+    <PageShell room="cases">
+      <PageHero room="cases" eyebrow="Case Archive" title={t.rooms.cases.title} lede={t.rooms.cases.description} character="cases" />
+      <section className="pv2-search relative z-10">
+        <CaseFiltersForm filters={filters} />
+      </section>
+      <section className="pv2-section">{body}</section>
+    </PageShell>
+  );
   return (
-    <Suspense fallback={<CaseListSkeleton label={t.cases.listLoading} />}>
+    <Suspense fallback={frame({}, <CaseListSkeleton label={t.cases.listLoading} />)}>
       {searchParams.then((sp) => {
         const filters = parseCaseFilters(sp);
         const file = Array.isArray(sp.file) ? sp.file[0] : sp.file;

@@ -42,7 +42,7 @@ export default async function MePage({ searchParams }: PageProps<"/[locale]/me">
   return (
     <PageShell room="me">
       <div className="me">
-        <Suspense fallback={<div className="me-card h-40 animate-pulse" aria-hidden />}>
+        <Suspense fallback={<div className="sk-panel" style={{ height: "10rem" }} aria-hidden><span className="sk-line" style={{ width: "40%" }} /></div>}>
           <MyPage searchParams={searchParams} en={en} />
         </Suspense>
       </div>
