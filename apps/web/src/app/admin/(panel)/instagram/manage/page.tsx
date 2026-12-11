@@ -83,6 +83,13 @@ async function Records() {
                     도달 {p.reach.toLocaleString("ko-KR")} · 좋아요 {p.likes} · 저장 {p.saves} · 공유 {p.shares} · 프로필 {p.profileVisits} · 팔로워 +{p.followsGained}
                   </p>
                   {p.note && <p className="mt-1 text-xs text-subtle">{p.note}</p>}
+                  {p.kind === "REEL" && (
+                    <p className="mt-1 text-xs font-semibold">
+                      <span className={p.caseSlug ? "text-jade-ink" : "text-subtle"}>{p.caseSlug ? "사건 연결됨" : "사건 미연결"}</span>
+                      <span className="text-subtle"> · </span>
+                      <span className={p.instagramMediaId ? "text-jade-ink" : "text-clay-ink"}>{p.instagramMediaId ? "릴스 연결됨 (사이트에서 재생)" : "릴스 미연결 (사이트에서 재생 안 됨)"}</span>
+                    </p>
+                  )}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <ActionForm action={deleteInstagramPost.bind(null, p.id)} confirmMessage="이 기록을 삭제할까요?" inline>
