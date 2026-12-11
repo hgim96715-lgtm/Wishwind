@@ -5,6 +5,7 @@ import { toCaseDetail, toCaseListItem, toCasePage } from './cases.mapper.js';
 import { draftsVisible } from './draft-preview.js';
 import { photoCountries } from './public-suspect.js';
 import { ReelStorageService } from '../storage/reel-storage.service.js';
+import { InstagramReelService } from './instagram-reel.service.js';
 import { CaseTranslationsRepository } from '../translations/case-translations.repository.js';
 import { translator, type TranslationLocale } from '../translations/case-translation.content.js';
 import { overlayChange, overlayDetail, overlayListItem } from '../translations/case-translation.overlay.js';
@@ -15,6 +16,7 @@ export class CasesService {
     private readonly repo: CasesRepository,
     private readonly reelStorage: ReelStorageService,
     private readonly translations: CaseTranslationsRepository,
+    private readonly instagram: InstagramReelService,
   ) {}
 
   /** 영어 화면이면 저장된 번역을 목록 칸(제목·요약·장소)에 덧씌움. 번역이 없는 사건은 원문 그대로 */
@@ -47,11 +49,19 @@ export class CasesService {
   async reelCases(all = false, locale: TranslationLocale | null = null) {
     const preview = draftsVisible();
     const rows = await this.repo.findReelCases(preview, all ? null : 6);
-    return { items: await this.localizeList(rows.map(({ thumbnailPostId, thumbnailUpdatedAt, ...row }) => ({
-      ...toCaseListItem(row, preview),
-      thumbnailUrl: thumbnailPostId && thumbnailUpdatedAt
-        ? `/api/reel-images/${thumbnailPostId}?v=${thumbnailUpdatedAt.getTime()}` : null,
-    })), locale) };
+    // 카드의 ▶ 버튼: 인스타 게시물과 이어진 릴스면 재생 주소와 인스타 링크를 붙임 (못 읽으면 null → 사건 기록만)
+    const links = await this.instagram.links(rows.flatMap((row) => row.reelMediaId ?? []));
+    return { items: await this.localizeList(rows.map(({ thumbnailPostId, thumbnailUpdatedAt, reelMediaId, ...row }) => {
+      const link = reelMediaId ? links.get(reelMediaId) : undefined;
+      return {
+        ...toCaseListItem(row, preview),
+        thumbnailUrl: thumbnailPostId && thumbnailUpdatedAt
+          ? `/api/reel-images/${thumbnailPostId}?v=${thumbnailUpdatedAt.getTime()}` : null,
+        reelVideoUrl: link?.videoUrl ?? null,
+        reelPosterUrl: link?.thumbnailUrl ?? null,
+        reelPermalink: link?.permalink ?? null,
+      };
+    }), locale) };
   }
 
   async reelThumbnail(id: string) {

@@ -18,6 +18,12 @@ export function useCloseSheet(rawHref: string, back: boolean) {
     document.querySelectorAll<HTMLElement>("[data-case-sheet]").forEach((el) => { el.hidden = true; });
     document.documentElement.style.overflow = "";
     if (back && window.history.length > 1) router.back();
+    else if (new URLSearchParams(window.location.search).has("file")) {
+      // 사건방 위 서류철(?file=)은 서버 응답을 기다리지 않고 주소에서 file을 바로 지움.
+      // (router.push는 목록을 다시 받아 온 뒤에야 주소를 바꿔서, 그 사이 또는 실패 시 &file=이 남아 있었음)
+      // Next가 기록 변경을 라우터에 반영하므로 CaseFileGate가 서류철을 내림
+      window.history.pushState(null, "", href);
+    }
     else router.push(href, { scroll: false });
   };
 }

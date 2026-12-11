@@ -8,6 +8,7 @@ import { CaseFiltersForm } from "@/components/cases/CaseFilters";
 import { CaseList, CaseListSkeleton } from "@/components/cases/CaseList";
 import { CasesHero } from "@/components/cases/CasesHero";
 import { CaseSheet } from "@/components/cases/CaseSheet";
+import { CaseFileGate } from "@/components/cases/CaseFileGate";
 import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
 import { hasActiveFilters, parseCaseFilters } from "@/lib/cases/filters";
 import { getCase } from "@/lib/cases/api";
@@ -68,7 +69,7 @@ export default async function CasesPage({ searchParams }: PageProps<"/[locale]/c
                 </Suspense>
               </section>
             </main>
-            {file && <CaseFileOverlay key={file} slug={file} closeHref={closeHref} />}
+            {file && <CaseFileGate key={file} slug={file}><CaseFileOverlay slug={file} closeHref={closeHref} /></CaseFileGate>}
           </div>
         );
       })}

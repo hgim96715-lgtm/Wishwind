@@ -163,7 +163,7 @@ export class CasesRepository {
       where: { kind: 'REEL', caseSlug: { not: null } },
       orderBy: [{ postedOn: 'desc' }, { id: 'desc' }],
       ...(take === null ? {} : { take: 20 }),
-      select: { id: true, caseSlug: true, updatedAt: true },
+      select: { id: true, caseSlug: true, updatedAt: true, instagramMediaId: true },
     });
     const images = await this.prisma.instagramPost.findMany({
       where: { id: { in: posts.map((p) => p.id) }, OR: [{ thumbnailData: { not: null } }, { thumbnailKey: { not: null } }] },
@@ -178,13 +178,16 @@ export class CasesRepository {
     });
     const rowsBySlug = new Map(rows.map((row) => [row.slug, row]));
     const latestPostBySlug = new Map<string, (typeof posts)[number]>();
+    // 재생 버튼용: 그 사건을 다룬 릴스 중 인스타 게시물과 이어진 가장 최근 것
+    const mediaIdBySlug = new Map<string, string>();
     for (const post of posts) {
       if (post.caseSlug && !latestPostBySlug.has(post.caseSlug)) latestPostBySlug.set(post.caseSlug, post);
+      if (post.caseSlug && post.instagramMediaId && !mediaIdBySlug.has(post.caseSlug)) mediaIdBySlug.set(post.caseSlug, post.instagramMediaId);
     }
     return slugs.flatMap((slug) => {
       const row = rowsBySlug.get(slug);
       const post = latestPostBySlug.get(slug);
-      return row ? [{ ...row, thumbnailPostId: post && imageIds.has(post.id) ? post.id : null, thumbnailUpdatedAt: post?.updatedAt ?? null }] : [];
+      return row ? [{ ...row, thumbnailPostId: post && imageIds.has(post.id) ? post.id : null, thumbnailUpdatedAt: post?.updatedAt ?? null, reelMediaId: mediaIdBySlug.get(slug) ?? null }] : [];
     }).slice(0, take ?? undefined);
   }
 

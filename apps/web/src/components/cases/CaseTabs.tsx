@@ -86,7 +86,14 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
   return (
     <div>
       <div className="sticky z-10 -mx-5 touch-manipulation border-b border-line bg-background px-5 sm:-mx-10 sm:px-10" style={{ top: "var(--sheet-top, 0px)" }}>
-        <nav ref={nav} aria-label={t.cases.toc} className="flex gap-1 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* 휴대폰(390px 등)에서는 장 수만큼 칸을 똑같이 나눠 모든 장이 한 줄에 보이게 함 (가로 스크롤로 숨지 않게).
+            넓은 화면은 기존처럼 알약 버튼을 한 줄로 */}
+        <nav
+          ref={nav}
+          aria-label={t.cases.toc}
+          className="grid gap-1 py-2 sm:flex sm:overflow-x-auto sm:py-3 sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden"
+          style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+        >
           {tabs.map((tab, i) => (
             <button
               key={tab.id}
@@ -94,12 +101,12 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
               data-i={i}
               aria-current={i === active ? "true" : undefined}
               onClick={() => goTo(i)}
-              className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm transition-colors ${
+              className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-center text-[0.75rem] leading-tight break-keep [overflow-wrap:anywhere] transition-colors sm:inline-flex sm:min-h-9 sm:shrink-0 sm:flex-row sm:gap-1.5 sm:whitespace-nowrap sm:rounded-full sm:px-3.5 sm:py-0 sm:text-sm sm:[overflow-wrap:normal] ${
                 i === active ? "bg-foreground font-semibold text-background" : "text-muted hover:bg-surface hover:text-foreground"
               }`}
             >
-              {tab.label}
-              {tab.count !== undefined && <span className="text-xs tabular-nums opacity-60">{tab.count}</span>}
+              <span>{tab.label}</span>
+              {tab.count !== undefined && <span className="text-[0.6875rem] tabular-nums opacity-60 sm:text-xs">{tab.count}</span>}
             </button>
           ))}
         </nav>

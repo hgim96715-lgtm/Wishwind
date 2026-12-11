@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaInstagram } from "react-icons/fa";
 import { INSTAGRAM_URL } from "@/lib/site";
 import { ReelCaseActions } from "@/components/home/ReelCaseActions";
+import { ReelPlayButton } from "@/components/home/ReelPlay";
 import { useLang } from "@/components/home/HomeLangContext";
 import { CATEGORY_COLOR, CASE_STAMP, caseLabels } from "@/lib/cases/labels";
 import type { CaseCategory, CaseStatus } from "@/lib/cases/types";
@@ -18,6 +19,9 @@ export interface ReelItem {
   occurredAt: string | null;
   location: string | null;
   thumbnailUrl?: string | null;
+  reelVideoUrl?: string | null;
+  reelPosterUrl?: string | null;
+  reelPermalink?: string | null;
 }
 
 /** 카테고리별 아카이브 플레이스홀더 패턴 (SVG) */
@@ -197,8 +201,12 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
   const photoBadge = latest && <span className="ml-auto rounded-full bg-[#1f1a14]/75 px-2.5 py-0.5 text-[0.6875rem] font-bold text-[#fff6e6] ring-1 ring-white/25 backdrop-blur-sm">{badgeText}</span>;
   const paperBadge = latest && <span className="ml-auto rounded-full bg-brand-fg px-2.5 py-0.5 text-[0.6875rem] font-bold text-surface">{badgeText}</span>;
 
+  // ▶ 재생 버튼은 카드(사건 기록 링크) 밖에 겹쳐 둠. 링크 안에 버튼을 넣을 수 없기 때문
+  const play = <ReelPlayButton item={c} lang={lang} variant={c.thumbnailUrl ? "photo" : "paper"} />;
+
   if (!c.thumbnailUrl) {
     return (
+      <div className="relative">
       <Link
         href={`/cases/${c.slug}`}
         className="group relative flex aspect-[3/4] flex-col overflow-hidden rounded-2xl bg-surface p-4 outline-none transition-transform duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-foreground motion-reduce:transition-none [background-image:repeating-linear-gradient(180deg,transparent_0_23px,var(--line)_23px_24px)]"
@@ -212,10 +220,13 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
         <p className="mt-3 font-display text-[1rem] font-extrabold leading-snug break-keep group-hover:text-brand-fg">{c.title}</p>
         {c.location && <p className="mt-1 line-clamp-1 text-[0.6875rem] text-muted">{c.location}</p>}
       </Link>
+      {play}
+      </div>
     );
   }
 
   return (
+    <div className="relative">
     <Link
       href={`/cases/${c.slug}`}
       className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-surface outline-none focus-visible:ring-2 focus-visible:ring-foreground"
@@ -236,5 +247,7 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
         {(year || c.location) && <p className="mt-1 line-clamp-1 text-[0.6875rem] text-[#f6f1e7]/85 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">{[year, c.location].filter(Boolean).join(", ")}</p>}
       </div>
     </Link>
+    {play}
+    </div>
   );
 }

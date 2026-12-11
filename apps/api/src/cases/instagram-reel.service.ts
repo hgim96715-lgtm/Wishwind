@@ -15,10 +15,14 @@ function safeUrl(value: unknown, hosts: readonly string[]): string | null {
   } catch { return null; }
 }
 
+export type ReelLink = { videoUrl: string | null; thumbnailUrl: string | null; permalink: string };
+
 @Injectable()
 export class InstagramReelService {
   private cached: { value: Reel | null; until: number } | null = null;
   private inflight: Promise<Reel | null> | null = null;
+  private media: { value: Media[]; until: number } | null = null;
+  private mediaInflight: Promise<Media[]> | null = null;
   constructor(private readonly config: ConfigService<Env, true>, private readonly prisma: PrismaService) {}
 
   async latest(): Promise<Reel | null> {
@@ -30,7 +34,33 @@ export class InstagramReelService {
     return this.inflight;
   }
 
-  private async read(): Promise<Reel | null> {
+  /** 릴스 id별 재생 주소·인스타 링크. '영상으로 다룬 사건' 카드의 재생 버튼에 씀. 못 읽으면 빈 목록 (카드는 사건 기록만 보여 줌) */
+  async links(ids: readonly string[]): Promise<Map<string, ReelLink>> {
+    const result = new Map<string, ReelLink>();
+    if (ids.length === 0 || !this.config.get('INSTAGRAM_ACCESS_TOKEN', { infer: true })) return result;
+    let media: Media[];
+    try { media = await this.reels(); } catch { return result; }
+    const wanted = new Set(ids);
+    for (const m of media) {
+      if (!wanted.has(m.id!)) continue;
+      const permalink = safeUrl(m.permalink, ['instagram.com']);
+      if (!permalink) continue;
+      result.set(m.id!, { videoUrl: safeUrl(m.media_url, ['cdninstagram.com', 'fbcdn.net']), thumbnailUrl: safeUrl(m.thumbnail_url, ['cdninstagram.com', 'fbcdn.net']), permalink });
+    }
+    return result;
+  }
+
+  /** 계정의 최근 릴스(최신순). 5분 동안 재사용 */
+  private reels(): Promise<Media[]> {
+    if (this.media && this.media.until > Date.now()) return Promise.resolve(this.media.value);
+    if (!this.mediaInflight) this.mediaInflight = this.fetchReels().then((value) => {
+      this.media = { value, until: Date.now() + 5 * 60_000 };
+      return value;
+    }).finally(() => { this.mediaInflight = null; });
+    return this.mediaInflight;
+  }
+
+  private async fetchReels(): Promise<Media[]> {
     const token = this.config.get('INSTAGRAM_ACCESS_TOKEN', { infer: true });
     if (!token) throw new ServiceUnavailableException('Instagram not configured');
     const unified = this.config.get('INSTAGRAM_API_MODE', { infer: true }) === 'unified';
@@ -42,18 +72,22 @@ export class InstagramReelService {
       if (!res.ok) throw new Error('Instagram API unavailable');
       return res.json() as Promise<{ data?: unknown }>;
     };
+    let path = 'me/media';
+    if (unified) {
+      const accounts = await get('me/assigned_instagram_accounts', 'id,username');
+      const name = this.config.get('INSTAGRAM_ACCOUNT_USERNAME', { infer: true }).toLowerCase();
+      const matches = Array.isArray(accounts.data) ? (accounts.data as { id?: string; username?: string }[]).filter((a) => a.username?.toLowerCase() === name && /^\d+$/.test(a.id ?? '')) : [];
+      if (matches.length !== 1) throw new Error('Instagram account unavailable');
+      path = `${matches[0].id}/media`;
+    }
+    const response = await get(path, 'id,caption,timestamp,media_type,media_product_type,media_url,thumbnail_url,permalink');
+    if (!Array.isArray(response.data)) throw new Error('Instagram response invalid');
+    return (response.data as Media[]).filter((m) => m.media_product_type === 'REELS' && m.media_type === 'VIDEO' && /^\d+$/.test(m.id ?? '') && Number.isFinite(Date.parse(m.timestamp ?? ''))).sort((a, b) => Date.parse(b.timestamp!) - Date.parse(a.timestamp!));
+  }
+
+  private async read(): Promise<Reel | null> {
     try {
-      let path = 'me/media';
-      if (unified) {
-        const accounts = await get('me/assigned_instagram_accounts', 'id,username');
-        const name = this.config.get('INSTAGRAM_ACCOUNT_USERNAME', { infer: true }).toLowerCase();
-        const matches = Array.isArray(accounts.data) ? (accounts.data as { id?: string; username?: string }[]).filter((a) => a.username?.toLowerCase() === name && /^\d+$/.test(a.id ?? '')) : [];
-        if (matches.length !== 1) throw new Error('Instagram account unavailable');
-        path = `${matches[0].id}/media`;
-      }
-      const response = await get(path, 'id,caption,timestamp,media_type,media_product_type,media_url,thumbnail_url,permalink');
-      if (!Array.isArray(response.data)) throw new Error('Instagram response invalid');
-      const media = (response.data as Media[]).filter((m) => m.media_product_type === 'REELS' && m.media_type === 'VIDEO' && /^\d+$/.test(m.id ?? '') && Number.isFinite(Date.parse(m.timestamp ?? ''))).sort((a, b) => Date.parse(b.timestamp!) - Date.parse(a.timestamp!));
+      const media = await this.reels();
       const m = media[0];
       if (!m) return null;
       const videoUrl = safeUrl(m.media_url, ['cdninstagram.com', 'fbcdn.net']);

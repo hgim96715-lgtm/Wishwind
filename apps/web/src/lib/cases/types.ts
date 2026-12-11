@@ -64,6 +64,13 @@ export interface CaseListItem {
   unpublished?: boolean;
 }
 
+/** 영상(인스타 릴스)으로 다룬 사건. 릴스와 이어져 있으면 재생 주소·인스타 링크가 붙음 (없으면 null) */
+export interface ReelCaseItem extends CaseListItem {
+  reelVideoUrl?: string | null;
+  reelPosterUrl?: string | null;
+  reelPermalink?: string | null;
+}
+
 /** 다큐·방송·영화로 다뤄진 사건 (사건방 '영상으로 본 사건') */
 export interface MediaCaseItem extends CaseListItem {
   media: { kind: RelatedKind; platform: string; title: string }[];

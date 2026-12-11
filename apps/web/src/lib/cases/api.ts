@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { toQueryString, type CaseFilters } from "./filters";
-import type { CaseDetail, CaseListResponse, MediaCaseItem } from "./types";
+import type { CaseDetail, CaseListResponse, MediaCaseItem, ReelCaseItem } from "./types";
 import type { Locale } from "@/i18n/config";
 
 /** 영어 화면이면 API에 저장된 번역을 덧씌워 달라고 함 (번역이 없는 칸은 한국어 원문) */
@@ -65,8 +65,8 @@ export async function getMediaCases(locale?: Locale): Promise<MediaCaseItem[]> {
 }
 
 /** 최근 인스타 릴스에서 다룬 사건 (없으면 빈 목록) */
-export async function getReelCases(all = false, locale?: Locale): Promise<CaseListResponse["items"]> {
-  return (await request<{ items: CaseListResponse["items"] }>(`${all ? "/cases/reels/all" : "/cases/reels"}${localeQuery(locale)}`))?.items ?? [];
+export async function getReelCases(all = false, locale?: Locale): Promise<ReelCaseItem[]> {
+  return (await request<{ items: ReelCaseItem[] }>(`${all ? "/cases/reels/all" : "/cases/reels"}${localeQuery(locale)}`))?.items ?? [];
 }
 
 /** 사건 파일 끝 '이어서 펼쳐 볼 사건': 같은 유형 사건 몇 건 (실패하면 빈 목록) */

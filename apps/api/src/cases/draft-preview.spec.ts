@@ -11,6 +11,7 @@ function serviceWith(findMany: ReturnType<typeof vi.fn>, findFirst = vi.fn()) {
     new CasesRepository(prisma as unknown as PrismaService),
     {} as never,
     { findContents: vi.fn(async () => new Map()) } as never,
+    {} as never,
   );
 }
 
