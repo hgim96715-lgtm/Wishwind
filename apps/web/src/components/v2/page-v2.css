@@ -511,3 +511,4 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .cs2 { overflow-x: hidden; overscroll-behavior: none; }
 .cs2-paper { overflow-x: clip; }
 .cs2-mark { right: 0 !important; }
+@media (max-width: 639px) { .cs2-paper [data-sheet-bar][data-stuck] { border-radius: 0; } }

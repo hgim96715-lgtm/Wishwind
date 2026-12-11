@@ -51,3 +51,6 @@
 .bm-note { text-align: center; font-size: 0.7rem; opacity: 0.55; padding: 0 1rem 0.7rem; }
 @media (prefers-reduced-motion: reduce) { .bm-sheet, .bm-bara, .bm-typing i { transition: none; animation: none; } }
 body:has(.cs2 [aria-modal="true"]) .bm-launch, body:has([data-sheet-bar]) .bm-launch { opacity: 0; pointer-events: none; transform: scale(.8); }
+
+body:has([aria-modal="true"]) .bm-launch { opacity: 0; pointer-events: none; transform: scale(.8); }
+.bm-sheet[aria-modal="true"] ~ .bm-launch, .bm-launch[data-chat-open] { opacity: 0; }
