@@ -51,15 +51,29 @@ export async function CaseSheet({
     </>
   );
 
+  // 서류철 장식: 위쪽 색인 탭, 클립, 옅은 바람개비 물자국
+  const deco = (
+    <>
+      <span aria-hidden className="cs2-tab">Wishwind · Case File</span>
+      <span aria-hidden className="cs2-clip" />
+      <svg aria-hidden viewBox="-60 -60 120 120" className="cs2-mark">
+        {[0, 90, 180, 270].map((r) => <path key={r} transform={`rotate(${r})`} d="M0 0 L0 -54 Q35 -51 39 -15 Z" />)}
+      </svg>
+    </>
+  );
+
   if (mode === "page") {
-    // 휴대폰에서는 서류철과 똑같이 화면 전체를 덮는 고정 판 안에서 스크롤함.
-    // 페이지 전체 스크롤(루트)에서는 아이폰 Safari가 상태 막대 자리에 막대 위로 지나간 내용을 비춰 보였음 →
-    // 고정 판 안에서 스크롤하면 그 자리에는 뒤의 (움직이지 않는) 바탕만 보임. 넓은 화면은 보통 페이지 그대로
+    // 다른 방(영상·홈·브리핑)에서 사건을 눌러 들어온 경우도 사건 기록실의 서류철과 똑같은 모양.
+    // 휴대폰에서는 화면 전체를 덮는 고정 판 안에서 스크롤함(아이폰 상태 막대 비침 방지). 넓은 화면은 바탕 위 가운데 서류철
     return (
-      <div className="max-sm:fixed max-sm:inset-x-0 max-sm:top-0 max-sm:z-[70] max-sm:h-lvh max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:bg-background">
-        <div className="mx-auto w-full max-w-3xl" style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}>
+      <div className={`hv2-tokens cs2 cs2--page ${v2Fonts} max-sm:fixed max-sm:inset-x-0 max-sm:top-0 max-sm:z-[70] max-sm:h-lvh max-sm:overflow-y-auto max-sm:overscroll-contain`}>
+        <div
+          className="cs2-paper relative mx-auto min-h-full w-full pb-[env(safe-area-inset-bottom)] sm:mb-10 sm:mt-4 sm:min-h-0 sm:w-[min(52rem,100%)] sm:rounded-3xl [&>[data-sheet-bar]]:sm:rounded-t-3xl"
+          style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}
+        >
+          {deco}
           {bar}
-          <div className="px-5 pb-20 pt-8 sm:px-10">{children}</div>
+          <div className="relative px-5 pb-20 pt-8 sm:px-10">{children}</div>
         </div>
       </div>
     );
@@ -74,12 +88,7 @@ export async function CaseSheet({
         className="cs2-paper relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] [&>[data-sheet-bar]]:sm:rounded-t-3xl"
         style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}
       >
-        {/* 서류철 장식: 위쪽 색인 탭, 클립, 옅은 바람개비 물자국 (넓은 화면) */}
-        <span aria-hidden className="cs2-tab">Wishwind · Case File</span>
-        <span aria-hidden className="cs2-clip" />
-        <svg aria-hidden viewBox="-60 -60 120 120" className="cs2-mark">
-          {[0, 90, 180, 270].map((r) => <path key={r} transform={`rotate(${r})`} d="M0 0 L0 -54 Q35 -51 39 -15 Z" />)}
-        </svg>
+        {deco}
         {bar}
         <div className="relative px-5 pb-20 pt-8 sm:px-10">{children}</div>
       </div>

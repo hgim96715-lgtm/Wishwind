@@ -181,9 +181,12 @@ export function Rooms({ lang, recent, missing, changes, briefing }: { lang: "ko"
                 <span className="hv2-room__no">{String(i + 1).padStart(2, "0")}</span>
                 <MiniPinwheel slug={slug} />
               </div>
-              <h3 className="hv2-room__title">{r.title}</h3>
-              <p className="hv2-room__text">{r.text}</p>
-              <Image src={`/images/rooms/${slug}-character.webp`} alt="" width={256} height={256} className="hv2-room__char" />
+              {/* 바라몽은 소개 글 옆 제자리에 둠 (아래 움직이는 글·띠와 겹치지 않게) */}
+              <div className="hv2-room__head">
+                <h3 className="hv2-room__title">{r.title}</h3>
+                <p className="hv2-room__text">{r.text}</p>
+                <Image src={`/images/rooms/${slug}-character.webp`} alt="" width={256} height={256} className="hv2-room__char" />
+              </div>
               <div className="hv2-room__motion">
                 {slug === "cases" && <CasesMotion titles={recent} />}
                 {slug === "missing" && <MissingMotion missing={missing} lang={lang} />}

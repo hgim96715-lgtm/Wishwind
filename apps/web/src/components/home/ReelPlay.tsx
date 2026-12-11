@@ -4,7 +4,7 @@ import Link from "@/i18n/Link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaInstagram } from "react-icons/fa";
-import { LuX } from "react-icons/lu";
+import { LuArrowUpRight, LuX } from "react-icons/lu";
 import { INSTAGRAM_URL } from "@/lib/site";
 
 export interface ReelPlayable {
@@ -17,13 +17,13 @@ export interface ReelPlayable {
 
 const PLAY_POSITION = {
   // 사진 카드: 그림 가운데쯤
-  photo: "left-1/2 top-[38%] size-12 -translate-x-1/2 -translate-y-1/2",
-  // 줄 친 종이 카드: 큰 연도 글자와 겹치지 않게 오른쪽 위
-  paper: "right-3 top-10 size-10",
+  photo: "left-1/2 top-[36%] -translate-x-1/2 -translate-y-1/2",
+  // 줄 친 종이 카드도 같은 자리 (제목은 아래쪽에 있음)
+  paper: "left-1/2 top-[36%] -translate-x-1/2 -translate-y-1/2",
 } as const;
 
 const PLAY_CLASS =
-  "reel-play absolute z-[2] grid place-items-center rounded-full bg-[#1f1a14]/70 pl-[0.2rem] text-base text-[#fff6e6] shadow-[0_6px_18px_rgb(0_0_0/0.35)] ring-1 ring-white/30 backdrop-blur-sm transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none";
+  "reel-play absolute z-[2] inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0f1b2d]/75 px-3.5 text-[0.8125rem] font-bold text-[#f2f0e8] shadow-[0_6px_18px_rgb(0_0_0/0.35)] ring-1 ring-white/30 backdrop-blur-sm transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none";
 
 /**
  * 영상 카드 위의 ▶. 카드(사건 기록으로 가는 링크) 위에 겹쳐 둠.
@@ -37,14 +37,17 @@ export function ReelPlayButton({ item, lang, variant = "photo" }: { item: ReelPl
     const href = item.reelPermalink ?? `${INSTAGRAM_URL}reels/`;
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={`${PLAY_CLASS} ${PLAY_POSITION[variant]}`} aria-label={`${label} (${en ? "opens Instagram in a new tab" : "인스타그램 새 창"})`}>
-        <span aria-hidden>▶</span>
+        <FaInstagram aria-hidden className="size-3.5" />
+        <span aria-hidden>{en ? "Watch reel" : "릴스 보기"}</span>
+        <LuArrowUpRight aria-hidden className="size-3.5 opacity-80" />
       </a>
     );
   }
   return (
     <>
       <button type="button" className={`${PLAY_CLASS} ${PLAY_POSITION[variant]}`} aria-label={label} aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        <span aria-hidden>▶</span>
+        <span aria-hidden className="text-[0.7rem]">▶</span>
+        <span aria-hidden>{en ? "Play reel" : "릴스 재생"}</span>
       </button>
       {open && <ReelPlayer item={item} lang={lang} onClose={() => setOpen(false)} />}
     </>
@@ -71,11 +74,11 @@ function ReelPlayer({ item, lang, onClose }: { item: ReelPlayable; lang: "ko" | 
   const instagram = item.reelPermalink ?? INSTAGRAM_URL;
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={en ? `Video: ${item.title}` : `영상: ${item.title}`} className="fixed inset-0 z-[80] flex items-center justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-      <button type="button" aria-label={en ? "Close video" : "영상 닫기"} tabIndex={-1} onClick={onClose} className="absolute inset-0 cursor-default bg-[#120e0a]/80 backdrop-blur-[3px]" />
-      <div className="relative flex max-h-full w-[min(24rem,100%)] flex-col overflow-hidden rounded-2xl bg-[#16120d] text-[#f6f1e7] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]">
+      <button type="button" aria-label={en ? "Close video" : "영상 닫기"} tabIndex={-1} onClick={onClose} className="absolute inset-0 cursor-default bg-[#050a14]/80 backdrop-blur-[4px]" />
+      <div className="relative flex max-h-full w-[min(24rem,100%)] flex-col overflow-hidden rounded-2xl bg-[#0f1b2d] text-[#f2f0e8] ring-1 ring-[#c8d2dc]/15 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]">
         <div className="flex items-center gap-2 px-4 py-2.5">
           <p className="min-w-0 flex-1 truncate text-sm font-semibold">{item.title}</p>
-          <button ref={closeRef} type="button" onClick={onClose} aria-label={en ? "Close video" : "영상 닫기"} className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[#f6f1e7]/80 hover:bg-white/10 hover:text-white">
+          <button ref={closeRef} type="button" onClick={onClose} aria-label={en ? "Close video" : "영상 닫기"} className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[#f2f0e8]/80 hover:bg-white/10 hover:text-white">
             <LuX aria-hidden className="size-5" />
           </button>
         </div>
@@ -89,10 +92,10 @@ function ReelPlayer({ item, lang, onClose }: { item: ReelPlayable; lang: "ko" | 
           )}
         </div>
         <div className="flex flex-wrap gap-2 px-4 py-3">
-          <Link href={`/cases/${item.slug}`} onClick={onClose} className="inline-flex min-h-10 items-center rounded-full bg-[#f6f1e7] px-4 text-sm font-semibold text-[#16120d]">
+          <Link href={`/cases/${item.slug}`} onClick={onClose} className="inline-flex min-h-10 items-center rounded-full bg-[#e8b48a] px-4 text-sm font-semibold text-[#0f1b2d]">
             {en ? "Explore the full record" : "사건 기록 펼쳐 보기"} <span aria-hidden className="ml-1">→</span>
           </Link>
-          <a href={instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[#f6f1e7]/85 ring-1 ring-white/25 hover:bg-white/10">
+          <a href={instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[#f2f0e8]/85 ring-1 ring-white/25 hover:bg-white/10">
             <FaInstagram aria-hidden /> {en ? "Instagram" : "인스타그램"}
           </a>
         </div>

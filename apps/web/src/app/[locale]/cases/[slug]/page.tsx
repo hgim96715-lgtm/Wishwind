@@ -8,7 +8,7 @@ import {
   CaseDetailView,
 } from "@/components/cases/CaseDetailView";
 import { CaseSheet } from "@/components/cases/CaseSheet";
-import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
+import { PageShell } from "@/components/v2/PageShell";
 
 /** 사건마다 제목·요약을 검색 결과와 공유 미리보기에 씀 */
 export async function generateMetadata({ params }: PageProps<"/[locale]/cases/[slug]">): Promise<Metadata> {
@@ -78,14 +78,13 @@ async function CaseJsonLd({ slug }: { slug: string }) {
 // generateStaticParams 없이 쓰므로 params는 요청 시점 데이터임 → Suspense 안에서만 꺼냄
 export default function CasePage({ params }: PageProps<"/[locale]/cases/[slug]">) {
   return (
-    <div className="home-scene flex flex-1 flex-col">
-      <div className="px-6 pt-6 md:hidden"><MobileSiteHeader /></div>
+    <PageShell room="cases">
       <CaseSheet mode="page" closeHref="/cases">
         <Suspense fallback={null}>{params.then(({ slug }) => <CaseJsonLd slug={slug} />)}</Suspense>
         <Suspense fallback={<CaseDetailSkeleton />}>
           {params.then(({ slug }) => <CaseDetailView slug={slug} />)}
         </Suspense>
       </CaseSheet>
-    </div>
+    </PageShell>
   );
 }

@@ -195,7 +195,10 @@ html:has(.hv2) body { background: transparent; }
 .hv2-room__title { margin-top: 1.4rem; font-family: var(--serif-ko); font-weight: 700; font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: -0.02em; }
 .hv2-room__text { margin-top: 0.4rem; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.65; max-width: 20rem; word-break: keep-all; }
 .hv2-room__motion { margin-top: auto; padding-top: 1.2rem; min-height: 5.5rem; position: relative; }
-.hv2-room__char { position: absolute; right: 0.6rem; bottom: 4.2rem; width: 6.2rem; animation: hv2-bob 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.2s); }
+.hv2-room__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title title" "text char"; column-gap: 0.75rem; align-items: start; }
+.hv2-room__head .hv2-room__title { grid-area: title; }
+.hv2-room__head .hv2-room__text { grid-area: text; }
+.hv2-room__char { grid-area: char; align-self: start; width: clamp(4.6rem, 22vw, 6.2rem); height: auto; margin-top: -0.4rem; animation: hv2-bob 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.2s); }
 .hv2-room__go { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.9rem; font-size: 0.85rem; font-weight: 700; color: var(--room-2); }
 :root[data-theme="dark"] .hv2-room__go { color: var(--room); }
 
@@ -335,5 +338,7 @@ html:has(.hv2) body { background: transparent; }
   .hv2-room { transform: none; filter: none; }
 }
 
-/* 공간 카드의 바라몽과 한 줄 글이 겹치지 않게 오른쪽을 비워 둠 */
-.hv2-feed, .hv2-swap { margin-right: 5.75rem; }
+/* 밤: 방 색 번짐을 옅게 (남색 위에서 금색·하늘색이 회색으로 탁해지지 않게) */
+:root[data-theme="dark"] .hv2-room { background: linear-gradient(165deg, #1d3150, #182a43 70%); }
+:root[data-theme="dark"] .hv2-room::before { background: radial-gradient(24rem 16rem at 100% 0%, color-mix(in oklab, var(--room) 13%, transparent), transparent 70%), radial-gradient(18rem 12rem at 0% 100%, color-mix(in oklab, var(--room) 7%, transparent), transparent 70%); }
+:root[data-theme="dark"] .hv2-mini-tl__a, :root[data-theme="dark"] .hv2-mini-tl__b { background: color-mix(in oklab, #22395a 88%, var(--room) 12%); }

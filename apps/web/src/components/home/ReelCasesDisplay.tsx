@@ -197,6 +197,8 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
   const label = showUnsolved ? L.stamp.UNSOLVED.label : L.category[c.category];
   const year = occurredYear(c.occurredAt);
   const badgeText = lang === "en" ? "Latest" : "최근 영상";
+  // 카드를 누르면 사건 기록(서류철)이 열리고, 가운데 버튼을 누르면 영상이 나옴 → 둘을 글로 구분해 둠
+  const readText = lang === "en" ? "Read the case file →" : "사건 기록 읽기 →";
   // 사진 위에서는 어두운 알약에 밝은 글자(사진이 밝아도 읽힘), 종이 카드에서는 브랜드색 알약
   const photoBadge = latest && <span className="ml-auto rounded-full bg-[#1f1a14]/75 px-2.5 py-0.5 text-[0.6875rem] font-bold text-[#fff6e6] ring-1 ring-white/25 backdrop-blur-sm">{badgeText}</span>;
   const paperBadge = latest && <span className="ml-auto rounded-full bg-brand-fg px-2.5 py-0.5 text-[0.6875rem] font-bold text-surface">{badgeText}</span>;
@@ -216,9 +218,9 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
           {label}
           {paperBadge}
         </p>
-        <span aria-hidden className="mt-auto font-display text-[2.6rem] font-extrabold leading-none text-foreground/25">{year ?? ""}</span>
-        <p className="mt-3 font-display text-[1rem] font-extrabold leading-snug break-keep group-hover:text-brand-fg">{c.title}</p>
-        {c.location && <p className="mt-1 line-clamp-1 text-[0.6875rem] text-muted">{c.location}</p>}
+        <p className="mt-auto line-clamp-2 font-display text-[1rem] font-extrabold leading-snug break-keep [overflow-wrap:anywhere] group-hover:text-brand-fg">{c.title}</p>
+        {(year || c.location) && <p className="mt-1 line-clamp-1 text-[0.6875rem] text-muted">{[year, c.location].filter(Boolean).join(", ")}</p>}
+        <p className="mt-1.5 text-[0.6875rem] font-bold text-brand-fg">{readText}</p>
       </Link>
       {play}
       </div>
@@ -245,6 +247,7 @@ export function HomeReelCard({ c, eager = false, highPriority = false, latest = 
         </p>
         <p className="mt-1.5 line-clamp-3 font-display text-[1rem] font-extrabold leading-snug break-keep [overflow-wrap:anywhere] [text-shadow:0_1px_2px_rgb(0_0_0/0.65),0_0_14px_rgb(0_0_0/0.4)]">{c.title}</p>
         {(year || c.location) && <p className="mt-1 line-clamp-1 text-[0.6875rem] text-[#f6f1e7]/85 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">{[year, c.location].filter(Boolean).join(", ")}</p>}
+        <p className="mt-1.5 text-[0.6875rem] font-bold text-[#f2d2b4] [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">{readText}</p>
       </div>
     </Link>
     {play}

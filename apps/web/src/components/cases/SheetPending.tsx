@@ -35,10 +35,10 @@ export function SheetPending({ title }: { title?: string }) {
       <span hidden data-pending />
       {createPortal(
     // 진짜 서류철과 같은 자리·모양으로 바로 띄움 (아래에서 올라오는 움직임 없음)
-    <div className="home-scene fixed inset-x-0 top-0 z-[90] h-dvh overflow-y-auto bg-background sm:bg-transparent" role="status" aria-label={t.cases.opening}>
-      <div aria-hidden className="fixed inset-0 hidden bg-[#2b2218]/45 backdrop-blur-[2px] sm:block" />
-      <div className="relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)]">
-        <div className="sticky top-0 z-30 flex h-[3.75rem] items-center gap-3 border-b border-line bg-background px-5 sm:rounded-t-3xl sm:px-10">
+    <div className="hv2-tokens cs2 cs2--pending fixed inset-x-0 top-0 z-[90] h-dvh overflow-y-auto bg-background sm:bg-transparent" role="status" aria-label={t.cases.opening}>
+      <div aria-hidden className="cs2-backdrop fixed inset-0 hidden sm:block" />
+      <div className="cs2-paper relative mx-auto min-h-full w-full bg-background pb-[env(safe-area-inset-bottom)] sm:my-8 sm:min-h-0 sm:w-[min(52rem,92vw)] sm:rounded-3xl sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)]">
+        <div data-sheet-bar className="sticky top-0 z-30 flex h-[3.75rem] items-center gap-3 border-b border-line bg-background px-5 sm:rounded-t-3xl sm:px-10">
           <LuLoaderCircle aria-hidden className="size-4 shrink-0 motion-safe:animate-spin" />
           <span className="min-w-0 truncate text-sm font-semibold text-muted">{title ? t.cases.loadingTitle(title) : t.cases.loadingFile}</span>
         </div>

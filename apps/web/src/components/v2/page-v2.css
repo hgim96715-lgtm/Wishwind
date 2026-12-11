@@ -93,11 +93,15 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 .pv2-folder { outline: none; }
 .pv2-folder .hv2-folder__body { height: 12rem; transition: transform .6s var(--spring), box-shadow .6s var(--spring); }
 .pv2-folder--pick .hv2-folder__body { height: 13.5rem; }
-.pv2-folder:hover .hv2-folder__paper, .pv2-folder:focus-visible .hv2-folder__paper { transform: translateY(-0.95rem) rotate(-1deg); }
-.pv2-folder:hover .hv2-folder__body { box-shadow: var(--shadow-2); }
+.pv2-folder:focus-visible .hv2-folder__paper { transform: translateY(-0.95rem) rotate(-1deg); }
+/* 손가락으로 누른 뒤 '눌린 색'이 남지 않게, 마우스가 있는 화면에서만 */
+@media (hover: hover) {
+  .pv2-folder:hover .hv2-folder__paper { transform: translateY(-0.95rem) rotate(-1deg); }
+  .pv2-folder:hover .hv2-folder__body { box-shadow: var(--shadow-2); }
+  .pv2-folder:hover .hv2-folder__title { color: var(--brand-fg); }
+}
 .pv2-folder:focus-visible .hv2-folder__body { outline: 2px solid var(--accent); outline-offset: 3px; }
 .pv2-folder:active .hv2-folder__body { transform: scale(0.985); }
-.pv2-folder:hover .hv2-folder__title { color: var(--brand-fg); }
 .pv2-folder__photo { float: left; width: 2.6rem; height: 3.3rem; margin: 0 0.6rem 0.2rem 0; border-radius: 0.3rem; object-fit: cover; transform: rotate(-3deg); box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.35); border: 2px solid #fffdf8; }
 .pv2-folder__tape { position: absolute; z-index: 3; top: 1rem; right: 1.4rem; width: 3.4rem; height: 1rem; transform: rotate(4deg); border-radius: 2px; background: color-mix(in oklab, var(--gold) 55%, transparent); opacity: 0.8; }
 .pv2-chip-on { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
@@ -269,3 +273,36 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 @keyframes wd-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes wd-glow { 0%, 100% { stroke-width: 4; } 50% { stroke-width: 8; } }
 @media (prefers-reduced-motion: reduce) { .wd__pin, .wd__tick { transition: none; } .wd__year, .wd__date, .wd__tick--now { animation: none; } }
+
+/* ─── 2026-12-11 다듬기: 겹침·밤 색·작은 화면 ─── */
+
+/* 밤: 서류철은 남색 위에 나라색이 살짝 비치는 정도로 (갈색·회색으로 탁해지지 않게) */
+:root[data-theme="dark"] .hv2-folder__tab { background: color-mix(in oklab, var(--tab) 26%, #22395a); color: #dfe5ec; }
+:root[data-theme="dark"] .hv2-folder__body { background: color-mix(in oklab, var(--tab) 9%, #1c304c); }
+:root[data-theme="dark"] .hv2-folder__paper { background-color: #16283f; }
+:root[data-theme="dark"] .hv2-folder__front { background: linear-gradient(180deg, color-mix(in oklab, var(--tab) 14%, #243c5d), color-mix(in oklab, var(--tab) 10%, #1f3553)); box-shadow: 0 -8px 16px -10px rgb(0 0 0 / 0.55); }
+:root[data-theme="dark"] .pv2-folder__tape { background: color-mix(in oklab, #c8d2dc 40%, transparent); opacity: 0.55; }
+
+/* 기억하는 날 카드: 긴 제목이 오른쪽 위 달력 밑으로 들어가지 않게 자리를 비움 */
+.pv2-change:has(.pv2-change__cal) .pv2-change__name { padding-right: 3.4rem; }
+.pv2-change:has(.pv2-change__cal) .pv2-change__head { min-height: 2.4rem; }
+
+/* 여는 중 화면은 진짜 서류철이 올라오기 전 자리만 잡음 (두 번 올라오지 않게) */
+.cs2--pending .cs2-paper, .cs2--pending .cs2-backdrop { animation: none; }
+/* 다른 방에서 들어온 사건 페이지: 넓은 화면에서는 바탕 위 가운데 서류철 */
+@media (min-width: 640px) { .cs2--page { padding: 4.5rem 0 1rem; } .cs2--page .cs2-paper { animation-duration: .5s; } }
+
+/* 작은 화면: 페이지 전체가 옆으로 밀리지 않게. 옆으로 넘기는 줄(칩·서류철 줄)은 그 줄 안에서만 움직임 */
+html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; }
+.cs2 { touch-action: pan-y; touch-action: pan-y pinch-zoom; }
+.hv2, .cs2 { overflow-wrap: break-word; }
+.hv2 :where(p, h1, h2, h3, h4, li, a, span) { min-width: 0; }
+
+/* 밤의 기록 카드: 어둡게 눌러 회색이 되던 것 대신 등불 아래 종이처럼 따뜻하게 */
+:root[data-theme="dark"] .cs2 .record-card { filter: none; background-color: #ebe1cb; box-shadow: 0 22px 44px -20px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 240 210 / 0.08); }
+:root[data-theme="dark"] .cs2-mark { opacity: 0.045; }
+:root[data-theme="dark"] .cs2 .rc-ticket, :root[data-theme="dark"] .cs2 .cq-card { filter: none; background: #efe6d2; box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.75); }
+:root[data-theme="dark"] .cs2 .rc-stub { background: color-mix(in srgb, var(--k) 22%, #efe6d2); }
+:root[data-theme="dark"] .cs2 .cq-open { background: #1d3150; color: #f2f0e8; }
+:root[data-theme="dark"] .cs2 .cq-open:hover { background: #16283f; }
+.cs2 .rc-ticket::before, .cs2 .rc-ticket::after { background: var(--card); }
