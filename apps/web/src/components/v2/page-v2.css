@@ -6,6 +6,7 @@
 /* 탭바: 모든 페이지 공통. 창(대화상자)이 열리면 가리지 않게 숨김 */
 .hv2-tabbar { z-index: 45; }
 body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; transform: translate(-50%, 140%); }
+@media (max-width: 639px) { body:has(.cs2--page) .hv2-tabbar { opacity: 0; pointer-events: none; transform: translate(-50%, 140%); } }
 @media (max-width: 767px) {
   /* 새 틀이 아닌 페이지는 탭바 높이만큼 바닥을 띄움 (새 틀은 바닥글이 이미 띄움) */
   body:has(.hv2-tabbar):not(:has(.hv2)) { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
