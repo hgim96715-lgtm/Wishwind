@@ -38,6 +38,9 @@ export function SiteTabBar() {
             </Link>
           ))}
         </nav>
+        <Link href="/me" className="hv2-me" aria-label={en ? "My page: settings and my records" : "마이페이지: 설정과 내 기록"} aria-current={meOn ? "page" : undefined} data-on={meOn || undefined}>
+          <Image src="/images/brand/baramong-detective.png" alt="" width={96} height={114} />
+        </Link>
       </div>
     </>
   );

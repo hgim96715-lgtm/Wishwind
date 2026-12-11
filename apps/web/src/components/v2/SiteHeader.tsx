@@ -46,10 +46,6 @@ export async function SiteHeader() {
           <span>MY</span>
         </Link>
       </nav>
-      <Link href="/me" className="hv2-head__me" aria-label={en ? "My page" : "마이페이지"}>
-        <Image src="/images/brand/baramong-detective.png" alt="" width={64} height={76} />
-        <span>MY</span>
-      </Link>
       <LangNudge />
     </header>
   );

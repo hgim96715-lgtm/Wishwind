@@ -686,7 +686,7 @@ html:has(.hv2) body { background: transparent; }
 .hv2-head__me { margin-left: auto; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.18rem 0.65rem 0.18rem 0.22rem; border-radius: 999px; border: 1px solid var(--hair); background: color-mix(in oklab, var(--card-solid) 55%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-family: var(--serif-en); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink); }
 .hv2-head__me img { width: 1.8rem; height: 1.8rem; object-fit: contain; }
 @media (min-width: 1100px) { .hv2-head__me { display: none; } }
-.hv2-dock { width: min(22rem, calc(100% - 1.5rem)); }
+.hv2-dock { width: min(27rem, calc(100% - 1.5rem)); }
 .hv2-dock::before { display: none; }
 .hv2-tabbar { background: color-mix(in oklab, var(--card-solid) 50%, transparent); -webkit-backdrop-filter: blur(28px) saturate(1.5); backdrop-filter: blur(28px) saturate(1.5); border-color: color-mix(in oklab, var(--ink) 16%, transparent); box-shadow: 0 6px 22px -8px rgb(0 0 0 / 0.35); }
 :root[data-theme="dark"] .hv2-tabbar { background: rgb(22 46 43 / 0.55); border-color: rgb(246 238 217 / 0.2); }
@@ -694,3 +694,6 @@ html:has(.hv2) body { background: transparent; }
 :root[data-theme="dark"] { background-color: #132a27; }
 :root:not([data-theme="dark"]) { background-color: #f5eee1; }
 :root[data-theme="dark"] body { background-color: #132a27; background-image: none; }
+
+.hv2-me { background: color-mix(in oklab, var(--card-solid) 50%, transparent); -webkit-backdrop-filter: blur(28px) saturate(1.5); backdrop-filter: blur(28px) saturate(1.5); box-shadow: 0 6px 22px -8px rgb(0 0 0 / 0.35); }
+:root[data-theme="dark"] .hv2-me { background: rgb(22 46 43 / 0.55); }
