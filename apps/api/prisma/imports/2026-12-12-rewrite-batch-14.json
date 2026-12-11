@@ -1,0 +1,638 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "park-jong-chul-torture-death",
+      "content": {
+        "title": "박종철 고문치사 사건",
+        "summary": "1987년 1월 서울대생 박종철이 남영동 치안본부 대공분실에서 물고문으로 숨진 사건으로, 경찰의 은폐·축소가 드러나 6월 민주항쟁의 도화선이 됨",
+        "overview": "1987년 1월 14일 아침, 치안본부 대공수사관들이 신림동 하숙집을 찾아와 서울대 언어학과 학생 박종철 씨를 남영동 대공분실로 연행했습니다. 수배 중인 선배의 행방을 대라는 것이 이유였습니다. 조사는 대공분실 5층 조사실에서 이루어졌고, 그곳에서 스물한 살 청년은 물고문 끝에 숨졌습니다. 그날 오전 11시 40분쯤 중앙대 부속병원 의사가 대공분실로 불려 갔을 때, 조사실 바닥에는 물이 흥건히 고여 있었습니다.\n\n경찰은 처음에 이 죽음을 단순한 쇼크사로 덮으려 했습니다. 당국이 내놓은 해명은 책상을 탁 치니 억 하고 쓰러졌다는 취지의 말이었고, 많은 사람이 그 말을 믿지 못했습니다. 이튿날 한양대병원에서 부검이 이루어졌고, 온몸의 피멍과 폐에서 들린 소리 등으로 물고문의 흔적이 드러났습니다. 언론의 끈질긴 보도가 이어지자 경찰은 1월 19일 고문 사실을 인정하고 수사관 2명을 구속했습니다.\n\n사건은 이것으로 끝난 듯 보였습니다. 그러나 넉 달 뒤인 5월 18일, 명동성당의 광주민주화운동 7주기 추모 미사에서 천주교정의구현전국사제단의 김승훈 신부가 성명서를 읽었습니다. 성명의 제목은 박종철 군 고문치사 사건의 진상이 조작되었다는 것이었습니다. 이 폭로는 영등포교도소에 갇혀 있던 이부영 씨가 교도관에게 들은 이야기를 휴지에 적어 바깥으로 전한 메모에서 출발했습니다. 고문에 가담한 수사관은 두 명이 아니라 다섯 명이었고, 대공 간부 세 명이 사건을 축소하고 조작했다는 사실이 이때 처음 드러났습니다. 정부 기관의 관계기관대책회의가 은폐에 조직적으로 관여했다는 사실도 알려졌습니다.\n\n분노한 시민들은 6월 10일부터 전국의 거리로 나섰고, 이 6월 민주항쟁은 6월 29일 대통령 직선제 개헌 수용으로 이어졌습니다. 1988년 1월에는 당시 치안본부장이 직권남용 등의 혐의로 구속되었고, 고문에 가담한 수사관 다섯 명에게는 징역형이 확정되었습니다. 박종철 씨는 지금 민주열사로 기려지고 있으며, 그가 숨진 남영동 대공분실은 국가폭력을 기억하는 공간이 되었습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "KR",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "서울특별시 용산구 남영동 치안본부 대공분실",
+        "occurredAt": "1987-01-14",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1987-01-14",
+            "occurredAtPrecision": "DAY",
+            "title": "남영동 대공분실에서 사망",
+            "description": "하숙집에서 연행된 박종철 씨가 조사 도중 숨졌습니다."
+          },
+          {
+            "occurredAt": "1987-01-15",
+            "occurredAtPrecision": "DAY",
+            "title": "한양대병원 부검",
+            "description": "온몸의 피멍 등 물고문의 흔적이 드러났습니다."
+          },
+          {
+            "occurredAt": "1987-01-19",
+            "occurredAtPrecision": "DAY",
+            "title": "경찰, 고문 사실 인정",
+            "description": "수사관 2명을 고문치사 혐의로 구속했습니다."
+          },
+          {
+            "occurredAt": "1987-05-18",
+            "occurredAtPrecision": "DAY",
+            "title": "사제단의 축소·조작 폭로",
+            "description": "김승훈 신부가 가담자가 5명이고 사건이 조작되었다고 밝혔습니다."
+          },
+          {
+            "occurredAt": "1987-06-10",
+            "occurredAtPrecision": "DAY",
+            "title": "6월 민주항쟁 시작",
+            "description": "은폐에 항의하는 시민들이 거리로 나섰습니다."
+          },
+          {
+            "occurredAt": "1987-06-29",
+            "occurredAtPrecision": "DAY",
+            "title": "직선제 개헌 수용 발표",
+            "description": "6월 항쟁의 결과였습니다."
+          },
+          {
+            "occurredAt": "1988-01-15",
+            "occurredAtPrecision": "DAY",
+            "title": "치안본부장 구속",
+            "description": "직권남용 등 혐의로 구속되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "박종철",
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "서울대 언어학과 학생으로, 1987년 1월 14일 물고문으로 숨졌습니다.",
+            "age": 21
+          }
+        ],
+        "suspects": [
+          {
+            "alias": "대공분실 수사관 5명",
+            "status": "CONVICTED",
+            "charges": "특정범죄가중처벌법 위반(고문치사) 등",
+            "description": "고문을 지휘한 경위를 포함한 치안본부 대공수사관 5명입니다.",
+            "sentences": [
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "대법원",
+                "type": "IMPRISONMENT",
+                "penalty": "징역형 확정 (5명)",
+                "verdict": "가담한 수사관 5명에게 징역형이 확정되었습니다.",
+                "isFinal": true
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "국가기관이 저지른 사건의 은폐는 어떻게 막을 수 있을까요?"
+          },
+          {
+            "question": "고문 가담자 처벌은 책임의 크기에 걸맞았을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1987-01-19"
+      },
+      "sources": [
+        {
+          "url": "https://encykorea.aks.ac.kr/Article/E0068065",
+          "title": "박종철 고문치사 사건",
+          "publisher": "한국민족문화대백과사전",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://khan.co.kr/article/200412051728471",
+          "title": "옥중 이부영 휴지에 메모",
+          "publisher": "경향신문",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://m.seoul.co.kr/news/1998/11/11/19981111021001",
+          "title": "민주열사 열전: 前 서울대생 朴鍾哲",
+          "publisher": "서울신문",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://pressian.com/pages/articles/902",
+          "title": "박종철 사건 취재",
+          "publisher": "프레시안",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.sidae.com/article/2025010910510783894",
+          "title": "1987년 1월14일 박종철",
+          "publisher": "시사에이",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "hikari-mother-daughter-murder",
+      "content": {
+        "title": "히카리시 모자 살해 사건",
+        "summary": "1999년 4월 일본 야마구치현 히카리시에서 23세 주부와 생후 11개월 딸이 18세 남성에게 살해된 사건으로, 2012년 사형이 확정됨",
+        "overview": "1999년 4월 14일 오후, 야마구치현 히카리시의 사원 아파트에 배수관 점검을 하러 왔다며 한 청년이 찾아왔습니다. 집에는 스물세 살 주부 모토무라 야요이 씨와 생후 11개월 된 딸 유카 양이 있었습니다. 청년은 당시 18세 1개월이었고, 야요이 씨를 폭행하려다 저항하자 목을 눌러 숨지게 했습니다. 곁에서 울음을 그치지 않던 유카 양도 같은 날 숨지게 했습니다. 범인은 집 안의 지갑을 훔쳐 달아났습니다.\n\n퇴근해 집에 돌아온 남편 모토무라 히로시 씨는 아내와 딸의 모습이 보이지 않자 집 안을 찾아다녔고, 이불장 속에서 아내를, 천장 위 수납공간에서 딸을 찾아냈습니다. 경찰은 4월 18일 청년을 체포했습니다.\n\n검찰은 사형을 구형했지만 1심(2000년 3월)과 2심(2002년 3월)은 범행 당시 미성년이었다는 점을 고려해 무기징역을 선고했습니다. 그러나 최고재판소는 2006년 6월 20일 사형을 피할 만한 특별한 사정이 보이지 않는다며 사건을 히로시마 고등재판소로 돌려보냈습니다. 2008년 4월 22일 히로시마 고등재판소는 사형을 선고했고, 2012년 2월 20일 최고재판소가 상고를 기각해 사형이 확정되었습니다. 최고재판소는 범행 당시의 나이를 고려해도 사형을 면할 수 없다고 보았습니다.\n\n남편 모토무라 씨는 재판 내내 피해자 유족의 목소리를 전했고, 이 사건은 일본에서 범죄 피해자가 형사재판에 참여하는 제도를 논의하는 계기가 되었습니다. 범행 당시 18세 1개월이던 사람의 사형 확정은 당시 가장 어린 나이였고, 피해자가 2명인 사건에서 소년 범행의 사형이 확정된 것도 이때가 처음이었습니다. 2020년 12월에는 최고재판소가 재심 청구를 기각한 특별항고를 받아들이지 않아 재심 개시는 인정되지 않았습니다. 범행 당시 소년에게 내리는 사형을 두고는 지금도 의견이 엇갈리고 있습니다.",
+        "victimCountNote": "2명 사망",
+        "country": "JP",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "일본 야마구치현 히카리시",
+        "occurredAt": "1999-04-14",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1999-04-14",
+            "occurredAtPrecision": "DAY",
+            "title": "모자 피살",
+            "description": "배관 점검을 가장해 집에 들어온 청년에게 모녀가 숨졌습니다."
+          },
+          {
+            "occurredAt": "1999-04-18",
+            "occurredAtPrecision": "DAY",
+            "title": "청년 체포",
+            "description": "당시 18세였습니다."
+          },
+          {
+            "occurredAt": "2000-03-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "1심 무기징역",
+            "description": "야마구치 지방재판소가 범행 당시 미성년이었다는 점을 고려했습니다."
+          },
+          {
+            "occurredAt": "2002-03-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "항소심 무기징역",
+            "description": "히로시마 고등재판소가 1심을 유지했습니다."
+          },
+          {
+            "occurredAt": "2006-06-20",
+            "occurredAtPrecision": "DAY",
+            "title": "최고재판소 파기환송",
+            "description": "형을 다시 판단하라며 사건을 돌려보냈습니다."
+          },
+          {
+            "occurredAt": "2008-04-22",
+            "occurredAtPrecision": "DAY",
+            "title": "환송 후 항소심 사형",
+            "description": "히로시마 고등재판소가 사형을 선고했습니다."
+          },
+          {
+            "occurredAt": "2012-02-20",
+            "occurredAtPrecision": "DAY",
+            "title": "사형 확정",
+            "description": "최고재판소가 상고를 기각했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "모토무라 야요이",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1999년 4월 14일 집에서 숨졌습니다.",
+            "age": 23
+          },
+          {
+            "name": "모토무라 유카",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "생후 11개월에 숨졌습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "alias": "범행 당시 18세 남성",
+            "status": "CONVICTED",
+            "charges": "살인, 강간치사, 절도 등",
+            "description": "범행 당시 18세 1개월이던 남성입니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "야마구치 지방재판소",
+                "type": "LIFE",
+                "penalty": "무기징역",
+                "verdict": "범행 당시 미성년이었다는 점이 고려되었습니다.",
+                "isFinal": false
+              },
+              {
+                "courtLevel": "APPEAL",
+                "courtName": "히로시마 고등재판소",
+                "type": "DEATH",
+                "penalty": "사형",
+                "verdict": "최고재판소의 파기환송 뒤 2008년 사형이 선고되었습니다.",
+                "isFinal": false,
+                "decidedAt": "2008-04-22"
+              },
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "최고재판소 제1소법정",
+                "type": "DEATH",
+                "penalty": "사형 확정",
+                "verdict": "상고가 기각되어 사형이 확정되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2012-02-20"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "범행 당시 미성년이었던 사람에게 사형을 내리는 것은 정당할까요?"
+          },
+          {
+            "question": "범죄 피해자와 유족은 형사재판에 어디까지 참여해야 할까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1999-04-18"
+      },
+      "sources": [
+        {
+          "url": "https://www.afpbb.com/articles/-/2859501",
+          "title": "光市母子殺害事件、最高裁が上告棄却 元少年の死刑確定へ",
+          "publisher": "AFPBB",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.kobe-np.co.jp/news/sougou/202204/0015193490.shtml",
+          "title": "犯行時18歳30日死刑確定",
+          "publisher": "神戸新聞",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://bunshun.jp/articles/-/41597",
+          "title": "光市母子殺害事件",
+          "publisher": "文春オンライン",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://bunshun.jp/articles/-/48249",
+          "title": "光市母子殺害事件 再審請求",
+          "publisher": "文春オンライン",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "gregory-villemin-case",
+      "content": {
+        "title": "그레고리 빌맹 사건",
+        "summary": "1984년 10월 프랑스 보주 지방에서 4세 그레고리 빌맹이 실종된 뒤 볼로뉴강에서 숨진 채 발견된 사건으로, 40년이 넘도록 범인이 밝혀지지 않은 프랑스의 대표적인 미제 사건",
+        "overview": "1984년 10월 16일 오후 5시쯤, 프랑스 보주 지방의 작은 마을 레팡주쉬르볼로뉴에서 네 살 그레고리 빌맹이 집 앞마당에서 놀다 사라졌습니다. 어머니 크리스틴이 신고했고, 아이는 그날 밤 집에서 약 7킬로미터 떨어진 볼로뉴강에서 손발이 묶인 채 숨진 모습으로 발견되었습니다. 이 가족은 몇 해 전부터 '까마귀'라고 불린 익명의 인물에게 협박 전화와 편지를 받아 왔고, 그 인물은 아이가 숨진 뒤에도 범행을 알리는 편지를 보냈습니다. 그날 오후 5시 15분 라팡주 우체국에서 부쳐진 편지가 이튿날 아버지 장마리에게 배달되었습니다.\n\n수사는 '빌맹 일가'라는 친척 집단으로 향했습니다. 필적 감정과 처제 뮈리엘 볼의 진술로 11월 5일 아버지의 사촌 베르나르 라로슈가 구속되었지만, 증거가 없어 이듬해 2월 풀려났습니다. 1985년 3월 29일 장마리 빌맹은 라로슈가 아들을 죽였다고 확신하고 그를 총으로 쏘아 숨지게 한 뒤 경찰에 자수했습니다. 같은 해 7월에는 예심판사가 이번에는 어머니 크리스틴을 기소했고, 언론은 과열되어 그를 범인으로 몰아갔습니다. 크리스틴은 1993년 '혐의 전무'를 이유로 면소 처분을 받아 완전히 혐의를 벗었습니다. 장마리는 라로슈를 죽인 죄로 1993년 12월 징역 5년(1년은 집행유예)을 선고받았고, 대부분의 형기를 미결수로 이미 채운 상태여서 며칠 뒤 풀려났습니다.\n\n사건의 범인은 지금도 밝혀지지 않았습니다. 2000년, 2008년, 2013년에 편지와 유류품에 대한 DNA 분석이 이어졌지만 결론을 내지 못했습니다. 2017년 6월 새로운 분석을 바탕으로 친척 여러 명이 구속되거나 조사를 받으며 수사가 다시 열렸습니다. 이 사건은 프랑스 사법의 큰 실패로 불리며, 한편으로는 프랑스 과학수사가 발전하는 계기가 되었다는 평가를 받습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "OTHER",
+        "category": "MURDER",
+        "status": "UNSOLVED",
+        "location": "프랑스 보주 레팡주쉬르볼로뉴, 볼로뉴강",
+        "occurredAt": "1984-10-16",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1984-10-16",
+            "occurredAtPrecision": "DAY",
+            "title": "집 앞에서 실종, 밤에 강에서 발견",
+            "description": "손발이 묶인 채 볼로뉴강에서 발견되었습니다."
+          },
+          {
+            "occurredAt": "1984-11-05",
+            "occurredAtPrecision": "DAY",
+            "title": "베르나르 라로슈 구속",
+            "description": "처제의 진술과 필적 감정이 근거였지만 이듬해 풀려났습니다."
+          },
+          {
+            "occurredAt": "1985-03-29",
+            "occurredAtPrecision": "DAY",
+            "title": "아버지, 라로슈를 총으로 쏨",
+            "description": "장마리 빌맹이 라로슈를 숨지게 한 뒤 자수했습니다."
+          },
+          {
+            "occurredAt": "1985-07-05",
+            "occurredAtPrecision": "DAY",
+            "title": "어머니 크리스틴 기소",
+            "description": "1993년 면소 처분으로 완전히 혐의를 벗었습니다."
+          },
+          {
+            "occurredAt": "1993-12-16",
+            "occurredAtPrecision": "DAY",
+            "title": "아버지에게 징역 5년 선고",
+            "description": "1년은 집행유예였고 며칠 뒤 풀려났습니다."
+          },
+          {
+            "occurredAt": "2000-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "익명 편지 DNA 분석",
+            "description": "결론을 내지 못했습니다."
+          },
+          {
+            "occurredAt": "2013-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "추가 DNA 분석",
+            "description": "결론을 내지 못했습니다."
+          },
+          {
+            "occurredAt": "2017-06-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "친척들 조사, 수사 재개",
+            "description": "새 분석을 바탕으로 이루어졌습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "Grégory Villemin",
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "1984년 10월 16일 손발이 묶인 채 볼로뉴강에서 발견되었습니다.",
+            "age": 4
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "익명의 '까마귀'는 누구였을까요?"
+          },
+          {
+            "question": "과열된 언론 보도는 수사에 어떤 영향을 미쳤을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Murder_of_Gr%C3%A9gory_Villemin",
+          "title": "Murder of Grégory Villemin",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.lyoncapitale.fr/?p=77644",
+          "title": "L'affaire du petit Grégory en 18 dates clefs",
+          "publisher": "Lyon Capitale",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.francetvpro.fr/contenu-de-presse/40833",
+          "title": "Affaire Grégory: dates",
+          "publisher": "France Télévisions",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.rtbf.be/article/quarante-ans-apres-le-mystere-plane-toujours-autour-de-l-affaire-du-petit-gregory-11449615",
+          "title": "Quarante ans après, le mystère plane toujours",
+          "publisher": "RTBF",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "johnny-gosch-disappearance",
+      "content": {
+        "title": "조니 고시 실종 사건",
+        "summary": "1982년 9월 5일 미국 아이오와주 웨스트디모인에서 신문 배달을 하던 12세 조니 고시가 사라진 사건으로, 우유갑에 실종 아동 사진을 싣는 운동의 첫 아이들 가운데 한 명",
+        "overview": "1982년 9월 5일 일요일 새벽, 열두 살 조니 고시는 아이오와주 웨스트디모인의 집을 나서 신문 배달에 나섰습니다. 보통은 아버지를 깨워 함께 돌았지만 이날은 혼자 나갔고, 오전 5시 45분쯤 닥스훈트 개 그레첸과 함께 신문 가방과 빨간 수레를 챙겨 집을 나섰습니다. 새벽 6시와 7시 사이 조니는 사라졌습니다. 개는 집으로 돌아왔지만 조니는 돌아오지 않았습니다. 신문이 오지 않았다는 이웃의 전화에 깨어난 아버지가 집 근처에서 신문이 가득 든 수레를 찾아냈습니다.\n\n어머니 노린 고시는 경찰이 도착한 것이 신고 후 45분쯤 지나서였고, 첫 질문이 아들이 가출한 적이 있느냐는 것이었다고 말해 왔습니다. 이후 수사에서는 아이를 데려간 사람을 끝내 찾지 못했습니다.\n\n조니는 전국 우유갑에 실종 아동 사진이 실린 첫 아이들 중 한 명이 되었습니다. 어머니 노린은 아이오와주의 실종 아동 수색 법을 만드는 일에 앞장섰고, 이 '조니 고시 법'은 1984년 7월 1일 시행되어 43일 뒤 처음 쓰이게 됩니다. 1984년 8월 12일 같은 지역에서 13세의 유진 마틴이 신문 배달 중 비슷한 상황에서 실종된 것입니다. 두 사건이 연결되었는지는 경찰이 확인하지 못했습니다.\n\n실종 40년이 되던 2022년 9월 국립실종착취아동센터가 다시 제보를 호소했고, 사건은 지금도 웨스트디모인 경찰이 미제로 수사하고 있습니다.",
+        "victimCountNote": "1명 실종",
+        "country": "US",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "미국 아이오와주 웨스트디모인",
+        "occurredAt": "1982-09-05",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1982-09-05",
+            "occurredAtPrecision": "DAY",
+            "title": "신문 배달 중 실종",
+            "description": "신문이 든 수레만 집 근처에서 발견되었습니다."
+          },
+          {
+            "occurredAt": "1984-07-01",
+            "occurredAtPrecision": "DAY",
+            "title": "조니 고시 법 시행",
+            "description": "실종 아동 수색을 위한 아이오와주 법이 시행되었습니다."
+          },
+          {
+            "occurredAt": "1984-08-12",
+            "occurredAtPrecision": "DAY",
+            "title": "유진 마틴 실종",
+            "description": "같은 지역에서 신문 배달 중 실종되었지만 연관성은 확인되지 않았습니다."
+          },
+          {
+            "occurredAt": "2022-09-05",
+            "occurredAtPrecision": "DAY",
+            "title": "실종 40년",
+            "description": "국립실종착취아동센터가 다시 제보를 요청했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "Johnny Gosch",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "1982년 9월 5일 신문 배달 중 사라졌습니다.",
+            "age": 12
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "초기 수사가 가출로 판단한 것은 어떤 결과를 낳았을까요?"
+          },
+          {
+            "question": "조니와 유진 마틴의 사건은 서로 이어져 있을까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "신문이 든 채 남겨진 수레",
+            "description": "수레는 집에서 두 블록 떨어진 곳에서 발견되었고 배달은 끝나지 않은 상태였습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Disappearance_of_Johnny_Gosch",
+          "title": "Disappearance of Johnny Gosch",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.missingkids.org/blog/2022/40-years-later-still-a-mystery-where-is-johnny-gosch",
+          "title": "40 years later, still a mystery: Where is Johnny Gosch?",
+          "publisher": "NCMEC",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.aetv.com/articles/paperboy-abductions-milk-carton",
+          "title": "Paperboy abductions and the milk carton",
+          "publisher": "A&E",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.nbcnews.com/feature/cold-case-spotlight/cold-case-spotlight-johnny-gosch-n234291",
+          "title": "Cold Case Spotlight: Johnny Gosch",
+          "publisher": "NBC News",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "fred-rosemary-west-murders",
+      "content": {
+        "title": "프레드·로즈메리 웨스트 연쇄살인 사건",
+        "summary": "1967~1987년 영국 글로스터에서 프레드와 로즈메리 웨스트 부부가 젊은 여성과 자녀 등을 살해해 집에 묻은 사건으로, 로즈메리 웨스트는 가석방 없는 종신형을 받음",
+        "overview": "1994년 2월 23일 영국 글로스터의 치안판사들은 크롬웰가 25번지 뒤뜰을 수색하라는 영장을 내주었습니다. 1987년 이후 모습을 볼 수 없던 딸 헤더 웨스트가 그 집 뒤뜰 아래 묻혀 있다는 말이 퍼져서였습니다. 경찰은 2월 25일 프레드와 로즈메리 웨스트 부부를 헤더 살해 혐의로 체포했고, 이튿날 굴착기로 판 땅에서 헤더의 유해를 찾아냈습니다. 헤더는 마지막으로 목격되었을 때 열여섯 살이었습니다. 곧이어 같은 정원에서 두 구의 시신이 더 나왔습니다.\n\n프레드 웨스트는 3월 법정에서 5건의 살인 혐의로 기소되었고, 이후 수사가 이어지며 혐의는 12건으로 늘었습니다. 유해는 크롬웰가의 집과 그 주변, 켐플리의 들판 등지에서도 발견되었습니다. 피해자는 젊은 여성과 부부의 자녀들이었고, 범행은 1967년부터 1987년까지 이어진 것으로 알려졌습니다. 그러나 프레드는 재판을 받지 못했습니다. 1995년 1월 1일 버밍엄 구치소에서 스스로 목숨을 끊은 채 발견되었기 때문입니다.\n\n로즈메리 웨스트는 1995년 10월 윈체스터 형사법원에서 10건의 살인 혐의로 재판을 받았습니다. 7주에 걸친 재판 끝에 11월 22일 배심은 10건 모두에 유죄를 평결했고, 법원은 종신형을 선고했습니다. 그는 지금까지도 자신은 아무도 죽이지 않았다고 주장하며, 1996년 항소는 기각되었습니다. 이듬해 내무장관은 평생 석방하지 않는 종신형으로 형기를 정했습니다.\n\n프레드가 12건으로 기소된 점과 로즈메리가 10건으로 유죄 평결을 받은 점에서 보듯, 실제 피해자의 수가 더 많을 수 있다는 지적도 이어지고 있습니다. 이 사건은 영국에서 가장 악명 높은 연쇄살인 사건 가운데 하나로 남아 있습니다.",
+        "victimCountNote": "12명 사망 확인 (로즈메리 웨스트는 그중 10건 유죄), 실제 피해자 수는 확인 불가",
+        "country": "GB",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "영국 글로스터 크롬웰가 25번지",
+        "occurredAt": "1967-01-01",
+        "occurredAtPrecision": "YEAR",
+        "timeline": [
+          {
+            "occurredAt": "1987-06-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "딸 헤더 웨스트 사망",
+            "description": "부부가 크롬웰가 25번지에서 딸을 숨지게 한 것으로 밝혀졌습니다."
+          },
+          {
+            "occurredAt": "1994-02-23",
+            "occurredAtPrecision": "DAY",
+            "title": "뒤뜰 수색 영장 발부",
+            "description": "글로스터 치안판사들이 내주었습니다."
+          },
+          {
+            "occurredAt": "1994-02-25",
+            "occurredAtPrecision": "DAY",
+            "title": "프레드와 로즈메리 체포",
+            "description": "헤더 살해 혐의였습니다."
+          },
+          {
+            "occurredAt": "1994-02-26",
+            "occurredAtPrecision": "DAY",
+            "title": "헤더의 유해 발견",
+            "description": "뒤뜰 아래에서 찾아냈고 곧 두 구의 시신이 더 나왔습니다."
+          },
+          {
+            "occurredAt": "1995-01-01",
+            "occurredAtPrecision": "DAY",
+            "title": "프레드 웨스트, 구치소에서 사망",
+            "description": "재판을 받기 전 버밍엄 구치소에서 스스로 목숨을 끊었습니다."
+          },
+          {
+            "occurredAt": "1995-11-22",
+            "occurredAtPrecision": "DAY",
+            "title": "로즈메리 10건 유죄, 종신형",
+            "description": "윈체스터 형사법원이 선고했습니다."
+          },
+          {
+            "occurredAt": "1996-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "항소 기각",
+            "description": "1997년 평생 석방 불가 종신형으로 정해졌습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "헤더 웨스트 등 젊은 여성과 아이들",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "딸 헤더(16세)를 포함해 크롬웰가 25번지와 주변에서 유해가 발견되었습니다.",
+            "age": 16
+          }
+        ],
+        "suspects": [
+          {
+            "name": "Rosemary West",
+            "status": "CONVICTED",
+            "charges": "살인 10건",
+            "description": "1995년 10건의 살인으로 유죄를 받았지만 무죄를 주장해 왔습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "윈체스터 형사법원",
+                "type": "LIFE",
+                "penalty": "종신형 (평생 석방 불가)",
+                "verdict": "10건 모두 유죄가 인정되었고, 항소는 1996년 기각되었습니다.",
+                "isFinal": true,
+                "decidedAt": "1995-11-22"
+              }
+            ]
+          },
+          {
+            "name": "Fred West",
+            "status": "DECEASED",
+            "charges": "살인 12건 (재판 전 사망)",
+            "description": "1995년 1월 1일 구치소에서 스스로 목숨을 끊었습니다.",
+            "sentences": []
+          }
+        ],
+        "questions": [
+          {
+            "question": "가까운 가족과 이웃은 어떻게 이 범행을 오랫동안 알아채지 못했을까요?"
+          },
+          {
+            "question": "확인되지 않은 피해자가 더 있을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1995-11-22"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Fred_West",
+          "title": "Fred West",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Rose_West",
+          "title": "Rose West",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://uk.news.yahoo.com/fred-rose-west-timeline-happened-151229222.html",
+          "title": "Fred and Rose West timeline",
+          "publisher": "Yahoo News UK",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.scmp.com/article/102426/secrets-cromwell-street",
+          "title": "Secrets of Cromwell Street",
+          "publisher": "SCMP",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://abc17news.com/?p=545468",
+          "title": "Fred and Rose West",
+          "publisher": "ABC17",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
