@@ -646,3 +646,17 @@ html:has(.hv2) body { background: transparent; }
   .rt-btn { min-height: 2.6rem; padding: 0 0.95rem; font-size: 0.82rem; white-space: nowrap; }
 }
 .rt-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 이야기 카드 묶음: 가볍게(GPU로 움직이고 그림자는 한 겹), 휴대폰에선 덜 펼쳐 보드 밖으로 안 나가게 */
+.hv2-deck { --spread: 18%; --tilt: 7deg; --spread-open: 26%; --tilt-open: 10deg; }
+.hv2-deck__card { box-shadow: 0 14px 22px -16px rgb(0 0 0 / 0.5); will-change: transform; backface-visibility: hidden; contain: paint;
+  transform: translateZ(0) rotate(calc(var(--k, 0) * var(--tilt) - var(--tilt))) translateX(calc(var(--k, 0) * var(--spread) - var(--spread)));
+  transition: transform .5s cubic-bezier(0.22, 1, 0.36, 1); }
+.hv2-deck:active .hv2-deck__card { transform: translateZ(0) rotate(calc(var(--k, 0) * var(--tilt-open) - var(--tilt-open))) translateX(calc(var(--k, 0) * var(--spread-open) - var(--spread-open))); }
+@media (hover: hover) { .hv2-deck:hover .hv2-deck__card { transform: translateZ(0) rotate(calc(var(--k, 0) * var(--tilt-open) - var(--tilt-open))) translateX(calc(var(--k, 0) * var(--spread-open) - var(--spread-open))); } }
+.hv2-deck__card img { transform: translateZ(0); }
+@keyframes hv2-deal { from { opacity: 0; transform: translateZ(0) translateY(1.2rem); } }
+@media (max-width: 639px) {
+  .hv2-deck { width: min(54%, 12rem); --spread: 10%; --tilt: 5deg; --spread-open: 14%; --tilt-open: 7deg; }
+  .hv2-tales__stage { overflow: hidden; margin: 0 -0.5rem; padding: 1.2rem 0.5rem 0.6rem; }
+}
