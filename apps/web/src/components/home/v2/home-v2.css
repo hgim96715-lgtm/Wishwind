@@ -222,8 +222,8 @@ html:has(.hv2) body { background: transparent; }
 /* ── 바라몽 가이드 ── */
 .hv2-guide { position: relative; z-index: 2; margin: 0 auto; max-width: 54rem; display: flex; align-items: flex-end; gap: 0.75rem; }
 .hv2-guide__mascot { flex: none; width: clamp(5.4rem, 20vw, 7.5rem); animation: hv2-bob 6s ease-in-out infinite; }
-.hv2-guide__bubble { position: relative; flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--hair); border-radius: 1.25rem 1.25rem 1.25rem 0.35rem; box-shadow: var(--shadow-1); padding: 0.95rem 2.6rem 0.9rem 1.05rem; }
-@media (min-width: 768px) { .hv2-guide__bubble { padding: 1.5rem 3.2rem 1.3rem 1.7rem; border-radius: 1.6rem 1.6rem 1.6rem 0.4rem; } .hv2-guide__label { font-size: 0.8rem; } .hv2-guide__go { font-size: 0.92rem; } .hv2-guide { gap: 1.1rem; } }
+.hv2-guide__bubble { position: relative; flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--hair); border-radius: 1.25rem 1.25rem 1.25rem 0.35rem; box-shadow: var(--shadow-1); padding: 0.95rem 1.05rem 0.9rem; }
+@media (min-width: 768px) { .hv2-guide__bubble { padding: 1.5rem 1.7rem 1.3rem; border-radius: 1.6rem 1.6rem 1.6rem 0.4rem; } .hv2-guide__label { font-size: 0.8rem; } .hv2-guide__go { font-size: 0.92rem; } .hv2-guide { gap: 1.1rem; } }
 .hv2-guide__label { display: flex; align-items: center; gap: 0.4rem; font-size: clamp(0.72rem, 1.6vw, 0.82rem); color: var(--accent); font-weight: 700; letter-spacing: 0.04em; }
 .hv2-guide__text { margin-top: 0.45rem; font-family: var(--serif-ko); font-size: clamp(1.05rem, 2.6vw, 1.3rem); line-height: 1.6; word-break: keep-all; text-align: left; width: 100%; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; transition: opacity .35s var(--spring), transform .35s var(--spring); }
 .hv2-guide__text[data-leaving] { opacity: 0; transform: translateY(-6px); }

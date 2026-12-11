@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/v2/SiteHeader";
 import { HomeLangProvider } from "@/components/home/HomeLangContext";
 import { loadHomeData } from "./data";
 import { Hero } from "./Hero";
+import { Guide } from "./Guide";
 import { Rooms } from "./Rooms";
 import { Drawers } from "./Drawers";
 import { Footer, Gallery, StoriesAndHelp, Wish } from "./Sections";
@@ -23,7 +24,8 @@ async function HomeBody() {
         <WindTrail />
         <div className="hv2-wrap">
           <Hero stats={data.stats} lang={lang} />
-          <div data-trail><Wish lang={lang} /></div>
+          <div data-trail><Guide data={data} lang={lang} /></div>
+          <Wish lang={lang} />
           <Rooms lang={lang} recent={data.recent} missing={data.stats.missing} changes={data.changes} briefing={data.briefing} />
           <Drawers drawers={data.drawers} counts={data.drawerCounts} lang={lang} />
           <Gallery reels={data.reels} total={data.stats.videos} lang={lang} />

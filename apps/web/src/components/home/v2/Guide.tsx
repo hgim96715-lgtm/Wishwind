@@ -3,14 +3,12 @@
 import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { LuArrowRight, LuX } from "react-icons/lu";
+import { LuArrowRight } from "react-icons/lu";
 import type { HomeData } from "./data";
 
 type Line = { label: string; text: string; href: string; go: string };
 
-const CLOSED_KEY = "ww-guide-closed";
 const noop = () => () => {};
-const readClosed = () => { try { return localStorage.getItem(CLOSED_KEY) === kstToday(); } catch { return false; } };
 const kstToday = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 
 /** 받침이 있으면 a, 없으면 b ('이/가', '은/는') */
@@ -81,19 +79,15 @@ function buildLines(data: Pick<HomeData, "dated" | "drawers" | "briefing" | "sta
 
 /**
  * 히어로 바로 아래 바라몽의 말풍선. 팝업·깜빡임 없이 제자리에 놓이고, 누르면 다음 이야기로 부드럽게 바뀜.
- * 닫으면 그날은 다시 보이지 않음 (한국 날짜 기준)
  */
 export function Guide({ data, lang }: { data: Pick<HomeData, "dated" | "drawers" | "briefing" | "stats">; lang: "ko" | "en" }) {
   const en = lang === "en";
   // 날짜·저장값에 따라 달라지므로 브라우저에서만 고름 (서버 그림과 어긋나지 않게 서버에서는 비워 둠)
   const ready = useSyncExternalStore(noop, () => true, () => false);
-  const closedToday = useSyncExternalStore(noop, readClosed, () => false);
-  const [closedNow, setClosedNow] = useState(false);
-  const closed = closedToday || closedNow;
   const [i, setI] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const lines = useMemo(() => (ready ? buildLines(data, lang) : []), [ready, data, lang]);
-  if (!ready || closed || lines.length === 0) return <div className="min-h-[1px]" aria-hidden />;
+  if (!ready || lines.length === 0) return <div className="min-h-[1px]" aria-hidden />;
   const line = lines[i % lines.length];
   const next = () => {
     if (lines.length < 2) return;
@@ -113,9 +107,6 @@ export function Guide({ data, lang }: { data: Pick<HomeData, "dated" | "drawers"
           <span className="hv2-guide__dots" aria-hidden>{lines.map((_, k) => <i key={k} data-on={k === i % lines.length || undefined} />)}</span>
           <Link href={line.href} className="hv2-guide__go">{line.go} <LuArrowRight aria-hidden /></Link>
         </div>
-        <button type="button" className="hv2-guide__close" aria-label={en ? "Close Baramong's note for today" : "오늘은 바라몽 말풍선 닫기"} onClick={() => { setClosedNow(true); try { localStorage.setItem(CLOSED_KEY, kstToday()); } catch {} }}>
-          <LuX aria-hidden className="size-4" />
-        </button>
       </div>
     </aside>
   );
