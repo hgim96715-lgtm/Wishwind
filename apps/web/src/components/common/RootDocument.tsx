@@ -130,7 +130,7 @@ export function RootDocument({ lang, children }: { lang: Locale; children: React
         {children}
         {/* 휴대폰 하단 유리 탭바 (관리실에서는 그리지 않음) */}
         <Suspense fallback={null}>
-          <SiteTabBar accountLink={<Suspense fallback={null}><AccountLink /></Suspense>} />
+          <SiteTabBar />
         </Suspense>
         <Suspense fallback={null}>
           <ThemeColorSync />

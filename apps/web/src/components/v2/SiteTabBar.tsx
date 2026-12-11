@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { LuHouse } from "react-icons/lu";
 import { stripLocale } from "@/i18n/config";
 import { useT } from "@/i18n/client";
-import { MobileDrawer } from "@/components/home/HomeContent";
 
 /** 방마다 그 방의 바라몽 (홈만 집 모양) */
 const TABS = [
@@ -22,15 +21,14 @@ const isOn = (path: string, href: string) => (href === "/" ? path === "/" : path
 
 /**
  * 휴대폰 하단 5+1 분리형 유리 독 (모든 페이지 공통, 관리실 제외): 왼쪽 캡슐에 홈 · 방 네 곳의 바라몽,
- * 오른쪽에 떨어진 원형 MY(누르면 다크 모드·글자 크기·내 기록·도움).
+ * 오른쪽에 떨어진 원형 MY(마이페이지: 로그인 안 해도 설정·도움, 로그인하면 내 기록).
  * 아래로 읽을 때는 숨고 위로 올리면 다시 나타남
  */
-export function SiteTabBar({ accountLink }: { accountLink?: React.ReactNode }) {
+export function SiteTabBar() {
   const path = stripLocale(usePathname());
   const { locale } = useT();
   const en = locale === "en";
   const [hidden, setHidden] = useState(false);
-  const [my, setMy] = useState(false);
   useEffect(() => {
     let last = window.scrollY, raf = 0;
     const on = () => {
@@ -56,12 +54,11 @@ export function SiteTabBar({ accountLink }: { accountLink?: React.ReactNode }) {
             </Link>
           ))}
         </nav>
-        <button type="button" className="hv2-me" aria-label={en ? "My: settings and my records" : "마이: 설정과 내 기록"} aria-haspopup="dialog" aria-expanded={my} data-on={meOn || my || undefined} onClick={() => setMy(true)}>
+        <Link href="/me" className="hv2-me" aria-label={en ? "My page: settings and my records" : "마이페이지: 설정과 내 기록"} aria-current={meOn ? "page" : undefined} data-on={meOn || undefined}>
           <Image src="/images/brand/baramong-detective.png" alt="" width={96} height={114} />
           <span className="hv2-me__l" aria-hidden>MY</span>
-        </button>
+        </Link>
       </div>
-      <MobileDrawer open={my} onClose={() => setMy(false)} accountLink={accountLink} mode="my" />
     </>
   );
 }

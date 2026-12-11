@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "@/i18n/Link";
-import { HomeLogo } from "@/components/common/HomeLogo";
-import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
-import { redirect } from "next/navigation";
+import Image from "next/image";
+import { FaInstagram, FaYoutube } from "react-icons/fa";
+import { LuArrowRight, LuBookOpen, LuHeart, LuHeartHandshake, LuLock, LuMail, LuShieldCheck } from "react-icons/lu";
+import { PageShell } from "@/components/v2/PageShell";
+import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO, YOUTUBE_URL } from "@/lib/site";
+import { MySettings } from "./MySettings";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { fetchMe, fetchProviders } from "@/lib/account/session";
@@ -11,11 +14,10 @@ import { NicknameForm } from "./NicknameForm";
 import { WithdrawButton } from "./WithdrawButton";
 import type { Me } from "@/lib/account/types";
 import { getT } from "@/i18n/server";
-import { localizePath } from "@/i18n/config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getT();
-  return { title: locale === "en" ? "My records" : "나의 기록", robots: { index: false, follow: false } };
+  return { title: locale === "en" ? "My page" : "마이페이지", robots: { index: false, follow: false } };
 }
 
 const PROVIDER = { NAVER: "네이버", GOOGLE: "구글", APPLE: "Apple" } as const;
@@ -37,78 +39,190 @@ export default async function MePage({ searchParams }: PageProps<"/[locale]/me">
   const { locale } = await getT();
   const en = locale === "en";
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
-      <MobileSiteHeader />
-      <div className="hidden md:block"><HomeLogo /></div>
-      <p className="mt-10 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-subtle">Case Log</p>
-      {/* 세션 쿠키로 요청마다 불러오는 부분 (제목의 닉네임 포함) */}
-      <Suspense
-        fallback={
-          <>
-            <h1 className="text-3xl font-semibold tracking-tight">{en ? "Records" : "기록"}</h1>
-            <div className="mt-8 h-64 animate-pulse rounded-xl bg-line/50" />
-          </>
-        }
-      >
-        <MyLog searchParams={searchParams} en={en} />
-      </Suspense>
-    </main>
+    <PageShell room="me">
+      <div className="me">
+        <Suspense fallback={<div className="me-card h-40 animate-pulse" aria-hidden />}>
+          <MyPage searchParams={searchParams} en={en} />
+        </Suspense>
+      </div>
+    </PageShell>
   );
 }
 
-async function MyLog({ searchParams, en }: { searchParams: PageProps<"/[locale]/me">["searchParams"]; en: boolean }) {
-  const P = en ? PROVIDER_EN : PROVIDER;
-  // 사람마다 다른 화면(쿠키) → 요청 시점에 그린다고 먼저 알림. 이후의 API 호출·시각 계산이 미리 그리기(prerender)에 섞이지 않음
+/**
+ * 마이페이지 (휴대폰 독의 MY). 로그인 안 해도 프로필 자리·로그인하면 좋은 점·설정·도움이 보이고,
+ * 로그인하면 같은 자리에 내 기록과 계정 관리가 들어옴
+ */
+async function MyPage({ searchParams, en }: { searchParams: PageProps<"/[locale]/me">["searchParams"]; en: boolean }) {
+  // 사람마다 다른 화면(쿠키) → 요청 시점에 그림
   await connection();
-  const me = await fetchMe();
-  if (!me) redirect(en ? `${localizePath("/login", "en")}?next=/en/me` : "/login?next=/me");
+  const me = await fetchMe().catch(() => null);
   const sp = await searchParams;
-  const providers = await fetchProviders();
-
   return (
     <>
-      <h1 className="text-3xl font-semibold tracking-tight">{en ? `${me.nickname}'s records` : `${me.nickname}님의 기록`}</h1>
-      <NicknameForm initial={me.nickname} />
-      <p className="mt-3 text-sm text-muted">
-        {en ? `${me.providers.map((p) => P[p]).join(" · ")} account · with us since ${day(me.joinedAt, true)}` : `${me.providers.map((p) => P[p]).join("·")} 계정 · ${day(me.joinedAt)}부터 함께하고 있습니다`}
-      </p>
-      {sp.error === "withdraw" && (
-        <p className="mt-4 rounded-lg bg-clay-wash px-4 py-3 text-sm text-clay-ink-deep">{en ? "Couldn't delete your account. Please try again shortly." : "탈퇴하지 못했습니다. 잠시 후 다시 시도해 주세요."}</p>
-      )}
+      {me ? <Profile me={me} en={en} /> : <Guest en={en} />}
+      {me && <LoggedIn me={me} sp={sp} en={en} />}
+      <MySettings />
+      <InfoLinks en={en} />
+      {me && <Account en={en} />}
+    </>
+  );
+}
 
-      <section className="mt-8 rounded-xl border border-line bg-surface p-5" aria-labelledby="linked-logins">
-        <h2 id="linked-logins" className="font-semibold">{en ? "Connected sign-in methods" : "로그인 수단 연결"}</h2>
-        <p className="mt-2 text-sm leading-6 text-muted">{en ? "Connect another sign-in method to see the same records with it. A method already connected to another account can't be added." : "다른 로그인 수단도 본인 인증 후 연결하면 같은 기록을 볼 수 있습니다. 이미 다른 계정에 연결된 수단은 연결할 수 없습니다."}</p>
-        {typeof sp.link === "string" && <p role="status" className="mt-3 text-sm text-brand-fg">{LINK_MSG[sp.link]?.[en ? 1 : 0] ?? ""}</p>}
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {([['NAVER', 'naver'], ['GOOGLE', 'google'], ['APPLE', 'apple']] as const).filter(([provider, key]) => providers[key] || me.providers.includes(provider)).map(([provider, key]) => (
-            <li key={key}>{me.providers.includes(provider) ? <span className="inline-flex rounded-full border border-line px-4 py-2 text-sm text-muted">{en ? `${P[provider]} connected` : `${P[provider]} 연결됨`}</span> : <a href={`/api/auth/${key}?link=1`} className="inline-flex rounded-full border border-line px-4 py-2 text-sm hover:bg-background">{en ? `Connect ${P[provider]}` : `${P[provider]} 연결하기`}</a>}</li>
+function Avatar() {
+  return (
+    <span className="me-avatar">
+      <Image src="/images/brand/baramong-detective.png" alt="" width={120} height={142} />
+    </span>
+  );
+}
+
+function Guest({ en }: { en: boolean }) {
+  const perks = en
+    ? [
+        ["Case notes", "Answer a case's key questions and leave your own."],
+        ["Sentence views", "Share what you think of a verdict."],
+        ["Pinwheels", "Plant a pinwheel for someone still missing."],
+        ["Any device", "See everything you left, wherever you sign in."],
+      ]
+    : [
+        ["수사 노트", "사건의 핵심 질문에 답하고, 궁금한 점을 남겨요."],
+        ["형량 의견", "판결에 대한 내 생각을 남겨요."],
+        ["바람개비", "돌아오길 기다리는 사람에게 바람개비를 꽂아요."],
+        ["어느 기기에서든", "남긴 기록을 휴대폰·컴퓨터 어디서든 모아 봐요."],
+      ];
+  return (
+    <>
+      <section className="me-card me-profile" aria-labelledby="me-title">
+        <Avatar />
+        <div className="min-w-0">
+          <p className="hv2-eyebrow">My page</p>
+          <h1 id="me-title" className="me-name">{en ? "Welcome, guest" : "반가워요, 손님"}</h1>
+          <p className="me-sub">{en ? "Sign in to keep your records in one place." : "로그인하면 남긴 기록을 한곳에 모아 볼 수 있어요."}</p>
+        </div>
+        <Link href={en ? "/login?next=/en/me" : "/login?next=/me"} className="hv2-cta me-profile__cta">
+          {en ? "Sign in / Join" : "로그인 · 가입하기"} <LuArrowRight aria-hidden />
+        </Link>
+        <p className="me-note">{en ? "Naver · Google · Apple, in one tap. No separate password." : "네이버·구글·Apple로 한 번에. 따로 비밀번호를 만들지 않아요."}</p>
+      </section>
+      <section className="me-group" aria-labelledby="me-perks">
+        <h2 id="me-perks" className="me-group__h">{en ? "What you can keep" : "로그인하면 할 수 있어요"}</h2>
+        <ul className="me-perks">
+          {perks.map(([t, d]) => (
+            <li key={t}>
+              <LuLock aria-hidden className="me-perks__i" />
+              <b>{t}</b>
+              <span>{d}</span>
+            </li>
           ))}
         </ul>
       </section>
+    </>
+  );
+}
+
+function Profile({ me, en }: { me: Me; en: boolean }) {
+  const P = en ? PROVIDER_EN : PROVIDER;
+  return (
+    <section className="me-card me-profile" aria-labelledby="me-title">
+      <Avatar />
+      <div className="min-w-0">
+        <p className="hv2-eyebrow">My page</p>
+        <h1 id="me-title" className="me-name">{en ? me.nickname : `${me.nickname}님`}</h1>
+        <p className="me-sub">
+          {en ? `${me.providers.map((p) => P[p]).join(" · ")} · since ${day(me.joinedAt, true)}` : `${me.providers.map((p) => P[p]).join("·")} 계정 · ${day(me.joinedAt)}부터`}
+        </p>
+      </div>
+      <div className="me-profile__edit"><NicknameForm initial={me.nickname} /></div>
       <Counts counts={me.counts} en={en} />
+    </section>
+  );
+}
 
-      <MyRecords
-        initial={{ answers: me.answers, questions: me.questions, votes: me.votes, clouds: me.clouds, inquiries: me.inquiries }}
-        counts={me.counts}
-      />
+function LoggedIn({ me, sp, en }: { me: Me; sp: Awaited<PageProps<"/[locale]/me">["searchParams"]>; en: boolean }) {
+  return (
+    <>
+      {sp.error === "withdraw" && (
+        <p className="mt-4 rounded-lg bg-clay-wash px-4 py-3 text-sm text-clay-ink-deep">{en ? "Couldn't delete your account. Please try again shortly." : "탈퇴하지 못했습니다. 잠시 후 다시 시도해 주세요."}</p>
+      )}
+      <section className="me-group" aria-labelledby="me-records">
+        <h2 id="me-records" className="me-group__h">{en ? "My records" : "내 기록"}</h2>
+        <MyRecords
+          initial={{ answers: me.answers, questions: me.questions, votes: me.votes, clouds: me.clouds, inquiries: me.inquiries }}
+          counts={me.counts}
+        />
+      </section>
+      <Suspense fallback={null}><Providers me={me} link={typeof sp.link === "string" ? sp.link : undefined} en={en} /></Suspense>
+    </>
+  );
+}
 
-      <div className="mt-16 flex flex-wrap items-center gap-3 border-t border-line pt-6">
-        <form action="/api/auth/logout" method="post">
-          <button type="submit" className="rounded-full border border-line bg-surface px-4 py-2 text-sm hover:bg-white">
-            {en ? "Sign out" : "로그아웃"}
-          </button>
-        </form>
-        <WithdrawButton />
-        <p className="w-full text-xs leading-5 text-subtle">
+async function Providers({ me, link, en }: { me: Me; link?: string; en: boolean }) {
+  const P = en ? PROVIDER_EN : PROVIDER;
+  const providers = await fetchProviders();
+  return (
+    <section className="me-group" aria-labelledby="linked-logins">
+      <h2 id="linked-logins" className="me-group__h">{en ? "Connected sign-in methods" : "로그인 수단 연결"}</h2>
+      <div className="me-list p-4">
+        <p className="text-sm leading-6 text-muted">{en ? "Connect another sign-in method to see the same records with it." : "다른 로그인 수단도 연결하면 같은 기록을 볼 수 있어요. 이미 다른 계정에 연결된 수단은 연결할 수 없어요."}</p>
+        {link && <p role="status" className="mt-3 text-sm text-brand-fg">{LINK_MSG[link]?.[en ? 1 : 0] ?? ""}</p>}
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {([["NAVER", "naver"], ["GOOGLE", "google"], ["APPLE", "apple"]] as const).filter(([provider, key]) => providers[key] || me.providers.includes(provider)).map(([provider, key]) => (
+            <li key={key}>{me.providers.includes(provider) ? <span className="inline-flex rounded-full border border-line px-4 py-2 text-sm text-muted">{en ? `${P[provider]} connected` : `${P[provider]} 연결됨`}</span> : <a href={`/api/auth/${key}?link=1`} className="inline-flex rounded-full border border-line px-4 py-2 text-sm">{en ? `Connect ${P[provider]}` : `${P[provider]} 연결하기`}</a>}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function InfoLinks({ en }: { en: boolean }) {
+  const support = en ? SUPPORT_URL : SUPPORT_URL_KO;
+  const items: { href: string; label: string; icon: React.ReactNode; external?: boolean }[] = [
+    { href: "/help", label: en ? "When you need help" : "도움이 필요할 때", icon: <LuHeartHandshake /> },
+    { href: "/principles", label: en ? "Why we keep records" : "우리가 기록하는 이유", icon: <LuBookOpen /> },
+    { href: "/contact", label: en ? "Contact us" : "문의하기", icon: <LuMail /> },
+    ...(support ? [{ href: support, label: en ? "Support Wishwind" : "위시윈드 응원하기", icon: <LuHeart />, external: true }] : []),
+    { href: INSTAGRAM_URL, label: "Instagram @wishwind.log", icon: <FaInstagram />, external: true },
+    { href: YOUTUBE_URL, label: "YouTube @wishwindlog", icon: <FaYoutube />, external: true },
+    { href: "/privacy", label: en ? "Privacy policy" : "개인정보처리방침", icon: <LuShieldCheck /> },
+  ];
+  return (
+    <section className="me-group" aria-labelledby="me-info">
+      <h2 id="me-info" className="me-group__h">{en ? "Help & info" : "도움 · 정보"}</h2>
+      <ul className="me-list">
+        {items.map((it) => (
+          <li key={it.href}>
+            {it.external ? (
+              <a href={it.href} target="_blank" rel="noreferrer noopener" className="me-link"><span aria-hidden className="me-link__i">{it.icon}</span>{it.label}<LuArrowRight aria-hidden className="me-link__go" /></a>
+            ) : (
+              <Link href={it.href} className="me-link"><span aria-hidden className="me-link__i">{it.icon}</span>{it.label}<LuArrowRight aria-hidden className="me-link__go" /></Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Account({ en }: { en: boolean }) {
+  return (
+    <section className="me-group" aria-labelledby="me-account">
+      <h2 id="me-account" className="me-group__h">{en ? "Account" : "계정"}</h2>
+      <div className="me-list p-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <form action="/api/auth/logout" method="post">
+            <button type="submit" className="hv2-cta hv2-cta--ghost">{en ? "Sign out" : "로그아웃"}</button>
+          </form>
+          <WithdrawButton />
+        </div>
+        <p className="mt-3 text-xs leading-5 text-subtle">
           {en ? "Deleting your account removes only the sign-in link; what you wrote stays as anonymous posts. To delete posts, " : "탈퇴하면 계정 연결 정보만 지워지고, 남긴 글은 익명 글로 남습니다. 글을 지우고 싶다면 "}
-          <Link href="/contact" className="font-semibold text-jade-ink hover:text-foreground">
-            {en ? "contact us" : "문의하기"}
-          </Link>
+          <Link href="/contact" className="font-semibold text-jade-ink">{en ? "contact us" : "문의하기"}</Link>
           {en ? "." : "로 알려 주세요."}
         </p>
       </div>
-    </>
+    </section>
   );
 }
 
@@ -117,15 +231,15 @@ function Counts({ counts, en }: { counts: Me["counts"]; en: boolean }) {
     [en ? "Answers" : "답변", counts.answers],
     [en ? "Questions" : "질문", counts.questions],
     [en ? "Me too" : "나도 궁금", counts.curious],
-    [en ? "Sentence views" : "형량 의견", counts.votes],
+    [en ? "Sentences" : "형량 의견", counts.votes],
     [en ? "Pinwheels" : "바람개비", counts.clouds],
   ] as const;
   return (
-    <dl className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-5">
+    <dl className="me-counts">
       {items.map(([label, n]) => (
-        <div key={label} className="rounded-xl border border-line bg-surface px-3 py-3 text-center">
-          <dt className="text-xs text-subtle">{label}</dt>
-          <dd className="mt-1 font-mono text-xl font-semibold">{n}</dd>
+        <div key={label}>
+          <dd>{n}</dd>
+          <dt>{label}</dt>
         </div>
       ))}
     </dl>

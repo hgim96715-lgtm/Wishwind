@@ -23,7 +23,7 @@ export async function PageShell({ room, children }: { room: Room; children: Reac
   );
 }
 
-export type Room = "cases" | "briefing" | "reels" | "changes" | "help";
+export type Room = "cases" | "briefing" | "reels" | "changes" | "help" | "me";
 
 /** 방마다 바람개비 두 색 (홈 공간 카드와 같은 색) */
 const ROOM_COLOR: Record<Room, [string, string]> = {
@@ -32,6 +32,7 @@ const ROOM_COLOR: Record<Room, [string, string]> = {
   reels: ["#b98a6e", "#7d5a48"],
   changes: ["#d3a654", "#946d27"],
   help: ["#76a487", "#4f7f63"],
+  me: ["#d9a08a", "#a9c9b5"],
 };
 
 /** 방 첫머리: 수채 번짐 위에 천천히 도는 바람개비와 바라몽, 바람 줄기 */
