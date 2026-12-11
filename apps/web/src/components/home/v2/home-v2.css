@@ -227,7 +227,7 @@ html:has(.hv2) body { background: transparent; }
 .hv2-guide__label { display: flex; align-items: center; gap: 0.4rem; font-size: clamp(0.72rem, 1.6vw, 0.82rem); color: var(--accent); font-weight: 700; letter-spacing: 0.04em; }
 .hv2-guide__text { margin-top: 0.45rem; font-family: var(--serif-ko); font-size: clamp(1.05rem, 2.6vw, 1.3rem); line-height: 1.6; word-break: keep-all; text-align: left; width: 100%; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; transition: opacity .35s var(--spring), transform .35s var(--spring); }
 .hv2-guide__text[data-leaving] { opacity: 0; transform: translateY(-6px); }
-.hv2-guide__row { margin-top: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.hv2-guide__row { margin-top: 0.6rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; }
 .hv2-guide__dots { display: flex; gap: 0.3rem; }
 .hv2-guide__dots i { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--hair); transition: background .3s, width .3s var(--spring); }
 .hv2-guide__dots i[data-on] { width: 1.1rem; border-radius: 1rem; background: var(--accent); }

@@ -104,7 +104,6 @@ export function Guide({ data, lang }: { data: Pick<HomeData, "dated" | "drawers"
           {line.text}
         </button>
         <div className="hv2-guide__row">
-          <span className="hv2-guide__dots" aria-hidden>{lines.map((_, k) => <i key={k} data-on={k === i % lines.length || undefined} />)}</span>
           <Link href={line.href} className="hv2-guide__go">{line.go} <LuArrowRight aria-hidden /></Link>
         </div>
       </div>
