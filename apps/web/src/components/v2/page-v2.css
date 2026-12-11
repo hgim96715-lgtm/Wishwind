@@ -471,3 +471,12 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .pv2-doc { max-width: 56rem; margin: 0 auto; padding: 6rem 0 2rem; }
 @media (min-width: 768px) { .pv2-doc { padding-top: 8rem; } }
 .pv2-doc h1 { font-family: var(--serif-ko); font-weight: 700; }
+
+/* 영상 플레이어 모달: 낮에는 위·아래 막대를 종이 크림으로 (영상 칸은 검정 그대로) */
+:root:not([data-theme="dark"]) .rp { background: #f7f2e9; color: #2b2620; box-shadow: 0 30px 80px -20px rgb(40 30 20 / 0.45); --tw-ring-color: rgb(43 38 32 / 0.12); }
+:root:not([data-theme="dark"]) .rp-close { color: #5d5448; }
+:root:not([data-theme="dark"]) .rp-close:hover { background: rgb(43 38 32 / 0.08); color: #2b2620; }
+:root:not([data-theme="dark"]) .rp-primary { background: #2b2620; color: #f7f2e9; border-radius: 8px; }
+:root:not([data-theme="dark"]) .rp-ghost { color: #2b2620; --tw-ring-color: rgb(43 38 32 / 0.3); border-radius: 8px; }
+:root:not([data-theme="dark"]) .rp-ghost:hover { background: rgb(43 38 32 / 0.06); }
+:root:not([data-theme="dark"]) .rp-backdrop { background: rgb(43 38 32 / 0.55); }
