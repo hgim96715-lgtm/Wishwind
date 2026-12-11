@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuMessageCircle } from "react-icons/lu";
+import { openBaramong } from "@/components/baramong/BaramongChat";
 import type { HomeData } from "./data";
 
 type Line = { label: string; text: string; href: string; go: string };
@@ -97,13 +98,16 @@ export function Guide({ data, lang }: { data: Pick<HomeData, "dated" | "drawers"
   };
   return (
     <aside className="hv2-guide hv2-reveal" data-in aria-label={en ? "A note from Baramong" : "바라몽의 한마디"}>
-      <Image src="/images/baramong-chat.webp" alt="" width={512} height={512} className="hv2-guide__mascot" />
+      <button type="button" className="hv2-guide__mascot" onClick={() => openBaramong()} aria-label={en ? "Ask Baramong" : "바라몽에게 물어보기"}>
+        <Image src="/images/baramong-chat.webp" alt="" width={512} height={512} />
+      </button>
       <div className="hv2-guide__bubble">
         <p className="hv2-guide__label"><span aria-hidden>✦</span>{line.label}</p>
         <button type="button" className="hv2-guide__text" data-leaving={leaving || undefined} onClick={next} aria-live="polite" aria-label={`${line.text} ${en ? "(tap for the next note)" : "(누르면 다음 이야기)"}`}>
           {line.text}
         </button>
         <div className="hv2-guide__row">
+          <button type="button" className="hv2-guide__ask" onClick={() => openBaramong()}><LuMessageCircle aria-hidden />{en ? "Ask Baramong" : "바라몽에게 물어보기"}</button>
           <Link href={line.href} className="hv2-guide__go">{line.go} <LuArrowRight aria-hidden /></Link>
         </div>
       </div>

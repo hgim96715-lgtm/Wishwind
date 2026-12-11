@@ -221,13 +221,18 @@ html:has(.hv2) body { background: transparent; }
 
 /* ── 바라몽 가이드 ── */
 .hv2-guide { position: relative; z-index: 2; margin: 0 auto; max-width: 54rem; display: flex; align-items: flex-end; gap: 0.75rem; }
-.hv2-guide__mascot { flex: none; width: clamp(5.4rem, 20vw, 7.5rem); animation: hv2-bob 6s ease-in-out infinite; }
+.hv2-guide__mascot { position: relative; z-index: 3; flex: none; width: clamp(7rem, 27vw, 10.5rem); margin-bottom: -0.4rem; padding: 0; background: none; border: 0; cursor: pointer; animation: hv2-bob 6s ease-in-out infinite; }
+.hv2-guide__mascot::before { content: ""; position: absolute; inset: 8% 4% 0; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--bg) 62%, transparent); }
+.hv2-guide__mascot img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.18)); transition: transform .4s var(--spring); }
+.hv2-guide__mascot:hover img { transform: rotate(-3deg) translateY(-2px); }
+.hv2-guide__ask { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--accent) 50%, var(--hair)); color: var(--ink); font-size: clamp(0.8rem, 1.8vw, 0.9rem); font-weight: 600; background: color-mix(in oklab, var(--accent) 8%, transparent); transition: background .25s; }
+.hv2-guide__ask:hover { background: color-mix(in oklab, var(--accent) 18%, transparent); }
 .hv2-guide__bubble { position: relative; flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--hair); border-radius: 1.25rem 1.25rem 1.25rem 0.35rem; box-shadow: var(--shadow-1); padding: 0.95rem 1.05rem 0.9rem; }
 @media (min-width: 768px) { .hv2-guide__bubble { padding: 1.5rem 1.7rem 1.3rem; border-radius: 1.6rem 1.6rem 1.6rem 0.4rem; } .hv2-guide__label { font-size: 0.8rem; } .hv2-guide__go { font-size: 0.92rem; } .hv2-guide { gap: 1.1rem; } }
 .hv2-guide__label { display: flex; align-items: center; gap: 0.4rem; font-size: clamp(0.72rem, 1.6vw, 0.82rem); color: var(--accent); font-weight: 700; letter-spacing: 0.04em; }
 .hv2-guide__text { margin-top: 0.45rem; font-family: var(--serif-ko); font-size: clamp(1.05rem, 2.6vw, 1.3rem); line-height: 1.6; word-break: keep-all; text-align: left; width: 100%; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; transition: opacity .35s var(--spring), transform .35s var(--spring); }
 .hv2-guide__text[data-leaving] { opacity: 0; transform: translateY(-6px); }
-.hv2-guide__row { margin-top: 0.6rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+.hv2-guide__row { margin-top: 0.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .hv2-guide__dots { display: flex; gap: 0.3rem; }
 .hv2-guide__dots i { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--hair); transition: background .3s, width .3s var(--spring); }
 .hv2-guide__dots i[data-on] { width: 1.1rem; border-radius: 1rem; background: var(--accent); }

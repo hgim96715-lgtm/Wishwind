@@ -20,7 +20,7 @@ export function Wish({ lang }: { lang: "ko" | "en" }) {
           {en ? <>Remembering brings a <em>forgotten story</em> back into the world.</> : <>기억은 <em>잊힌 이야기</em>를<br />다시 세상과 잇는 일.</>}
         </p>
         <p className="hv2-lead mx-auto max-w-md">{en ? "We keep records gently, without spectacle, so no one is left forgotten." : "자극 대신 차분함으로, 한 사람의 이야기를 끝까지 기록합니다."}</p>
-        <div className="mt-7"><Link href="/principles" className="hv2-cta">{en ? "Why we keep records" : "우리가 기록하는 이유"} <LuArrowRight aria-hidden /></Link></div>
+        <div className="mt-7"><Link href="/principles" className="hv2-cta hv2-cta--ghost">{en ? "Why we keep records" : "우리가 기록하는 이유"} <LuArrowRight aria-hidden /></Link></div>
       </div>
     </section>
   );
