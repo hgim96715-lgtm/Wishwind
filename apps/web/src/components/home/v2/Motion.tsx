@@ -19,7 +19,8 @@ export function WindTrail() {
     let len = 1, raf = 0;
     const build = () => {
       const box = host.getBoundingClientRect();
-      const w = box.width, h = host.scrollHeight;
+      // 사파리는 viewBox 비율로 svg 높이를 잡아 문서가 계속 길어졌음 → 높이는 바탕 상자 높이로만, svg는 CSS로 100% 고정
+      const w = box.width, h = box.height;
       el.setAttribute("viewBox", `0 0 ${w} ${h}`);
       const start = host.querySelector<HTMLElement>("[data-trail-start]");
       const anchors = [...host.querySelectorAll<HTMLElement>("[data-trail]")];
