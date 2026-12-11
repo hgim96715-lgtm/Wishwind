@@ -22,7 +22,7 @@ function WindDial({ count, active, year, dateLabel, caption, compact }: { count:
         <circle r="62" className="wd__ring" />
         {Array.from({ length: ticks }, (_, i) => {
           const ang = (i / ticks) * Math.PI * 2 - Math.PI / 2;
-          const x = Math.cos(ang) * 62, y = Math.sin(ang) * 62;
+          const x = Math.round(Math.cos(ang) * 62 * 100) / 100, y = Math.round(Math.sin(ang) * 62 * 100) / 100;
           const state = i < active ? "past" : i === active ? "now" : "next";
           return <circle key={i} cx={x} cy={y} r={state === "now" ? 5.5 : 3.2} className={`wd__tick wd__tick--${state}`} />;
         })}
