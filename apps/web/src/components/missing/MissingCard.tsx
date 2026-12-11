@@ -2,7 +2,7 @@
 
 import { retryPhoto } from "@/lib/missing/photo";
 import { motion } from "motion/react";
-import { createPortal } from "react-dom";
+import { WindBurst, burstAt, type Burst } from "./WindBurst";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LuMapPin, LuX, LuChevronDown, LuArrowUpRight, LuPhone } from "react-icons/lu";
 import "./missing-card.css";
@@ -36,8 +36,8 @@ function CardBody({data,thumb,regionLabel,onLighting,onSupported}:{data:MissingD
   const {t,locale}=useT();
   const [count,setCount]=useState(data.lightCount??0),[lit,setLit]=useState(false),[busy,setBusy]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState("");
   const [supportMessage,setSupportMessage]=useState("");
-  const [burst,setBurst]=useState(0);
-  useEffect(()=>{if(!burst)return;const id=setTimeout(()=>setBurst(0),2600);return()=>clearTimeout(id);},[burst]);
+  const [burst,setBurst]=useState<Burst|null>(null);
+  const clearBurst=useCallback(()=>setBurst(null),[]);
   const [appearanceExpanded,setAppearanceExpanded]=useState(false);
   const [translation,setTranslation]=useState<string|null>(null),[translating,setTranslating]=useState(false),[translationError,setTranslationError]=useState("");
   const pending=useRef(false),version=useRef(0),alive=useRef(true);
@@ -48,7 +48,7 @@ function CardBody({data,thumb,regionLabel,onLighting,onSupported}:{data:MissingD
     return()=>{ac.abort();alive.current=false;};
   },[data.id,storageKey,sync,t]);
   const light=async()=>{
-    if(lit||pending.current)return;pending.current=true;setBusy(true);setError("");version.current++;const before=count;sync(before+1);setLit(true);setBurst(b=>b+1);
+    if(lit||pending.current)return;pending.current=true;setBusy(true);setError("");version.current++;const before=count;sync(before+1);setLit(true);setBurst(burstAt(document.querySelector(".mc-sheet"),t.person.windDone(data.name)));
     try{const r=await fetch(`/missing/person/${data.id}/light`,{method:"POST",headers:{"content-type":"application/json"},body:"{}"});if(!r.ok)throw new Error();const result=await r.json() as {count:number;lit:boolean;added?:boolean};if(result.added!==false){onSupported?.(data.name);if(alive.current)setSupportMessage(t.person.windDone(data.name));}try{localStorage.setItem(storageKey,"1");}catch{}onLighting?.(data.id,result.count);if(alive.current){setCount(result.count);setLit(result.lit);}}
     catch{onLighting?.(data.id,before);if(alive.current){setCount(before);setLit(false);setError(t.person.windSaveFailed);}}
     finally{pending.current=false;if(alive.current)setBusy(false);}
@@ -88,10 +88,7 @@ function CardBody({data,thumb,regionLabel,onLighting,onSupported}:{data:MissingD
       {error&&<p role="alert" className="mc-msg mc-err">{error}</p>}
       {supportMessage&&<p role="status" className="mc-msg">{supportMessage}</p>}
     </section>
-    {burst>0&&createPortal(<div key={burst} className="mc-burst" aria-hidden="true">
-      <svg viewBox="-120 -120 240 240" className="mc-burst__pin">{[["#f6d3c2","#d98f78"],["#fbefcd","#e3c27f"],["#dcebd6","#94b897"],["#dde7f1","#93abc8"]].map(([hi,lo],i)=><g key={i} transform={`rotate(${i*90})`}><path d="M0 0 L-16 -102 L96 -98 Z" fill={hi}/><path d="M0 0 L96 -98 C 92 -56 66 -14 10 8 Z" fill={lo}/></g>)}<circle r="9" fill="#f3e6cc"/></svg>
-      <p className="mc-burst__t" style={{fontFamily:getComputedStyle(document.querySelector(".hv2")??document.body).getPropertyValue("--serif-ko")||undefined}}>{t.person.windDone(data.name)}</p>
-    </div>,document.body)}
+    <WindBurst burst={burst} onDone={clearBurst}/>
     <p className="mc-source">{t.person.source} <a href={data.sourceUrl} target="_blank" rel="noreferrer">{sourceLabel(data.source,data.sourceLabel,locale)}</a></p>
   </>;
 }

@@ -1,12 +1,13 @@
 "use client";
 
 import { retryPhoto } from "@/lib/missing/photo";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { LuArrowRight, LuSearch } from "react-icons/lu";
 import { GARDEN_PATHS, gardenPathOf, type GardenPathKey } from "@/lib/missing/garden-paths";
 import { formatMissingDate, groupByRegion, regionLabel } from "@/lib/missing/regions";
 import type { MissingSummary } from "@/lib/missing/types";
 import { GardenIntro } from "./GardenIntro";
+import { WindBurst, burstAt, type Burst } from "./WindBurst";
 import { NoPhoto } from "./NoPhoto";
 import { MissingCard } from "./MissingCard";
 import { RegionPicker } from "./RegionPicker";
@@ -28,7 +29,7 @@ function Pinwheel() {
   );
 }
 
-function Polaroid({ person, remembered, onRemember, onSelect }: { person: MissingSummary; remembered: boolean; onRemember: () => void; onSelect: () => void }) {
+function Polaroid({ person, remembered, onRemember, onSelect }: { person: MissingSummary; remembered: boolean; onRemember: (el: Element | null) => void; onSelect: () => void }) {
   const { t, locale } = useT();
   const [failed, setFailed] = useState(false);
   const photo = person.thumbUrl && !failed;
@@ -52,7 +53,7 @@ function Polaroid({ person, remembered, onRemember, onSelect }: { person: Missin
         {person.lastSeenPlace && <p className="gp-place">{person.lastSeenPlace}</p>}
       </div>
       <div className="gp-actions">
-        <button type="button" className="gp-remember" aria-pressed={remembered} onClick={onRemember}><Pinwheel />{remembered ? t.garden.remembering : t.garden.remember}</button>
+        <button type="button" className="gp-remember" aria-pressed={remembered} onClick={e => onRemember(e.currentTarget.closest(".gp-card"))}><Pinwheel />{remembered ? t.garden.remembering : t.garden.remember}</button>
         <button type="button" className="gp-detail" onClick={onSelect}>{t.garden.tip} <LuArrowRight aria-hidden="true" /></button>
       </div>
     </article>
@@ -124,8 +125,11 @@ export function MissingPictureBook() {
   // 바람 브리핑과 같은 오늘의 인물을 고름
   const today = useMemo(() => todayMissing(lights.people, lights.day), [lights.people, lights.day]);
 
-  const remember = (id: string) => {
+  const [burst, setBurst] = useState<Burst | null>(null);
+  const clearBurst = useCallback(() => setBurst(null), []);
+  const remember = (id: string, el?: Element | null) => {
     const p = lights.people.find(x => x.id === id);
+    setBurst(burstAt(el ?? null, t.garden.windNotice(p?.name ?? "")));
     if (!memory.includes(id)) { const next = [...memory, id]; setMemory(next); try { localStorage.setItem(MEMORY_KEY, JSON.stringify(next)); } catch { /* 저장이 막혀도 계속 볼 수 있음 */ } }
     setNotice(n => ({ text: t.garden.windNotice(p?.name ?? ""), n: (n?.n ?? 0) + 1 }));
   };
@@ -171,7 +175,7 @@ export function MissingPictureBook() {
                 <span>{t.garden.people(rows.length)}</span>
               </header>
               <div className="gp-grid">
-                {rows.slice(0, limit).map(p => <Polaroid key={p.id} person={p} remembered={memory.includes(p.id)} onRemember={() => remember(p.id)} onSelect={() => lights.select(p.id)} />)}
+                {rows.slice(0, limit).map(p => <Polaroid key={p.id} person={p} remembered={memory.includes(p.id)} onRemember={el => remember(p.id, el)} onSelect={() => lights.select(p.id)} />)}
               </div>
               {rows.length > limit && (
                 <button type="button" className="gp-more" onClick={() => setLimits(l => ({ ...l, [meta.key]: limit + PAGE * 2 }))}>
@@ -195,6 +199,7 @@ export function MissingPictureBook() {
       </section>
 
       {notice && <p key={notice.n} role="status" className="gp-notice">{notice.text}</p>}
+      <WindBurst burst={burst} onDone={clearBurst} />
       {lights.selected && <>
         <div className="gp-veil fixed inset-0 z-40" onClick={lights.close} />
         <MissingCard id={lights.selected} key={lights.selected} preview={lights.people.find(p => p.id === lights.selected)} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "", locale)} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name => setNotice(n => ({ text: t.garden.windNotice(name), n: (n?.n ?? 0) + 1 }))} />
