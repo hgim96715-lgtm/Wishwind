@@ -1,0 +1,653 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "ecole-polytechnique-massacre",
+      "content": {
+        "title": "몬트리올 에콜 폴리테크니크 총격 사건",
+        "summary": "1989년 캐나다 몬트리올 공과대학에서 한 남성이 여성들을 겨냥해 총을 쏴 14명이 숨진 사건",
+        "overview": "1989년 12월 6일 오후 4시가 지난 시각, 몬트리올의 에콜 폴리테크니크 건물에 스물다섯 살 남성이 소총 한 자루와 사냥용 칼을 들고 들어왔습니다. 그는 11월 21일 한 스포츠용품점에서 루거 미니-14를 합법적으로 샀고, 사건 전 몇 주 동안 건물 주변을 적어도 일곱 번 찾았습니다. 2층 교무과에서 직원이 도움이 필요한지 물었지만 대답하지 않았습니다.\n\n5시 10분쯤 그는 2층 기계공학 강의실에 들어갔습니다. 학생 60명 가량이 있던 강의실에서 남학생 50명 정도를 내보낸 뒤 '페미니즘과 싸우고 있다'고 말했고, 여학생들에게 총을 쏘아 여섯 명이 숨졌습니다. 그 뒤 2층 복도와 사무실, 1층 구내식당과 창고, 3층 복도와 강의실로 옮겨 가며 사람들을 쏘았고, 부상을 입은 마리즈 르클레르는 칼에 찔려 숨졌습니다.\n\n범인은 머리에 한 발을 쏘아 스스로 목숨을 끊었습니다. 공격은 약 20분 동안 이어졌고 100발가량이 발사되었습니다. 14명의 여성이 숨졌고 10명의 여성과 4명의 남성이 다쳤습니다.\n\n경찰의 대응은 큰 논란이 되었습니다. 신고 접수가 잘못 배치되었고 경찰은 건물 주변을 에워싸고 한동안 진입하지 않았으며, 그 사이 여러 여성이 숨졌습니다. 세 건의 공식 조사가 이 대응을 강하게 비판했습니다. 사건 일주일 안에 총기 규제 강화를 요구하는 청원이 50만 명 넘게 서명했고, 12월 11일 노트르담 대성당에서 희생자 아홉 명의 합동 장례식이 열렸습니다.\n\n1991년 사건이 일어난 날은 '여성 폭력 추모·행동의 날'로 지정되었고, 1995년 총기법이 통과되어 28일 대기 기간과 총기 등록제가 도입되었습니다. 2014년부터 몽루아얄에서는 매년 오후 5시 10분에 희생자의 이름을 한 명씩 부르는 추모 행사가 열립니다. 2020년에는 루거 미니-14를 포함한 약 1,500종의 군용 모델이 금지되었습니다.",
+        "victimCountNote": "사망 14명, 부상 14명",
+        "country": "OTHER",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "캐나다 퀘벡주 몬트리올 에콜 폴리테크니크",
+        "occurredAt": "1989-12-06",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1989-11-21",
+            "occurredAtPrecision": "DAY",
+            "title": "소총 구입",
+            "description": "범인이 스포츠용품점에서 루거 미니-14를 합법적으로 샀습니다."
+          },
+          {
+            "occurredAt": "1989-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "오후 5시 10분 강의실 총격",
+            "description": "2층 기계공학 강의실에서 남학생들을 내보낸 뒤 여학생들에게 총을 쏘아 여섯 명이 숨졌습니다."
+          },
+          {
+            "occurredAt": "1989-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "건물 곳곳으로 이동하며 공격",
+            "description": "2층 복도와 1층 구내식당, 창고, 3층에서 8명이 더 숨졌습니다."
+          },
+          {
+            "occurredAt": "1989-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "범인 사망",
+            "description": "약 20분 동안 100발가량을 쏜 뒤 스스로 목숨을 끊었습니다."
+          },
+          {
+            "occurredAt": "1989-12-11",
+            "occurredAtPrecision": "DAY",
+            "title": "합동 장례식",
+            "description": "노트르담 대성당에서 희생자 아홉 명의 합동 장례식이 열렸습니다."
+          },
+          {
+            "occurredAt": "1991-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "여성 폭력 추모·행동의 날 제정",
+            "description": "사건이 일어난 날이 추모와 행동의 날로 지정되었습니다."
+          },
+          {
+            "occurredAt": "1995-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "총기법 통과",
+            "description": "28일 대기 기간과 총기 등록제가 도입되었습니다."
+          },
+          {
+            "occurredAt": "2012-04-05",
+            "occurredAtPrecision": "DAY",
+            "title": "연방 장총 등록제 폐지",
+            "description": "연방 장총 등록제가 폐지되었습니다."
+          },
+          {
+            "occurredAt": "2020-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "군용 모델 약 1,500종 금지",
+            "description": "루거 미니-14를 포함한 모델이 금지되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "엘렌 콜건",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "나탈리 크루토",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "바버라 데녜",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "안마리 르메",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "소니아 펠레티에",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "애니 생타르노",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "마리즈 라가니에르",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "바버라 클루츠니크",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "안마리 에드워",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "주느비에브 베르주롱",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "모드 아비에르니크",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "미셸 리샤르",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "애니 튀르코트",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "name": "마리즈 르클레르",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1989년 12월 6일 에콜 폴리테크니크에서 숨졌습니다."
+          },
+          {
+            "alias": "부상자 14명",
+            "gender": "UNKNOWN",
+            "status": "INJURED",
+            "description": "여성 10명과 남성 4명이 다쳤습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "alias": "범인 (당시 25세 남성)",
+            "status": "DECEASED",
+            "charges": "살인",
+            "description": "범행 직후 스스로 목숨을 끊었습니다.",
+            "sentences": []
+          }
+        ],
+        "questions": [
+          {
+            "question": "총격 현장에서 경찰은 얼마나 빨리 진입해야 할까요?"
+          },
+          {
+            "question": "총기 등록제는 폭력을 줄이는 데 어떤 역할을 할까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1989-12-06"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/%C3%89cole_Polytechnique_massacre",
+          "title": "École Polytechnique massacre",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "wakayama-curry-poisoning",
+      "content": {
+        "title": "와카야마 독극물 카레 사건",
+        "summary": "1998년 와카야마시 여름 축제의 카레에 비소가 들어가 4명이 숨지고 63명이 중독된 사건",
+        "overview": "1998년 7월 25일 저녁, 와카야마시 소노베 지구의 여름 축제에서 마을 사람들이 큰 냄비에 끓인 카레를 나눠 먹었습니다. 오후 5시 50분쯤부터 먹은 사람들이 구토와 복통을 호소했고, 처음에는 식중독처럼 보였습니다. 하지만 자치회장과 초등학교 4학년 남자아이를 포함한 네 명이 숨지면서 카레 냄비에 치사량의 비소가 들어갔다는 사실이 드러났습니다.\n\n이 일로 4명이 숨지고 63명이 급성 비소 중독을 겪었습니다. 숨진 사람은 10세부터 64세까지였고, 카레에는 130그램 이상의 비소가 섞여 있었다고 알려져 있습니다. 사건 직후부터 마을에서는 한 부부의 집이 의심받았고, 그중 아내였던 하야시 마스미는 사건 당일 조리 중인 카레 냄비를 지켜본 사람 가운데 한 명이었습니다.\n\n10월 4일 하야시는 보험금 사기 혐의로 체포되었고, 12월에는 살인 혐의로 다시 체포되었습니다. 하야시는 일관되게 범행을 부인했고, 직접 증거는 없었습니다. 법원은 하야시가 카레를 만들던 네 명 가운데 혼자 냄비 곁에 남은 사람이었고 중독되지 않았다는 점, 과거 남편 등에게 비소를 먹인 사실 등 정황 증거를 종합해 유죄를 인정했습니다.\n\n1심은 2002년 하야시에게 사형을 선고했습니다. 재판부는 동기를 따로 밝히지 않았습니다. 2009년 4월 21일 최고재판소가 상고를 기각해 사형이 확정되었고, 재판은 10년 가까이 걸렸습니다. 하야시는 지금도 무죄를 주장하며 재심을 청구하고 있고, 와카야마 지방재판소에서 세 번째 재심 청구가 심리 중입니다.",
+        "victimCountNote": "사망 4명, 중독 63명",
+        "country": "JP",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "일본 와카야마현 와카야마시",
+        "occurredAt": "1998-07-25",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1998-07-25",
+            "occurredAtPrecision": "DAY",
+            "title": "소노베 여름 축제 카레에 비소 혼입",
+            "description": "오후 5시 50분쯤부터 카레를 먹은 주민들이 구토와 복통을 호소했습니다."
+          },
+          {
+            "occurredAt": "1998-10-04",
+            "occurredAtPrecision": "DAY",
+            "title": "보험금 사기 혐의로 체포",
+            "description": "하야시 마스미가 체포되었습니다."
+          },
+          {
+            "occurredAt": "1998-12-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "살인 혐의로 다시 체포",
+            "description": "경찰이 살인 혐의를 적용했습니다."
+          },
+          {
+            "occurredAt": "2002-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "1심 사형 선고",
+            "description": "재판부는 동기를 밝히지 않았습니다."
+          },
+          {
+            "occurredAt": "2009-04-21",
+            "occurredAtPrecision": "DAY",
+            "title": "최고재판소 사형 확정",
+            "description": "최고재판소가 상고를 기각했습니다."
+          },
+          {
+            "occurredAt": "2026-07-25",
+            "occurredAtPrecision": "DAY",
+            "title": "사건 28년",
+            "description": "하야시는 지금도 무죄를 주장하며 세 번째 재심 청구가 심리 중입니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "숨진 주민 4명",
+            "gender": "UNKNOWN",
+            "status": "DECEASED",
+            "description": "자치회장과 초등학교 4학년 남자아이를 포함해 10세부터 64세까지였습니다."
+          },
+          {
+            "alias": "중독된 주민 63명",
+            "gender": "UNKNOWN",
+            "status": "INJURED",
+            "description": "급성 비소 중독을 겪었습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "name": "林眞須美",
+            "status": "CONVICTED",
+            "charges": "살인, 살인미수 (본인은 무죄 주장)",
+            "description": "2009년 사형이 확정되었으며 지금도 무죄를 주장하며 재심을 청구하고 있습니다.",
+            "sentences": [
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "최고재판소",
+                "type": "DEATH",
+                "penalty": "사형 (상고 기각)",
+                "verdict": "직접 증거는 없었지만 정황 증거로 유죄가 인정되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2009-04-21"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "직접 증거가 없는 사건에서 정황 증거는 어디까지 신뢰할 수 있을까요?"
+          },
+          {
+            "question": "재심 제도는 확정 판결의 의문을 어떻게 다뤄야 할까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1998-12-01"
+      },
+      "sources": [
+        {
+          "url": "https://info.japantimes.co.jp/weekly/news/nn2009/nn20090425a1.htm",
+          "title": "Top court upholds death penalty for curry killer",
+          "publisher": "Japan Times",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.cbsnews.com/news/curry-killer-sentenced-to-death",
+          "title": "Curry Killer Sentenced To Death",
+          "publisher": "CBS News",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://bunshun.jp/articles/-/43977",
+          "title": "和歌山毒物カレー事件",
+          "publisher": "文春オンライン",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://kumanichi.com/articles/2017685",
+          "title": "和歌山毒カレー事件から28年",
+          "publisher": "熊本日日新聞",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "kathleen-peterson-staircase",
+      "content": {
+        "title": "캐슬린 피터슨 계단 사망 사건",
+        "summary": "2001년 미국 노스캐롤라이나주에서 여성이 계단 아래 숨진 채 발견되고, 남편의 살인 유죄가 뒤집힌 뒤 앨퍼드 답변으로 마무리된 사건",
+        "overview": "2001년 12월 9일, 노스캐롤라이나주 더럼의 자택에서 소설가 마이클 피터슨이 911에 전화를 걸어 아내 캐슬린 피터슨이 계단 아래에서 의식을 잃은 채 쓰러져 있다고 신고했습니다. 48세였던 캐슬린은 그 자리에서 숨져 있었습니다. 남편은 곧 유력 용의자가 되었고 살인 혐의로 기소되었습니다.\n\n재판은 2003년 7월에 시작되었고, 10월 10일 더럼 카운티 배심은 피터슨에게 유죄를 평결해 가석방 없는 종신형이 선고되었습니다. 2006년 9월 19일 항소법원이 그의 주장을 기각했고, 2007년 11월 9일 주 대법원이 이를 인정했습니다. 2008년 11월 12일 변호인단이 재심을 신청했지만 2009년 3월 10일 더럼 카운티 상급법원은 이를 받아들이지 않았습니다.\n\n전환점은 주 수사국의 혈흔 분석가 듀언 디버를 둘러싼 논란이었습니다. 2010년 8월 언론의 비판 보도 끝에 주 법무장관의 조사가 이뤄져 디버가 정직되었고, 2011년 1월 감사에서 그가 34건에서 증거를 왜곡한 사실이 드러나 해고되었습니다. 2011년 12월 16일 올랜도 허드슨 판사는 디버의 증언이 '중대하게 오해를 낳았다'며 재심을 명령했고, 피터슨은 30만 달러의 보석금으로 가택 연금 상태에서 풀려났습니다.\n\n2017년 2월 24일 피터슨은 앨퍼드 답변으로 고의성 없는 살인죄를 받아들였고 최대 86개월 형을 선고받았습니다. 이미 98개월 반을 복역한 상태였기 때문에 곧바로 풀려났습니다. 이 사건이 남긴 질문은 과학 증거의 신뢰성을 법정이 어떻게 검증해야 하는가입니다.",
+        "victimCountNote": "1명 사망",
+        "country": "US",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "미국 노스캐롤라이나주 더럼",
+        "occurredAt": "2001-12-09",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "2001-12-09",
+            "occurredAtPrecision": "DAY",
+            "title": "계단 아래에서 숨진 채 발견",
+            "description": "남편이 911에 신고했고, 캐슬린은 숨져 있었습니다."
+          },
+          {
+            "occurredAt": "2003-10-10",
+            "occurredAtPrecision": "DAY",
+            "title": "1급 살인 유죄, 종신형",
+            "description": "더럼 카운티 배심이 유죄를 평결했고 가석방 없는 종신형이 선고되었습니다."
+          },
+          {
+            "occurredAt": "2006-09-19",
+            "occurredAtPrecision": "DAY",
+            "title": "항소법원이 항소 기각",
+            "description": "만장일치가 아니어서 상급 항소가 가능했습니다."
+          },
+          {
+            "occurredAt": "2007-11-09",
+            "occurredAtPrecision": "DAY",
+            "title": "주 대법원이 판결 인정",
+            "description": "주 대법원이 항소법원의 결정을 인정했습니다."
+          },
+          {
+            "occurredAt": "2009-03-10",
+            "occurredAtPrecision": "DAY",
+            "title": "재심 신청 기각",
+            "description": "더럼 카운티 상급법원이 재심 신청을 받아들이지 않았습니다."
+          },
+          {
+            "occurredAt": "2010-08-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "혈흔 분석가 정직",
+            "description": "주 수사국 분석가 듀언 디버가 정직되었습니다."
+          },
+          {
+            "occurredAt": "2011-01-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "디버 해고",
+            "description": "감사에서 34건의 증거 왜곡이 드러났습니다."
+          },
+          {
+            "occurredAt": "2011-12-16",
+            "occurredAtPrecision": "DAY",
+            "title": "재심 결정",
+            "description": "허드슨 판사가 디버의 증언이 중대하게 오해를 낳았다며 재심을 명령했고 피터슨은 보석으로 풀려났습니다."
+          },
+          {
+            "occurredAt": "2017-02-24",
+            "occurredAtPrecision": "DAY",
+            "title": "앨퍼드 답변과 석방",
+            "description": "고의성 없는 살인죄를 받아들이고 이미 복역한 기간으로 풀려났습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "캐슬린 피터슨",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "2001년 12월 9일 자택 계단 아래에서 숨진 채 발견되었습니다.",
+            "age": 48
+          }
+        ],
+        "suspects": [
+          {
+            "name": "Michael Peterson",
+            "status": "CONVICTED",
+            "charges": "1급 살인 (2017년 고의성 없는 살인으로 마무리)",
+            "description": "2017년 앨퍼드 답변으로 고의성 없는 살인죄를 받아들였습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "더럼 카운티 상급법원",
+                "type": "LIFE",
+                "penalty": "1급 살인 종신형 (2011년 재심 결정으로 취소)",
+                "verdict": "2003년 10월 10일 가석방 없는 종신형이 선고되었으나 2011년 재심이 명령되었습니다.",
+                "isFinal": false,
+                "decidedAt": "2003-10-10"
+              },
+              {
+                "courtLevel": "OTHER",
+                "courtName": "더럼 카운티 상급법원 (재심 전 합의)",
+                "type": "OTHER",
+                "penalty": "고의성 없는 살인, 이미 복역한 기간으로 형 종료",
+                "verdict": "앨퍼드 답변으로 최대 86개월이 선고되었고 이미 98개월 반을 복역해 풀려났습니다.",
+                "isFinal": true,
+                "decidedAt": "2017-02-24"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "과학 증거를 제시하는 전문가의 신뢰성은 법정에서 어떻게 검증되어야 할까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2017-02-24"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Michael_Peterson_(novelist)",
+          "title": "Michael Peterson (novelist)",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "milly-dowler-murder",
+      "content": {
+        "title": "밀리 다울러 살해 사건",
+        "summary": "2002년 영국 서리주에서 하굣길의 13세 밀리 다울러가 실종된 뒤 숨진 채 발견되고, 2011년 레비 벨필드의 유죄가 인정된 사건",
+        "overview": "2002년 3월 21일, 열세 살 밀리 다울러는 월턴온템스의 기차역 근처 카페에 들른 뒤 집으로 향했습니다. 마지막으로 목격된 것은 친구들과 카페를 나선 지 3분쯤 뒤인 오후 4시 5분 무렵이었고, 부모가 신고한 것은 저녁 7시였습니다. 이튿날 경찰은 강제로 끌려갔을 가능성은 낮다고 말했습니다.\n\n수색은 오래 이어졌습니다. 2002년 4월 23일 템스 강에서 발견된 시신은 밀리가 아닌 73세 여성으로 확인되었고, 6월 경찰은 부모에게 딸이 숨졌을 가능성이 높다고 알렸습니다. 9월 18일 햄프셔주 예이틀리 히스 숲에서 사람의 유해가 발견되어 치과 기록으로 밀리의 것임이 확인되었습니다. 10월 부모는 추모 예배가 열린 날 '밀리 기금'을 시작했습니다.\n\n2003년 3월 23일 밀리의 옷에서 미확인 남성의 DNA가 발견되었습니다. 2008년 2월 25일 서리 경찰은 레비 벨필드를 주요 용의자로 지목했고, 2010년 3월 30일 납치와 살인 혐의로 기소했습니다. 재판은 2011년 5월 10일 중앙형사법원에서 시작되어 6월 23일 배심이 유죄를 평결했고, 이튿날 종신형과 함께 가석방 없는 종신 수감이 권고되었습니다.\n\n재판 직후인 2011년 7월 4일 가디언은 뉴스 오브 더 월드 기자들이 밀리의 음성사서함에 접근했다고 보도했습니다. 이 일은 영국 언론 윤리 논쟁으로 이어졌고, 9월에는 가족이 200만 파운드의 배상을 제안받았다고 전해졌습니다. 2016년 1월 27일 서리 경찰은 벨필드가 납치와 강간, 살인을 인정했다고 발표했지만, 2월 12일 벨필드는 자백을 부인했습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "GB",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "영국 서리주 월턴온템스",
+        "occurredAt": "2002-03-21",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "2002-03-21",
+            "occurredAtPrecision": "DAY",
+            "title": "하굣길 실종",
+            "description": "오후 4시 5분 무렵 마지막으로 목격되었고 저녁 7시에 실종 신고가 접수되었습니다."
+          },
+          {
+            "occurredAt": "2002-04-23",
+            "occurredAtPrecision": "DAY",
+            "title": "템스 강 시신은 다른 사람",
+            "description": "73세 여성으로 확인되었습니다."
+          },
+          {
+            "occurredAt": "2002-09-18",
+            "occurredAtPrecision": "DAY",
+            "title": "예이틀리 히스 숲에서 유해 발견",
+            "description": "치과 기록으로 밀리의 것임이 확인되었습니다."
+          },
+          {
+            "occurredAt": "2003-03-23",
+            "occurredAtPrecision": "DAY",
+            "title": "옷에서 미확인 남성 DNA",
+            "description": "옷에서 미확인 남성의 DNA가 발견되었습니다."
+          },
+          {
+            "occurredAt": "2008-02-25",
+            "occurredAtPrecision": "DAY",
+            "title": "벨필드를 주요 용의자로 지목",
+            "description": "서리 경찰이 레비 벨필드를 지목했습니다."
+          },
+          {
+            "occurredAt": "2010-03-30",
+            "occurredAtPrecision": "DAY",
+            "title": "납치·살인 혐의 기소",
+            "description": "벨필드가 기소되었습니다."
+          },
+          {
+            "occurredAt": "2011-06-23",
+            "occurredAtPrecision": "DAY",
+            "title": "유죄 평결",
+            "description": "중앙형사법원 배심이 유죄를 평결했습니다."
+          },
+          {
+            "occurredAt": "2011-06-24",
+            "occurredAtPrecision": "DAY",
+            "title": "종신형 선고",
+            "description": "가석방 없는 종신 수감이 권고되었습니다."
+          },
+          {
+            "occurredAt": "2011-07-04",
+            "occurredAtPrecision": "DAY",
+            "title": "음성사서함 접근 보도",
+            "description": "가디언이 뉴스 오브 더 월드 기자들의 접근을 보도했습니다."
+          },
+          {
+            "occurredAt": "2016-01-27",
+            "occurredAtPrecision": "DAY",
+            "title": "범행 인정 발표",
+            "description": "서리 경찰이 벨필드의 자백을 발표했고 2월 12일 벨필드는 부인했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "밀리 다울러",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "2002년 3월 21일 실종되어 9월 18일 유해로 발견되었습니다.",
+            "age": 13
+          }
+        ],
+        "suspects": [
+          {
+            "name": "Levi Bellfield",
+            "status": "CONVICTED",
+            "charges": "납치, 살인",
+            "description": "이미 다른 사건으로 종신 수감 중이었습니다. 2016년 서리 경찰이 범행 인정을 발표했으나 벨필드는 부인했습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "런던 중앙형사법원",
+                "type": "LIFE",
+                "penalty": "가석방 없는 종신 수감 (whole life order)",
+                "verdict": "2011년 6월 23일 배심이 유죄를 평결했고 이튿날 종신 수감이 선고되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2011-06-24"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "언론이 취재를 위해 개인의 통신을 엿보는 일은 어디까지 허용될 수 있을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2011-06-23"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Murder_of_Milly_Dowler",
+          "title": "Murder of Milly Dowler",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "laura-bradbury",
+      "content": {
+        "title": "로라 브래드버리 실종 사건",
+        "summary": "1984년 미국 조슈아트리 캠핑장에서 3세 여자아이가 사라졌고, 유해는 DNA로 확인됐지만 어떻게 숨졌는지는 밝혀지지 않은 사건",
+        "overview": "1984년 10월 18일, 캘리포니아주 조슈아트리 국립 기념지 안의 인디언 코브 캠핑장에 브래드버리 가족이 도착했습니다. 짐을 풀기 시작한 직후 가족은 세 살 난 로라 앤 브래드버리가 보이지 않는다는 것을 알아차렸고, 곧 보안관 사무소에 신고했습니다.\n\n250명이 넘는 수색대가 말과 개, 헬리콥터를 동원해 로라를 찾았습니다. 수색견은 로라의 슬리퍼 자국으로 보이는 흔적을 약 2마일 따라갔다가 냄새를 놓쳤고, 수색은 사흘 만에 마무리되었다고 전해집니다. 로라의 이름과 얼굴은 이후 우유팩에 실린 초기 실종 아동 가운데 하나가 되었습니다.\n\n캠핑장 근처 사막에서 작은 두개골 조각이 발견되었습니다. 1989년 1월 26일 보도에 따르면 첫 DNA 분석은 부분적으로만 결론을 냈고, 두 번째 연구소에 추가 분석이 의뢰되었습니다. 이후 검사에서 로라의 유해로 확인된 것으로 알려졌지만, 로라가 어떻게 숨졌고 누가 데려갔는지는 아직 밝혀지지 않았습니다. 어머니 패티는 2001년에 세상을 떠났고, 아버지 마이클은 2010년 딸의 이야기를 책으로 펴냈습니다.\n\n2026년 11월 자신이 로라라고 주장하는 여성이 가족을 찾아왔다는 보도가 나왔지만, DNA 검사 결과는 없고 가족은 이를 받아들이지 않고 있습니다.",
+        "victimCountNote": "1명 실종 후 유해 확인",
+        "country": "US",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "미국 캘리포니아주 조슈아트리 국립공원",
+        "occurredAt": "1984-10-18",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1984-10-18",
+            "occurredAtPrecision": "DAY",
+            "title": "캠핑장에서 실종",
+            "description": "인디언 코브 캠핑장에 도착해 짐을 푸는 사이 사라졌습니다."
+          },
+          {
+            "occurredAt": "1984-10-21",
+            "occurredAtPrecision": "DAY",
+            "title": "수색 마무리",
+            "description": "250명이 넘는 수색대가 찾았지만 찾지 못했고 수색은 사흘 만에 마무리되었습니다."
+          },
+          {
+            "occurredAt": "1989-01-26",
+            "occurredAtPrecision": "DAY",
+            "title": "두개골 조각 DNA 분석 보도",
+            "description": "첫 분석은 부분적으로만 결론을 냈고 두 번째 연구소에 의뢰되었습니다."
+          },
+          {
+            "occurredAt": "2010-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "아버지가 책 출간",
+            "description": "아버지 마이클이 딸의 이야기를 담은 책을 펴냈습니다."
+          },
+          {
+            "occurredAt": "2026-11-17",
+            "occurredAtPrecision": "DAY",
+            "title": "자신이 로라라고 주장하는 여성 보도",
+            "description": "가족은 받아들이지 않았고 DNA 검사 결과는 없습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "로라 앤 브래드버리",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1984년 10월 18일 캠핑장에서 실종되었고 유해가 확인되었습니다.",
+            "age": 3
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "실종 아동 수색은 처음 사흘 동안 무엇을 우선해야 할까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://www.upi.com/Archives/1989/01/26/Bones-may-unravel-Bradbury-mystery/3798601794000/",
+          "title": "Bones may unravel Bradbury mystery",
+          "publisher": "UPI",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://wp.sbcounty.gov/sheriff/wp-content/uploads/sites/17/2017/07/Laura_Ann_Bradbury.pdf",
+          "title": "Laura Ann Bradbury cold case",
+          "publisher": "San Bernardino County Sheriff",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://strangeoutdoors.squarespace.com/mysterious-stories-blog/laura-bradbury",
+          "title": "Laura Bradbury",
+          "publisher": "Strange Outdoors",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
