@@ -27,9 +27,17 @@ export function ThemeColorSync() {
       // 기기 설정별로 나뉜 값을 하나로 맞춤 (사이트 안에서 고른 밤/낮이 우선)
       metas.forEach((m) => { m.removeAttribute("media"); m.content = color; });
     };
+    // 사파리는 <html>의 data-theme만 바뀌면 안쪽 색 변수를 예전 값으로 두는 경우가 있음(밝은 바탕에 밤 카드).
+    // 틀 요소에도 같은 값을 붙여 그 아래 색을 다시 계산하게 함
+    const syncFrames = () => {
+      const theme = document.documentElement.dataset.theme ?? "";
+      document.querySelectorAll<HTMLElement>(".hv2, .hv2-tokens").forEach((el) => { el.dataset.themeSync = theme; });
+    };
+    const onChange = () => { syncFrames(); apply(); };
+    syncFrames();
     apply();
-    const t = window.setTimeout(apply, 300);
-    const mo = new MutationObserver(apply);
+    const t = window.setTimeout(onChange, 300);
+    const mo = new MutationObserver(onChange);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-garden-phase"] });
     return () => { mo.disconnect(); window.clearTimeout(t); };
   }, [pathname]);

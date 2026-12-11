@@ -95,13 +95,13 @@
 /* 낮 바탕: 따뜻한 종이 위에 피치·세이지·스카이 물감이 번진 얼룩 */
 :root:not([data-theme="dark"]) .hv2 {
   background:
-    radial-gradient(30rem 22rem at 86% 14%, rgb(232 170 146 / 0.55), transparent 68%),
-    radial-gradient(26rem 20rem at 6% 10%, rgb(170 202 172 / 0.55), transparent 66%),
-    radial-gradient(34rem 24rem at 14% 52%, rgb(178 198 222 / 0.5), transparent 66%),
-    radial-gradient(30rem 22rem at 94% 62%, rgb(240 218 160 / 0.6), transparent 64%),
-    radial-gradient(28rem 20rem at 40% 88%, rgb(232 170 146 / 0.4), transparent 66%),
-    radial-gradient(30rem 22rem at 78% 108%, rgb(170 202 172 / 0.45), transparent 66%),
-    linear-gradient(180deg, #f7f1e6 0%, #f2eadb 100%);
+    radial-gradient(30rem 22rem at 86% 14%, rgb(232 176 152 / 0.34), transparent 68%),
+    radial-gradient(26rem 20rem at 6% 10%, rgb(184 206 180 / 0.34), transparent 66%),
+    radial-gradient(34rem 24rem at 14% 52%, rgb(214 208 196 / 0.3), transparent 66%),
+    radial-gradient(30rem 22rem at 94% 62%, rgb(240 220 170 / 0.4), transparent 64%),
+    radial-gradient(28rem 20rem at 40% 88%, rgb(232 182 160 / 0.26), transparent 66%),
+    radial-gradient(30rem 22rem at 78% 108%, rgb(184 206 180 / 0.28), transparent 66%),
+    linear-gradient(180deg, #f7f1e6 0%, #f3ebdc 100%);
 }
 /* 물감이 마르며 생긴 얼룩진 가장자리 + 종이 결 (화면에 고정된 한 장) */
 :root:not([data-theme="dark"]) .hv2::before {
@@ -153,11 +153,11 @@ html:has(.hv2) body { background: transparent; }
 .hv2-brand__word { font-family: var(--serif-en); font-weight: 600; font-size: 1rem; letter-spacing: 0.16em; white-space: nowrap; }
 @media (min-width: 768px) { .hv2-brand__word { font-size: 1.15rem; letter-spacing: 0.22em; } }
 .hv2-nav { display: none; }
-@media (min-width: 768px) {
-  .hv2-nav { display: flex; align-items: center; gap: 0.2rem; }
+@media (min-width: 1100px) {
+  .hv2-nav { display: flex; align-items: center; gap: 0.2rem; white-space: nowrap; }
   .hv2-nav__a { padding: 0.5rem 0.7rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); transition: color .2s, background .2s; }
   .hv2-nav__a:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 7%, transparent); }
-  .hv2-nav__me { margin-left: 0.5rem; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.75rem 0.2rem 0.25rem; border-radius: 999px; border: 1px solid var(--hair); background: var(--glass); font-family: var(--serif-en); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink); }
+  .hv2-nav__me { flex: none; margin-left: 0.5rem; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.75rem 0.2rem 0.25rem; border-radius: 999px; border: 1px solid var(--hair); background: var(--glass); font-family: var(--serif-en); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink); }
   .hv2-nav__me img { width: 2rem; height: 2rem; object-fit: contain; }
 }
 /* 한국어 화면에 외국 브라우저로 온 사람에게만 한 번 */
@@ -500,7 +500,7 @@ html:has(.hv2) body { background: transparent; }
 .hv2-me img { width: 2.6rem; height: 2.6rem; object-fit: contain; }
 .hv2-me__l { position: absolute; bottom: -0.1rem; right: -0.1rem; padding: 0 0.32rem; border-radius: 999px; font-family: var(--serif-en); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; background: var(--ink); color: var(--bg); }
 .hv2-me[data-on] { border-color: var(--accent); }
-@media (min-width: 768px) { .hv2-dock { display: none; } }
+@media (min-width: 1100px) { .hv2-dock { display: none; } }
 
 /* ── 나타나기 ── */
 .hv2-reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform 1s var(--spring); }
