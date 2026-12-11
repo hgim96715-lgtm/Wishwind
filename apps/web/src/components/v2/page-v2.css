@@ -480,3 +480,7 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 :root:not([data-theme="dark"]) .rp-ghost { color: #2b2620; --tw-ring-color: rgb(43 38 32 / 0.3); border-radius: 8px; }
 :root:not([data-theme="dark"]) .rp-ghost:hover { background: rgb(43 38 32 / 0.06); }
 :root:not([data-theme="dark"]) .rp-backdrop { background: rgb(43 38 32 / 0.55); }
+:root[data-theme="dark"] .hv2-folder__sum { color: color-mix(in oklab, var(--ink) 82%, var(--ink-soft)); }
+:root[data-theme="dark"] .hv2-folder__meta { color: color-mix(in oklab, var(--ink) 70%, var(--ink-soft)); }
+:root[data-theme="dark"] .pv2-fileno { color: color-mix(in oklab, var(--ink) 55%, var(--ink-soft)); }
+:root[data-theme="dark"] .pv2-badge, :root[data-theme="dark"] .hv2-stamp { filter: brightness(1.75) saturate(0.85); }
