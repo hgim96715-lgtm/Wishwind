@@ -1,0 +1,700 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "matthew-shepard-murder",
+      "content": {
+        "title": "매슈 셰퍼드 살인 사건",
+        "summary": "1998년 10월 미국 와이오밍주 래러미에서 대학생 매슈 셰퍼드가 동성애자라는 이유로 폭행당해 숨진 사건입니다. 2009년 미국 연방 증오범죄 방지법이 확대되는 계기가 됐습니다",
+        "overview": "## 술집에서의 만남\n1998년 10월 6일 밤, 와이오밍대학교 학생 매슈 셰퍼드는 래러미의 술집 파이어사이드 라운지에서 혼자 맥주를 마시고 있었습니다. 같은 또래의 에런 매키니와 러셀 헨더슨이 다가와 말을 걸었고, 두 사람은 동성애자인 척하며 매슈의 신뢰를 얻으려 했다고 훗날 털어놓았습니다. 자정이 지난 뒤 두 사람은 매슈에게 집까지 태워 주겠다고 했습니다. 그것이 매슈가 본 마지막 일상이었습니다.\n\n## 울타리에 묶인 채 버려진 밤\n두 사람은 매슈를 차량 안에서 때리고 돈을 빼앗은 뒤 외딴 곳으로 끌고 가 울타리에 묶고 심하게 폭행한 뒤 버렸습니다. 이튿날 아침 산악자전거를 타던 사람이 그를 발견했는데, 처음에는 허수아비인 줄 알았다고 합니다. 매슈는 의식이 없는 채로 콜로라도주 포트콜린스의 병원으로 옮겨졌고, 4일 뒤인 10월 12일 21세의 나이로 숨졌습니다.\n\n## 체포와 재판\n경찰은 곧 매키니와 헨더슨을 체포했고 이들의 트럭에서 피 묻은 총과 매슈의 신발, 지갑을 찾았습니다. 두 사람의 여자친구들은 증거를 없애는 일을 도운 혐의로 기소되었습니다. 헨더슨은 사형을 피하기 위해 1999년 4월 유죄를 인정했고, 매키니는 11월 배심 재판에서 살인과 강도, 납치 혐의로 유죄가 인정되었습니다. 두 사람 모두 가석방 없는 종신형 2회 연속을 선고받았고, 사형을 피하는 합의는 셰퍼드 가족의 동의로 이뤄졌습니다.\n\n## 법이 바뀌기까지 11년\n이 사건은 미국에서 성적 지향에 따른 증오범죄를 연방법으로 어떻게 다룰 것인가라는 논쟁을 불러왔습니다. 빌 클린턴 대통령은 의회에 증오범죄 방지법 통과를 호소했지만 법안은 오랫동안 통과되지 못했습니다. 부모 데니스와 주디 셰퍼드는 매슈 셰퍼드 재단을 세워 증오범죄 방지 운동을 이어 갔고, 2009년 10월 28일 버락 오바마 대통령이 성적 지향과 성별 정체성, 장애 등을 연방 증오범죄 보호 대상에 넣은 '매슈 셰퍼드·제임스 버드 주니어 증오범죄 방지법'에 서명했습니다. 사건은 연극 「래러미 프로젝트」를 비롯한 여러 작품으로도 이어졌습니다.",
+        "victimCountNote": "사망 1명",
+        "country": "US",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "미국 와이오밍주 래러미 동쪽 외곽",
+        "occurredAt": "1998-10-06",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1998-10-06",
+            "occurredAtPrecision": "DAY",
+            "title": "술집에서 두 남성을 만나 끌려감",
+            "description": "두 남성에게 외딴 곳으로 끌려가 폭행당한 뒤 울타리에 묶여 버려졌습니다."
+          },
+          {
+            "occurredAt": "1998-10-07",
+            "occurredAtPrecision": "DAY",
+            "title": "자전거를 타던 사람이 발견",
+            "description": "의식이 없는 채로 병원으로 옮겨졌습니다."
+          },
+          {
+            "occurredAt": "1998-10-12",
+            "occurredAtPrecision": "DAY",
+            "title": "병원에서 숨짐",
+            "description": "콜로라도주 포트콜린스의 병원에서 치료를 받다 숨졌습니다."
+          },
+          {
+            "occurredAt": "1999-04-05",
+            "occurredAtPrecision": "DAY",
+            "title": "러셀 헨더슨 유죄 인정",
+            "description": "한 명이 유죄를 인정하고 종신형 2회를 받았습니다."
+          },
+          {
+            "occurredAt": "1999-11-04",
+            "occurredAtPrecision": "DAY",
+            "title": "에런 매키니 종신형",
+            "description": "배심원 평결 뒤 가족이 동의한 합의로 종신형 2회가 선고됐습니다."
+          },
+          {
+            "occurredAt": "2009-10-28",
+            "occurredAtPrecision": "DAY",
+            "title": "연방 증오범죄 방지법 서명",
+            "description": "성적 지향과 성별 정체성이 연방 증오범죄 보호 대상에 포함됐습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "Matthew Shepard",
+            "alias": "매슈 셰퍼드",
+            "age": 21,
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "와이오밍 대학교 학생이었고, 동성애자라는 사실을 숨기지 않았습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "name": "Aaron McKinney",
+            "status": "CONVICTED",
+            "charges": "살인, 납치, 강도",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "type": "LIFE",
+                "penalty": "2회 연속 종신형 (가석방 없음)",
+                "isFinal": true,
+                "verdict": "1999년 가을 재판에서 셰퍼드의 부모가 동의해 사형 대신 2회 연속 종신형이 정해졌습니다."
+              }
+            ]
+          },
+          {
+            "name": "Russell Henderson",
+            "status": "CONVICTED",
+            "charges": "납치, 살인",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "type": "LIFE",
+                "penalty": "2회 연속 종신형",
+                "isFinal": true,
+                "verdict": "1999년 4월 재판 전에 혐의를 인정했습니다."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "누군가의 성적 지향이나 정체성을 이유로 한 폭력을 막으려면 학교와 지역 사회는 어떤 노력을 해야 할까요?"
+          },
+          {
+            "question": "범죄가 혐오에서 비롯됐는지 경찰과 검찰이 제대로 알아보고 기록하려면 어떤 기준과 교육이 필요할까요?"
+          },
+          {
+            "question": "혐오 표현이 폭력으로 번지기 전에 주변 사람들이 알아차리고 도울 수 있는 방법은 무엇일까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://wyohistory.org/encyclopedia/matthew-shepard",
+          "title": "The Murder of Matthew Shepard",
+          "publisher": "WyoHistory.org (Wyoming State Historical Society)",
+          "type": "OTHER",
+          "publishedAt": "2014-11-08",
+          "accessedAt": "2026-11-24"
+        },
+        {
+          "url": "https://www.history.com/this-day-in-history/october-12/the-victim-of-an-anti-gay-assault-dies",
+          "title": "Matthew Shepard, victim of anti-gay hate crime, dies",
+          "publisher": "HISTORY (A&E Television Networks)",
+          "type": "OTHER",
+          "accessedAt": "2026-11-24"
+        },
+        {
+          "url": "https://www.irishtimes.com/news/gay-student-s-murderer-gets-two-life-sentences-1.171122",
+          "title": "Gay student's murderer gets two life sentences",
+          "publisher": "The Irish Times",
+          "type": "NEWS",
+          "publishedAt": "1999-04-07",
+          "accessedAt": "2026-11-24"
+        },
+        {
+          "url": "https://obamawhitehouse.archives.gov/blog/2013/10/28/commemorating-fourth-anniversary-shepard-byrd-hate-crime-prevention-act",
+          "title": "Commemorating the Fourth Anniversary of the Shepard-Byrd Hate Crime Prevention Act",
+          "publisher": "The White House (archived)",
+          "type": "GOVERNMENT",
+          "publishedAt": "2013-10-28",
+          "accessedAt": "2026-11-24"
+        },
+        {
+          "url": "https://www.justice.gov/crt/about/crm/matthewshepard.php",
+          "title": "The Matthew Shepard and James Byrd, Jr., Hate Crimes Prevention Act of 2009",
+          "publisher": "U.S. Department of Justice, Civil Rights Division",
+          "type": "GOVERNMENT",
+          "accessedAt": "2026-11-24"
+        }
+      ],
+      "claims": [],
+      "changes": [
+        {
+          "kind": "LAW",
+          "name": "매슈 셰퍼드·제임스 버드 주니어 증오범죄 방지법 (Hate Crimes Prevention Act)",
+          "year": 2009,
+          "country": "US",
+          "description": "인종·종교·출신 국가뿐 아니라 성적 지향, 성별 정체성, 장애를 이유로 사람을 다치게 한 범죄도 연방 증오범죄로 처벌할 수 있게 했고, 주와 지역 수사기관의 증오범죄 수사를 지원하게 했습니다. 2009년 10월 28일 오바마 대통령이 서명했습니다.",
+          "sourceUrl": "https://www.justice.gov/crt/about/crm/matthewshepard.php",
+          "sourceTitle": "The Matthew Shepard and James Byrd, Jr., Hate Crimes Prevention Act of 2009 (미국 법무부)"
+        }
+      ]
+    },
+    {
+      "slug": "ethiopian-airlines-961-hijacking",
+      "content": {
+        "title": "에티오피아 항공 961편 공중 납치 사건",
+        "summary": "1996년 11월 23일 에티오피아 항공 961편이 공중 납치된 뒤 연료가 떨어져 코모로 그랑드코모르섬 앞바다에 불시착해 탑승자 175명 가운데 125명이 숨진 사건으로, 기내에서 구명조끼를 미리 부풀린 승객들이 빠져나오지 못한 일이 알려지며 '구명조끼는 비행기 밖에서 부풀린다'는 안내의 중요성을 보여 줬습니다",
+        "overview": "## 이륙 20분 만의 납치\n1996년 11월 23일 에티오피아 항공 961편 보잉 767기는 아디스아바바를 떠나 나이로비, 브라자빌, 라고스를 거쳐 아비장으로 가는 길이었습니다. 이륙하고 20분쯤 지났을 때 세 남성이 조종실로 들어와 부기장을 때리고 폭탄이 있다고 외쳤습니다. 이들은 오스트레일리아에서 망명을 하겠다며 기수를 돌리라고 요구했습니다.\n\n## 기장의 경고\n기장 레울 아바테는 이 비행기의 연료로는 오스트레일리아까지 갈 수 없다고 거듭 말했습니다. 납치범들은 이를 받아들이지 않았습니다. 나중에 폭탄은 천으로 싼 술병이었던 것으로 밝혀졌습니다. 기장은 아프리카 동쪽 해안을 따라 남쪽으로 날다가 코모로 제도 쪽으로 기수를 돌렸고, 연료가 바닥나자 오른쪽 엔진이 먼저 멈췄습니다.\n\n## 바다 위의 착수\n기장은 기내에 충격에 대비하라고 안내한 뒤 그랑드코모르섬 갈라와 해변의 호텔 앞바다에 비행기를 내렸습니다. 한쪽 날개가 먼저 물에 닿으며 기체가 부서졌고, 해변의 관광객이 이 장면을 영상으로 남겼습니다. 이 사고는 큰 기종 여객기가 부분적으로나마 성공한 최초의 착수로 기록됩니다.\n\n## 살아남은 사람들\n탑승자 175명 가운데 125명이 숨졌고 50명이 살아남았으며, 숨진 사람에는 승무원 12명 중 6명과 납치범 세 명이 포함되었습니다. 기장은 기내에서 구명조끼를 부풀리지 말라고 안내했지만, 미리 부풀린 승객들 가운데 일부는 물이 차오르는 기체에서 빠져나오지 못하고 숨졌습니다. 도끼에 맞아 다친 부기장 요나스 메쿠리아는 마지막 순간 조종실로 돌아가 기장을 도왔습니다. 숨진 사람 중에는 미국인 6명도 있었습니다. 이 사건은 9·11 이전에 가장 많은 사망자를 낸 공중 납치로 꼽힙니다.",
+        "victimCountNote": "사망 125명 · 생존 50명",
+        "country": "OTHER",
+        "category": "KIDNAPPING",
+        "status": "SOLVED",
+        "location": "코모로 그랑드코모르섬 갈라와 해변 앞바다",
+        "occurredAt": "1996-11-23",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1996-11-23",
+            "occurredAtPrecision": "DAY",
+            "title": "아디스아바바 이륙 직후 납치",
+            "description": "나이로비로 가던 비행기에서 납치범들이 조종실에 들어와 오스트레일리아로 가자고 요구했습니다."
+          },
+          {
+            "occurredAt": "1996-11-23",
+            "occurredAtPrecision": "DAY",
+            "title": "연료가 떨어져 엔진이 멈춤",
+            "description": "기장은 연료가 모자란다고 거듭 경고했지만 납치범들은 받아들이지 않았고, 엔진이 하나씩 멈췄습니다."
+          },
+          {
+            "occurredAt": "1996-11-23",
+            "occurredAtPrecision": "DAY",
+            "title": "그랑드코모르섬 앞바다에 불시착",
+            "description": "해변 호텔 앞바다에 내린 비행기가 부서졌고, 탑승자 175명 가운데 50명이 살아남았습니다."
+          }
+        ],
+        "victims": [],
+        "suspects": [
+          {
+            "alias": "납치범 3명",
+            "status": "DECEASED",
+            "charges": "항공기 납치",
+            "description": "에티오피아 남성 3명으로, 오스트레일리아로 가 망명하겠다며 비행기를 납치했습니다. 처음에는 11명이라고 주장했습니다. 사고 직후에는 2명이 붙잡혔다는 보도도 있었지만, 이후 사망자 125명에 포함된 것으로 알려졌습니다.",
+            "sentences": []
+          }
+        ],
+        "questions": [
+          {
+            "question": "무기를 가졌다고 주장하는 사람이 조종실에 들어오지 못하게 하려면 비행기와 공항의 보안은 어떻게 갖춰져야 할까요?"
+          },
+          {
+            "question": "물 위에 내릴 때 '구명조끼는 비행기 밖에서 부풀린다'는 안내가 모든 승객에게 확실히 전달되려면 무엇이 필요할까요?"
+          },
+          {
+            "question": "납치처럼 극한 상황에서 조종사와 객실 승무원이 승객을 지키려면 어떤 훈련과 권한이 필요할까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1996-11-23"
+      },
+      "sources": [
+        {
+          "url": "https://mg.co.za/article/1996-11-29-the-pilots-who-kept-their-heads/",
+          "title": "The pilots who kept their heads",
+          "publisher": "Mail & Guardian",
+          "type": "NEWS",
+          "publishedAt": "1996-11-29",
+          "accessedAt": "2026-11-23"
+        },
+        {
+          "url": "https://mndaily.com/218205/uncategorized/hijacked-ethiopian-plane-crashes-comoros-islands",
+          "title": "Hijacked Ethiopian plane crashes in Comoros Islands (AP)",
+          "publisher": "The Minnesota Daily (AP)",
+          "type": "NEWS_AGENCY",
+          "publishedAt": "1996-11-25",
+          "accessedAt": "2026-11-23"
+        },
+        {
+          "url": "https://simpleflying.com/ethiopian-airlines-flight-961-cabin-crew-perspective/",
+          "title": "Ethiopian Airlines Flight 961 - A Cabin Crew Perspective",
+          "publisher": "Simple Flying",
+          "type": "NEWS",
+          "publishedAt": "2023-06-04",
+          "accessedAt": "2026-11-23"
+        },
+        {
+          "url": "https://adst.org/2014/10/ethiopian-flight-961-the-worst-hijacking-in-history-before-911/",
+          "title": "Ethiopian Flight 961 — The Worst Hijacking in History Before 9/11",
+          "publisher": "Association for Diplomatic Studies & Training",
+          "type": "OTHER",
+          "accessedAt": "2026-11-23"
+        }
+      ],
+      "claims": [],
+      "changes": []
+    },
+    {
+      "slug": "deux-kim-sung-jae-death",
+      "content": {
+        "title": "듀스 김성재 변사 사건",
+        "summary": "1995년 11월 그룹 듀스 출신 가수 김성재가 솔로 데뷔 무대 다음 날 서울의 한 호텔에서 숨진 채 발견된 사건으로, 살인 혐의로 기소된 사람은 무죄가 확정됐고 사망 경위는 지금도 밝혀지지 않았습니다",
+        "overview": "## 듀스에서 솔로로\n김성재는 1993년 고교 동창 이현도와 함께 듀스로 데뷔해 '나를 돌아봐', '우리는' 같은 곡으로 1990년대 한국 힙합과 댄스 음악의 흐름을 이끌었습니다. 1995년 7월 듀스가 해체되고 홀로 선 그는 11월 19일 SBS 「생방송 TV가요 20」에서 솔로 앨범의 첫 곡 '말하자면' 무대를 선보였습니다.\n\n## 호텔 객실의 새벽\n다음 날인 11월 20일 새벽 6시 40분쯤 서울 서대문구 홍은동 스위스그랜드호텔 별관 객실에서 김성재가 숨진 채 발견되었습니다. 당시 23세였습니다. 부검에서 오른팔에 주삿바늘 자국 28개가 확인되었고, 혈액과 소변에서 동물 안락사용 마취제 졸레틸이 검출되었습니다. 그가 오른손잡이였다는 점은 오랫동안 의문으로 남았습니다.\n\n## 재판의 엇갈림\n당시 여자친구가 살인 혐의로 기소되어 1심에서 무기징역을 선고받았습니다. 1심에서는 여자친구가 반려견 안락사를 이유로 졸레틸과 주사기를 구입한 정황도 다루어졌습니다. 그러나 항소심은 1심을 뒤집어 무죄를 선고했고, 대법원도 무죄를 확정했습니다. 졸레틸 한 병의 분량이 건강한 청년을 숨지게 할 정도라고 보기 어렵다고 판단한 것으로 전해집니다.\n\n## 멈춘 방송과 이어진 소송\n2019년 SBS 「그것이 알고 싶다」가 이 사건을 다시 다루려 했지만, 무죄가 확정된 당사자가 낸 방송금지 가처분을 법원이 두 차례 받아들여 방송되지 못했습니다. 무죄가 확정된 당사자는 당시 약물 분석 전문가를 상대로 약 10억 원의 손해배상 소송을 냈지만 1심과 항소심에서 모두 졌습니다. 유족은 지금도 진실이 밝혀지기를 바라고 있습니다.",
+        "victimCountNote": "사망 1명",
+        "country": "KR",
+        "category": "OTHER",
+        "status": "UNSOLVED",
+        "location": "서울 서대문구 홍은동",
+        "occurredAt": "1995-11-20",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1995-11-19",
+            "occurredAtPrecision": "DAY",
+            "title": "솔로 데뷔 무대",
+            "description": "첫 솔로곡 '말하자면'으로 방송 무대에 올랐습니다."
+          },
+          {
+            "occurredAt": "1995-11-20",
+            "occurredAtPrecision": "DAY",
+            "title": "호텔 객실에서 숨진 채 발견",
+            "description": "부검에서 오른팔의 주삿바늘 자국 28개와 동물마취제 성분이 확인되었습니다."
+          },
+          {
+            "occurredAt": "1996-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "1심 무기징역, 항소심 무죄",
+            "description": "살인 혐의로 기소된 당시 여자친구에게 1심은 무기징역을, 항소심은 무죄를 선고했습니다."
+          },
+          {
+            "occurredAt": "1998-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "대법원 무죄 확정",
+            "description": "당시 여자친구에 대한 무죄 판결이 확정되었습니다."
+          },
+          {
+            "occurredAt": "2019-08-02",
+            "occurredAtPrecision": "DAY",
+            "title": "'그것이 알고 싶다' 방송금지 가처분 인용",
+            "description": "법원이 방송금지 가처분을 받아들여 예정됐던 방송이 나가지 못했습니다."
+          },
+          {
+            "occurredAt": "2019-12-20",
+            "occurredAtPrecision": "DAY",
+            "title": "두 번째 방송금지 가처분 인용",
+            "description": "다시 구성한 방송도 같은 재판부의 결정으로 방송되지 못했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "김성재",
+            "age": 23,
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "그룹 듀스 출신 가수로, 숨지기 하루 전 솔로 데뷔 무대를 가졌습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "alias": "당시 여자친구",
+            "status": "ACQUITTED",
+            "charges": "살인",
+            "description": "살인 혐의로 기소됐지만 대법원에서 무죄가 확정됐습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "type": "LIFE",
+                "verdict": "살인 혐의를 유죄로 인정했습니다.",
+                "penalty": "무기징역",
+                "isFinal": false
+              },
+              {
+                "courtLevel": "APPEAL",
+                "type": "ACQUITTAL",
+                "verdict": "1심 판결을 깨고 무죄를 선고했습니다.",
+                "penalty": "무죄",
+                "isFinal": false
+              },
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "대법원",
+                "type": "ACQUITTAL",
+                "verdict": "무죄를 확정했습니다.",
+                "penalty": "무죄",
+                "isFinal": true
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "약물이 관련된 변사 사건에서 초기 감식과 부검이 놓치지 말아야 할 것은 무엇일까요?"
+          },
+          {
+            "question": "새로운 과학 지식이 나왔을 때, 오래된 변사 사건의 사인을 다시 살펴볼 수 있는 길은 무엇일까요?"
+          },
+          {
+            "question": "무죄가 확정된 사건을 다시 다룰 때, 진실을 묻는 일과 개인의 명예를 지키는 일은 어떻게 함께 갈 수 있을까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "오른팔의 주삿바늘 자국 28개",
+            "description": "부검에서 확인된 흔적으로, 누가 어떻게 주사했는지는 밝혀지지 않았습니다."
+          },
+          {
+            "title": "동물마취제 '졸레틸' 검출",
+            "description": "일반인이 구하기 어려운 동물용 마취제가 검출돼 사망 경위를 둘러싼 의문이 이어졌습니다."
+          },
+          {
+            "title": "두 차례 막힌 재조명 방송",
+            "description": "법원은 당사자가 공적 인물이 아니고 이미 무죄가 확정됐다는 점 등을 들어 방송금지 가처분을 받아들였습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://mobile.newsis.com/view/NISX20210416_0001409462",
+          "title": "김성재 전 여자친구의 손해배상 소송 2심",
+          "publisher": "뉴시스",
+          "type": "NEWS_AGENCY",
+          "publishedAt": "2021-04-16",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://mobile.newsis.com/view/NISX20190803_0000730961",
+          "title": "'그것이 알고 싶다' 김성재 편 방송금지 결정",
+          "publisher": "뉴시스",
+          "type": "NEWS_AGENCY",
+          "publishedAt": "2019-08-03",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.ytn.co.kr/_ln/0103_202511201526019573",
+          "title": "고 김성재 사망 30년",
+          "publisher": "YTN",
+          "type": "BROADCAST",
+          "publishedAt": "2025-11-20",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.tenasia.co.kr/article/2019122373304",
+          "title": "'그것이 알고 싶다' 김성재 편 두 번째 방송금지",
+          "publisher": "텐아시아",
+          "type": "NEWS",
+          "publishedAt": "2019-12-23",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://v.daum.net/v/20241120070306728",
+          "title": "'듀스' 김성재 호텔서 숨진 채 발견… 30년째 미제로 남아[오늘의역사]",
+          "publisher": "머니S",
+          "type": "NEWS",
+          "publishedAt": "2024-11-20",
+          "accessedAt": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "slug": "dwan-sims-missing-wonderland-mall",
+      "content": {
+        "title": "디완 심스 실종 사건 (D'Wan Sims)",
+        "summary": "1994년 12월 미국 미시간주 리보니아의 쇼핑몰에서 네 살 디완 심스가 사라졌다고 신고됐지만, 보안 영상 어디에도 아이의 모습이 없었고 30년이 지난 지금까지 행방이 확인되지 않은 사건",
+        "overview": "## 크리스마스 쇼핑의 일요일\n1994년 12월 11일 일요일, 미시간주 리보니아의 원더랜드 몰은 크리스마스 쇼핑객으로 붐볐습니다. 어머니 디완나 해리스는 네 살 아들 디완과 함께 파워레인저 장난감을 사러 몰에 갔다고 말했습니다. 어머니의 말로는 오후 1시 45분쯤 몰에 도착했고, 타깃 매장과 몰 중앙을 잇는 복도를 걷던 중 아들이 사라졌습니다.\n\n## 영상 속에 없는 아이\n경찰은 몰과 주변 일대를 수색하고 보안 영상을 돌려 보았습니다. 영상에는 어머니가 몰 안을 걷는 모습은 있었지만 디완은 어디에도 없었습니다. 당시 사건을 지켜본 경찰관은 영상을 모두 확인했지만 디완이 어머니와 함께 있는 장면은 끝내 보지 못했다고 기억했습니다. 수사관들은 아이가 처음부터 몰에 들어온 적이 없다고 판단했고, 어머니는 끝까지 아들을 잃어버렸다는 이야기를 바꾸지 않았습니다. 어머니는 변호사를 선임했지만 기소된 적은 없습니다.\n\n## 2019년과 2020년\n어머니는 이후 이름을 바꾸고 노스캐롤라이나주로 옮겨 살았고, 2020년 12월 실종 26주기를 나흘 앞두고 세상을 떠났습니다. 그보다 한 해 앞선 2019년 12월 11일, 실종 25주기에 한 남성이 경찰서를 찾아와 자신이 디완일지도 모른다고 말했고 경찰은 그의 DNA를 채취해 검사를 맡겼습니다. 결과는 일치하지 않았습니다.\n\n## 아직 열려 있는 사건\n디완이 마지막으로 입은 옷은 파란 겨울 점퍼 안에 여러 색 윈드브레이커, 짙은 남색 운동복 바지, FILA 낮은 운동화였다고 알려졌습니다. 사건은 30년이 지나서도 종결되지 않았고, 디완은 국립실종착취아동센터(NCMEC)에 실종 아동으로 남아 있습니다. 리보니아 경찰은 작은 단서라도 있으면 경찰서(734-466-2470)로 연락해 달라고 당부했습니다.",
+        "victimCountNote": "실종 1명",
+        "country": "US",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "미국 미시간주 리보니아 원더랜드 몰",
+        "occurredAt": "1994-12-11",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1994-12-11",
+            "occurredAtPrecision": "DAY",
+            "title": "원더랜드 몰에서 네 살 디완 실종 신고",
+            "description": "어머니는 쇼핑 도중 아들이 사라졌다고 신고했습니다. 몰 보안 영상에는 어머니의 모습만 있고 디완은 보이지 않았습니다."
+          },
+          {
+            "occurredAt": "2019-12-11",
+            "occurredAtPrecision": "DAY",
+            "title": "자신이 디완일지 모른다는 남성의 DNA 채취",
+            "description": "한 남성이 경찰을 찾아와 자신이 디완일지 모른다고 했고, 경찰은 실종 25주기에 DNA를 채취해 검사를 맡겼습니다."
+          },
+          {
+            "occurredAt": "2020-12-07",
+            "occurredAtPrecision": "DAY",
+            "title": "어머니 별세",
+            "description": "어머니는 노스캐롤라이나주 더럼에서 세상을 떠났습니다."
+          },
+          {
+            "occurredAt": "2021-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "DNA 검사 결과 일치하지 않음",
+            "description": "경찰은 2019년에 찾아온 남성의 DNA가 디완과 일치하지 않았으며 사건은 계속 열려 있다고 밝혔습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "디완 크리스천 심스",
+            "age": 4,
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "실종 당시 네 살이었고, 키 약 91센티미터에 몸무게 약 23킬로그램이었습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "쇼핑몰처럼 붐비는 곳에서 어린아이와 헤어지지 않으려면 가족은 어떤 약속을 해 둘 수 있을까요?"
+          },
+          {
+            "question": "수십 년이 지난 실종 사건에서 새 제보와 DNA 검사는 어떤 역할을 할 수 있을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/detroit/news/dwan-sims-missing-child-case-michigan-30-years-later",
+          "title": "D'Wan Sims, 4, was reported missing from Michigan mall Dec. 11, 1994. 30 years on, the case remains unsolved.",
+          "publisher": "CBS News Detroit",
+          "type": "NEWS",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://clickondetroit.com/news/local/2024/12/11/30-years-ago-dwan-sims-reported-missing-from-wonderland-mall-in-livonia",
+          "title": "29 years ago: D'Wan Sims reported missing from Wonderland Mall in Livonia",
+          "publisher": "WDIV Local 4 (ClickOnDetroit)",
+          "type": "NEWS",
+          "publishedAt": "2024-12-11",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.clickondetroit.com/news/local/2019/12/13/livonia-police-say-man-contacted-them-believing-he-could-be-dwan-sims-who-went-missing-25-years-ago/",
+          "title": "Livonia police say man contacted them believing he could be D'Wan Sims who went missing 25 years ago",
+          "publisher": "WDIV Local 4 (ClickOnDetroit)",
+          "type": "NEWS",
+          "publishedAt": "2019-12-13",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://fox2detroit.com/news/dna-doesnt-match-for-man-believing-he-was-dwan-sims-missing-for-27-years",
+          "title": "DNA doesn't match for man believing he was D'Wan Sims, missing for 27 years",
+          "publisher": "FOX 2 Detroit",
+          "type": "NEWS",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://www.missingkids.org/new-poster/NCMC/798503/1",
+          "title": "D'wan Christian Sims (Missing Since: December 11, 1994)",
+          "publisher": "National Center for Missing & Exploited Children",
+          "type": "OTHER",
+          "accessedAt": "2026-12-08"
+        },
+        {
+          "url": "https://doenetwork.org/cases/834dmmi.html",
+          "title": "834DMMI - D'Wan Christian Sims",
+          "publisher": "Doe Network",
+          "type": "OTHER",
+          "accessedAt": "2026-12-08"
+        }
+      ],
+      "related": [
+        {
+          "kind": "PODCAST",
+          "title": "MISSING: D'Wan Sims",
+          "platform": "Crime Junkie",
+          "creator": "Crime Junkie",
+          "url": "https://crimejunkiepodcast.com/missing-dwan-sims",
+          "language": "en"
+        },
+        {
+          "kind": "PODCAST",
+          "title": "D'Wan Sims",
+          "platform": "Audible",
+          "creator": "Day by Day: True Crime Stories",
+          "url": "https://www.audible.com/es_US/podcast/DWan-Sims/B0G5FGY6BQ",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "slug": "marc-dutroux-case",
+      "content": {
+        "title": "벨기에 뒤트루 아동 납치 살해 사건",
+        "summary": "1995년부터 1996년까지 벨기에에서 마르크 뒤트루가 소녀 6명을 납치·감금해 4명이 숨진 사건으로, 부실 수사에 대한 분노가 경찰 개혁으로 이어졌고 뒤트루는 2004년 종신형을 받았습니다",
+        "overview": "## 1995년 여름, 사라지는 소녀들\n1995년 6월 24일 벨기에 리에주 근교 그라스올로뉴에서 여덟 살 친구 쥘리 르죈과 멜리사 루소가 산책을 나갔다가 사라졌습니다. 그해 여름에는 열일곱 살 안 마르샬과 열아홉 살 에피 람브레크스도 오스텐더에서 사라졌습니다. 경찰은 이 사건들을 하나로 묶어 보지 못한 채 시간을 보냈습니다. 범인은 이미 아동 성범죄로 복역한 뒤 가석방된 마르크 뒤트루였습니다.\n\n## 체포와 구조\n1996년 5월 28일 열두 살 사빈 다르덴이 자전거를 타고 등교하다 납치되었고, 8월 9일에는 열네 살 라티시아 델레가 수영장에서 나오다 사라졌습니다. 8월 13일 뒤트루가 체포되었고, 이틀 뒤인 8월 15일 그의 집 지하실 숨은 공간에 갇혀 있던 사빈과 라티시아가 살아서 구조되었습니다. 8월 17일에는 쥘리와 멜리사의 시신이 뒤트루가 가진 집 마당에서 발견되었습니다. 두 사람은 뒤트루가 다른 사건으로 갇혀 있던 동안 굶어 숨진 것으로 알려졌고, 전 부인이 먹이를 주지 않았다는 사실이 재판에서 다뤄졌습니다.\n\n## 하얀 행진\n경찰이 사건 전에 여러 단서를 놓친 사실이 알려지면서 벨기에는 분노로 들끓었습니다. 1996년 10월 예심판사가 사건에서 물러나게 되자 분노가 폭발했고, 10월 20일 브뤼셀에서는 30만 명이 넘는 시민이 '하얀 행진'에 나섰습니다. 시민들은 피해 아동에게 정의를 돌려주고 경찰과 사법 체계를 개혁할 것, 이런 범죄자에게 조기 가석방을 허용하지 말 것을 요구했습니다. 이후 벨기에는 경찰 조직을 크게 개편했습니다.\n\n## 아를롱 재판\n8년에 걸친 복잡한 수사 끝에 2004년 3월 1일 아를롱 중죄법원에서 뒤트루와 전 부인 미셸 마르탱, 미셸 렐리에브르 등의 재판이 시작되었습니다. 6월 17일 배심원은 뒤트루의 32개 혐의 가운데 30개를 유죄로 평결했고, 22일 법원은 종신형을 선고했습니다. 뒤트루는 이후 상고했습니다. 전 부인은 징역 30년, 공범은 징역 25년을 받았습니다.\n\n## 남은 질문\n살아남은 사빈 다르덴과 라티시아 델레는 재판에서 각각 50만 유로와 30만 유로의 민사 배상을 받았습니다. 일부 시민은 아동 성매매 조직이나 사법 체계 내부의 비호 가능성을 의심했지만, 사빈은 오랜 감금 기간 동안 뒤트루 외에는 아무도 보지 못했다고 일관되게 증언했습니다. 이 사건은 지금도 벨기에 사회가 아동 실종과 사법 불신을 이야기할 때 기준점이 되는 사건으로 남아 있습니다.",
+        "victimCountNote": "4명 사망, 2명 구조",
+        "country": "OTHER",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "벨기에 왈롱 지역 샤를루아 일대",
+        "occurredAt": "1995-06-24",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1995-06-24",
+            "occurredAtPrecision": "DAY",
+            "title": "쥘리와 멜리사 납치",
+            "description": "여덟 살 친구 두 명이 산책 중 사라졌습니다."
+          },
+          {
+            "occurredAt": "1996-05-28",
+            "occurredAtPrecision": "DAY",
+            "title": "사빈 다르덴 납치",
+            "description": "열두 살 소녀가 자전거를 타고 등교하다 납치되었습니다."
+          },
+          {
+            "occurredAt": "1996-08-09",
+            "occurredAtPrecision": "DAY",
+            "title": "라티시아 델레 납치",
+            "description": "열네 살 소녀가 수영장에서 나오다 사라졌습니다."
+          },
+          {
+            "occurredAt": "1996-08-13",
+            "occurredAtPrecision": "DAY",
+            "title": "뒤트루 체포",
+            "description": "경찰이 마르크 뒤트루를 체포했습니다."
+          },
+          {
+            "occurredAt": "1996-08-15",
+            "occurredAtPrecision": "DAY",
+            "title": "소녀 2명 살아서 구조",
+            "description": "그의 집 지하에 갇혀 있던 두 소녀가 구조되었습니다."
+          },
+          {
+            "occurredAt": "1996-08-17",
+            "occurredAtPrecision": "DAY",
+            "title": "쥘리와 멜리사의 시신 발견",
+            "description": "뒤트루 소유 집 마당에서 발견되었습니다."
+          },
+          {
+            "occurredAt": "1996-10-20",
+            "occurredAtPrecision": "DAY",
+            "title": "'하얀 행진'",
+            "description": "수십만 명이 부실 수사에 항의하며 행진했습니다."
+          },
+          {
+            "occurredAt": "2004-03-01",
+            "occurredAtPrecision": "DAY",
+            "title": "아를롱 중죄법원 재판 시작",
+            "description": "뒤트루와 공범들에 대한 재판이 시작되었습니다."
+          },
+          {
+            "occurredAt": "2004-06-22",
+            "occurredAtPrecision": "DAY",
+            "title": "뒤트루 종신형 선고",
+            "description": "법원이 뒤트루에게 종신형을 선고했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "숨진 소녀 4명",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "쥘리 르죈과 멜리사 루소(8세), 안 마르샬(17세), 에피 람브레크스(19세)입니다."
+          },
+          {
+            "alias": "구조된 소녀 2명",
+            "gender": "FEMALE",
+            "status": "FOUND_ALIVE",
+            "description": "사빈 다르덴(12세)과 라티시아 델레(14세)는 1996년 8월 15일 살아서 구조되었습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "name": "Marc Dutroux",
+            "status": "CONVICTED",
+            "charges": "납치, 감금, 성폭행, 살인",
+            "description": "이미 아동 성범죄로 복역하고 가석방된 사람이었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "아를롱 중죄법원",
+                "type": "LIFE",
+                "penalty": "종신형",
+                "verdict": "2004년 6월 22일 선고되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2004-06-22"
+              }
+            ]
+          },
+          {
+            "alias": "전 부인 (공범)",
+            "status": "CONVICTED",
+            "charges": "공모",
+            "description": "감금된 소녀들을 먹이지 않았다는 사실이 재판에서 다뤄졌습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "아를롱 중죄법원",
+                "type": "IMPRISONMENT",
+                "penalty": "징역 30년",
+                "verdict": "2004년 선고되었습니다.",
+                "isFinal": true
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "부실 수사의 책임은 누가 져야 했을까요?"
+          },
+          {
+            "question": "아동 성범죄 전과자의 가석방은 어떤 기준을 거쳐야 할까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2004-06-22"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Marc_Dutroux",
+          "title": "Marc Dutroux",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.brusselstimes.com/2254593/thirty-years-ago-most-infamous-belgian-serial-killer-marc-dutroux-was-arrested",
+          "title": "Thirty years ago, Marc Dutroux was arrested",
+          "publisher": "Brussels Times",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.vrt.be/vrtnws/en/2026/08/14/court-reporter-looks-back-on-marc-dutroux-case-that-shook-belgiu/",
+          "title": "Court reporter looks back on Marc Dutroux case",
+          "publisher": "VRT NWS",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.nbcnews.com/id/5233011/ns/us_news-crime_and_courts/t/notorious-child-rapist-murderer-convicted",
+          "title": "Notorious child rapist-murderer convicted",
+          "publisher": "NBC News",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
