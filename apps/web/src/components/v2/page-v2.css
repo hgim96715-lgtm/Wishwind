@@ -299,11 +299,33 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .hv2, .cs2 { overflow-wrap: break-word; }
 .hv2 :where(p, h1, h2, h3, h4, li, a, span) { min-width: 0; }
 
-/* 밤의 기록 카드: 어둡게 눌러 회색이 되던 것 대신 등불 아래 종이처럼 따뜻하게 */
-:root[data-theme="dark"] .cs2 .record-card { filter: none; background-color: #ebe1cb; box-shadow: 0 22px 44px -20px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 240 210 / 0.08); }
+/* 밤의 종이들(기록 카드·핵심질문 메모·관련 콘텐츠 표): 낮 종이를 그대로 오려 붙인 듯한 베이지 대신
+   달빛 받은 남색 종이 + 옅은 모눈 + 복숭아빛 테이프로, 사건 파일 바탕과 한 벌로 보이게 */
+:root[data-theme="dark"] .cs2 .record-card, :root[data-theme="dark"] .cs2 .cq-card, :root[data-theme="dark"] .cs2 .rc-ticket {
+  filter: none; background-color: #213856; color: #f2f0e8;
+  border: 1px solid rgb(200 210 220 / 0.14);
+  box-shadow: 0 22px 44px -22px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+:root[data-theme="dark"] .cs2 .record-card { background-image: linear-gradient(rgb(200 210 220 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(200 210 220 / 0.06) 1px, transparent 1px); }
+:root[data-theme="dark"] .cs2 .record-card > span[aria-hidden], :root[data-theme="dark"] .cs2 .cq-tape { background: rgb(232 180 138 / 0.38); }
+:root[data-theme="dark"] .cs2 .record-card figcaption { color: #e8b48a; }
+:root[data-theme="dark"] .cs2 .record-card dl > * { border-color: rgb(200 210 220 / 0.18); }
+:root[data-theme="dark"] .cs2 .record-card dt { color: #9fb0c4; }
+:root[data-theme="dark"] .cs2 .cq-q { color: #f2f0e8; }
+:root[data-theme="dark"] .cs2 .cq-mark { border-color: #e8b48a; color: #e8b48a; }
+:root[data-theme="dark"] .cs2 .cq-desc, :root[data-theme="dark"] .cs2 .cq-lock, :root[data-theme="dark"] .cs2 .cq-card .text-muted, :root[data-theme="dark"] .cs2 .cq-card .text-subtle { color: #c4c8cc; }
+:root[data-theme="dark"] .cs2 .cq-answer { color: #9cc9ae; }
+:root[data-theme="dark"] .cs2 .cq-card .text-brand-fg { color: #e8b48a; }
+:root[data-theme="dark"] .cs2 .cq-card textarea, :root[data-theme="dark"] .cs2 .cq-card .bg-background { background: #16283f; color: #f2f0e8; border-color: rgb(200 210 220 / 0.2); }
+:root[data-theme="dark"] .cs2 .cq-card textarea::placeholder { color: #8d98a6; }
+:root[data-theme="dark"] .cs2 .cq-card .border-line { border-color: rgb(200 210 220 / 0.2); }
+:root[data-theme="dark"] .cs2 .cq-open { background: #e8b48a; color: #0f1b2d; }
+:root[data-theme="dark"] .cs2 .cq-open:hover { background: #f0c49e; }
+:root[data-theme="dark"] .cs2 .rc-stub { background: color-mix(in srgb, var(--k) 20%, #1b2f4b); color: color-mix(in srgb, var(--k) 55%, #fff); }
+:root[data-theme="dark"] .cs2 .rc-stub::after { border-right-color: rgb(200 210 220 / 0.22); }
+:root[data-theme="dark"] .cs2 .rc-meta, :root[data-theme="dark"] .cs2 .rc-body .text-muted { color: #a9b6c6; }
+:root[data-theme="dark"] .cs2 .rc-tag { border-color: rgb(200 210 220 / 0.22); }
+:root[data-theme="dark"] .cs2 .rc-title { color: #f2f0e8; }
+:root[data-theme="dark"] .cs2 .rc-go { background: color-mix(in srgb, var(--k) 18%, #213856); color: color-mix(in srgb, var(--k) 45%, #fff); }
 :root[data-theme="dark"] .cs2-mark { opacity: 0.045; }
-:root[data-theme="dark"] .cs2 .rc-ticket, :root[data-theme="dark"] .cs2 .cq-card { filter: none; background: #efe6d2; box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.75); }
-:root[data-theme="dark"] .cs2 .rc-stub { background: color-mix(in srgb, var(--k) 22%, #efe6d2); }
-:root[data-theme="dark"] .cs2 .cq-open { background: #1d3150; color: #f2f0e8; }
-:root[data-theme="dark"] .cs2 .cq-open:hover { background: #16283f; }
 .cs2 .rc-ticket::before, .cs2 .rc-ticket::after { background: var(--card); }
