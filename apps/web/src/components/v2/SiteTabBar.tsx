@@ -28,7 +28,6 @@ export function SiteTabBar() {
   const { locale } = useT();
   const en = locale === "en";
   if (path.startsWith("/admin")) return null;
-  const meOn = path === "/me" || path === "/login";
   return (
     <>
       <div className="hv2-tokens hv2-dock">
@@ -39,10 +38,6 @@ export function SiteTabBar() {
             </Link>
           ))}
         </nav>
-        <Link href="/me" className="hv2-me" aria-label={en ? "My page: settings and my records" : "마이페이지: 설정과 내 기록"} aria-current={meOn ? "page" : undefined} data-on={meOn || undefined}>
-          <Image src="/images/brand/baramong-detective.png" alt="" width={96} height={114} />
-          <span className="hv2-me__l" aria-hidden>MY</span>
-        </Link>
       </div>
     </>
   );
