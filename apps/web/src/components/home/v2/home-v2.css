@@ -699,3 +699,5 @@ html:has(.hv2) body { background: transparent; }
 :root[data-theme="dark"] .hv2-me { background: rgb(22 46 43 / 0.9); }
 :root:not([data-theme="dark"]) .hv2-tabbar, :root:not([data-theme="dark"]) .hv2-me { box-shadow: 0 8px 20px -14px rgb(90 60 30 / 0.28); }
 :root:not([data-theme="dark"]) .hv2-tab[aria-current="page"] { background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.hv2-cab { margin-top: 4rem; }
+.hv2-cab__guide { top: -4.2rem; }
