@@ -163,7 +163,6 @@ export function ReelTheater({ items, lang, total, layout = "row" }: { items: Ree
                     ) : (
                       <span className="rt-poster__paper" aria-hidden><b>{year(it.occurredAt) ?? ""}</b></span>
                     )}
-                    <span className="rt-poster__play" aria-hidden><LuPlay /></span>
                     <span className="rt-poster__title">{it.title}</span>
                     {i === 0 && <span className="rt-poster__new">{en ? "New" : "최신"}</span>}
                   </button>

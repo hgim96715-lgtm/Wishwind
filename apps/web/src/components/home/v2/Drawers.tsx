@@ -88,7 +88,14 @@ export function Drawers({ drawers, counts, lang }: { drawers: Record<Key, HomeCa
           })}
         </ol>
       </div>
-      <Link href={moreHref} className="hv2-more">{en ? "More files in this drawer" : "서랍 속 사건 더 보기"} <LuArrowRight aria-hidden /></Link>
+      <Link href={moreHref} className="hv2-pull">
+        <span className="hv2-pull__handle" aria-hidden />
+        <span className="hv2-pull__text">
+          <strong>{en ? (active === "ALL" ? "Open the whole cabinet" : `Open the ${name} drawer`) : active === "ALL" ? "캐비닛 전체 열어 보기" : `${name} 서랍 끝까지 열어 보기`}</strong>
+          <small>{en ? `All ${total} files` : `기록 ${total}건 모두 보기`}</small>
+        </span>
+        <span className="hv2-pull__go" aria-hidden><LuArrowRight /></span>
+      </Link>
     </section>
   );
 }

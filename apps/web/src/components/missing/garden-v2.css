@@ -162,3 +162,5 @@
   .pv2 .mc-wind-baramong { width: 96px; height: 96px; }
   .pv2 .mc-wind-text p { font-size: 1.15rem; }
 }
+.gx-pol strong { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; overflow-wrap: anywhere; font-size: 0.86rem; }
+.gx-pol small { white-space: normal; line-height: 1.3; margin-top: 0.15rem; }

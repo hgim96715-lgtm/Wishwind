@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { LuArrowDown } from "react-icons/lu";
+import { preconnect } from "react-dom";
 import { retryPhoto } from "@/lib/missing/photo";
 import { regionLabel } from "@/lib/missing/regions";
 import type { MissingSummary } from "@/lib/missing/types";
@@ -38,6 +39,8 @@ function SmallPinwheel({ size, dur, offset }: { size: number; dur: number; offse
 export function GardenIntro({ total, counts, today, loading, onSelect }: { total: number; counts: { children: number; waiting: number; abroad: number }; today: MissingSummary[]; loading: boolean; onSelect: (id: string) => void }) {
   const { t, locale } = useT();
   const en = locale === "en";
+  preconnect("https://www.fbi.gov");
+  preconnect("https://www.safe182.go.kr");
   const [broken, setBroken] = useState<Set<string>>(new Set());
   const shown = today.slice(0, 3);
   const fmt = (n: number) => n.toLocaleString(en ? "en-US" : "ko-KR");
@@ -92,7 +95,7 @@ export function GardenIntro({ total, counts, today, loading, onSelect }: { total
                   <span className="gx-pol__photo">
                     {p.thumbUrl && !broken.has(p.id)
                       // eslint-disable-next-line @next/next/no-img-element
-                      ? <img src={p.thumbUrl} alt="" referrerPolicy="no-referrer" onError={retryPhoto(() => setBroken((b) => new Set(b).add(p.id)))} />
+                      ? <img src={p.thumbUrl} alt="" fetchPriority="high" referrerPolicy="no-referrer" onError={retryPhoto(() => setBroken((b) => new Set(b).add(p.id)))} />
                       : <NoPhoto name={p.name} failed={broken.has(p.id)} small />}
                   </span>
                   <strong>{p.name}</strong>

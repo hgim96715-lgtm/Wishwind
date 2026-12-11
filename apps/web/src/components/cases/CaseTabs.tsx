@@ -68,7 +68,11 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
 
   // 지금 장의 목차 버튼이 가로로 가려지지 않게 맞춤
   useEffect(() => {
-    nav.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const n = nav.current;
+    const b = n?.querySelector<HTMLElement>(`[data-i="${active}"]`);
+    if (!n || !b || n.scrollWidth <= n.clientWidth) return;
+    const left = b.offsetLeft - n.offsetLeft;
+    if (left < n.scrollLeft || left + b.offsetWidth > n.scrollLeft + n.clientWidth) n.scrollTo({ left: left - 16, behavior: "smooth" });
   }, [active]);
 
   const goTo = (i: number) => {
@@ -101,7 +105,7 @@ export function CaseTabs({ tabs, onTabVisit }: { tabs: CaseTab[]; onTabVisit?: (
               data-i={i}
               aria-current={i === active ? "true" : undefined}
               onClick={() => goTo(i)}
-              className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-center text-[0.75rem] leading-tight break-keep [overflow-wrap:anywhere] transition-colors sm:inline-flex sm:min-h-9 sm:shrink-0 sm:flex-row sm:gap-1.5 sm:whitespace-nowrap sm:rounded-full sm:px-3.5 sm:py-0 sm:text-sm sm:[overflow-wrap:normal] ${
+              className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-center text-[0.75rem] leading-tight whitespace-nowrap transition-colors sm:inline-flex sm:min-h-9 sm:shrink-0 sm:flex-row sm:gap-1.5 sm:whitespace-nowrap sm:rounded-full sm:px-3.5 sm:py-0 sm:text-sm ${
                 i === active ? "bg-foreground font-semibold text-background" : "text-muted hover:bg-surface hover:text-foreground"
               }`}
             >
