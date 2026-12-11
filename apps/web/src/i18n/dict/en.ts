@@ -97,7 +97,7 @@ export const en: typeof ko = {
     moreCount: (n) => `${n} more`,
     remember: "Remember",
     remembering: "Remembering",
-    tip: "Report",
+    tip: "Details",
     noPhoto: "No public photo",
     photoFailed: "Photo couldn't load",
     loadFailed: "Couldn't load the list.",

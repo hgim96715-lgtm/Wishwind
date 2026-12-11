@@ -92,3 +92,43 @@
   .gx-pin, .gx-baramong, .gx-down svg, .gx-field__wind path { animation: none !important; }
   .gx-field__wind path { stroke-dashoffset: 0; }
 }
+
+/* ── 실종자 상세 모달: 모눈종이·테이프 대신 사이트 공통 결 ── */
+.pv2 .mc-sheet { --sheet: #fbf7ee; color: var(--ink); background: var(--sheet); background-image: none; border: 1px solid var(--hair); box-shadow: 0 -20px 50px -20px rgb(0 0 0 / .45); }
+:root[data-theme="dark"] .pv2 .mc-sheet { --sheet: #17302c; box-shadow: 0 -20px 60px -20px rgb(0 0 0 / .7); }
+.pv2 .mc-bar { background: linear-gradient(var(--sheet) 70%, transparent); }
+.pv2 .mc-handle > div { background: color-mix(in oklab, var(--ink) 25%, transparent); }
+.pv2 .mc-close { color: var(--ink-soft); background: color-mix(in oklab, var(--sheet) 80%, transparent); }
+.pv2 .mc-close:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+
+.pv2 .mc-polaroid { rotate: none; padding: 0; border-radius: 0.9rem; background: none; box-shadow: none; }
+.pv2 .mc-tape { display: none; }
+.pv2 .mc-photo { border-radius: 0.9rem; box-shadow: 0 14px 26px -16px rgb(0 0 0 / .55); }
+.pv2 .mc-photo img { filter: sepia(.1) saturate(.9); }
+.pv2 .mc-name { font-family: var(--serif-ko); font-weight: 700; color: var(--ink); }
+.pv2 .mc-line { color: var(--ink-soft); }
+
+.pv2 .mc-note { position: relative; margin-top: 0.6rem; border-radius: 0.35rem 1rem 1rem 1rem; border: 1px solid var(--hair); background: color-mix(in oklab, var(--ink) 4%, transparent); box-shadow: none; }
+.pv2 .mc-note::before { content: ""; position: absolute; left: -1px; top: -0.6rem; width: 38%; height: 0.65rem; border-radius: 0.5rem 0.8rem 0 0; background: color-mix(in oklab, #a9c9b5 55%, var(--sheet)); border: 1px solid var(--hair); border-bottom: 0; }
+.pv2 .mc-note h3 { font-family: var(--serif-ko); font-weight: 700; color: var(--ink); }
+.pv2 .mc-note > p { background: none; line-height: 1.75; color: var(--ink-soft); }
+.pv2 .mc-more, .pv2 .mc-story summary { color: var(--ink); }
+.pv2 .mc-story { border-top-color: var(--hair); }
+.pv2 .mc-story p, .pv2 .mc-story small { color: var(--ink-soft); }
+
+.pv2 .mc-ask { font-family: var(--serif-ko); font-weight: 700; color: var(--ink); }
+.pv2 .mc-primary { border-radius: 10px; background: #2b2620; color: #f7f2e9; box-shadow: none; }
+.pv2 .mc-primary:hover { background: #3a332b; }
+:root[data-theme="dark"] .pv2 .mc-primary { background: #f6eed9; color: #0e201e; }
+:root[data-theme="dark"] .pv2 .mc-primary:hover { background: #fffaf0; }
+.pv2 .mc-soft, .pv2 .mc-next { border-radius: 10px; border: 1px solid color-mix(in oklab, var(--ink) 35%, transparent); background: transparent; color: var(--ink); }
+.pv2 .mc-soft:hover, .pv2 .mc-next:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+
+.pv2 .mc-wind-card { rotate: none; margin-top: 1.8rem; border-radius: 0.35rem 1.1rem 1.1rem 1.1rem; border: 1px solid var(--hair); background: color-mix(in oklab, #e9d39e 12%, var(--sheet)); box-shadow: none; }
+:root[data-theme="dark"] .pv2 .mc-wind-card { background: color-mix(in oklab, #e9d39e 8%, var(--sheet)); }
+.pv2 .mc-wind-tape { left: -1px; top: -0.65rem; width: 38%; height: 0.7rem; translate: none; rotate: none; border-radius: 0.5rem 0.8rem 0 0; background: color-mix(in oklab, #e9d39e 60%, var(--sheet)); border: 1px solid var(--hair); border-bottom: 0; }
+.pv2 .mc-wind-text p { font-family: var(--serif-ko); font-weight: 700; color: var(--ink); }
+.pv2 .mc-wind-text small, .pv2 .mc-wind-btn { color: var(--ink-soft); }
+.pv2 .mc-source { border-top-color: var(--hair); color: var(--ink-faint); }
+.pv2 .mc-source a { color: var(--ink-soft); }
+:root[data-theme="dark"] .pv2 .mc-photo { background: #23413c; }

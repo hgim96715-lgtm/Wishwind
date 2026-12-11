@@ -100,7 +100,7 @@ export const ko = {
     moreCount: (n: number) => `${n}분 더`,
     remember: "기억하기",
     remembering: "기억하는 중",
-    tip: "제보처",
+    tip: "상세 보기",
     noPhoto: "공개된 사진이 없어요",
     photoFailed: "사진을 불러오지 못했어요",
     loadFailed: "목록을 불러오지 못했어요.",
