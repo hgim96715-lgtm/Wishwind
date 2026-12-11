@@ -147,7 +147,7 @@ async function NextCases({ category, slug, title, locale }: { category: string; 
               <span className="w-12 shrink-0 font-display text-lg font-extrabold tabular-nums opacity-70">{c.occurredAt ? new Date(c.occurredAt).getUTCFullYear() : "—"}</span>
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold leading-snug break-keep">{c.title}</span>
-                <span className="mt-0.5 line-clamp-1 block text-sm opacity-70">{c.summary}</span>
+                <span className="mt-0.5 line-clamp-2 text-sm opacity-70">{c.summary}</span>
               </span>
               <LuArrowUpRight aria-hidden className="size-5 shrink-0 opacity-60" />
               <SheetPending title={c.title} />
