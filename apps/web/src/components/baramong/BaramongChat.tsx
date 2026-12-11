@@ -87,7 +87,7 @@ export function BaramongChat() {
         </button>
       )}
       <div className="bm-scrim" data-open={open || undefined} onClick={() => setOpen(false)} aria-hidden />
-      <section className="bm-sheet" data-open={open || undefined} role="dialog" aria-modal="true" aria-label={en ? "Chat with Baramong" : "바라몽과 이야기하기"} inert={!open}>
+      <section className="bm-sheet" data-open={open || undefined} role="dialog" aria-modal={open} aria-label={en ? "Chat with Baramong" : "바라몽과 이야기하기"} inert={!open}>
         <header className="bm-head">
           <Image src="/images/baramong-chat.webp" alt="" width={96} height={96} className="bm-head__face" />
           <div className="bm-head__t">
