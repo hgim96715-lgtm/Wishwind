@@ -1,0 +1,602 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "emanuela-orlandi-disappearance",
+      "content": {
+        "title": "에마누엘라 오를란디 실종 사건",
+        "summary": "1983년 6월 22일 바티칸 시국에 살던 15세 에마누엘라 오를란디가 로마의 음악 수업에 간 뒤 사라진 사건으로, 40년이 넘도록 행방이 밝혀지지 않음",
+        "overview": "1983년 6월 22일, 바티칸 시국의 아파트에 살던 열다섯 살 에마누엘라 오를란디는 로마 시내의 음악 수업을 받으러 집을 나섰습니다. 아버지는 교황청의 평신도 직원이었습니다. 에마누엘라는 그날 집으로 돌아오지 않았고, 이후 40년이 넘도록 행방이 밝혀지지 않았습니다.\n\n당시 교황 요한 바오로 2세가 공개적으로 호소할 만큼 사건은 세계의 관심을 모았습니다. 그러나 사건은 곧 국제 테러와 연결된 협박으로 번졌고, 이후 수사에서 이 주장은 수사를 다른 방향으로 이끌기 위한 것이었다는 사실이 드러났습니다. 실제 동기는 지금도 알려지지 않았습니다. 40년 동안 무덤이 열리고, 잊힌 묘지에서 유골이 발굴되며, 갖가지 음모론이 이어졌지만 에마누엘라가 어떻게 되었는지는 가려지지 않았습니다.\n\n오빠 피에트로 오를란디는 가족 변호사 라우라 스그로와 함께 오랫동안 진실을 요구해 왔습니다. 2022년 넷플릭스 다큐멘터리 「바티칸 걸」은 에마누엘라가 실종 일주일 전 친구에게 고위 성직자가 접근했다고 털어놓았다는 증언을 소개했고, 사건은 다시 관심을 모았습니다. 2023년 1월 9일 바티칸 검찰은 사건 수사를 다시 시작했다고 밝혔습니다. 알레산드로 디디 바티칸 검사는 전임자가 퇴임하며 남긴 자료를 넘겨받아 수사를 재개했습니다.\n\n2023년 4월 11일 피에트로는 바티칸 수사관을 다섯 시간 넘게 만났고, 6월 22일 바티칸은 '더 조사할 가치가 있는 새 단서'가 나왔다며 자료를 로마 검찰에 넘겼다고 밝혔습니다. 같은 6월 이탈리아 의회는 이 사건을 조사할 양원 합동 조사위원회를 만들기로 했고, 상원 헌법위원회는 6월 27일 이를 만장일치로 승인했습니다. 프란치스코 교황도 실종 40주기에 가족의 아픔을 언급했습니다. 이 사건은 40년 동안 세 번째로 열린 새 수사였습니다.",
+        "victimCountNote": "1명 실종",
+        "country": "OTHER",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "이탈리아 로마 (바티칸 시국 거주)",
+        "occurredAt": "1983-06-22",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1983-06-22",
+            "occurredAtPrecision": "DAY",
+            "title": "음악 수업에 간 뒤 실종",
+            "description": "바티칸 시국의 아파트를 나선 뒤 돌아오지 않았습니다."
+          },
+          {
+            "occurredAt": "2022-10-20",
+            "occurredAtPrecision": "DAY",
+            "title": "넷플릭스 다큐멘터리 「바티칸 걸」 공개",
+            "description": "사건에 대한 관심이 다시 높아졌습니다."
+          },
+          {
+            "occurredAt": "2023-01-09",
+            "occurredAtPrecision": "DAY",
+            "title": "바티칸 검찰 수사 재개",
+            "description": "가족의 요청 등을 받아들여 수사를 다시 시작했습니다."
+          },
+          {
+            "occurredAt": "2023-06-22",
+            "occurredAtPrecision": "DAY",
+            "title": "실종 40주기, 새 단서 발표",
+            "description": "바티칸이 자료를 로마 검찰에 넘겼다고 밝혔습니다."
+          },
+          {
+            "occurredAt": "2023-06-27",
+            "occurredAtPrecision": "DAY",
+            "title": "이탈리아 상원 위원회, 조사위원회 승인",
+            "description": "양원 합동 조사위원회 설치가 승인 절차에 들어갔습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "에마누엘라 오를란디",
+            "gender": "FEMALE",
+            "status": "MISSING",
+            "description": "교황청 직원의 딸로, 1983년 6월 22일 음악 수업에 갔다가 돌아오지 않았습니다.",
+            "age": 15
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "테러 협박이 수사를 다른 방향으로 이끈 이유는 무엇이었을까요?"
+          },
+          {
+            "question": "40년 뒤 다시 열린 세 갈래의 수사는 무엇을 밝혀낼 수 있을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Disappearance_of_Emanuela_Orlandi",
+          "title": "Disappearance of Emanuela Orlandi",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://itv.com/news/2023-01-09/vatican-reopens-investigation-into-1983-disappearance-of-emanuela-orlandi",
+          "title": "Vatican reopens investigation into 1983 disappearance of Emanuela Orlandi",
+          "publisher": "ITV News",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2023/6/22/vatican-pursuing-new-leads-in-emanuela-orlandi-cold-case",
+          "title": "Vatican pursues new leads in Emanuela Orlandi cold case",
+          "publisher": "Al Jazeera",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://ncronline.org/print/pdf/node/247516",
+          "title": "Parliamentary inquest into Vatican Girl mystery moves forward",
+          "publisher": "National Catholic Reporter",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.cbsnews.com/amp/news/emanuela-orlandi-vatican-reopens-investigation-teen-1983-disappearance",
+          "title": "Vatican reopens investigation into teen's mysterious disappearance",
+          "publisher": "CBS News",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "elizabeth-smart-kidnapping",
+      "content": {
+        "title": "엘리자베스 스마트 납치 사건",
+        "summary": "2002년 6월 미국 유타주 솔트레이크시티의 집에서 14세 엘리자베스 스마트가 납치됐다가 9개월 만인 2003년 3월 살아서 발견된 사건",
+        "overview": "2002년 6월 5일 새벽, 유타주 솔트레이크시티 연방고지 지역의 집에서 열네 살 엘리자베스 스마트가 침실에서 칼을 든 남자에게 끌려갔습니다. 남자는 '일어나 나와 함께 가지 않으면 너와 네 가족을 죽이겠다'고 위협했고, 숲속을 몇 시간 걸어 아내 원더 바지가 기다리던 캠프로 데려갔습니다. 엘리자베스는 중학교를 졸업하기 며칠 전이었습니다.\n\n남자는 스스로를 예언자라고 부르며 '임마누엘'이라는 이름으로 떠돌던 설교자 브라이언 데이비드 미첼이었고, 집안일을 도우러 온 적이 있는 사람이었습니다. 엘리자베스는 아홉 달 동안 이들에게 붙잡혀 있었습니다. 미첼에게 거듭 성폭행을 당하고 약물을 먹었으며 종교의식을 강요받았습니다. 2003년 2월 TV 프로그램 '아메리카스 모스트 원티드'가 미첼의 사진을 내보냈습니다.\n\n2003년 3월 12일 유타주 샌디에서 한 시민이 길을 걷는 세 사람을 알아보고 경찰에 신고했습니다. 이때 엘리자베스는 베일을 쓰고 가발과 선글라스를 하고 있었습니다. 집에서 약 29킬로미터 떨어진 곳이었고, 15세가 된 엘리자베스는 거의 300일 만에 살아서 돌아왔습니다. 미첼과 바지는 그날 체포되었습니다.\n\n재판은 오래 걸렸습니다. 미첼은 2005년 재판을 받을 능력이 없다는 판정을 받았다가 2010년 3월 능력이 있다는 판정을 받았고, 그해 12월 유죄 평결을 받았습니다. 2011년 5월 25일 연방법원은 그에게 가석방 없는 종신형을 선고했습니다. 바지는 2009년 유죄를 인정해 연방 징역 15년을 받았고, 2018년 9월 풀려났습니다.",
+        "victimCountNote": "1명 납치 후 구조",
+        "country": "US",
+        "category": "KIDNAPPING",
+        "status": "SOLVED",
+        "location": "미국 유타주 솔트레이크시티",
+        "occurredAt": "2002-06-05",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "2002-06-05",
+            "occurredAtPrecision": "DAY",
+            "title": "침실에서 납치",
+            "description": "칼을 든 남자가 열네 살 엘리자베스를 끌고 갔습니다."
+          },
+          {
+            "occurredAt": "2003-02-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "TV 프로그램에 미첼 사진 방영",
+            "description": "범인의 얼굴이 알려졌습니다."
+          },
+          {
+            "occurredAt": "2003-03-12",
+            "occurredAtPrecision": "DAY",
+            "title": "샌디에서 시민 신고로 구조",
+            "description": "실종 약 9개월 만에 살아 돌아왔고, 미첼과 바지가 체포되었습니다."
+          },
+          {
+            "occurredAt": "2010-03-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "미첼, 재판 능력 인정",
+            "description": "2005년의 재판 불능 판정이 뒤집혔습니다."
+          },
+          {
+            "occurredAt": "2010-12-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "미첼 유죄 평결",
+            "description": ""
+          },
+          {
+            "occurredAt": "2011-05-25",
+            "occurredAtPrecision": "DAY",
+            "title": "미첼 종신형 선고",
+            "description": "연방법원이 가석방 없는 종신형을 선고했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "Elizabeth Smart",
+            "gender": "FEMALE",
+            "status": "FOUND_ALIVE",
+            "description": "2002년 6월 5일 납치되어 2003년 3월 12일 샌디에서 구조되었습니다.",
+            "age": 14
+          }
+        ],
+        "suspects": [
+          {
+            "name": "Brian David Mitchell",
+            "status": "CONVICTED",
+            "charges": "납치, 성범죄 목적 미성년자 주 경계 이송",
+            "description": "떠돌이 설교자로 스스로를 예언자라고 불렀습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "미국 연방법원",
+                "type": "LIFE",
+                "penalty": "가석방 없는 종신형",
+                "verdict": "2010년 12월 유죄 평결을 받았고 2011년 5월 25일 선고되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2011-05-25"
+              }
+            ]
+          },
+          {
+            "name": "Wanda Barzee",
+            "status": "CONVICTED",
+            "charges": "납치 공모 등",
+            "description": "미첼의 아내로, 2009년 유죄를 인정했습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "미국 연방법원",
+                "type": "IMPRISONMENT",
+                "penalty": "징역 15년",
+                "verdict": "유죄를 인정했고, 2018년 9월 풀려났습니다.",
+                "isFinal": true
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "가해자의 얼굴이 알려진 뒤 시민의 신고가 어떻게 결정적일 수 있었을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2003-03-12"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Kidnapping_of_Elizabeth_Smart",
+          "title": "Kidnapping of Elizabeth Smart",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.history.com/this-day-in-history/March-12/police-recover-elizabeth-smart-and-arrest-her-abductors",
+          "title": "Police recover Elizabeth Smart and arrest her abductors",
+          "publisher": "History.com",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.ksl.com/article/15700553/after-nearly-a-decade-utahns-find-closure-in-smart-case",
+          "title": "After nearly a decade, Utahns find closure in Smart case",
+          "publisher": "KSL",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.biography.com/crime-figure/elizabeth-smart",
+          "title": "Elizabeth Smart",
+          "publisher": "Biography",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "shibamata-sophia-student-murder",
+      "content": {
+        "title": "시바마타 조치대생 살인 방화 사건",
+        "summary": "1996년 9월 도쿄 가쓰시카구 시바마타의 집에서 유학을 앞둔 조치대학 4학년 학생이 흉기에 숨지고 집에 불이 난 사건으로, 30년이 지난 지금도 미제",
+        "overview": "1996년 9월 9일 월요일, 도쿄 가쓰시카구 시바마타 3초메의 한 집 2층에서 조치대학 영어학과 4학년이던 스물한 살 학생이 흉기에 찔려 숨졌고 집은 불탔습니다. 경시청은 어머니가 집을 비운 오후 3시 50분쯤부터 119 신고가 들어온 4시 39분 사이에 일어난 일이라고 밝혔습니다. 그날은 아침부터 비가 내려 쌀쌀한 하루였습니다.\n\n학생은 이틀 뒤 미국 시애틀로 유학을 떠날 예정이었습니다. 아버지는 딸이 꿈에까지 그리던 유학을 앞두고 있었고, 언어에 재능이 있어 장래에 언론인이 되려 했다고 말합니다. 이미 유학지로 보낸 짐에는 그곳에서 신을 부츠가 들어 있었습니다.\n\n현장에서는 범인의 것으로 보이는 남성의 DNA형이 검출되었습니다. 시신에 덮여 있던 이불 등에는 A형 혈액이 묻어 있었고, 2014년 재감정으로 이불의 혈액에서 새로운 DNA형이 나와 이미 확인된 것과 일치했습니다. 수사관들은 DNA형이 확인되었는데도 범인에게 닿지 못했다는 안타까움을 털어놓았습니다.\n\n아버지 고바야시 겐지 씨는 살인죄의 공소시효를 없애자는 운동에 앞장섰고, 이는 2010년 4월의 법 개정으로 이어졌습니다. 그 덕분에 사건은 시효 없이 수사가 계속되고 있습니다. 2026년 9월 9일, 사건 30주기에 유족과 경시청 수사관들은 현장 집터에서 헌화했고, 집터에는 사건이 잊히지 않도록 세운 '준코 지장보살'이 있어 약 30명이 해결을 빌었습니다. 아버지는 '딸의 한을 풀기 위해 활동을 이어 가겠다'고 말했습니다. 제보는 경시청 가메아리서(03-3607-0110)에서 받습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "JP",
+        "category": "MURDER",
+        "status": "UNSOLVED",
+        "location": "일본 도쿄도 가쓰시카구 시바마타 3초메",
+        "occurredAt": "1996-09-09",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1996-09-09",
+            "occurredAtPrecision": "DAY",
+            "title": "자택 2층에서 학생 피살, 집에 방화",
+            "description": "어머니가 외출한 사이 오후 3시 50분쯤부터 4시 39분 사이에 일어났습니다."
+          },
+          {
+            "occurredAt": "2010-04-27",
+            "occurredAtPrecision": "DAY",
+            "title": "살인죄 공소시효 폐지",
+            "description": "이 사건도 시효 없이 수사를 이어 가게 되었습니다."
+          },
+          {
+            "occurredAt": "2014-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "이불 혈액의 재감정",
+            "description": "새 DNA형이 검출되었고 이미 확인된 것과 일치했습니다."
+          },
+          {
+            "occurredAt": "2026-09-09",
+            "occurredAtPrecision": "DAY",
+            "title": "30주기",
+            "description": "유족과 경시청 수사관들이 집터에서 헌화하고 제보를 호소했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "조치대학 4학년 학생",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1996년 9월 9일 집에서 흉기에 찔려 숨졌습니다.",
+            "age": 21
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "DNA형이 확인되어 있는데도 범인에게 닿지 못하는 이유는 무엇일까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "현장에서 확인된 남성 DNA",
+            "description": "시신에 덮인 이불 등에서 범인의 것으로 보이는 남성의 DNA형이 검출되었지만 일치하는 사람을 찾지 못했습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/jiken_jiko/ichiran/ichiran_10/kameari.html",
+          "title": "柴又三丁目女子大生殺人放火事件",
+          "publisher": "경시청",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://kumanichi.com/articles/2033975",
+          "title": "「無念晴らす」と父ら献花、葛飾 上智大生殺害から30年",
+          "publisher": "共同通信",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.sakigake.jp/news/article/20260904CO0004/",
+          "title": "「事件解決を」後輩に託す 上智大生殺害、9日で30年",
+          "publisher": "秋田魁新報",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.sakigake.jp/news/article/20260908CO0067/",
+          "title": "上智大生殺害事件から30年 「犯人逃げ切れない」と父",
+          "publisher": "秋田魁新報",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://news.ksb.co.jp/ann/article/16878966",
+          "title": "上智大生殺人放火事件から30年",
+          "publisher": "ANN NEWS",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "cleveland-ariel-castro-kidnappings",
+      "content": {
+        "title": "클리블랜드 여성 3명 납치 감금 사건",
+        "summary": "2002년부터 2004년 사이 미국 오하이오주 클리블랜드에서 여성 3명이 납치돼 약 10년 동안 감금됐다가 2013년 5월 구조된 사건",
+        "overview": "2002년 8월 22일 미셸 나이트(당시 21세)가 마지막으로 목격되었고, 이튿날 실종 신고가 접수되었습니다. 2003년 4월에는 열여섯 살 어맨다 베리가, 2004년 4월에는 열네 살 지나 디헤수스가 클리블랜드 로레인 애비뉴 일대에서 사라졌습니다. 세 사람은 각각 떨어져 실종되었지만, 모두 같은 동네에 사는 전직 스쿨버스 기사 에리얼 카스트로의 집 시모어 애비뉴 2207번지에 갇혀 있었습니다.\n\n집에서 세 사람은 쇠사슬에 묶이고 굶주리고 성폭행을 당했습니다. 어맨다 베리는 카스트로의 아이를 임신해 2006년 딸 조슬린을 낳았습니다. 10년이 넘는 동안 이웃도 경찰도 이 집의 비밀을 알아차리지 못했습니다.\n\n2013년 5월 6일 어맨다 베리가 기회를 잡았습니다. 그는 현관문 틈으로 도와 달라고 외쳤고, 이웃 찰스 램지와 앤젤 코데로가 문을 걷어차 열었습니다. 베리는 여섯 살 딸을 안고 길을 건너 911에 신고했습니다. 경찰은 나이트와 디헤수스까지 구조했고, 카스트로는 그날 저녁 체포되었습니다. 당시 베리는 27세, 디헤수스는 23세, 나이트는 32세였습니다. 처음 의심받았던 카스트로의 형제 오닐과 페드로는 5월 8일 기소되지 않고 풀려났습니다.\n\n7월 카스트로는 사형을 피하는 대신 937개 혐의에 대해 유죄를 인정했습니다. 2013년 8월 1일 마이클 루소 판사는 가석방 없는 종신형과 1,000년형을 선고했습니다. 법정에서 미셸 나이트는 '11년 동안 지옥에서 살았다. 이제 당신의 지옥이 시작될 것'이라고 말했습니다. 카스트로는 선고 한 달 뒤인 9월 3일 감방에서 목을 매 숨진 채 발견되었습니다. 8월 7일 그의 집은 철거되었습니다.",
+        "victimCountNote": "3명 납치 후 구조",
+        "country": "US",
+        "category": "KIDNAPPING",
+        "status": "SOLVED",
+        "location": "미국 오하이오주 클리블랜드",
+        "occurredAt": "2002-08-22",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "2002-08-22",
+            "occurredAtPrecision": "DAY",
+            "title": "미셸 나이트 마지막 목격",
+            "description": "이튿날 실종 신고가 접수되었습니다."
+          },
+          {
+            "occurredAt": "2003-04-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "어맨다 베리 실종",
+            "description": "열여섯 살이었습니다."
+          },
+          {
+            "occurredAt": "2004-04-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "지나 디헤수스 실종",
+            "description": "열네 살이었습니다."
+          },
+          {
+            "occurredAt": "2013-05-06",
+            "occurredAtPrecision": "DAY",
+            "title": "베리 탈출, 세 사람 구조",
+            "description": "이웃의 도움으로 신고했고 카스트로는 그날 저녁 체포되었습니다."
+          },
+          {
+            "occurredAt": "2013-08-01",
+            "occurredAtPrecision": "DAY",
+            "title": "종신형과 1,000년형 선고",
+            "description": "937개 혐의에 대한 유죄 인정에 따른 선고였습니다."
+          },
+          {
+            "occurredAt": "2013-08-07",
+            "occurredAtPrecision": "DAY",
+            "title": "카스트로의 집 철거",
+            "description": "나이트가 짧게 모습을 드러내고 풍선을 날렸습니다."
+          },
+          {
+            "occurredAt": "2013-09-03",
+            "occurredAtPrecision": "DAY",
+            "title": "카스트로 감방에서 숨진 채 발견",
+            "description": "선고 한 달 뒤였습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "Michelle Knight",
+            "gender": "FEMALE",
+            "status": "FOUND_ALIVE",
+            "description": "2002년 8월 실종되었고 2013년 5월 6일 구조되었습니다.",
+            "age": 21
+          },
+          {
+            "name": "Amanda Berry",
+            "gender": "FEMALE",
+            "status": "FOUND_ALIVE",
+            "description": "2003년 4월 실종되었고 2013년 5월 6일 탈출했습니다.",
+            "age": 16
+          },
+          {
+            "name": "Gina DeJesus",
+            "gender": "FEMALE",
+            "status": "FOUND_ALIVE",
+            "description": "2004년 4월 실종되었고 2013년 5월 6일 구조되었습니다.",
+            "age": 14
+          }
+        ],
+        "suspects": [
+          {
+            "name": "Ariel Castro",
+            "status": "CONVICTED",
+            "charges": "납치·감금 등 937개 혐의 (유죄 인정)",
+            "description": "전직 스쿨버스 기사로, 2013년 8월 1일 선고를 받고 한 달 뒤 수감 중 숨졌습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "오하이오주 커이어호가 카운티 법원",
+                "type": "LIFE",
+                "penalty": "가석방 없는 종신형 + 1,000년",
+                "verdict": "937개 혐의에 대한 유죄 인정에 따라 선고되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2013-08-01"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "10년 동안 이웃과 경찰은 왜 이 집의 비밀을 알아차리지 못했을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2013-05-06"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ariel_Castro_kidnappings",
+          "title": "Ariel Castro kidnappings",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://cbsnews.com/news/timeline-of-events-the-cleveland-kidnapping-case",
+          "title": "Timeline of events: the Cleveland kidnapping case",
+          "publisher": "CBS News",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.wral.com/cleveland-kidnappings-fast-facts/17530711/",
+          "title": "Cleveland kidnappings fast facts",
+          "publisher": "CNN",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.npr.org/2013/08/01/207987834/cleveland-kidnapper-sentenced-to-life-in-prison-without-parole",
+          "title": "Cleveland kidnapper sentenced to life in prison without parole",
+          "publisher": "NPR",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.history.com/this-day-in-history/ohio-kidnap-victims-rescued-after-years-in-captivity",
+          "title": "Ohio kidnap victims rescued after years in captivity",
+          "publisher": "History.com",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "niigata-girl-confinement",
+      "content": {
+        "title": "니가타 소녀 감금 사건",
+        "summary": "1990년 일본 니가타현에서 하굣길의 9세 여자아이가 납치돼 9년 2개월 동안 감금됐다가 2000년 구출된 사건",
+        "overview": "1990년 11월 13일, 니가타현 산조시에서 하굣길의 초등학교 4학년 여자아이(당시 9세)가 사라졌습니다. 범인은 칼로 위협해 아이를 차에 태워 가시와자키시의 자기 집으로 데려갔습니다. 경찰은 아이의 집이 있는 산조시를 중심으로 대규모 수색을 했지만, 범인의 집이 있는 가시와자키시는 수색의 중심에서 벗어나 있어 찾지 못했습니다.\n\n범인은 당시 28세의 사토 노부유키였습니다. 그는 아이를 2층 방에 가두고 칼과 스턴건으로 위협했고, 아이는 도망칠 엄두를 내지 못했습니다. 9년이 넘는 감금 끝에 아이는 다리 근육이 약해지고 뼈 밀도가 떨어지는 부상을 입었습니다. 사토는 어머니에게도 폭력을 휘둘렀습니다.\n\n2000년 1월 28일, 어머니가 아들의 폭력을 견디다 못해 보건소에 상담했고, 입원 치료를 위해 집을 찾은 보건소 직원이 2층에서 겁에 질린 여성을 발견했습니다. 그가 9년 2개월 만에 발견된 열아홉 살 피해자였습니다. 사토는 체포되어 약취와 체포감금치상, 속옷 절도 혐의로 기소되었습니다.\n\n1심은 징역 14년, 2심은 징역 11년을 선고했지만, 2003년 7월 10일 최고재판소가 2심을 파기하고 1심의 징역 14년을 확정했습니다. 피해자가 발견된 직후 니가타현 경찰의 수사 실수와 보건소의 미흡한 대응이 잇따라 드러나, 당시 니가타현 경찰 본부장과 경찰청 장관 등이 징계를 받았습니다. 사토는 2017년쯤 병으로 숨졌다고 전해집니다.",
+        "victimCountNote": "1명 감금 후 구출",
+        "country": "JP",
+        "category": "KIDNAPPING",
+        "status": "SOLVED",
+        "location": "일본 니가타현 산조시 (납치), 가시와자키시 (감금)",
+        "occurredAt": "1990-11-13",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1990-11-13",
+            "occurredAtPrecision": "DAY",
+            "title": "하굣길에 납치",
+            "description": "니가타현 산조시에서 초등학교 4학년 여자아이가 칼로 위협당해 차에 태워졌습니다."
+          },
+          {
+            "occurredAt": "2000-01-28",
+            "occurredAtPrecision": "DAY",
+            "title": "보건소 직원이 발견",
+            "description": "가시와자키시의 집 2층에서 열아홉 살이 된 피해자가 발견되었습니다."
+          },
+          {
+            "occurredAt": "2002-01-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "니가타지방재판소 1심 징역 14년",
+            "description": ""
+          },
+          {
+            "occurredAt": "2002-12-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "도쿄고등재판소 2심 징역 11년",
+            "description": "1심보다 형이 줄었습니다."
+          },
+          {
+            "occurredAt": "2003-07-10",
+            "occurredAtPrecision": "DAY",
+            "title": "최고재판소, 1심 징역 14년 확정",
+            "description": "2심을 파기하고 1심 형을 확정했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "소녀 A (당시 9세)",
+            "gender": "FEMALE",
+            "status": "FOUND_ALIVE",
+            "description": "1990년 11월 13일 납치되어 9년 2개월 뒤인 2000년 1월 28일 발견되었습니다.",
+            "age": 9
+          }
+        ],
+        "suspects": [
+          {
+            "name": "사토 노부유키",
+            "status": "CONVICTED",
+            "charges": "약취, 체포감금치상, 절도",
+            "description": "체포 당시 37세였고 2017년쯤 병으로 숨졌다고 전해집니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "니가타지방재판소",
+                "type": "IMPRISONMENT",
+                "penalty": "징역 14년",
+                "verdict": "1심이 징역 14년을 선고했습니다.",
+                "isFinal": false,
+                "decidedAt": "2002-01-01"
+              },
+              {
+                "courtLevel": "APPEAL",
+                "courtName": "도쿄고등재판소",
+                "type": "IMPRISONMENT",
+                "penalty": "징역 11년",
+                "verdict": "2심이 형을 줄였지만 최고재판소가 파기했습니다.",
+                "isFinal": false,
+                "decidedAt": "2002-12-01"
+              },
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "최고재판소",
+                "type": "IMPRISONMENT",
+                "penalty": "징역 14년 확정",
+                "verdict": "2심을 파기하고 1심 징역 14년을 확정했습니다.",
+                "isFinal": true,
+                "decidedAt": "2003-07-10"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "경찰의 초기 수색은 왜 범인의 집이 있는 도시까지 닿지 않았을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2000-01-28"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Fusako_Sano",
+          "title": "Fusako Sano",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://bunshun.jp/articles/-/91791",
+          "title": "新潟少女監禁事件 佐藤宣行",
+          "publisher": "文春オンライン",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
