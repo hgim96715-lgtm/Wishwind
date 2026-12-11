@@ -317,10 +317,9 @@
                 "courtLevel": "FIRST",
                 "courtName": "대구지방법원",
                 "type": "IMPRISONMENT",
-                "penalty": "징역 5년",
-                "verdict": "업무상 과실이 인정되었습니다.",
-                "isFinal": false,
-                "decidedAt": "2003-08-07"
+                "penalty": "징역형 확정",
+                "verdict": "업무상 과실이 인정되어 유죄가 확정되었습니다.",
+                "isFinal": true
               }
             ]
           },
@@ -334,10 +333,9 @@
                 "courtLevel": "FIRST",
                 "courtName": "대구지방법원",
                 "type": "IMPRISONMENT",
-                "penalty": "징역 4년",
-                "verdict": "업무상 과실이 인정되었습니다.",
-                "isFinal": false,
-                "decidedAt": "2003-08-07"
+                "penalty": "징역형 확정",
+                "verdict": "업무상 과실이 인정되어 유죄가 확정되었습니다.",
+                "isFinal": true
               }
             ]
           }
