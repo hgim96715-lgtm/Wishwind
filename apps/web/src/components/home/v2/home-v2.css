@@ -697,3 +697,5 @@ html:has(.hv2) body { background: transparent; }
 
 .hv2-me { background: color-mix(in oklab, var(--card-solid) 88%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 6px 22px -8px rgb(0 0 0 / 0.35); }
 :root[data-theme="dark"] .hv2-me { background: rgb(22 46 43 / 0.9); }
+:root:not([data-theme="dark"]) .hv2-tabbar, :root:not([data-theme="dark"]) .hv2-me { box-shadow: 0 8px 20px -14px rgb(90 60 30 / 0.28); }
+:root:not([data-theme="dark"]) .hv2-tab[aria-current="page"] { background: color-mix(in oklab, var(--accent) 12%, transparent); }
