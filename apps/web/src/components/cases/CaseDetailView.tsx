@@ -288,15 +288,26 @@ function OverviewPanel({ data, t, locale }: { data: CaseDetail; t: Dictionary; l
     data.victims.length === 0 && data.victimCountNote
       ? data.victimCountNote
       : r.people(data.victims.length);
-  const paragraphs = data.overview?.split(/\n\s*\n/).flatMap((paragraph) => {
-    const sentences = paragraph.trim().match(/[^.!?。！？]+[.!?。！？]+(?:[”’"\']+)?(?=\s|$)|[\s\S]+$/g) ?? [];
-    if (sentences.length < 4) return [paragraph.trim()];
+  const blocks = data.overview?.split(/\n\s*\n/).flatMap((raw) => {
+    const trimmed = raw.trim();
+    const heading = trimmed.match(/^##\s+(.+)\n?/);
+    const body = heading ? trimmed.slice(heading[0].length).trim() : trimmed;
+    const sentences = body.match(/[^.!?。！？]+[.!?。！？]+(?:[”’"\']+)?(?=\s|$)|[\s\S]+$/g) ?? [];
     const groups: string[] = [];
-    for (let i = 0; i < sentences.length; i += 3) {
-      groups.push(sentences.slice(i, i + 3).join(" ").trim());
-    }
-    return groups;
-  }).filter(Boolean);
+    if (sentences.length < 4) groups.push(body);
+    else for (let i = 0; i < sentences.length; i += 3) groups.push(sentences.slice(i, i + 3).join(" ").trim());
+    return groups.filter(Boolean).map((text, i) => ({ heading: i === 0 ? heading?.[1] : undefined, text }));
+  });
+  const FOLD_AT = 3;
+  const folded = blocks && blocks.length > FOLD_AT + 1;
+  const shown = folded ? blocks.slice(0, FOLD_AT) : blocks;
+  const rest = folded ? blocks.slice(FOLD_AT) : [];
+  const renderBlock = (block: { heading?: string; text: string }, index: number) => (
+    <div key={index} className="space-y-2">
+      {block.heading && <h3 className="font-display text-base font-extrabold leading-7 text-foreground sm:text-lg">{block.heading}</h3>}
+      <p className="whitespace-pre-line break-words">{block.text}</p>
+    </div>
+  );
   return (
     <div className="space-y-6">
       {data.summary && <p className="text-base font-medium leading-7 text-foreground sm:text-lg sm:leading-8">{data.summary}</p>}
@@ -321,9 +332,17 @@ function OverviewPanel({ data, t, locale }: { data: CaseDetail; t: Dictionary; l
           <RecordRow label={r.victims} value={victimValue} />
         </dl>
       </figure>
-      {paragraphs && paragraphs.length > 0 && (
+      {shown && shown.length > 0 && (
         <div className="max-w-3xl space-y-4 text-[0.9375rem] leading-8 text-muted sm:text-base sm:leading-8">
-          {paragraphs.map((paragraph, index) => <p key={index} className="whitespace-pre-line break-words">{paragraph}</p>)}
+          {shown.map(renderBlock)}
+          {rest.length > 0 && (
+            <details className="group space-y-4">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-line px-4 py-1.5 text-sm font-semibold text-foreground transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand group-open:hidden [&::-webkit-details-marker]:hidden">
+                {locale === "en" ? "Keep reading" : "이어서 읽기"}
+              </summary>
+              {rest.map((block, index) => renderBlock(block, FOLD_AT + index))}
+            </details>
+          )}
         </div>
       )}
       {data.overviewLinkLabel && data.overviewLinkUrl && (
