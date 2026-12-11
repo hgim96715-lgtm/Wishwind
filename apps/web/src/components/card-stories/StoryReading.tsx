@@ -31,10 +31,10 @@ const URL_RE = /(https?:\/\/[^\s)]+)/g;
 function Paragraph({ text, en }: { text: string; en: boolean }) {
   const parts = text.split(URL_RE);
   return (
-    <p className="whitespace-pre-line text-[0.9375rem] leading-[1.85] text-[#4a4033] break-keep">
+    <p className="story-memo__p whitespace-pre-line text-[0.9375rem] leading-[1.85] text-[#4a4033] break-keep">
       {parts.map((part, i) =>
         /^https?:\/\//.test(part) ? (
-          <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="mx-0.5 inline-flex items-center gap-0.5 rounded-full bg-[#e9dfc9] px-2 py-0.5 align-middle text-xs font-semibold text-[#5a4a33] hover:bg-[#dccfb2]">
+          <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="story-memo__src mx-0.5 inline-flex items-center gap-0.5 rounded-full bg-[#e9dfc9] px-2 py-0.5 align-middle text-xs font-semibold text-[#5a4a33] hover:bg-[#dccfb2]">
             {en ? "Source" : "자료 보기"} <LuArrowUpRight aria-hidden className="size-3" />
           </a>
         ) : (
@@ -68,15 +68,15 @@ export function StoryReading({ body, en = false }: { body: string; en?: boolean 
           const tilt = i % 2 === 0 ? "-rotate-[0.4deg]" : "rotate-[0.5deg]";
           const tape = i % 2 === 0 ? "left-8 -rotate-3" : "right-8 rotate-2";
           return (
-            <li key={i} className={`relative rounded-[5px] bg-[#f7f0e1] px-5 pb-6 pt-7 text-[#3d3428] shadow-[0_18px_34px_-22px_rgb(30_20_10/0.65)] [background-image:linear-gradient(rgb(120_100_70/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.07)_1px,transparent_1px)] [background-size:22px_22px] motion-reduce:rotate-0 sm:px-8 ${tilt}`}>
-              <span aria-hidden className={`absolute -top-2.5 h-5 w-20 rounded-[2px] bg-[#dccaa5]/90 ${tape}`} />
+            <li key={i} className={`story-memo relative rounded-[5px] bg-[#f7f0e1] px-5 pb-6 pt-7 text-[#3d3428] shadow-[0_18px_34px_-22px_rgb(30_20_10/0.65)] [background-image:linear-gradient(rgb(120_100_70/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.07)_1px,transparent_1px)] [background-size:22px_22px] motion-reduce:rotate-0 sm:px-8 ${tilt}`}>
+              <span aria-hidden className={`story-memo__tape absolute -top-2.5 h-5 w-20 rounded-[2px] bg-[#dccaa5]/90 ${tape}`} />
               {sec.question && (
                 <h3 className="flex items-baseline gap-3 font-display text-[1.3rem] font-extrabold leading-snug break-keep">
-                  <span aria-hidden className="shrink-0 text-[1.6rem] leading-none text-[#b4643f]">Q{n}</span>
+                  <span aria-hidden className="story-memo__q shrink-0 text-[1.6rem] leading-none text-[#b4643f]">Q{n}</span>
                   <span className="min-w-0">{sec.question}</span>
                 </h3>
               )}
-              <div className={`space-y-3 ${sec.question ? "mt-4 border-t border-dashed border-[#d5c7a6] pt-4" : ""}`}>
+              <div className={`space-y-3 ${sec.question ? "story-memo__rule mt-4 border-t border-dashed border-[#d5c7a6] pt-4" : ""}`}>
                 {sec.paragraphs.map((p, j) => <Paragraph key={j} text={p} en={en} />)}
               </div>
             </li>

@@ -329,3 +329,18 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 :root[data-theme="dark"] .cs2 .rc-go { background: color-mix(in srgb, var(--k) 18%, #213856); color: color-mix(in srgb, var(--k) 45%, #fff); }
 :root[data-theme="dark"] .cs2-mark { opacity: 0.045; }
 .cs2 .rc-ticket::before, .cs2 .rc-ticket::after { background: var(--card); }
+
+/* 밤 카드뉴스 '글로 함께 읽기' 메모지: 사건 파일과 같은 남색 종이 */
+:root[data-theme="dark"] .story-memo { background-color: #213856; color: #f2f0e8; border: 1px solid rgb(200 210 220 / 0.14); background-image: linear-gradient(rgb(200 210 220 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(200 210 220 / 0.06) 1px, transparent 1px); box-shadow: 0 22px 44px -22px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.04); }
+:root[data-theme="dark"] .story-memo__tape { background: rgb(232 180 138 / 0.38); }
+:root[data-theme="dark"] .story-memo__q { color: #e8b48a; }
+:root[data-theme="dark"] .story-memo__rule { border-color: rgb(200 210 220 / 0.2); }
+:root[data-theme="dark"] .story-memo__p { color: #d6dbe1; }
+:root[data-theme="dark"] .story-memo__src { background: rgb(232 180 138 / 0.16); color: #f0c9a6; }
+:root[data-theme="dark"] .story-memo__src:hover { background: rgb(232 180 138 / 0.26); }
+
+/* 밤 서류철 앞면: 회청색으로 뜨지 않게 한 톤 깊게 */
+:root[data-theme="dark"] .hv2-folder__front { background: linear-gradient(180deg, color-mix(in oklab, var(--tab) 12%, #1f3554), color-mix(in oklab, var(--tab) 8%, #1a2e4a)); border-top-color: rgb(200 210 220 / 0.18); }
+:root[data-theme="dark"] .hv2-folder__body { background: color-mix(in oklab, var(--tab) 8%, #182b45); }
+.pv2-folder .hv2-folder__front { justify-content: center; }
+:root[data-theme="dark"] .pv2-casefile { background: color-mix(in oklab, #e8b48a 10%, #1f3554); }
