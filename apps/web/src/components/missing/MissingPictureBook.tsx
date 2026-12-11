@@ -6,7 +6,8 @@ import { LuArrowRight, LuSearch } from "react-icons/lu";
 import { GARDEN_PATHS, gardenPathOf, type GardenPathKey } from "@/lib/missing/garden-paths";
 import { formatMissingDate, groupByRegion, regionLabel } from "@/lib/missing/regions";
 import type { MissingSummary } from "@/lib/missing/types";
-import { GardenField } from "./GardenField";
+import { GardenIntro } from "./GardenIntro";
+import "./garden-v2.css";
 import { NoPhoto } from "./NoPhoto";
 import { MissingCard } from "./MissingCard";
 import { RegionPicker } from "./RegionPicker";
@@ -56,13 +57,13 @@ function Polaroid({ person, remembered, onRemember, onSelect }: { person: Missin
 }
 
 const MEMORY_KEY = "wishwind-wall-memories-v1";
-/** 카드가 열렸을 때 뒤를 덮는 막과 아이폰 위·아래 막대 색 */
-const VEIL = "#fbf6ea";
+/** 카드가 열렸을 때 뒤를 덮는 막과 아이폰 위·아래 막대 색 (사이트 낮·밤과 같은 바탕) */
+const veilColor = () => (document.documentElement.dataset.theme === "dark" ? "#0e201e" : "#f7f2e9");
 const PAGE = 8;
 
 /**
- * 실종자들의 정원: 수채화 바람개비 들판(첫머리) → 네 갈래 길 고르기 → 폴라로이드 벽.
- * 색은 사이트 전체 .home-scene 토큰을 써서 낮·밤이 다른 방들과 같은 결로 바뀜.
+ * 실종자들의 정원: 첫머리(제목·인원 수·바람개비 들판·오늘의 세 분) → 네 갈래 길 고르기 → 폴라로이드 벽.
+ * 다른 방들과 같은 틀(PageShell)과 색(딥 보태니컬 틸 / 종이 크림)을 씀.
  */
 export function MissingPictureBook() {
   const { t, locale } = useT();
@@ -95,6 +96,7 @@ export function MissingPictureBook() {
     html.dataset.gardenSheet = "1";
     const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
     const before = { bg: html.style.backgroundColor, image: html.style.backgroundImage, metas: metas.map(m => m.content) };
+    const VEIL = veilColor();
     html.style.backgroundColor = VEIL;
     html.style.backgroundImage = "none";
     metas.forEach(m => { m.content = VEIL; });
@@ -130,11 +132,13 @@ export function MissingPictureBook() {
   const flat = shown.flatMap(s => s.rows);
   const nextPerson = flat.length > 1 ? () => { const i = flat.findIndex(p => p.id === lights.selected); lights.select(flat[(i + 1) % flat.length].id); } : undefined;
   const allCount = lights.grouped.reduce((n, s) => n + s.length, 0);
+  const countOf = (key: GardenPathKey) => lights.grouped[GARDEN_PATHS.findIndex((m) => m.key === key)]?.length ?? 0;
+  const pathCounts = { children: countOf("children"), waiting: countOf("waiting"), abroad: countOf("abroad") };
 
   return (
-    <div className="gp garden-theme-scope">
+    <div className="gp">
       <div inert={!!lights.selected}>
-        <GardenField total={allCount} today={today} loading={lights.status === "loading"} onSelect={lights.select} />
+        <GardenIntro total={allCount} counts={pathCounts} today={today} loading={lights.status === "loading"} onSelect={lights.select} />
       </div>
 
       <section id="garden-list" className="gp-inner" inert={!!lights.selected} aria-label={t.garden.listLabel}>

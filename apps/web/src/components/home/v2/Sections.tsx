@@ -84,7 +84,7 @@ export function StoriesAndHelp({ stories, lang }: { stories: HomeData["stories"]
             <span className="hv2-meta block">{en ? "Emergency and support numbers" : "신고·상담 번호를 상황별로 모았어요"}</span>
           </span>
         </Link>
-        <div className="hv2-help__calls md:col-start-3">
+        <div className="hv2-help__calls">
           {CALLS.map((c) => (
             <a key={c.n} href={`tel:${c.n}`} className="hv2-call" style={{ ["--c" as string]: c.c }} aria-label={en ? `${c.en}, call ${c.n}` : `${c.ko} ${c.n} 전화 걸기`}>
               <b>{c.n}</b><span>{en ? c.en : c.ko}</span>

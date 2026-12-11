@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/i18n/Link";
 import Image from "next/image";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
-import { LuArrowRight, LuBookOpen, LuHeart, LuHeartHandshake, LuLock, LuMail, LuShieldCheck } from "react-icons/lu";
+import { LuArrowRight, LuBookOpen, LuHeart, LuHeartHandshake, LuMail, LuShieldCheck } from "react-icons/lu";
 import { PageShell } from "@/components/v2/PageShell";
 import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO, YOUTUBE_URL } from "@/lib/site";
 import { MySettings } from "./MySettings";
@@ -78,18 +78,19 @@ function Avatar() {
 }
 
 function Guest({ en }: { en: boolean }) {
+  // 수사 노트·형량 의견·바람개비는 로그인 없이도 남길 수 있음 (브라우저 익명 ID). 로그인하면 그 기록이 계정으로 합쳐짐
   const perks = en
     ? [
-        ["Case notes", "Answer a case's key questions and leave your own."],
-        ["Sentence views", "Share what you think of a verdict."],
-        ["Pinwheels", "Plant a pinwheel for someone still missing."],
-        ["Any device", "See everything you left, wherever you sign in."],
+        ["Keep your records safe", "Without signing in, what you leave lives only in this browser. Sign in and it's kept in your account."],
+        ["Any device", "Pick up your notes and pinwheels on your phone or computer."],
+        ["Everything in one place", "See your answers, questions, sentence views and pinwheels here."],
+        ["Your own name", "Use a nickname of your own instead of a random wind name."],
       ]
     : [
-        ["수사 노트", "사건의 핵심 질문에 답하고, 궁금한 점을 남겨요."],
-        ["형량 의견", "판결에 대한 내 생각을 남겨요."],
-        ["바람개비", "돌아오길 기다리는 사람에게 바람개비를 꽂아요."],
-        ["어느 기기에서든", "남긴 기록을 휴대폰·컴퓨터 어디서든 모아 봐요."],
+        ["기록 지키기", "로그인 없이 남긴 기록은 이 브라우저에만 있어요. 로그인하면 계정에 안전하게 보관돼요."],
+        ["어느 기기에서든", "휴대폰에서 남긴 수사 노트와 바람개비를 컴퓨터에서도 이어 봐요."],
+        ["한곳에 모아 보기", "내가 남긴 답변·질문·형량 의견·바람개비를 여기서 모아 봐요."],
+        ["내 닉네임", "무작위 바람 이름 대신 내가 정한 닉네임으로 남겨요."],
       ];
   return (
     <>
@@ -98,7 +99,7 @@ function Guest({ en }: { en: boolean }) {
         <div className="min-w-0">
           <p className="hv2-eyebrow">My page</p>
           <h1 id="me-title" className="me-name">{en ? "Welcome, guest" : "반가워요, 손님"}</h1>
-          <p className="me-sub">{en ? "Sign in to keep your records in one place." : "로그인하면 남긴 기록을 한곳에 모아 볼 수 있어요."}</p>
+          <p className="me-sub">{en ? "Notes, sentence views and pinwheels work without signing in. Sign in to keep them." : "수사 노트·형량 의견·바람개비는 로그인 없이도 남길 수 있어요. 로그인하면 그 기록을 계속 간직해요."}</p>
         </div>
         <Link href={en ? "/login?next=/en/me" : "/login?next=/me"} className="hv2-cta me-profile__cta">
           {en ? "Sign in / Join" : "로그인 · 가입하기"} <LuArrowRight aria-hidden />
@@ -106,12 +107,11 @@ function Guest({ en }: { en: boolean }) {
         <p className="me-note">{en ? "Naver · Google · Apple, in one tap. No separate password." : "네이버·구글·Apple로 한 번에. 따로 비밀번호를 만들지 않아요."}</p>
       </section>
       <section className="me-group" aria-labelledby="me-perks">
-        <h2 id="me-perks" className="me-group__h">{en ? "What you can keep" : "로그인하면 할 수 있어요"}</h2>
+        <h2 id="me-perks" className="me-group__h">{en ? "Why sign in" : "로그인하면 좋은 점"}</h2>
         <ul className="me-perks">
           {perks.map(([t, d]) => (
             <li key={t}>
-              <LuLock aria-hidden className="me-perks__i" />
-              <b>{t}</b>
+                            <b>{t}</b>
               <span>{d}</span>
             </li>
           ))}

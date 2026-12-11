@@ -1,0 +1,75 @@
+/* ─────────────────────────────────────────────────────────────
+   실종자들의 정원 (2026-12 사이트 공통 결로 개편)
+   다른 방과 같은 바탕·글꼴·버튼. 폴라로이드와 실종자 카드는 종이 크림 그대로 (사진이 잘 보이게)
+   ───────────────────────────────────────────────────────────── */
+
+/* ── 첫머리 ── */
+.gx-hero { position: relative; display: grid; grid-template-areas: "copy" "field" "today" "down"; padding: 5.5rem 0 1rem; }
+@media (min-width: 900px) {
+  .gx-hero { grid-template-columns: 1fr 1fr; grid-template-areas: "copy field" "today today" "down down"; column-gap: 2rem; padding-top: 7.5rem; align-items: center; }
+}
+.gx-copy { grid-area: copy; }
+.gx-title { margin-top: 0.9rem; font-family: var(--serif-ko); font-weight: 700; font-size: clamp(2.2rem, 10vw, 3.8rem); line-height: 1.18; letter-spacing: -0.03em; word-break: keep-all; }
+.gx-lede { margin-top: 0.9rem; max-width: 28rem; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.75; word-break: keep-all; }
+.gx-stats { margin-top: 1.5rem; }
+.gx-stats .hv2-stat + .hv2-stat { border-left: 1px solid var(--hair); padding-left: 0.85rem; }
+
+/* 바람개비 들판 + 바라몽 */
+.gx-field { grid-area: field; position: relative; height: 15rem; margin: 1.8rem 0 0; }
+@media (min-width: 900px) { .gx-field { height: 22rem; margin: 0; } }
+.gx-field__glow { position: absolute; left: 50%; top: 40%; width: 70%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(246 226 180 / 0.18), transparent); }
+:root:not([data-theme="dark"]) .gx-field__glow { background: radial-gradient(closest-side, rgb(255 246 220 / 0.9), transparent); }
+.gx-field__wind { position: absolute; inset: 10% -6% auto; width: 112%; height: 55%; overflow: visible; }
+.gx-field__wind path { fill: none; stroke: var(--trail); stroke-width: 1.2; stroke-linecap: round; opacity: 0.5; stroke-dasharray: 700; stroke-dashoffset: 700; animation: hv2-draw 3.4s var(--spring) .3s forwards; }
+.gx-hill { position: absolute; left: -6%; right: -6%; bottom: 0; height: 22%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: linear-gradient(180deg, color-mix(in oklab, #a9c9b5 26%, transparent), transparent); }
+:root[data-theme="dark"] .gx-hill { background: linear-gradient(180deg, rgb(169 201 181 / 0.14), transparent); }
+.gx-stick { position: absolute; bottom: 12%; width: 2px; translate: -50% 0; background: linear-gradient(180deg, #d4b886, #a7844f); border-radius: 2px; }
+.gx-stick .gx-pin { position: absolute; left: 50%; top: 0; translate: -50% -50%; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.18)); }
+.gx-pin { animation: hv2-spin 9s linear infinite; }
+.gx-baramong { position: absolute; left: 50%; bottom: 6%; width: 9.5rem; height: auto; translate: -50% 0; object-fit: contain; filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.22)); animation: hv2-bob 6s ease-in-out infinite; }
+@media (min-width: 900px) { .gx-baramong { width: 12rem; } }
+
+/* 오늘 다시 기억할 세 분 */
+.gx-today { grid-area: today; margin-top: 2.2rem; text-align: center; }
+.gx-today__h { font-family: var(--serif-ko); font-weight: 700; font-size: 1.15rem; }
+.gx-today ul { margin-top: 1.2rem; display: flex; justify-content: center; gap: 0.75rem; }
+.gx-today li { flex: 0 1 9.5rem; min-width: 0; }
+.gx-today li:nth-child(1) { rotate: -2.5deg; } .gx-today li:nth-child(2) { rotate: 1deg; translate: 0 -0.4rem; } .gx-today li:nth-child(3) { rotate: 2.5deg; }
+.gx-pol { position: relative; display: flex; flex-direction: column; width: 100%; padding: 6px 6px 9px; border-radius: 3px; background: #fffaf0; color: #3f3a2e; box-shadow: 0 14px 26px -14px rgb(0 0 0 / 0.55), 0 1px 3px rgb(0 0 0 / 0.15); transition: transform .45s var(--spring); }
+.gx-pol:active { transform: scale(0.97); }
+@media (hover: hover) { .gx-pol:hover { transform: translateY(-4px); } }
+.gx-pol__tape { position: absolute; z-index: 1; left: 50%; top: -8px; width: 46px; height: 15px; translate: -50% 0; rotate: -3deg; background: rgb(233 211 158 / 0.85); }
+.gx-pol__photo { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #efe6d2; }
+.gx-pol__photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.12) saturate(.94); }
+.gx-pol strong { margin-top: 0.4rem; font-family: var(--serif-ko); font-size: 0.92rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gx-pol small { font-size: 0.66rem; color: #7a6e58; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gx-pol--skel .gx-pol__photo { animation: gf-pulse 1.4s ease-in-out infinite alternate; }
+.gx-down { grid-area: down; justify-self: center; margin-top: 1.8rem; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+.gx-down svg { animation: hv2-bob 2.4s ease-in-out infinite; }
+
+/* ── 길·검색·폴라로이드 벽: 사이트 공통 결 ── */
+.pv2 .gp-inner { max-width: none; padding: 2rem 0 2rem; }
+.pv2 .gp-paths { margin: 0 -1.25rem; padding: .2rem 1.25rem .6rem; }
+.pv2 .gp-paths button { border-radius: 999px; border: 1px solid var(--hair); background: var(--card); color: var(--ink-soft); }
+.pv2 .gp-paths button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pv2 .gp-paths button[aria-pressed="true"] small { color: color-mix(in oklab, var(--bg) 70%, transparent); }
+.pv2 .gp-search, .pv2 .gp .region-trigger { border-radius: 10px; border: 1px solid var(--hair); background: var(--card); color: var(--ink-soft); }
+.pv2 .gp-search input { color: var(--ink); }
+.pv2 .gp-lane h2 { font-family: var(--serif-ko); font-weight: 700; color: var(--ink); }
+.pv2 .gp-lane header p, .pv2 .gp-lane header span { color: var(--ink-soft); }
+:root[data-theme="dark"] .pv2 .gp-card { background: #f6eed9; box-shadow: 0 16px 28px -16px rgb(0 0 0 / .6), 0 1px 3px rgb(0 0 0 / .2); }
+.pv2 .gp-actions button { border-radius: 8px; }
+.pv2 .gp-remember { border-color: #e2cf9f; background: #f8ecc9; color: #5a4522; }
+.pv2 .gp-detail { border-color: #c9bfa8; background: transparent; color: #3f3a2e; }
+.pv2 .gp-more { border-radius: 8px; border: 1px solid color-mix(in oklab, var(--ink) 45%, transparent); background: transparent; color: var(--ink); }
+.pv2 .gp-call { border-radius: 1.2rem; border: 1px solid var(--hair); background: var(--card); }
+.pv2 .gp-call p:first-child { font-family: var(--serif-ko); font-weight: 700; color: var(--ink); }
+.pv2 .gp-call p { color: var(--ink-soft); }
+.pv2 .gp-empty { color: var(--ink-soft); }
+:root[data-theme="dark"] .gp-veil { background: rgb(14 32 30 / .88); }
+:root[data-theme="dark"] .mc-sheet { box-shadow: 0 -12px 40px -10px rgb(0 0 0 / .6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-pin, .gx-baramong, .gx-down svg, .gx-field__wind path { animation: none !important; }
+  .gx-field__wind path { stroke-dashoffset: 0; }
+}

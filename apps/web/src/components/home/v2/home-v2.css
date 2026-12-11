@@ -106,9 +106,9 @@
     linear-gradient(180deg, #0e201e 0%, #132a27 50%, #162e2b 100%);
 }
 :root[data-theme="dark"] .hv2::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .75 0 0 0 0 .7 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
-  background-size: 600px;
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: soft-light; background-repeat: no-repeat; background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1600' preserveAspectRatio='xMidYMid slice'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .75 0 0 0 0 .7 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-size: cover;
 }
 
 /* 맨 끝에서 더 당겨 내려도(트랙패드·휴대폰 튕김) 바닥 밖 빈 화면이 보이지 않게: 튕김을 끄고, 혹시 보여도 바탕 끝 색과 같게 */
@@ -202,7 +202,7 @@ html:has(.hv2) body { background: transparent; }
 
 /* ── 바람의 길 ── */
 .hv2-flow { position: relative; }
-.hv2-trail { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+.hv2-trail { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 22rem), transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 22rem), transparent 100%); }
 .hv2-trail path { fill: none; stroke: var(--trail); stroke-width: 1.4; stroke-linecap: round; opacity: 0.55; }
 .hv2-trail .hv2-trail__ghost { stroke-dasharray: 2 7; opacity: 0.22; }
 
@@ -288,7 +288,7 @@ html:has(.hv2) body { background: transparent; }
 .hv2-feed__live::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; animation: hv2-breathe 2.4s ease-in-out infinite; }
 
 /* 둘러보기: 엇갈린 서류철 카드 + 점선 화살표 */
-.hv2-way { margin: 2rem auto 0; max-width: 40rem; display: grid; }
+.hv2-way { margin: 2rem auto 0; width: 100%; max-width: 44rem; display: grid; }
 .hv2-way__item { position: relative; display: grid; }
 .hv2-way__item[data-side="l"] { padding-right: 9%; }
 .hv2-way__item[data-side="r"] { padding-left: 9%; }
@@ -405,13 +405,13 @@ html:has(.hv2) body { background: transparent; }
 .hv2-story__t { margin-top: 0.6rem; font-family: var(--serif-ko); font-weight: 700; font-size: 0.95rem; line-height: 1.4; word-break: keep-all; }
 
 .hv2-help { margin-top: 3.5rem; border-radius: 1.5rem; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-1); padding: 1.3rem; display: grid; gap: 1rem; }
-@media (min-width: 768px) { .hv2-help { grid-template-columns: auto 1fr auto; align-items: center; padding: 1.5rem 1.8rem; } }
+@media (min-width: 768px) { .hv2-help { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; padding: 1.5rem 1.8rem; } }
 .hv2-help__calls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
-.hv2-call { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 4rem; border-radius: 1rem; border: 1px solid var(--hair); background: color-mix(in oklab, var(--c) 10%, var(--card)); transition: transform .45s var(--spring); }
+.hv2-call { display: flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 3rem; padding: 0 0.9rem; border-radius: 10px; border: 1px solid color-mix(in oklab, var(--c) 35%, var(--hair)); background: color-mix(in oklab, var(--c) 8%, transparent); transition: transform .45s var(--spring); }
 .hv2-call:active { transform: scale(0.95); }
-.hv2-call b { font-size: 1.25rem; font-variant-numeric: tabular-nums; color: var(--c); }
+.hv2-call b { font-family: var(--serif-en); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c); }
 :root[data-theme="dark"] .hv2-call b { color: color-mix(in oklab, var(--c) 55%, #fff); }
-.hv2-call span { font-size: 0.72rem; color: var(--ink-soft); }
+.hv2-call span { font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
 
 /* ── 푸터 ── */
 .hv2-foot { margin-top: 4rem; padding: 2rem 0 calc(6.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; font-size: 0.85rem; color: var(--ink-soft); }

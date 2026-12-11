@@ -33,12 +33,17 @@ export function WindTrail() {
         pts.push([w * side, r.top - box.top + Math.min(40, r.height / 2)]);
       });
       if (pts.length < 2) return;
+      // 마지막 카드 옆에서 뚝 끊기지 않게: 가운데 아래로 흘러가며 작은 소용돌이로 맺고, CSS가 끝을 흐리게 지움
+      const ly = pts[pts.length - 1][1];
+      const endY = Math.min(h - 8, ly + 260);
+      pts.push([w * 0.5, endY]);
       let d = `M${pts[0][0]},${pts[0][1]}`;
       for (let i = 1; i < pts.length; i++) {
         const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
         const my = (y1 - y0) * 0.55;
         d += ` C${x0},${y0 + my} ${x1},${y1 - my} ${x1},${y1}`;
       }
+      d += ` c 30 10 46 -14 30 -28 c -12 -10 -28 0 -18 12`;
       p.setAttribute("d", d); g.setAttribute("d", d);
       len = p.getTotalLength();
       p.style.strokeDasharray = `${len}`;

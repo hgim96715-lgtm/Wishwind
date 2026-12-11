@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
+import { PageShell } from "@/components/v2/PageShell";
 import { MissingPictureBook } from "@/components/missing/MissingPictureBook";
 import { getMissing } from "@/lib/missing/api";
 import { formatMissingDate } from "@/lib/missing/regions";
@@ -45,13 +45,10 @@ export async function generateMetadata({ searchParams }: PageProps<"/[locale]/mi
 
 export default function MissingPage() {
   return (
-    <div className="home-scene flex flex-1 flex-col">
-      <main className="relative w-full flex-1">
-        <MobileSiteHeader overlay />
-        <MissingPictureBook />
-        <Suspense fallback={null}><RequestMetadata /></Suspense>
-      </main>
-    </div>
+    <PageShell room="missing">
+      <MissingPictureBook />
+      <Suspense fallback={null}><RequestMetadata /></Suspense>
+    </PageShell>
   );
 }
 
