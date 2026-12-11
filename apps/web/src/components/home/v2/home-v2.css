@@ -95,16 +95,18 @@
 /* 낮 바탕: 따뜻한 종이 위에 피치·세이지·스카이 물감이 번진 얼룩 */
 :root:not([data-theme="dark"]) .hv2 {
   background:
-    radial-gradient(34rem 24rem at 82% 18%, rgb(233 178 156 / 0.26), transparent 65%),
-    radial-gradient(30rem 22rem at 8% 12%, rgb(183 207 184 / 0.28), transparent 62%),
-    radial-gradient(36rem 26rem at 18% 58%, rgb(188 203 220 / 0.24), transparent 64%),
-    radial-gradient(32rem 24rem at 92% 74%, rgb(241 226 184 / 0.32), transparent 62%),
-    radial-gradient(28rem 20rem at 55% 96%, rgb(233 178 156 / 0.18), transparent 66%),
-    linear-gradient(180deg, #f7f2e9 0%, #f3ecdf 100%);
+    radial-gradient(30rem 22rem at 86% 14%, rgb(232 170 146 / 0.55), transparent 68%),
+    radial-gradient(26rem 20rem at 6% 10%, rgb(170 202 172 / 0.55), transparent 66%),
+    radial-gradient(34rem 24rem at 14% 52%, rgb(178 198 222 / 0.5), transparent 66%),
+    radial-gradient(30rem 22rem at 94% 62%, rgb(240 218 160 / 0.6), transparent 64%),
+    radial-gradient(28rem 20rem at 40% 88%, rgb(232 170 146 / 0.4), transparent 66%),
+    radial-gradient(30rem 22rem at 78% 108%, rgb(170 202 172 / 0.45), transparent 66%),
+    linear-gradient(180deg, #f7f1e6 0%, #f2eadb 100%);
 }
+/* 물감이 마르며 생긴 얼룩진 가장자리 + 종이 결 (화면에 고정된 한 장) */
 :root:not([data-theme="dark"]) .hv2::before {
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; background-repeat: no-repeat; background-position: center; background-size: cover;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1600' preserveAspectRatio='xMidYMid slice'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .62 0 0 0 0 .48 0 0 0 1.3 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.45; background-repeat: no-repeat; background-position: center; background-size: cover;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1600' preserveAspectRatio='xMidYMid slice'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .8 0 0 0 0 .72 0 0 0 1.6 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
 }
 /* 밤 바탕: 깊은 청록 위에 물감이 고이고 번진 얼룩 */
 :root[data-theme="dark"] .hv2 {
