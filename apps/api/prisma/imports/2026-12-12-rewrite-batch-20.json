@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "zhu-ling-thallium-poisoning",
+      "content": {
+        "title": "칭화대 주링 탈륨 중독 사건",
+        "summary": "1994년 말 중국 베이징 칭화대학교 화학과 학생 주링이 원인 모를 증상에 시달리다 탈륨 중독으로 밝혀진 사건으로, 누가 독극물을 썼는지 끝내 밝혀지지 않았고 주링은 2023년 50살로 세상을 떠났습니다",
+        "overview": "## 원인 모를 통증\n1994년 말, 칭화대학교 화학과 학생 주링은 복통과 손발 통증, 탈모 같은 증상을 호소하기 시작했습니다. 처음에는 흔한 병으로 여겨졌지만 증상은 좀처럼 나아지지 않았고, 1995년 초 다시 급격히 나빠져 생명이 위독한 상태에 이르렀습니다. 병원은 끝내 원인을 찾지 못했습니다.\n\n## 인터넷에 띄운 도움 요청\n그때 동창들이 당시 막 퍼지기 시작한 인터넷에 주링의 증상을 영어로 올려 전 세계 의사들에게 도움을 청했습니다. 중국에서 인터넷이 일반인에게 열린 지 얼마 되지 않은 때였습니다. 여러 나라에서 답변이 왔고, 다수가 탈륨 중독을 가리켰습니다. 이후 검사에서 치사량을 넘는 탈륨이 확인되었습니다.\n\n## 누가, 왜\n탈륨은 일반인이 쉽게 구할 수 없는 독극물이어서 누군가 일부러 썼다는 의심이 일었습니다. 그러나 베이징 경찰은 1998년 8월 직접 증거를 확보할 수 없다는 이유로 수사를 마무리했습니다. 범인으로 특정된 사람은 없었고, 이 사건은 중국 대학에서 일어난 여러 탈륨 투독 사건 가운데 유일하게 해결되지 않은 사건으로 남았습니다.\n\n## 남겨진 삶\n주링은 목숨은 건졌지만 뇌와 신경에 큰 손상을 입어 시력과 운동 능력을 잃었고, 부모의 돌봄을 받으며 지냈습니다. 그리고 28년이 넘는 세월이 흐른 2023년 12월 22일 50세의 나이로 세상을 떠났습니다. 이 사건은 중국에서 인터넷을 통한 의료 도움 요청의 사례로도, 끝내 가려지지 않은 투독 사건으로도 기억됩니다.",
+        "victimCountNote": "1명 중독 (장기 후유증 뒤 2023년 사망)",
+        "country": "OTHER",
+        "category": "OTHER",
+        "status": "UNSOLVED",
+        "location": "중국 베이징시 하이뎬구 칭화대학교",
+        "occurredAt": "1994-12-01",
+        "occurredAtPrecision": "MONTH",
+        "timeline": [
+          {
+            "occurredAt": "1994-12-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "처음 증상이 나타남",
+            "description": "복통과 탈모 같은 증상이 시작되었습니다."
+          },
+          {
+            "occurredAt": "1995-03-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "증상 재발, 위독해짐",
+            "description": "증상이 급격히 나빠져 생명이 위독해졌습니다."
+          },
+          {
+            "occurredAt": "1995-04-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "인터넷 도움 요청 뒤 탈륨 중독 확인",
+            "description": "동창들이 인터넷에 도움을 청했고 검사에서 치사량을 넘는 탈륨이 확인되었습니다."
+          },
+          {
+            "occurredAt": "1998-08-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "베이징 경찰, 증거 부족으로 수사 종결",
+            "description": "직접 증거를 확보하지 못해 수사를 마무리했습니다."
+          },
+          {
+            "occurredAt": "2023-12-22",
+            "occurredAtPrecision": "DAY",
+            "title": "주링 사망 (50세)",
+            "description": "중독 뒤 28년 넘게 후유증을 안고 지내다 세상을 떠났습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "주링",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "칭화대학교 화학과 학생이었고, 중독 뒤 28년 넘게 심한 후유증을 안고 지냈습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "탈륨은 어떻게 주링의 몸에 들어갔을까요?"
+          },
+          {
+            "question": "1998년 수사 종결 뒤에도 추가 수사가 가능했을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Zhu_Ling",
+          "title": "Zhu Ling",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "matsumoto-sarin-attack",
+      "content": {
+        "title": "마쓰모토 사린 사건",
+        "summary": "1994년 6월 27일 밤 일본 나가노현 마쓰모토시 주택가에 옴진리교가 신경가스 사린을 뿌려 8명이 숨진 사건으로, 처음 신고한 주민이 범인으로 몰린 일로도 알려져 있습니다",
+        "overview": "## 6월 27일 밤\n1994년 6월 27일 밤 10시를 넘긴 시각, 일본 나가노현 마쓰모토시의 조용한 주택가에 정체 모를 가스가 퍼졌습니다. 주민들은 갑자기 눈이 아프고 숨이 막히고 구토를 했으며, 풀이 시들고 연못의 물고기와 개가 죽어 갔습니다. 이날 밤 7명이 숨졌고 수백 명이 쓰러졌습니다. 평시에 민간인을 상대로 신경가스를 쓴 최초의 테러였습니다.\n\n## 범인으로 몰린 신고자\n경찰은 이튿날 가장 먼저 119에 신고했던 주민 고노 요시유키 씨의 집을 수색했습니다. 그의 아내는 중태에 빠져 있었고, 고노 씨 자신도 피해자였지만 일부 언론은 그를 사실상 범인처럼 보도했습니다. 그는 오랫동안 의심의 눈초리 속에서 살아야 했습니다.\n\n## 지하철에서 드러난 진실\n1995년 3월 20일 도쿄 지하철 사린 테러가 일어나고, 옴진리교 신도들이 마쓰모토 사건도 교단이 벌였다고 진술하면서 진상이 드러났습니다. 교단은 마쓰모토에서 진행되던 교단 관련 민사 재판의 판사들을 노리고 사린을 뿌린 것으로 조사되었습니다. 고노 씨의 혐의는 그제야 풀렸습니다.\n\n## 교주의 사형과 여덟 번째 희생자\n교주 아사하라 쇼코는 마쓰모토·도쿄 지하철 사건 등 13개 사건으로 기소되어 2004년 사형을 선고받았고, 2006년 9월 15일 일본 최고재판소가 특별항고를 기각해 사형이 확정되었습니다. 형은 2018년 집행되었습니다. 의식이 돌아오지 않던 고노 씨의 아내는 14년 만인 2008년 숨졌고, 희생자는 8명이 되었습니다. 이 사건은 수사 초기 보도가 무고한 사람에게 얼마나 큰 상처를 줄 수 있는지를 보여 준 사례로 남았습니다.",
+        "victimCountNote": "8명 사망, 수백 명 부상",
+        "country": "JP",
+        "category": "TERROR",
+        "status": "SOLVED",
+        "location": "일본 나가노현 마쓰모토시 주택가",
+        "occurredAt": "1994-06-27",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1994-06-27",
+            "occurredAtPrecision": "DAY",
+            "title": "주택가에 사린 살포",
+            "description": "밤사이 주택가에 사린이 퍼져 7명이 숨졌습니다."
+          },
+          {
+            "occurredAt": "1994-06-28",
+            "occurredAtPrecision": "DAY",
+            "title": "신고한 주민 가택 수색",
+            "description": "경찰이 처음 신고한 주민의 집을 수색했고, 언론은 그를 유력 용의자처럼 보도했습니다."
+          },
+          {
+            "occurredAt": "1995-03-20",
+            "occurredAtPrecision": "DAY",
+            "title": "도쿄 지하철 사린 테러",
+            "description": "이후 수사에서 신도들이 마쓰모토 사건도 교단 소행이라고 진술했습니다."
+          },
+          {
+            "occurredAt": "2006-09-15",
+            "occurredAtPrecision": "DAY",
+            "title": "교주 사형 확정",
+            "description": "일본 최고재판소가 특별항고를 기각해 교주의 사형이 확정되었습니다."
+          },
+          {
+            "occurredAt": "2008-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "여덟 번째 희생자",
+            "description": "14년 동안 의식이 없던 고노 씨의 아내가 숨졌습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "마쓰모토 주민 등 8명",
+            "gender": "UNKNOWN",
+            "status": "DECEASED",
+            "description": "주택가 주민과 인근에 머물던 사람들이 숨졌습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "name": "아사하라 쇼코 (본명 마쓰모토 지즈오)",
+            "status": "CONVICTED",
+            "charges": "마쓰모토·도쿄 지하철 사린 사건 등 13개 사건 살인 등",
+            "description": "옴진리교 교주였습니다.",
+            "sentences": [
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "일본 최고재판소",
+                "type": "DEATH",
+                "penalty": "사형 확정 (2018년 집행)",
+                "verdict": "2006년 9월 15일 특별항고가 기각되어 사형이 확정되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2006-09-15"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "수사 초기 보도는 어떤 기준을 지켜야 했을까요?"
+          },
+          {
+            "question": "교단은 왜 판사를 표적으로 삼았을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2006-09-15"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Matsumoto_incident",
+          "title": "Matsumoto incident",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "rachel-nickell-killing",
+      "content": {
+        "title": "레이철 니켈 살해 사건",
+        "summary": "1992년 영국 런던 윔블던 커먼에서 두 살 아들과 산책하던 레이철 니켈이 숨진 사건입니다. 처음 기소된 남성은 무죄로 풀려났고, 16년 뒤 DNA로 로버트 내퍼가 밝혀져 2008년 과실치사 유죄를 인정했습니다",
+        "overview": "## 윔블던 커먼의 아침\n1992년 7월 15일 오전, 23세 레이철 니켈은 두 살 아들 알렉스와 개를 데리고 런던 남서부 윔블던 커먼을 걷고 있었습니다. 그곳에서 그는 칼에 수십 차례 찔려 숨졌고, 어린 아들은 어머니의 시신 곁에서 발견되었습니다. 대낮 공원에서 벌어진 일이라 영국 사회는 큰 충격에 빠졌습니다.\n\n## 잘못 겨눈 수사\n런던경찰청은 현장 근처에 살던 콜린 스태그를 용의자로 보았습니다. 경찰은 위장 여성 경찰관을 내세워 그의 자백을 끌어내려는 함정 수사를 벌였고 스태그를 기소했지만, 1994년 9월 재판관은 증거가 부당하게 수집됐다며 사건을 기각했습니다. 스태그는 풀려났지만 이후에도 오랫동안 의심의 시선 속에 살아야 했습니다.\n\n## DNA가 가리킨 사람\n재조사에서 새 기술로 확보한 DNA가 로버트 내퍼를 가리켰습니다. 내퍼는 1993년 런던 플럼스테드에서 다른 모녀를 살해한 혐의로 이미 브로드무어 병원에 수용되어 있었습니다. 2008년 12월 18일 중앙형사법원(올드 베일리)에서 내퍼는 한정책임능력을 이유로 과실치사를 인정했고, 법원은 브로드무어 병원 무기한 수용을 명령했습니다.\n\n## 사과\n런던경찰청은 유족과 처음 기소되었던 남성에게 사과했습니다. 이 사건은 위장 수사와 용의자 프로파일링에 지나치게 의존한 수사가 얼마나 위험한지, 그리고 DNA 재감정이 미제 사건을 어떻게 바꾸는지를 함께 보여 준 사례로 남았습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "GB",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "영국 잉글랜드 런던 윔블던 커먼",
+        "occurredAt": "1992-07-15",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1992-07-15",
+            "occurredAtPrecision": "DAY",
+            "title": "윔블던 커먼에서 사건 발생",
+            "description": "두 살 아들과 산책하던 중 공격을 받아 숨졌습니다."
+          },
+          {
+            "occurredAt": "1994-09-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "처음 기소된 남성 사건 기각, 석방",
+            "description": "재판부가 함정 수사로 얻은 증거를 문제 삼아 사건을 기각했습니다."
+          },
+          {
+            "occurredAt": "2007-11-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "DNA 재감정 뒤 살인 혐의 기소",
+            "description": "새로 확보한 DNA가 내퍼를 가리켜 기소되었습니다."
+          },
+          {
+            "occurredAt": "2008-12-18",
+            "occurredAtPrecision": "DAY",
+            "title": "올드 베일리에서 과실치사 인정, 무기한 병원 수용 명령",
+            "description": "한정책임능력을 이유로 과실치사를 인정하고 브로드무어 병원 수용이 명령되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "레이철 니켈",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "두 살 아들과 산책하던 중 숨졌습니다.",
+            "age": 23
+          }
+        ],
+        "suspects": [
+          {
+            "name": "로버트 내퍼",
+            "status": "CONVICTED",
+            "charges": "과실치사 (한정책임능력)",
+            "description": "1993년 다른 모녀 살인으로 이미 브로드무어 병원에 수용되어 있었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "중앙형사법원 (올드 베일리)",
+                "type": "OTHER",
+                "penalty": "브로드무어 병원 무기한 수용 명령",
+                "verdict": "2008년 12월 18일 과실치사를 인정했습니다.",
+                "isFinal": true,
+                "decidedAt": "2008-12-18"
+              }
+            ]
+          },
+          {
+            "alias": "처음 기소된 남성",
+            "status": "ACQUITTED",
+            "charges": "혐의 없음",
+            "description": "1994년 법원이 증거를 배제해 사건을 기각했고 뒤에 경찰이 사과했습니다.",
+            "sentences": []
+          }
+        ],
+        "questions": [
+          {
+            "question": "함정 수사는 어디까지 허용되어야 할까요?"
+          },
+          {
+            "question": "한정책임능력 인정은 피해 가족에게 어떤 의미일까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2008-12-18"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Murder_of_Rachel_Nickell",
+          "title": "Murder of Rachel Nickell",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "jaycee-dugard-kidnapping",
+      "content": {
+        "title": "제이시 듀가드 납치 감금 사건",
+        "summary": "1991년 미국 캘리포니아에서 등굣길의 11세 제이시 듀가드가 납치돼 18년 동안 감금됐다가 2009년 발견된 사건입니다. 가해 부부는 2011년 각각 431년~종신형과 36년~종신형을 선고받았습니다",
+        "overview": "## 버스 정류장에서\n1991년 6월 10일 아침, 캘리포니아주 사우스레이크타호에서 11세 제이시 듀가드는 스쿨버스를 기다리며 걷고 있었습니다. 지나던 차가 멈췄고, 제이시는 그대로 차에 태워져 사라졌습니다. 가족은 오랫동안 아이를 찾아 헤맸지만 어떤 단서도 나오지 않았습니다.\n\n## 뒤뜰의 18년\n제이시는 400km가량 떨어진 앤티오크의 필립 가리도와 낸시 가리도 부부 집 뒤뜰에 숨겨져 지냈습니다. 천막과 판잣집에서 살았고, 그 사이 두 딸을 낳았습니다. 가리도는 과거 성범죄로 가석방 감독을 받고 있었지만 감독관들은 뒤뜰의 존재를 알아채지 못했습니다.\n\n## 대학 캠퍼스에서 풀린 의문\n2009년 8월 필립 가리도가 두 딸을 데리고 UC 버클리 캠퍼스를 찾아 행사 허가를 문의했습니다. 대학 담당자가 그의 태도를 이상하게 여겨 가석방 담당 기관에 알렸고, 8월 26일 가석방 사무소에서 조사를 받던 중 제이시의 신원이 확인되어 18년 만에 구출되었습니다.\n\n## 재판과 배상\n가리도 부부는 2011년 4월 유죄를 인정했고, 6월 2일 엘도라도 카운티 법원은 필립 가리도에게 431년~종신형, 낸시 가리도에게 36년~종신형을 선고했습니다. 듀가드는 이후 가석방 감독 소홀을 이유로 캘리포니아주와 연방 정부에서 배상과 합의를 받았고, 회고록과 재단 활동으로 피해자 지원에 나섰습니다.",
+        "victimCountNote": "1명 (18년 감금 뒤 구출)",
+        "country": "US",
+        "category": "KIDNAPPING",
+        "status": "SOLVED",
+        "location": "미국 캘리포니아주 사우스레이크타호 (납치), 앤티오크 (감금)",
+        "occurredAt": "1991-06-10",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1991-06-10",
+            "occurredAtPrecision": "DAY",
+            "title": "등굣길 버스 정류장 근처에서 납치",
+            "description": "스쿨버스를 기다리던 중 차에 태워져 사라졌습니다."
+          },
+          {
+            "occurredAt": "2009-08-26",
+            "occurredAtPrecision": "DAY",
+            "title": "가석방 사무소에서 신원 확인, 구출",
+            "description": "18년 만에 신원이 확인되어 구출되었습니다."
+          },
+          {
+            "occurredAt": "2011-04-28",
+            "occurredAtPrecision": "DAY",
+            "title": "가리도 부부 유죄 인정",
+            "description": "납치 등 혐의를 인정했습니다."
+          },
+          {
+            "occurredAt": "2011-06-02",
+            "occurredAtPrecision": "DAY",
+            "title": "엘도라도 카운티 법원 선고",
+            "description": "필립 가리도에게 431년~종신형, 낸시 가리도에게 36년~종신형이 선고되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "제이시 듀가드",
+            "gender": "FEMALE",
+            "status": "FOUND_ALIVE",
+            "description": "18년 동안 감금되었다가 2009년 구출되었습니다.",
+            "age": 11
+          }
+        ],
+        "suspects": [
+          {
+            "name": "필립 가리도",
+            "status": "CONVICTED",
+            "charges": "납치, 강간 등",
+            "description": "이전 성범죄로 가석방 감독을 받고 있었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "엘도라도 카운티 법원",
+                "type": "IMPRISONMENT",
+                "penalty": "431년~종신형",
+                "verdict": "2011년 6월 2일 선고되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2011-06-02"
+              }
+            ]
+          },
+          {
+            "name": "낸시 가리도",
+            "status": "CONVICTED",
+            "charges": "납치 등",
+            "description": "남편과 함께 범행에 가담했습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "엘도라도 카운티 법원",
+                "type": "IMPRISONMENT",
+                "penalty": "36년~종신형",
+                "verdict": "2011년 6월 2일 선고되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2011-06-02"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "가석방 감독은 왜 뒤뜰을 찾아내지 못했을까요?"
+          },
+          {
+            "question": "실종 아동 수사는 18년 동안 어떤 단서를 놓쳤을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2011-06-02"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Kidnapping_of_Jaycee_Dugard",
+          "title": "Kidnapping of Jaycee Dugard",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "ashikaga-wrongful-conviction",
+      "content": {
+        "title": "아시카가 사건",
+        "summary": "1990년 일본 도치기현 아시카가시에서 4세 여아가 숨진 채 발견된 사건입니다. 무기징역이 확정됐던 남성이 DNA 재감정으로 2010년 재심 무죄를 받았고, 진범은 밝혀지지 않았습니다",
+        "overview": "## 파친코 가게 주차장에서\n1990년 5월 12일, 도치기현 아시카가시의 파친코 가게에서 아버지와 함께 갔던 네 살 여자아이가 주차장에서 사라졌습니다. 아이는 이튿날 근처 와타라세강 강변에서 숨진 채 발견되었습니다. 인근 지역에서는 비슷한 여아 살해·실종 사건이 이어져 있었습니다.\n\n## 한 남성의 체포\n경찰은 1991년 12월 당시 초기 DNA 감정과 자백을 근거로 한 남성을 체포했습니다. 그가 바로 스가야 도시카즈 씨입니다. 그는 재판 과정에서 자백을 뒤집었지만 무기징역이 2000년 7월 최고재판소 상고 기각으로 확정되었습니다.\n\n## 재감정과 석방\n2009년 새로운 방식의 DNA 재감정에서 현장 증거의 DNA가 스가야 씨와 일치하지 않는다는 결과가 나왔습니다. 그는 6월 4일 17년 반 만에 석방되었고, 2010년 3월 26일 우쓰노미야 지방재판소 재심에서 무죄가 선고되었습니다. 재판부는 자백이 강압적인 조사에서 나왔다고 지적했고, 검찰은 항소하지 않았습니다.\n\n## 남은 숙제\n공소시효가 지나 진범은 처벌할 수 없게 되었고, 아이를 잃은 가족은 진실을 알 길이 막혔습니다. 이 사건은 일본에서 조사 과정의 전면 녹화와 DNA 감정의 신뢰성을 논의하는 계기가 되었고, 스가야 씨는 이후 형사보상을 받았습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "JP",
+        "category": "MURDER",
+        "status": "UNSOLVED",
+        "location": "일본 도치기현 아시카가시",
+        "occurredAt": "1990-05-12",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1990-05-12",
+            "occurredAtPrecision": "DAY",
+            "title": "4세 여아 실종",
+            "description": "아버지와 함께 간 파친코 가게 주차장에서 아이가 사라졌습니다."
+          },
+          {
+            "occurredAt": "1991-12-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "남성 체포",
+            "description": "경찰이 초기 DNA 감정과 자백을 근거로 한 남성을 체포했습니다."
+          },
+          {
+            "occurredAt": "2000-07-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "무기징역 확정",
+            "description": "최고재판소가 상고를 기각해 무기징역이 확정되었습니다."
+          },
+          {
+            "occurredAt": "2009-06-04",
+            "occurredAtPrecision": "DAY",
+            "title": "DNA 재감정 뒤 석방",
+            "description": "재감정에서 DNA가 일치하지 않아 남성이 석방되었습니다."
+          },
+          {
+            "occurredAt": "2010-03-26",
+            "occurredAtPrecision": "DAY",
+            "title": "재심 무죄",
+            "description": "우쓰노미야 지방재판소가 재심에서 무죄를 선고했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "4세 여아",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "아버지와 함께 파친코 가게에 갔다가 사라져 이튿날 숨진 채 발견되었습니다.",
+            "age": 4
+          }
+        ],
+        "suspects": [
+          {
+            "alias": "누명을 썼던 남성",
+            "status": "ACQUITTED",
+            "charges": "살인 등 (재심 무죄)",
+            "description": "17년 반 동안 복역한 뒤 재심에서 무죄를 받았고, 이후 형사보상을 받았습니다.",
+            "sentences": []
+          }
+        ],
+        "questions": [
+          {
+            "question": "강압적 조사는 어떻게 막을 수 있을까요?"
+          },
+          {
+            "question": "DNA 감정의 한계는 재판에서 어떻게 다뤄져야 했을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ashikaga_incident",
+          "title": "Ashikaga incident",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
