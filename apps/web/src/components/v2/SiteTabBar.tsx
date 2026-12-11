@@ -27,6 +27,7 @@ export function SiteTabBar() {
   const path = stripLocale(usePathname());
   const { locale } = useT();
   const en = locale === "en";
+  const meOn = path === "/me" || path === "/login";
   if (path.startsWith("/admin")) return null;
   return (
     <>
