@@ -517,3 +517,7 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .story-memo__tape, .cq-tape, .record-card > span[aria-hidden] { display: none !important; }
 .story-memo, .record-card, .cq-card { background-image: none !important; rotate: none !important; transform: none !important; border-radius: 1rem !important; border: 1px solid var(--hair); box-shadow: 0 10px 22px -18px rgb(40 25 10 / .4) !important; }
 :root[data-theme="dark"] .story-memo, :root[data-theme="dark"] .cs2 .record-card, :root[data-theme="dark"] .cs2 .cq-card { box-shadow: none !important; }
+
+.case-changed--flat { margin-top: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.case-changed--flat .case-changed__list { margin-top: 0; }
+.case-changed__desc { flex-basis: 100%; font-size: 0.875rem; line-height: 1.7; color: var(--muted, var(--ink-soft)); }

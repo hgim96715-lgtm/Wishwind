@@ -230,7 +230,7 @@ export const en: typeof ko = {
     loadingFile: "Loading the case file",
     toc: "Case file contents",
     chapter: (n: number) => `Part ${n}`,
-    tabs: { overview: "Overview", timeline: "Timeline", people: "People & leads", questions: "Key question", related: "Related" },
+    tabs: { overview: "Overview", timeline: "Timeline", people: "People & leads", questions: "Key question", related: "Related", changed: "Changes" },
     seenOnScreen: "The case you saw on screen",
     coveredCase: "The case it covered",
     todayFile: "Today's case file",

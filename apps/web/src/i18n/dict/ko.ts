@@ -233,7 +233,7 @@ export const ko = {
     loadingFile: "사건 파일을 불러오는 중",
     toc: "사건 파일 목차",
     chapter: (n: number) => `${n}장`,
-    tabs: { overview: "개요", timeline: "타임라인", people: "인물·정황", questions: "핵심질문", related: "관련 콘텐츠" },
+    tabs: { overview: "개요", timeline: "타임라인", people: "인물·정황", questions: "핵심질문", related: "관련 콘텐츠", changed: "바뀐 것" },
     seenOnScreen: "영상으로 먼저 본 그 사건",
     coveredCase: "이 작품이 다룬 사건",
     todayFile: "오늘의 사건 파일",

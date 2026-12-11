@@ -91,6 +91,12 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       count: relatedCount,
       panel: <RelatedPanel data={data} locale={locale} />,
     },
+    (data.changes?.length ?? 0) > 0 && {
+      id: "changes",
+      label: c$.tabs.changed,
+      count: data.changes!.length,
+      panel: <CaseChanges items={data.changes!} caseSlug={data.slug} locale={locale} flat />,
+    },
   ] as (CaseTab | false)[]).filter((tab): tab is CaseTab => tab !== false);
 
   return (
@@ -122,7 +128,6 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       </header>
 
       <CaseTabs tabs={tabs} />
-      <CaseChanges items={data.changes ?? []} caseSlug={data.slug} locale={locale} />
       <NextCases category={data.category} slug={data.slug} title={c$.nextTitle} locale={locale} />
       <CaseFeedbackLinks slug={data.slug} t={t} />
     </article>
