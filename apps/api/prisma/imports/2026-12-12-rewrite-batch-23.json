@@ -1,0 +1,471 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "beverly-lynn-smith-murder",
+      "content": {
+        "title": "베벌리 린 스미스 살인 사건",
+        "summary": "1974년 캐나다 온타리오주의 자택에서 22세 베벌리 린 스미스가 총격으로 숨졌으며, 기소된 이웃이 무죄를 선고받은 미제 사건입니다",
+        "overview": "## 부엌에서 발견된 젊은 어머니\n1974년 12월 9일, 캐나다 온타리오주 래글런의 자택 부엌에서 22세 베벌리 린 스미스가 머리 뒤쪽에 총을 맞고 숨진 채 발견되었습니다. 생후 10개월가량의 딸은 다른 방에서 자고 있었습니다. 이후 수십 년 동안 범인이 밝혀지지 않아 사건은 미제로 남았습니다.\n\n## 원점에서의 재수사\n2007년 경찰이 사건을 원점에서 재수사하면서 피해자의 이웃이던 앨런 스미스를 주목했습니다. 피해자와 성은 같지만 친족 관계는 아니었습니다. 2008년 경찰은 그를 살인 혐의로 기소했지만 그는 혐의를 부인했고, 같은 해 검찰은 기소를 철회했습니다.\n\n## '미스터 빅' 잠입 수사\n기소가 철회된 뒤 경찰은 2009년 이른바 '미스터 빅' 방식의 잠입 수사를 시작했습니다. 가짜 얼음낚시 주말 행사 당첨을 계기로 잠입 경찰관이 앨런에게 접근해 낚시를 공통 관심사로 친분을 쌓았고, 이후 다른 경찰관이 범죄 조직의 우두머리처럼 등장했습니다. 경찰이 연출한 가상의 범죄 상황 속에서 앨런은 사건에 관해 서로 다른 진술을 했습니다.\n\n## 무죄와 남은 의문\n경찰은 이 진술을 근거로 2009년 12월 그를 1급 살인 혐의로 다시 기소했고, 앨런은 재판을 기다리며 4년 넘게 구금되었습니다. 2014년 6월 온타리오주 상급법원은 잠입 수사가 지나치게 강압적이었다고 판단해 관련 진술을 증거에서 배제했고, 이후 앨런은 무죄를 선고받았습니다. 그가 갇혀 있던 시간은 유죄 판결에 따른 복역이 아니었고, 잠입 수사에서 나온 진술만으로는 그를 범인이라고 말할 수 없었습니다. 무죄 뒤에도 범인은 밝혀지지 않았고, 2022년에는 이 사건과 잠입 수사를 다룬 4부작 다큐멘터리가 프라임 비디오에서 공개되었습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "OTHER",
+        "category": "MURDER",
+        "status": "UNSOLVED",
+        "location": "캐나다 온타리오주 래글런",
+        "occurredAt": "1974-12-09",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1974-12-09",
+            "occurredAtPrecision": "DAY",
+            "title": "자택에서 총격으로 사망",
+            "description": "베벌리 린 스미스가 래글런의 자택에서 총에 맞아 숨졌습니다."
+          },
+          {
+            "occurredAt": "2008-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "이웃에 대한 첫 기소와 철회",
+            "description": "이웃이 살인 혐의로 기소되었으나 이후 해당 기소는 철회되었습니다."
+          },
+          {
+            "occurredAt": "2009-02-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "가짜 낚시 행사로 시작된 잠입 수사",
+            "description": "잠입 경찰관은 가짜 얼음낚시 주말 행사 당첨을 계기로 앨런 스미스에게 접근해 낚시를 공통 관심사로 친분을 쌓았습니다. 이후 다른 경찰관이 범죄 조직의 우두머리처럼 등장했습니다."
+          },
+          {
+            "occurredAt": "2009-11-09",
+            "occurredAtPrecision": "DAY",
+            "title": "잠입 수사 중 엇갈린 진술",
+            "description": "판결문에 따르면 앨런은 7월과 11월에 서로 다른 진술을 했습니다. 경찰이 연출한 상황에서 범죄 조직 우두머리로 위장한 경찰관은 과거의 비밀을 말할 것을 요구했습니다. 법원은 이 과정의 강압성과 진술의 신뢰성을 심리했습니다."
+          },
+          {
+            "occurredAt": "2009-12-11",
+            "occurredAtPrecision": "DAY",
+            "title": "이웃 재기소 보도",
+            "description": "경찰이 이웃을 체포해 1급 살인 혐의로 기소했다고 보도되었습니다."
+          },
+          {
+            "occurredAt": "2014-06-27",
+            "occurredAtPrecision": "DAY",
+            "title": "잠입 수사 중 자백 증거 배제",
+            "description": "온타리오주 상급법원은 강압적인 잠입 수사 과정에서 얻은 진술의 증거 사용을 배제했습니다."
+          },
+          {
+            "occurredAt": "2014-07-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "무죄 선고",
+            "description": "앨런 스미스는 4년 넘게 재판을 기다리며 구금된 끝에 살인 혐의에 대해 무죄를 선고받았습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "베벌리 린 스미스",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "자택 부엌에서 총에 맞아 숨졌고, 생후 10개월가량의 딸은 다른 방에서 자고 있었습니다.",
+            "age": 22
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "잠입 수사에서 나온 진술은 어디까지 믿을 수 있을까요?"
+          },
+          {
+            "question": "미제 사건 재수사는 어떤 선을 지켜야 할까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Murder_of_Beverly_Lynn_Smith",
+          "title": "Murder of Beverly Lynn Smith",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "chowchilla-school-bus-kidnapping",
+      "content": {
+        "title": "차우칠라 스쿨버스 납치 사건",
+        "summary": "1976년 7월 15일 미국 캘리포니아주 차우칠라에서 여름학교 아이들 26명과 버스 기사가 납치되어 땅속에 묻힌 트럭에 갇혔다가 스스로 탈출한 사건입니다",
+        "overview": "## 스쿨버스를 막아선 세 남자\n1976년 7월 15일 오후, 차우칠라에서 여름학교를 마친 아이들 26명과 버스 기사 에드 레이 씨가 탄 스쿨버스를 무장한 남자 세 명이 막아섰습니다. 범인들은 아이들과 기사를 승합차에 태워 리버모어의 채석장으로 옮긴 뒤, 땅속에 묻어 둔 트럭 화물칸에 가두었습니다. 범인들은 몸값을 요구하려 했습니다.\n\n## 땅속의 16시간\n환기구는 있었지만 어둡고 덥고 숨 막히는 공간이었습니다. 16시간쯤 지나 기사와 나이 많은 아이들이 위에 쌓인 흙과 덮개를 밀어 올려 모두 살아서 빠져나왔습니다. 아이들은 어른의 도움을 기다리지 않고 스스로 탈출했습니다.\n\n## 부유한 집안의 청년들\n범인 세 명은 부유한 집안의 20대 청년들로, 프레더릭 우즈와 리처드·제임스 쇤펠드 형제였습니다. 이들은 곧 붙잡혀 몸값 목적 납치 혐의를 인정했고 무기징역을 받았습니다. 이후 가석방이 가능한 무기징역으로 바뀌었고, 세 사람 모두 2012년부터 2022년 사이에 가석방되었습니다. 2022년에는 주지사의 재검토 요청 뒤에도 가석방위원회가 마지막 범인의 가석방 결정을 유지했습니다.\n\n## 아이들이 남긴 상처\n살아남은 아이들 가운데 많은 사람이 오랫동안 불안과 악몽 같은 트라우마를 겪었고, 이 사건은 집단 아동 트라우마를 연구하는 계기가 되었습니다. 누구도 다치지 않은 납치였지만, 그날의 공포는 아이들의 삶에 오래 남았습니다.",
+        "victimCountNote": "27명 납치 (모두 생존)",
+        "country": "US",
+        "category": "KIDNAPPING",
+        "status": "SOLVED",
+        "location": "미국 캘리포니아주 차우칠라·리버모어",
+        "occurredAt": "1976-07-15",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1976-07-15",
+            "occurredAtPrecision": "DAY",
+            "title": "스쿨버스 납치",
+            "description": "아이들 26명과 버스 기사가 납치되어 땅속 트럭에 갇혔습니다."
+          },
+          {
+            "occurredAt": "1976-07-16",
+            "occurredAtPrecision": "DAY",
+            "title": "스스로 탈출",
+            "description": "버스 기사와 아이들이 덮개를 밀어 올리고 모두 살아서 빠져나왔습니다."
+          },
+          {
+            "occurredAt": "1977-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "유죄 인정과 무기징역",
+            "description": "범인 세 명이 몸값 목적 납치 혐의를 인정해 무기징역을 받았습니다."
+          },
+          {
+            "occurredAt": "2022-08-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "마지막 범인 가석방 확정",
+            "description": "주지사의 재검토 요청 뒤에도 가석방위원회가 가석방 결정을 유지했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "여름학교 아이들 26명과 버스 기사",
+            "gender": "UNKNOWN",
+            "status": "FOUND_ALIVE",
+            "description": "납치되어 땅속 트럭에 갇혔다가 모두 스스로 탈출했습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "name": "프레더릭 우즈",
+            "status": "CONVICTED",
+            "charges": "몸값 목적 납치",
+            "description": "범인 세 명 가운데 한 명이었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "캘리포니아주 법원",
+                "type": "LIFE",
+                "penalty": "무기징역 (이후 가석방 가능한 무기징역, 2022년 가석방)",
+                "verdict": "1977년 유죄를 인정해 선고받았습니다.",
+                "isFinal": true
+              }
+            ]
+          },
+          {
+            "name": "리처드 쇤펠드",
+            "status": "CONVICTED",
+            "charges": "몸값 목적 납치",
+            "description": "범인 세 명 가운데 한 명이었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "캘리포니아주 법원",
+                "type": "LIFE",
+                "penalty": "무기징역 (2012년 석방)",
+                "verdict": "1977년 유죄를 인정해 선고받았습니다.",
+                "isFinal": true
+              }
+            ]
+          },
+          {
+            "name": "제임스 쇤펠드",
+            "status": "CONVICTED",
+            "charges": "몸값 목적 납치",
+            "description": "범인 세 명 가운데 한 명이었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "캘리포니아주 법원",
+                "type": "LIFE",
+                "penalty": "무기징역 (이후 가석방)",
+                "verdict": "1977년 유죄를 인정해 선고받았습니다.",
+                "isFinal": true
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "부유한 집안의 청년들이 범행에 나선 이유는 무엇이었을까요?"
+          },
+          {
+            "question": "아이들의 트라우마는 어떻게 돌봐야 했을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1977-01-01"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Chowchilla_kidnapping",
+          "title": "Chowchilla kidnapping",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "tamam-shud-somerton-man",
+      "content": {
+        "title": "타맘 슈드 사건 (서머튼 맨)",
+        "summary": "1948년 호주 애들레이드 서머튼파크 해변에서 신원 미상의 남성이 숨진 채 발견됐고, 그의 주머니에서 나온 \"끝났다\"는 뜻의 쪽지 한 장이 전 세계적인 수수께끼가 된 사건입니다",
+        "overview": "## 해변의 정장 차림 남성\n1948년 12월 1일 아침, 호주 남호주주 애들레이드 서머튼파크 해변에서 정장을 입은 신원불명 남성의 시신이 발견되었습니다. 소지품에 붙은 라벨은 모두 제거되어 있었고, 부검으로도 명확한 사인을 밝히지 못했습니다. 독살 가능성이 거론되었지만 확인되지 않았습니다.\n\n## '끝났다'는 쪽지\n이후 바지의 숨겨진 작은 주머니에서 페르시아 시집 『루바이야트』의 마지막 페이지에서 찢어낸 종이 조각이 발견되었습니다. 그 위에는 페르시아어로 '끝났다'는 뜻의 \"Tamám Shud\"라고 인쇄되어 있었습니다.\n\n## 암호문과 전화번호\n1949년 7월 한 시민이 근처 차에서 그 시집의 원본을 발견했다며 경찰에 제출했습니다. 뒷면에는 전화번호와 아직까지 해독되지 않은 암호문 같은 글자들이 적혀 있었습니다. 전화번호의 주인은 애들레이드의 간호사 조 톰슨으로 확인되었지만 그는 이 남성과의 관계를 끝까지 부인했습니다.\n\n## 74년 만의 이름\n2022년 7월 26일 애들레이드 대학 데릭 애봇 교수팀이 DNA와 계보 대조(IGG) 기법을 활용해 이 남성을 1905년 멜버른 출생의 전기기술자 칼 찰스 웹으로 특정했다고 발표했습니다. 신원은 74년 만에 밝혀졌지만, 그가 왜 그곳에서 죽었는지, 암호문이 무엇을 의미하는지는 여전히 풀리지 않았습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "OTHER",
+        "category": "OTHER",
+        "status": "UNSOLVED",
+        "location": "호주 남호주주 애들레이드 서머튼파크 해변",
+        "occurredAt": "1948-12-01",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1948-12-01",
+            "occurredAtPrecision": "DAY",
+            "title": "서머튼파크 해변에서 시신 발견",
+            "description": "정장을 입은 신원불명의 남성이 해변 계단 근처에서 사망한 채 발견되었습니다. 소지품의 라벨이 모두 제거되어 신원 확인이 불가능했습니다."
+          },
+          {
+            "occurredAt": "1948-12-01",
+            "occurredAtPrecision": "DAY",
+            "title": "부검 결과: 사인 불명",
+            "description": "부검에서 명확한 사인을 찾지 못했습니다. 독살 가능성이 거론되었지만 확인되지 않았습니다."
+          },
+          {
+            "occurredAt": "1949-01-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "숨겨진 주머니에서 'Tamám Shud' 쪽지 발견",
+            "description": "바지 속 작은 숨겨진 주머니에서 페르시아 시집 『루바이야트』의 마지막 페이지에서 찢어낸 종이 조각이 나왔습니다."
+          },
+          {
+            "occurredAt": "1949-07-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "루바이야트 원본과 암호문 발견",
+            "description": "한 시민이 근처 차에 두고 간 책이라며 경찰에 제출했습니다. 뒷면에 해독되지 않은 암호문과 여성의 전화번호가 적혀 있었습니다. 전화번호는 간호사 조 톰슨의 것으로 밝혀졌습니다."
+          },
+          {
+            "occurredAt": "2022-07-26",
+            "occurredAtPrecision": "DAY",
+            "title": "DNA·계보 분석으로 칼 웹으로 신원 확인",
+            "description": "애들레이드 대학 데릭 애봇 교수팀이 이 남성이 1905년 멜버른 출생의 전기기술자 칼 찰스 웹이라고 발표했습니다. 다만 사망 경위와 암호문은 여전히 미해결입니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "칼 찰스 웹 (Carl Charles Webb)",
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "1905년 호주 멜버른 출생의 전기기술자로, 2022년 DNA 분석으로 신원이 밝혀지기 전까지는 \"서머튼 맨\"이라고만 불렸습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "암호문은 무엇을 뜻했을까요?"
+          },
+          {
+            "question": "웹은 왜 서머튼파크 해변에서 숨졌을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Tamam_Shud_case",
+          "title": "Tamam Shud case",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "bloch-bauer-klimt-art-restitution",
+      "content": {
+        "title": "나치 약탈 명화 반환 사건: 아델레 블로흐-바우어의 초상",
+        "summary": "나치 정권 시기 블로흐바우어 가문이 미술품을 빼앗긴 뒤, 상속인 마리아 알트만은 클림트의 그림을 되찾기 위해 오스트리아와 오랜 법적 다툼을 벌였습니다. 2006년 〈아델레 블로흐-바우어의 초상 I〉을 포함한 작품 다섯 점이 상속인들에게 반환됐습니다",
+        "overview": "## 황금빛 초상화\n구스타프 클림트의 〈아델레 블로흐-바우어의 초상 I〉은 오스트리아의 유대인 가문 블로흐바우어가 소유했던 그림입니다. 1938년 나치 독일이 오스트리아를 병합한 뒤 페르디난트 블로흐바우어는 박해를 피해 떠났고, 가문의 미술품은 나치에 의해 압류되었습니다.\n\n## 돌아오지 않은 그림\n전쟁이 끝난 뒤에도 그림은 곧바로 가족에게 돌아가지 않았습니다. 오스트리아 국립미술관이 작품을 보유했고, 전후 반환 과정에서 미술품 수출 허가와 기증 문제가 얽혔습니다. 1998년 미술관 기록을 조사한 결과 작품의 취득 경위에 관한 문서가 드러났습니다. 같은 해 오스트리아는 나치 시기에 빼앗긴 작품을 원래 소유자나 상속인에게 돌려줄 수 있도록 연방 박물관·소장품 미술품 반환법을 마련했습니다.\n\n## 미국 법원에서 중재까지\n페르디난트의 조카이자 상속인인 마리아 알트만은 그림을 되찾기 위해 오스트리아와 다퉜습니다. 미국 연방대법원은 2004년 이 사건을 미국 법원에서 심리할 수 있는지에 관한 판단을 내렸고, 이후 당사자들은 오스트리아에서 중재를 진행했습니다.\n\n## 2006년의 반환\n2006년 중재 결과 〈아델레 블로흐-바우어의 초상 I〉 등 클림트 작품 다섯 점을 상속인들에게 반환해야 한다는 결정이 나왔습니다. 이 사건은 나치의 약탈과 전후 반환 과정, 미술품의 소유 이력을 다시 살피는 문제를 널리 알렸고, 반환된 초상화는 같은 해 노이에 갤러리 뉴욕이 인수해 전시하고 있습니다.",
+        "victimCountNote": "1명",
+        "country": "OTHER",
+        "category": "OTHER",
+        "status": "SOLVED",
+        "location": "오스트리아 빈 · 미국",
+        "occurredAt": "1938-01-01",
+        "occurredAtPrecision": "YEAR",
+        "timeline": [
+          {
+            "occurredAt": "1938-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "나치 정권 시기 가문 미술품 압류",
+            "description": "나치 독일의 오스트리아 병합 이후 블로흐바우어 가문의 미술품이 압류되었습니다."
+          },
+          {
+            "occurredAt": "1998-12-04",
+            "occurredAtPrecision": "DAY",
+            "title": "오스트리아 미술품 반환법 제정",
+            "description": "오스트리아가 연방 박물관과 소장품의 미술품 반환에 관한 법을 마련했습니다."
+          },
+          {
+            "occurredAt": "2004-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "미국 연방대법원 판단",
+            "description": "연방대법원이 알트만의 청구를 미국 법원에서 심리할 수 있는지에 대해 판단했습니다."
+          },
+          {
+            "occurredAt": "2006-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "중재로 작품 반환 결정",
+            "description": "오스트리아 중재에서 클림트 작품 다섯 점을 상속인들에게 반환하도록 결정했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "페르디난트 블로흐바우어",
+            "gender": "MALE",
+            "status": "UNKNOWN",
+            "description": "나치 정권 시기 작품을 빼앗긴 소유자로, 마리아 알트만의 삼촌입니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "약탈 미술품의 소유 이력은 어떻게 확인해야 할까요?"
+          },
+          {
+            "question": "반환 결정은 왜 이렇게 오래 걸렸을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2006-01-01"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Portrait_of_Adele_Bloch-Bauer_I",
+          "title": "Portrait of Adele Bloch-Bauer I",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Republic_of_Austria_v._Altmann",
+          "title": "Republic of Austria v. Altmann",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "flight-19-bermuda-triangle-disappearance",
+      "content": {
+        "title": "버뮤다 삼각지대 '플라이트 19' 실종 사건",
+        "summary": "1945년 12월 5일 미국 플로리다에서 훈련 비행에 나선 해군 뇌격기 5대와 14명이 돌아오지 못했고, 이들을 찾으러 나간 수색기와 13명도 함께 사라진 사건입니다. 기체와 탑승자는 지금까지 발견되지 않았습니다",
+        "overview": "## 바하마 상공의 훈련 비행\n1945년 12월 5일 오후 2시 10분, 미 해군 TBM 어벤저 뇌격기 5대가 플로리다주 포트로더데일 해군 비행장에서 바하마 일대를 도는 항법·폭격 훈련 비행에 나섰습니다. 비행대는 '플라이트 19'로 불렸고 교관인 찰스 테일러 중위가 이끌었습니다. 해군과 해병대 소속 14명이 타고 있었습니다.\n\n## 위치를 잃은 비행대\n비행 도중 테일러 중위는 위치를 잃었다는 교신을 보냈고 지상과의 교신은 점점 알아듣기 어려워졌습니다. 비행대는 여러 차례 방향을 바꾼 것으로 기록되어 있으며, 마지막으로 흐릿한 교신이 들어온 것은 오후 6시 20분 무렵이었습니다.\n\n## 수색기마저 사라지다\n그날 밤 바나나강 해군 비행장에서 13명을 태운 PBM 머리너 수색기가 출발했지만 오후 7시 30분 교신을 끝으로 연락이 끊겼습니다. 근처를 지나던 유조선은 오후 7시 50분 무렵 바다 위로 치솟는 불길을 보았다고 보고했습니다. 수색기도 같은 위치에서 사라진 것으로 기록되었습니다.\n\n## 끝내 찾지 못한 흔적\n해군은 역사상 손꼽히는 규모의 해상·항공 수색을 닷새가량 벌였지만 확인된 잔해는 찾지 못했습니다. 조사위원회는 처음에 비행대장의 혼란을 원인으로 지목했지만 그의 어머니가 기록 정정을 요청한 뒤 사고 원인은 '알 수 없음'으로 바뀌었습니다. 이 사건은 이후 '버뮤다 삼각지대' 전설을 키운 대표적인 이야기가 되었습니다.",
+        "victimCountNote": "실종 27명 (훈련기 14명 · 수색기 13명)",
+        "country": "US",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "미국 플로리다 동쪽 대서양 (바하마 일대)",
+        "occurredAt": "1945-12-05",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1945-12-05",
+            "occurredAtPrecision": "DAY",
+            "title": "오후 2시 10분, 뇌격기 5대 이륙",
+            "description": "포트로더데일 해군 비행장에서 바하마 일대를 도는 훈련 비행을 시작했습니다."
+          },
+          {
+            "occurredAt": "1945-12-05",
+            "occurredAtPrecision": "DAY",
+            "title": "오후 6시 20분 무렵, 마지막 교신",
+            "description": "위치를 잃은 채 방향을 바꾸던 비행대의 흐릿한 교신이 마지막으로 들어왔습니다."
+          },
+          {
+            "occurredAt": "1945-12-05",
+            "occurredAtPrecision": "DAY",
+            "title": "수색기 출발 후 연락 두절",
+            "description": "13명이 탄 PBM 머리너 수색기가 오후 7시 30분 교신을 끝으로 사라졌고, 20분 뒤 인근 유조선이 바다 위 불길을 목격했습니다."
+          },
+          {
+            "occurredAt": "1945-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "대규모 수색 시작",
+            "description": "항공기와 함정, 해안경비대가 닷새가량 수색했지만 확인된 흔적을 찾지 못했습니다."
+          },
+          {
+            "occurredAt": "1946-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "사고 원인을 '알 수 없음'으로 정정",
+            "description": "비행대장의 어머니가 기록 정정을 요청한 뒤, 해군은 비행대장의 책임을 거두고 원인을 알 수 없다고 결론지었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "플라이트 19 탑승자 14명",
+            "gender": "UNKNOWN",
+            "status": "MISSING",
+            "description": "비행대장 찰스 테일러 중위를 포함한 해군 6명과 해병대 8명입니다."
+          },
+          {
+            "alias": "수색기 탑승자 13명",
+            "gender": "UNKNOWN",
+            "status": "MISSING",
+            "description": "플라이트 19를 찾기 위해 출발한 PBM 머리너 수색기의 조종사 3명과 승무원 10명입니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "비행 중 위치를 잃은 조종사를 지상에서 도우려면 어떤 체계가 갖춰져 있어야 할까요?"
+          },
+          {
+            "question": "흔적이 남지 않은 실종 사건이 초자연적인 이야기로 번지지 않으려면 무엇이 필요할까요?"
+          },
+          {
+            "question": "가족의 요청으로 사고 조사 결론이 바뀐 일은 사고 조사에 어떤 의미를 남길까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "위치를 잃었다는 교신",
+            "description": "비행대장은 비행 도중 위치를 확신하지 못했고, 비행대는 여러 차례 방향을 바꾼 것으로 기록돼 있습니다."
+          },
+          {
+            "title": "수색기의 폭발로 보이는 불길",
+            "description": "인근 유조선이 불길을 보았고 근처 함정의 레이더에서도 수색기가 같은 위치에서 사라졌습니다."
+          },
+          {
+            "title": "끝내 발견되지 않은 기체",
+            "description": "닷새가량의 대규모 수색에도 다섯 대의 뇌격기와 탑승자의 흔적은 확인되지 않았습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-057/h-057-4.html",
+          "title": "H-057-4: The Disappearance of \"Flight 19\" and \"Training 49\" – 5 December 1945",
+          "publisher": "Naval History and Heritage Command",
+          "type": "GOVERNMENT",
+          "publishedAt": "2021-01-01",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.history.com/news/the-mysterious-disappearance-of-flight-19",
+          "title": "The Mysterious Disappearance of Flight 19",
+          "publisher": "HISTORY",
+          "type": "OTHER",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.smithsonianmag.com/history/how-the-disappearance-of-flight-19-a-navy-squadron-lost-in-1945-fueled-the-legend-of-the-bermuda-triangle-180987759/",
+          "title": "How the Disappearance of Flight 19, a Navy Squadron Lost in 1945, Fueled the Legend of the Bermuda Triangle",
+          "publisher": "Smithsonian Magazine",
+          "type": "NEWS",
+          "accessedAt": "2026-12-04"
+        }
+      ]
+    }
+  ]
+}
