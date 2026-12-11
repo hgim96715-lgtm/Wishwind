@@ -215,6 +215,8 @@ const entrySchema = z.strictObject({
   related: z.array(relatedSchema).optional(),
   /** 없으면 기존 '바뀐 것'을 건드리지 않음. 있으면 name 기준으로 추가·수정(누적) */
   changes: z.array(changeSchema).optional(),
+  /** 이미 있는 사건의 개요에 소제목만 끼움(--update). at은 그 문장의 첫머리 */
+  headings: z.array(z.strictObject({ at: text(80), title: text(40) })).optional(),
 });
 
 export const importFileSchema = z.strictObject({

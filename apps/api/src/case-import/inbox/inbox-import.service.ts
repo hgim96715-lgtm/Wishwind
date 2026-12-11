@@ -11,7 +11,7 @@ import type { Env } from '../../config/env.js';
 import { CaseReviewStatus } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { checkEntry, importFileSchema } from '../case-import.schema.js';
-import { importEntry } from '../case-import.repository.js';
+import { applyHeadings, importEntry } from '../case-import.repository.js';
 
 const FIRST_RUN_DELAY_MS = 30_000;
 const INTERVAL_MS = 10 * 60 * 1000;
@@ -122,6 +122,15 @@ export class InboxImportService implements OnApplicationBootstrap, OnApplication
     );
     const day = /^\d{4}-\d{2}-\d{2}/.test(name) ? name.slice(0, 10) : new Date().toISOString().slice(0, 10);
     for (const entry of parsed.data.cases) {
+      if (existing.has(entry.slug) && options.update && !entry.content && entry.headings?.length) {
+        try {
+          await this.prisma.$transaction((tx) => applyHeadings(tx, entry), { timeout: 30_000 });
+          result.updated?.push(entry.slug);
+        } catch (error) {
+          result.skipped.push({ slug: entry.slug, reason: error instanceof Error ? error.message : String(error) });
+        }
+        continue;
+      }
       if (existing.has(entry.slug) && options.update && entry.content) {
         const { errors } = checkEntry(entry);
         if (errors.length > 0) {

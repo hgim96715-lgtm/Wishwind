@@ -2,6 +2,7 @@
  * 사건 JSON import의 DB 저장 함수 모음 (repository).
  * CLI(`pnpm cases ...`)와 Nest(관리실·inbox)가 같이 쓰므로 클래스 대신 PrismaClient를 받는 함수로 둠
  */
+import { applyOverviewHeadings } from './overview-headings.js';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import {
   CaseReviewStatus,
@@ -266,6 +267,13 @@ async function syncChanges(tx: Prisma.TransactionClient, caseId: string, entry: 
       update: data,
     });
   }
+}
+
+export async function applyHeadings(tx: Prisma.TransactionClient, entry: ImportEntry) {
+  const found = await tx.case.findUnique({ where: { slug: entry.slug }, select: { id: true, overview: true } });
+  if (!found?.overview) throw new Error(`${entry.slug}: 개요가 없습니다`);
+  const overview = applyOverviewHeadings(found.overview, entry.headings ?? []);
+  await tx.case.update({ where: { id: found.id }, data: { overview } });
 }
 
 export async function importEntry(
