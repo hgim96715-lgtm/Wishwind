@@ -62,10 +62,10 @@ export function StoryReading({ body, en = false }: { body: string; en?: boolean 
         </div>
       </div>
 
-      <ol className="mt-8 space-y-7">
+      <ol className="mt-8 space-y-7 px-1.5">
         {sections.map((sec, i) => {
           const n = sec.question ? ++q : 0;
-          const tilt = i % 2 === 0 ? "-rotate-[0.4deg]" : "rotate-[0.5deg]";
+          const tilt = i % 2 === 0 ? "-rotate-[0.2deg]" : "rotate-[0.25deg]";
           const tape = i % 2 === 0 ? "left-8 -rotate-3" : "right-8 rotate-2";
           return (
             <li key={i} className={`story-memo relative rounded-[5px] bg-[#f7f0e1] px-5 pb-6 pt-7 text-[#3d3428] shadow-[0_18px_34px_-22px_rgb(30_20_10/0.65)] [background-image:linear-gradient(rgb(120_100_70/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(120_100_70/0.07)_1px,transparent_1px)] [background-size:22px_22px] motion-reduce:rotate-0 sm:px-8 ${tilt}`}>

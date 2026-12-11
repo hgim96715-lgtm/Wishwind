@@ -345,7 +345,7 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .cs2 .rc-ticket::before, .cs2 .rc-ticket::after { background: var(--card); }
 
 /* 밤 카드뉴스 '글로 함께 읽기' 메모지: 사건 파일과 같은 청록 종이 */
-:root[data-theme="dark"] .story-memo { background-color: #203c37; color: #f6eed9; border: 1px solid rgb(246 238 217 / 0.14); background-image: linear-gradient(rgb(246 238 217 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(246 238 217 / 0.06) 1px, transparent 1px); box-shadow: 0 22px 44px -22px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.04); }
+:root[data-theme="dark"] .story-memo { background-color: #203c37; color: #f6eed9; border: 1px solid rgb(246 238 217 / 0.14); background-image: linear-gradient(rgb(246 238 217 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(246 238 217 / 0.035) 1px, transparent 1px); box-shadow: 0 22px 44px -22px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.04); }
 :root[data-theme="dark"] .story-memo__tape { background: rgb(232 180 138 / 0.38); }
 :root[data-theme="dark"] .story-memo__q { color: #e8b48a; }
 :root[data-theme="dark"] .story-memo__rule { border-color: rgb(246 238 217 / 0.2); }
