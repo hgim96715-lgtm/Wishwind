@@ -3,15 +3,15 @@
    색은 사이트 토큰(--background, --surface, --line …)을 그대로 쓰고 관리실만의 재료색을 더함 */
 /* 재료색 변수만 (휴대폰 캐비닛처럼 body로 꺼내 그리는 곳에서도 씀) */
 [data-admin], .ad-vars {
-  --desk: #e7dcc7;
-  --cabinet: #2a2520;
-  --cabinet-ink: #efe5d1;
-  --cabinet-sub: #b9ab92;
-  --cabinet-line: rgb(239 229 209 / 0.1);
-  --brass: #b58a3c;
-  --paper: #f6efe0;
+  --desk: #f1e9da;
+  --cabinet: #1d3a36;
+  --cabinet-ink: #f6eed9;
+  --cabinet-sub: #a7b8b2;
+  --cabinet-line: rgb(246 238 217 / 0.12);
+  --brass: #b9975b;
+  --paper: #fbf6ea;
   --paper-ink: #3a2f22;
-  --stamp: #c4553f;
+  --stamp: #b4573a;
   --ok: #3f8f84;
   --wait: #b0832f;
 }
@@ -21,24 +21,24 @@
   background-size: 18px 18px;
 }
 :root[data-theme="dark"] :is([data-admin], .ad-vars) {
-  --desk: #15130f;
-  --cabinet: #0f0d0a;
+  --desk: #0e201e;
+  --cabinet: #132a27;
 }
 :root[data-theme="dark"] [data-admin] {
-  background-image: radial-gradient(rgb(255 240 210 / 0.035) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(246 238 217 / 0.03) 1px, transparent 1px);
 }
 
 [data-admin] main {
-  --surface: #fffcf6;
-  --background: #f4ede0;
-  --line: #e2d6c1;
+  --surface: #fffdf8;
+  --background: #f5eee1;
+  --line: #e4d9c4;
 }
 :root[data-theme="dark"] [data-admin] main {
-  --surface: #221f1a;
-  --background: #1a1814;
-  --line: #3a3329;
-  --muted: #b5aa98;
-  --subtle: #8c8272;
+  --surface: #183330;
+  --background: #122523;
+  --line: rgb(246 238 217 / 0.14);
+  --muted: #a7b8b2;
+  --subtle: #7f948d;
 }
 
 .admin-paper-card {

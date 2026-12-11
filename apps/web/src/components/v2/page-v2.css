@@ -521,3 +521,5 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .case-changed--flat { margin-top: 0; padding: 0; border: 0; background: none; box-shadow: none; }
 .case-changed--flat .case-changed__list { margin-top: 0; }
 .case-changed__desc { flex-basis: 100%; font-size: 0.875rem; line-height: 1.7; color: var(--muted, var(--ink-soft)); }
+
+@media (max-width: 639px) { .cs2-clip { display: none !important; } }
