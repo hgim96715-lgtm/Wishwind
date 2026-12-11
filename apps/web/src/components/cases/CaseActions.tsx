@@ -162,7 +162,7 @@ export function CaseActions({
         <button
           type="button"
           onClick={shareLink}
-          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm transition-colors hover:bg-[#f3e6d2] hover:border-foreground/30"
+          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm transition-colors hover:border-brand/50 hover:bg-brand/8 hover:text-brand-fg"
         >
           <LuShare2 aria-hidden className="size-4" />
           {tx.share}
@@ -172,7 +172,7 @@ export function CaseActions({
             type="button"
             onClick={saveFlyer}
             disabled={flyerBusy}
-            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm transition-colors hover:bg-[#f3e6d2] hover:border-foreground/30 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm transition-colors hover:border-brand/50 hover:bg-brand/8 hover:text-brand-fg disabled:opacity-60"
           >
             <LuDownload aria-hidden className="size-4" />
             {flyerBusy ? tx.making : tx.flyer}
