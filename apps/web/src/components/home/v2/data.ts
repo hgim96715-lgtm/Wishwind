@@ -101,7 +101,7 @@ export async function loadHomeData(locale: Locale): Promise<HomeData> {
       .slice(0, 6)
       .map((c) => ({ caseTitle: shortTitle(c.case.title), name: c.name, year: c.year })),
     briefing: briefingLines,
-    reels: reelList.slice(0, 4),
+    reels: reelList.slice(0, 12),
     stories: (stories.status === "fulfilled" ? stories.value : []).slice(0, 3).map((s) => ({ id: s.id, title: s.title, image: s.slides[0]?.url ?? null })),
   };
 }

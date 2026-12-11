@@ -4,7 +4,7 @@ import { pageMeta } from "@/i18n/metadata";
 import { Suspense } from "react";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { HomeLangProvider } from "@/components/home/HomeLangContext";
-import { HomeReelCard } from "@/components/home/ReelCasesDisplay";
+import { ReelTheater } from "@/components/home/v2/ReelTheater";
 import { PageHero, PageShell, SectionHead } from "@/components/v2/PageShell";
 import { getReelCases } from "@/lib/cases/api";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
@@ -86,13 +86,7 @@ async function ReelCaseList({ tx, locale }: { tx: (typeof TEXT)["ko"]; locale: L
   return (
     <HomeLangProvider>
       <p className="mt-4 text-sm text-muted">{tx.total(items.length)}</p>
-      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
-        {items.map((c, i) => (
-          <li key={c.slug} className="min-w-0">
-            <HomeReelCard c={c} eager={i < 8} highPriority={i === 0} latest={i === 0} />
-          </li>
-        ))}
-      </ul>
+      <ReelTheater items={items} lang={locale === "en" ? "en" : "ko"} layout="grid" />
     </HomeLangProvider>
   );
 }

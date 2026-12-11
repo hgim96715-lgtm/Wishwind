@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "@/i18n/Link";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { LuArrowRight, LuBookOpen, LuHeart, LuMail } from "react-icons/lu";
-import { HomeReelCard } from "@/components/home/ReelCasesDisplay";
+import { ReelTheater } from "./ReelTheater";
 import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO, YOUTUBE_URL } from "@/lib/site";
 import type { ReelCaseItem } from "@/lib/cases/types";
 import type { HomeData } from "./data";
@@ -34,15 +34,11 @@ export function Gallery({ reels, total, lang }: { reels: ReelCaseItem[]; total: 
         <div>
           <p className="hv2-eyebrow">On screen{total ? ` · ${total}` : ""}</p>
           <h2 id="hv2-reels-title" className="hv2-h2 mt-3">{en ? "Cases in our videos" : "영상으로 다룬 사건"}</h2>
-          <p className="hv2-lead">{en ? "Watch the short film, then read the full record." : "짧은 영상으로 만나고, 그 뒤의 기록까지 이어 읽어 보세요."}</p>
+          <p className="hv2-lead">{en ? "Pick a poster, watch the short film, then read the full record." : "포스터를 골라 짧은 영상으로 만나고, 그 뒤의 기록까지 이어 읽어 보세요."}</p>
         </div>
         <Link href="/reels" className="hv2-cta hv2-cta--ghost self-start sm:self-auto">{en ? "All videos" : `영상 모두 보기${total ? ` (${total})` : ""}`} <LuArrowRight aria-hidden /></Link>
       </div>
-      <ul className="hv2-posters">
-        {reels.map((c, i) => (
-          <li key={c.slug} className="min-w-0"><HomeReelCard c={c} eager={i < 2} latest={i === 0} /></li>
-        ))}
-      </ul>
+      <ReelTheater items={reels} lang={lang} total={total} />
     </section>
   );
 }

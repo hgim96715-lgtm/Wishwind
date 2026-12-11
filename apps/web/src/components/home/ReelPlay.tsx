@@ -54,7 +54,7 @@ export function ReelPlayButton({ item, lang, variant = "photo" }: { item: ReelPl
   );
 }
 
-function ReelPlayer({ item, lang, onClose }: { item: ReelPlayable; lang: "ko" | "en"; onClose: () => void }) {
+export function ReelPlayer({ item, lang, onClose }: { item: ReelPlayable; lang: "ko" | "en"; onClose: () => void }) {
   const en = lang === "en";
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
