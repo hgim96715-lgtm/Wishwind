@@ -26,7 +26,7 @@
 .rc-group-title { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 .7rem; font-size: .86rem; font-weight: 800; color: var(--foreground); }
 .rc-group-title small { font-size: .75rem; font-weight: 600; color: var(--muted); }
 .rc-foot { margin: .4rem 0 0; font-size: .74rem; line-height: 1.6; color: var(--subtle); }
-:root[data-theme="dark"] .rc-ticket, :root[data-theme="dark"] .cq-card { filter: brightness(.84) saturate(.95); }
+:root[data-theme="dark"] .cq-card { filter: brightness(.84) saturate(.95); }
 
 /* 핵심질문: 테이프로 붙인 메모지 한 장, 쓰기는 눌러야 펼쳐짐 */
 .cq-card { position: relative; margin-top: .6rem; padding: 1.5rem 1.3rem 1.2rem; border-radius: 4px; background: #fffaf0; color: #3f3528; box-shadow: 0 14px 26px -16px rgb(60 44 24 / .55), 0 1px 3px rgb(60 44 24 / .12); rotate: -.4deg; }
@@ -54,3 +54,20 @@
 .cq-more > summary .cq-caret { margin-left: auto; transition: rotate .2s; }
 .cq-more[open] > summary .cq-caret { rotate: 180deg; }
 .cq-more-body { padding: 0 1rem 1rem; }
+
+/* 관련 콘텐츠 표: 우리 팔레트(--card·--hair·--ink)로 맞춤. 낮에는 종이, 밤에는 청록 */
+.rc-ticket { border-radius: 1rem; border: 1px solid var(--hair); background: color-mix(in oklab, var(--ink) 3.5%, var(--card-solid)); color: var(--ink); box-shadow: 0 10px 22px -18px rgb(30 20 10 / .5); }
+.rc-stub { border-radius: 1rem 0 0 1rem; background: color-mix(in oklab, var(--k) 15%, transparent); color: color-mix(in oklab, var(--k) 62%, var(--ink)); gap: .3rem; }
+.rc-stub::after { border-right: 1.5px dashed color-mix(in oklab, var(--ink) 22%, transparent); }
+.rc-ticket::before, .rc-ticket::after { background: var(--card); width: 14px; left: calc(5.2rem - 7px); box-shadow: inset 0 0 0 1px var(--hair); }
+.rc-ticket::before { height: 7px; border-radius: 0 0 14px 14px; }
+.rc-ticket::after { height: 7px; border-radius: 14px 14px 0 0; }
+@media (min-width: 640px) { .rc-ticket::before, .rc-ticket::after { left: calc(6.5rem - 7px); } }
+.rc-kind { font-size: .7rem; letter-spacing: .04em; }
+.rc-year { font-family: var(--serif-en, Georgia, serif); font-weight: 600; opacity: .85; }
+.rc-meta { color: var(--ink-soft); }
+.rc-tag { border-color: var(--hair); }
+.rc-title { font-family: var(--serif-ko, "Nanum Myeongjo", serif); color: var(--ink); font-weight: 700; font-size: 1.04rem; }
+.rc-body .text-muted { color: var(--ink-soft); }
+.rc-go { background: color-mix(in oklab, var(--k) 14%, transparent); color: color-mix(in oklab, var(--k) 58%, var(--ink)); border: 1px solid color-mix(in oklab, var(--k) 28%, transparent); }
+.rc-ticket:focus-within { outline-color: var(--gold, #e2b35c); }
