@@ -122,7 +122,7 @@ export function AdminNav() {
   return (
     <>
       {/* 넓은 화면: 왼쪽 서류 캐비닛 */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto bg-[var(--cabinet)] shadow-[inset_-1px_0_0_var(--cabinet-line),8px_0_24px_-18px_rgb(0_0_0/0.6)] md:flex">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto bg-[var(--cabinet)] shadow-[inset_1px_0_0_var(--cabinet-line),-8px_0_24px_-18px_rgb(0_0_0/0.6)] md:flex">
         <Cabinet pathname={pathname} />
       </aside>
 
