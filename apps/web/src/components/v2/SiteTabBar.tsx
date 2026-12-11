@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "@/i18n/Link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { LuHouse } from "react-icons/lu";
 import { stripLocale } from "@/i18n/config";
 import { useT } from "@/i18n/client";
@@ -22,31 +21,17 @@ const isOn = (path: string, href: string) => (href === "/" ? path === "/" : path
 /**
  * 휴대폰 하단 5+1 분리형 유리 독 (모든 페이지 공통, 관리실 제외): 왼쪽 캡슐에 홈 · 방 네 곳의 바라몽,
  * 오른쪽에 떨어진 원형 MY(마이페이지: 로그인 안 해도 설정·도움, 로그인하면 내 기록).
- * 아래로 읽을 때는 숨고 위로 올리면 다시 나타남
+ * 다른 앱처럼 스크롤해도 늘 제자리에 있음
  */
 export function SiteTabBar() {
   const path = stripLocale(usePathname());
   const { locale } = useT();
   const en = locale === "en";
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    let last = window.scrollY, raf = 0;
-    const on = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const y = window.scrollY;
-        if (Math.abs(y - last) > 8) { setHidden(y > last && y > 400); last = y; }
-      });
-    };
-    window.addEventListener("scroll", on, { passive: true });
-    return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
-  }, []);
   if (path.startsWith("/admin")) return null;
   const meOn = path === "/me" || path === "/login";
   return (
     <>
-      <div className="hv2-tokens hv2-dock" data-hidden={hidden || undefined}>
+      <div className="hv2-tokens hv2-dock">
         <nav className="hv2-tabbar" aria-label={en ? "Main" : "주요 메뉴"}>
           {TABS.map((t) => (
             <Link key={t.href} href={t.href} className="hv2-tab" aria-current={isOn(path, t.href) ? "page" : undefined} aria-label={en ? t.en : t.ko} title={en ? t.en : t.ko}>
