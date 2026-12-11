@@ -599,3 +599,20 @@ html:has(.hv2) body { background: transparent; }
 .rt-poster:has(.rt-poster__paper)::after { display: none; }
 .rt-poster:has(.rt-poster__paper) .rt-poster__title { color: var(--ink); }
 @media (max-width: 639px) { .rt-veil { background: linear-gradient(0deg, rgb(8 22 20 / 0.97) 0%, rgb(8 22 20 / 0.88) 45%, rgb(8 22 20 / 0.35) 72%, transparent 92%); } }
+
+/* 낮: 바람 극장도 따뜻한 종이 톤 (사진 위에 크림빛 가림막, 잉크색 글자) */
+:root:not([data-theme="dark"]) .rt-stage { background: #f3ebdc; color: #2b2620; box-shadow: var(--shadow-2); border: 1px solid var(--hair); }
+:root:not([data-theme="dark"]) .rt-shot__paper { background: radial-gradient(70% 80% at 80% 30%, rgb(232 176 152 / 0.35), transparent 70%), radial-gradient(60% 70% at 10% 90%, rgb(184 206 180 / 0.3), transparent 70%), linear-gradient(160deg, #f7f1e6, #efe5d4); }
+:root:not([data-theme="dark"]) .rt-shot__paper b { color: rgb(43 38 32 / 0.08); }
+:root:not([data-theme="dark"]) .rt-veil { background: linear-gradient(0deg, rgb(247 241 230 / 0.98) 0%, rgb(247 241 230 / 0.85) 40%, rgb(247 241 230 / 0.15) 72%, transparent); }
+@media (min-width: 640px) { :root:not([data-theme="dark"]) .rt-veil { background: linear-gradient(90deg, rgb(247 241 230 / 0.98) 0%, rgb(247 241 230 / 0.88) 38%, rgb(247 241 230 / 0.15) 70%, transparent), linear-gradient(0deg, rgb(247 241 230 / 0.5), transparent 40%); } }
+@media (max-width: 639px) { :root:not([data-theme="dark"]) .rt-veil { background: linear-gradient(0deg, rgb(247 241 230 / 0.98) 0%, rgb(247 241 230 / 0.9) 45%, rgb(247 241 230 / 0.35) 72%, transparent 92%); } }
+:root:not([data-theme="dark"]) .rt-now { color: rgb(43 38 32 / 0.6); }
+:root:not([data-theme="dark"]) .rt-now__live { color: #b35f42; }
+:root:not([data-theme="dark"]) .rt-cat, :root:not([data-theme="dark"]) .rt-sum { color: #5d5448; }
+:root:not([data-theme="dark"]) .rt-btn { border-radius: 8px; }
+:root:not([data-theme="dark"]) .rt-btn--play { background: #2b2620; color: #f7f2e9; }
+:root:not([data-theme="dark"]) .rt-btn--play:hover { background: #3a332b; }
+:root:not([data-theme="dark"]) .rt-btn--ghost { color: #2b2620; background: rgb(255 253 248 / 0.6); box-shadow: inset 0 0 0 1px rgb(43 38 32 / 0.35); }
+:root:not([data-theme="dark"]) .rt-btn--ghost:hover { background: rgb(255 253 248 / 0.9); }
+:root:not([data-theme="dark"]) .rt-timer { background: #c67b5c; }
