@@ -67,6 +67,7 @@ export async function CaseSheet({
     // 휴대폰에서는 화면 전체를 덮는 고정 판 안에서 스크롤함(아이폰 상태 막대 비침 방지). 넓은 화면은 바탕 위 가운데 서류철
     return (
       <div className={`hv2-tokens cs2 cs2--page ${v2Fonts} max-sm:fixed max-sm:inset-x-0 max-sm:top-0 max-sm:z-[70] max-sm:h-lvh max-sm:overflow-y-auto max-sm:overscroll-contain`}>
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-20 bg-[var(--card-solid)] sm:hidden" />
         <div
           className="cs2-paper relative mx-auto min-h-full w-full pb-[env(safe-area-inset-bottom)] sm:mb-10 sm:mt-4 sm:min-h-0 sm:w-[min(52rem,100%)] sm:rounded-3xl [&>[data-sheet-bar]]:sm:rounded-t-3xl"
           style={{ "--sheet-top": "3.75rem" } as React.CSSProperties}
@@ -82,6 +83,7 @@ export async function CaseSheet({
   return (
     <div data-case-sheet className={`hv2-tokens cs2 ${v2Fonts} fixed inset-x-0 top-0 z-[70] h-lvh overflow-y-auto overscroll-contain bg-background sm:bg-transparent`} role="dialog" aria-modal="true" aria-label={title ? c$.sheetLabel(title) : c$.sheetDefault}>
       <ScrollLock />
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-20 bg-[var(--card-solid)] sm:hidden" />
       <CaseSheetEsc href={closeHref} back={back} />
       <CaseSheetClose href={closeHref} back={back} label={c$.sheetClose} className="cs2-backdrop fixed inset-0 hidden cursor-default sm:block">{null}</CaseSheetClose>
       <div
