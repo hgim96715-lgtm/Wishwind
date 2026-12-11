@@ -71,3 +71,8 @@
 .rc-body .text-muted { color: var(--ink-soft); }
 .rc-go { background: color-mix(in oklab, var(--k) 14%, transparent); color: color-mix(in oklab, var(--k) 58%, var(--ink)); border: 1px solid color-mix(in oklab, var(--k) 28%, transparent); }
 .rc-ticket:focus-within { outline-color: var(--gold, #e2b35c); }
+
+.rc-body { padding-right: 2.8rem; }
+.rc-go { display: block; margin: 0; padding: 0; border: 0; background: none; border-radius: 0; }
+.rc-arrow { position: absolute; right: 1rem; top: 50%; translate: 0 -50%; width: 1.25rem; height: 1.25rem; color: color-mix(in oklab, var(--k) 60%, var(--ink)); transition: transform .3s; }
+@media (hover: hover) { .rc-ticket:hover .rc-arrow { transform: translate(2px, -2px); } }

@@ -2,8 +2,8 @@ import type { IconType } from "react-icons";
 import { FaInstagram } from "react-icons/fa";
 import {
   LuBookOpen,
+  LuArrowUpRight,
   LuClapperboard,
-  LuExternalLink,
   LuFilm,
   LuLandmark,
   LuMic,
@@ -206,7 +206,7 @@ function ContentCard({ item, tx }: { item: RelatedContent; tx: Text }) {
         </div>
         <h4 className="rc-title">{item.title}</h4>
         {item.note && <RelatedDescription text={item.note} />}
-        <a href={item.url} target="_blank" rel="noreferrer noopener" className="rc-go" aria-label={`${item.title} ${go} ${tx.newWindow}`}>{go}<LuExternalLink aria-hidden className="size-3.5" /></a>
+        <a href={item.url} target="_blank" rel="noreferrer noopener" className="rc-go" aria-label={`${item.title} ${go} ${tx.newWindow}`}><span className="sr-only">{go}</span><LuArrowUpRight aria-hidden className="rc-arrow" /></a>
       </div>
     </article>
   );
