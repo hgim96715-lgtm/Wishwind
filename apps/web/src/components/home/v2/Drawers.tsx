@@ -66,7 +66,7 @@ export function Drawers({ drawers, counts, lang }: { drawers: Record<Key, HomeCa
             const stamp = caseStamp(c, lang);
             const isOpen = i === open;
             return (
-              <li key={c.slug} className="hv2-cab__file" data-open={isOpen || undefined} style={{ ["--tab" as string]: TAB[c.country] ?? TAB.ALL, ["--i" as string]: i }}>
+              <li key={c.slug} className="hv2-cab__file" data-open={isOpen || undefined} style={{ ["--tab" as string]: TAB[c.country] ?? TAB.ALL, ["--i" as string]: i, ["--row" as string]: i + 1, ["--rows" as string]: items.length }}>
                 <button type="button" className="hv2-cab__tab" aria-expanded={isOpen} aria-controls={`hv2-file-${c.slug}`} onClick={() => setOpen(i)}>
                   <span className="hv2-cab__no">FILE {String(i + 1).padStart(2, "0")}</span>
                   <span className="hv2-cab__title">{c.title}</span>
@@ -75,6 +75,7 @@ export function Drawers({ drawers, counts, lang }: { drawers: Record<Key, HomeCa
                 <div id={`hv2-file-${c.slug}`} className="hv2-cab__sheet" hidden={!isOpen}>
                   <div className="hv2-cab__paper">
                     <span className="hv2-stamp" style={{ color: stamp.color }}>{stamp.label}</span>
+                    <h3 className="hv2-cab__ptitle">{c.title}</h3>
                     <p className="hv2-cab__meta">{L.category[c.category]} · {L.country[c.country]}{c.location ? ` · ${c.location}` : ""}</p>
                     <p className="hv2-cab__sum">{c.summary}</p>
                     <Link href={`/cases?file=${encodeURIComponent(c.slug)}`} className="hv2-cab__go">

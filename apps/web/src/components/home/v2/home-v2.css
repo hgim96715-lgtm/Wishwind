@@ -367,16 +367,32 @@ html:has(.hv2) body { background: transparent; }
 .hv2-cab__file[data-open] .hv2-cab__tab { transform: translateY(-0.35rem); }
 .hv2-cab__sheet { margin-left: calc(var(--i) * 0.9rem); margin-top: -0.35rem; border-radius: 0 0 1rem 1rem; background: var(--paper); border: 1px solid var(--hair); border-top: 0; box-shadow: var(--shadow-1); padding: 0 0.7rem 0.75rem; animation: hv2-open .55s var(--spring) both; }
 .hv2-cab__paper { position: relative; display: block; border-radius: 0.55rem; background: var(--card-solid); border: 1px solid var(--hair); padding: 0.95rem 1rem 0.85rem; }
+.hv2-cab__ptitle { display: none; }
 .hv2-cab__meta { font-size: 0.72rem; font-weight: 600; color: var(--ink-faint); padding-right: 4.5rem; }
 .hv2-cab__sum { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.7; color: var(--ink-soft); word-break: keep-all; }
 .hv2-cab__go { margin-top: 0.7rem; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.5rem; font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+/* 넓은 화면: 왼쪽은 서류철 탭 목록, 오른쪽은 펼친 서류 한 장 (화면 폭을 다 씀) */
+@media (min-width: 900px) {
+  .hv2-cab { max-width: none; }
+  .hv2-cab__guide { right: auto; left: calc(42% - 4.5rem); }
+  .hv2-cab__stack { grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr); column-gap: 0; align-items: start; }
+  .hv2-cab__file { display: contents; }
+  .hv2-cab__tab { grid-column: 1; grid-row: var(--row); width: auto; margin: 0 0 0.45rem calc(var(--i) * 0.6rem); border-radius: 0.7rem 0 0 0.7rem; border-bottom: 1px solid var(--hair); border-right: 0; min-height: 3.6rem; }
+  .hv2-cab__file:not([data-open]) .hv2-cab__tab { opacity: 0.78; margin-right: 1.2rem; border-radius: 0.7rem; border-right: 1px solid var(--hair); }
+  .hv2-cab__file[data-open] .hv2-cab__tab { transform: none; opacity: 1; box-shadow: var(--shadow-1); }
+  .hv2-cab__sheet { grid-column: 2; grid-row: 1 / span var(--rows); margin: 0; border-radius: 0 1.1rem 1.1rem 1.1rem; border-top: 1px solid var(--hair); padding: 1rem; min-height: 100%; }
+  .hv2-cab__paper { height: 100%; padding: 1.5rem 1.6rem 1.3rem; }
+  .hv2-cab__sum { font-size: 1rem; line-height: 1.85; }
+  .hv2-cab__meta { font-size: 0.8rem; }
+  .hv2-cab__ptitle { display: block; padding-right: 4.5rem; margin-bottom: 0.5rem; font-family: var(--serif-ko); font-weight: 700; font-size: 1.45rem; line-height: 1.35; word-break: keep-all; }
+}
 @keyframes hv2-open { from { opacity: 0; transform: translateY(-0.6rem) scaleY(0.96); transform-origin: top; } }
 /* 서류철 카드 (사건 기록실 /cases 에서 씀) */
 .hv2-folder { --tab: var(--gold); position: relative; flex: none; width: 15.5rem; scroll-snap-align: start; display: block; padding-top: 1.35rem; color: var(--ink); }
 .hv2-folder__tab { position: absolute; z-index: 2; top: 0; left: 0.9rem; height: 1.6rem; padding: 0 0.8rem; display: flex; align-items: center; gap: 0.45rem; border-radius: 0.6rem 0.6rem 0 0; background: color-mix(in oklab, var(--tab) 32%, var(--card)); border: 1px solid var(--hair); border-bottom: 0; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-soft); }
 .hv2-folder__body { display: block; position: relative; height: 11.5rem; border-radius: 0.35rem 1rem 1rem 1rem; background: color-mix(in oklab, var(--tab) 22%, var(--card)); border: 1px solid var(--hair); box-shadow: var(--shadow-1); }
 /* 폴더 안 종이: 가운데로 오거나 누르면 살짝 위로 빠져나옴 */
-.hv2-folder__paper { display: block; position: absolute; left: 0.6rem; right: 0.6rem; top: 0.55rem; bottom: 0.6rem; border-radius: 0.5rem; background: var(--card); border: 1px solid var(--hair); box-shadow: 0 2px 6px -3px rgb(0 0 0 / 0.2); padding: 0.85rem 0.9rem; transition: transform .6s var(--spring); background-image: repeating-linear-gradient(180deg, transparent 0 1.45rem, var(--hair) 1.45rem calc(1.45rem + 1px)); background-position: 0 2.4rem; }
+.hv2-folder__paper { display: block; position: absolute; left: 0.6rem; right: 0.6rem; top: 0.55rem; bottom: 0.6rem; border-radius: 0.5rem; background: var(--card); border: 1px solid var(--hair); box-shadow: 0 2px 6px -3px rgb(0 0 0 / 0.2); padding: 0.85rem 0.9rem; transition: transform .6s var(--spring); }
 .hv2-folder__front { position: absolute; inset: auto 0 0 0; height: 46%; border-radius: 0 0 1rem 1rem; background: color-mix(in oklab, var(--tab) 30%, var(--card)); border-top: 1px solid var(--hair); box-shadow: 0 -6px 14px -10px rgb(0 0 0 / 0.3); padding: 0.7rem 0.9rem; display: flex; flex-direction: column; justify-content: flex-end; }
 .hv2-folder[data-focus] .hv2-folder__paper, .hv2-folder:active .hv2-folder__paper { transform: translateY(-0.95rem) rotate(-1deg); }
 .hv2-folder__title { display: -webkit-box; font-family: var(--serif-ko); font-size: 1.02rem; font-weight: 700; line-height: 1.35; word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -403,6 +419,36 @@ html:has(.hv2) body { background: transparent; }
 .hv2-story__img { aspect-ratio: 4 / 5; border-radius: 1rem; overflow: hidden; background: color-mix(in oklab, var(--gold) 20%, var(--card)); box-shadow: var(--shadow-1); border: 1px solid var(--hair); }
 .hv2-story__img img { width: 100%; height: 100%; object-fit: cover; }
 .hv2-story__t { margin-top: 0.6rem; font-family: var(--serif-ko); font-weight: 700; font-size: 0.95rem; line-height: 1.4; word-break: keep-all; }
+
+/* ── 바라몽의 이야기: 목록 + 펼친 카드 묶음 보드 ── */
+.hv2-tales { --room: #d3a654; position: relative; display: grid; gap: 1.6rem; padding: 1.6rem 1.3rem 1.4rem; border-radius: 0.4rem 1.4rem 1.4rem 1.4rem; border: 1px solid var(--hair); background: color-mix(in oklab, var(--room) 6%, var(--card)); box-shadow: var(--shadow-1); }
+:root[data-theme="dark"] .hv2-tales { background: color-mix(in oklab, var(--room) 6%, rgb(24 51 47 / 0.78)); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.hv2-tales__tab { position: absolute; left: -1px; top: -0.65rem; width: 38%; height: 0.8rem; border-radius: 0.6rem 0.9rem 0 0; background: color-mix(in oklab, var(--room) 65%, var(--card-solid)); border: 1px solid var(--hair); border-bottom: 0; }
+:root[data-theme="dark"] .hv2-tales__tab { background: color-mix(in oklab, var(--room) 50%, #1d3a36); }
+@media (min-width: 900px) { .hv2-tales { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2.5rem; padding: 2.4rem 2.6rem; } }
+.hv2-tales__list { margin-top: 1.3rem; display: grid; border-top: 1px solid var(--hair); }
+.hv2-tales__list button { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; min-height: 3.3rem; padding: 0.5rem 0.3rem; border-bottom: 1px solid var(--hair); text-align: left; color: var(--ink-soft); transition: color .25s, padding .4s var(--spring); }
+.hv2-tales__list button[aria-pressed="true"] { color: var(--ink); padding-left: 0.7rem; }
+.hv2-tales__list button[aria-pressed="true"] .hv2-tales__no { color: var(--room); }
+:root[data-theme="dark"] .hv2-tales__list button[aria-pressed="true"] .hv2-tales__no { color: color-mix(in oklab, var(--room) 60%, #fff); }
+.hv2-tales__no { font-family: var(--serif-en); font-size: 0.85rem; font-weight: 600; color: var(--ink-faint); }
+.hv2-tales__t { font-family: var(--serif-ko); font-weight: 700; font-size: 0.98rem; line-height: 1.4; word-break: keep-all; }
+.hv2-tales__n { font-size: 0.72rem; color: var(--ink-faint); }
+.hv2-tales__copy .hv2-more { margin-top: 0.6rem; }
+
+.hv2-tales__stage { position: relative; display: grid; justify-items: center; padding: 1rem 0 0.5rem; }
+.hv2-deck { position: relative; display: block; width: min(62%, 15rem); aspect-ratio: 4 / 5; margin: 0.5rem auto 0; }
+.hv2-deck__card { position: absolute; inset: 0; overflow: hidden; border-radius: 0.8rem; background: #fbf5e8; border: 1px solid rgb(0 0 0 / 0.06); box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.55), 0 2px 4px rgb(0 0 0 / 0.12); transform-origin: 50% 90%; transform: rotate(calc(var(--k, 0) * 7deg - 7deg)) translateX(calc(var(--k, 0) * 18% - 18%)); animation: hv2-deal .7s var(--spring) both; animation-delay: calc(var(--k, 0) * 80ms); transition: transform .6s var(--spring); }
+.hv2-deck__card img { width: 100%; height: 100%; object-fit: cover; }
+.hv2-deck:active .hv2-deck__card { transform: rotate(calc(var(--k, 0) * 10deg - 10deg)) translateX(calc(var(--k, 0) * 26% - 26%)); }
+@media (hover: hover) { .hv2-deck:hover .hv2-deck__card { transform: rotate(calc(var(--k, 0) * 10deg - 10deg)) translateX(calc(var(--k, 0) * 26% - 26%)); } }
+.hv2-deck:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 1rem; }
+.hv2-deck--empty .hv2-deck__card { background: repeating-linear-gradient(180deg, transparent 0 1.4rem, rgb(0 0 0 / 0.05) 1.4rem calc(1.4rem + 1px)), #fbf5e8; }
+@keyframes hv2-deal { from { opacity: 0; transform: translateY(1.2rem) rotate(0deg); } }
+.hv2-tales__mascot { position: absolute; right: 2%; bottom: 0; width: 6.6rem; height: auto; object-fit: contain; filter: drop-shadow(0 5px 6px rgb(0 0 0 / 0.2)); animation: hv2-bob 6s ease-in-out infinite; z-index: 2; }
+.hv2-tales__bubble { position: absolute; right: 7.4rem; bottom: 4.6rem; z-index: 2; padding: 0.4rem 0.7rem; border-radius: 0.8rem 0.8rem 0.2rem 0.8rem; background: var(--card-solid); border: 1px solid var(--hair); box-shadow: var(--shadow-1); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+@media (max-width: 480px) { .hv2-tales__bubble { right: 6.4rem; bottom: 5.2rem; } .hv2-tales__mascot { width: 5.6rem; right: -2%; } }
+.hv2-tales__sum { margin-top: 1.4rem; max-width: 24rem; padding-right: 6.5rem; text-align: left; justify-self: start; font-size: 0.85rem; line-height: 1.65; color: var(--ink-soft); word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .hv2-help { margin-top: 3.5rem; border-radius: 1.5rem; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-1); padding: 1.3rem; display: grid; gap: 1rem; }
 @media (min-width: 768px) { .hv2-help { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; padding: 1.5rem 1.8rem; } }

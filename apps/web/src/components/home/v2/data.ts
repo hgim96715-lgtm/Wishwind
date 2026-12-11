@@ -39,7 +39,8 @@ export interface HomeData {
   /** 바람 브리핑 한 줄 소식 */
   briefing: string[];
   reels: ReelCaseItem[];
-  stories: { id: string; title: string; image: string | null }[];
+  /** 바라몽의 카드뉴스: 앞 장 세 장까지 (홈에서 겹쳐 펼쳐 보여 줌) */
+  stories: { id: string; title: string; summary: string; count: number; slides: string[] }[];
 }
 
 const shortTitle = (t: string) => t.replace(/\s*\([^)]*\)\s*$/, "").trim();
@@ -108,6 +109,6 @@ export async function loadHomeData(locale: Locale): Promise<HomeData> {
       .map((c) => ({ caseTitle: shortTitle(c.case.title), name: c.name, year: c.year })),
     briefing: briefingLines,
     reels: reelList.slice(0, 6),
-    stories: (stories.status === "fulfilled" ? stories.value : []).slice(0, 3).map((s) => ({ id: s.id, title: s.title, image: s.slides[0]?.url ?? null })),
+    stories: (stories.status === "fulfilled" ? stories.value : []).slice(0, 4).map((s) => ({ id: s.id, title: s.title, summary: s.summary, count: s.slides.length, slides: s.slides.slice(0, 3).map((x) => x.url) })),
   };
 }

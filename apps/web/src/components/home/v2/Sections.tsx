@@ -5,6 +5,7 @@ import Link from "@/i18n/Link";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { LuArrowRight, LuBookOpen, LuHeart, LuMail } from "react-icons/lu";
 import { ReelTheater } from "./ReelTheater";
+import { Tales } from "./Tales";
 import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO, YOUTUBE_URL } from "@/lib/site";
 import type { ReelCaseItem } from "@/lib/cases/types";
 import type { HomeData } from "./data";
@@ -52,30 +53,9 @@ const CALLS = [
 export function StoriesAndHelp({ stories, lang }: { stories: HomeData["stories"]; lang: "ko" | "en" }) {
   const en = lang === "en";
   return (
-    <section className="hv2-section" aria-labelledby="hv2-stories-title">
-      <div className="flex items-end gap-3 hv2-reveal">
-        <Image src="/images/rooms/changes-character.webp" alt="" width={256} height={256} className="w-16 shrink-0" />
-        <div>
-          <p className="hv2-eyebrow">Stories</p>
-          <h2 id="hv2-stories-title" className="hv2-h2 mt-2">{en ? "Baramong's stories" : "바라몽의 이야기"}</h2>
-        </div>
-      </div>
-      <p className="hv2-lead hv2-reveal">{en ? "Laws and habits a case left behind, as watercolor cards." : "사건이 남긴 법과 습관을 수채화 카드로 정리했어요."}</p>
-      {stories.length > 0 && (
-        <div className="hv2-stories">
-          {stories.map((s) => (
-            <Link key={s.id} href={`/changes/cards/${s.id}`} className="hv2-story">
-              <div className="hv2-story__img">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {s.image && <img src={s.image} alt="" loading="lazy" decoding="async" />}
-              </div>
-              <p className="hv2-story__t">{s.title}</p>
-            </Link>
-          ))}
-        </div>
-      )}
-      <Link href="/changes" className="hv2-more">{en ? "All stories" : "이야기 모두 보기"} <LuArrowRight aria-hidden /></Link>
-
+    <>
+      <Tales stories={stories} lang={lang} />
+      <section aria-labelledby="hv2-help-title">
       <div className="hv2-help hv2-reveal" aria-labelledby="hv2-help-title">
         <Link href="/help" className="flex items-center gap-3">
           <Image src="/images/rooms/help-character.webp" alt="" width={128} height={128} unoptimized className="size-14 shrink-0 object-contain" />
@@ -92,7 +72,8 @@ export function StoriesAndHelp({ stories, lang }: { stories: HomeData["stories"]
           ))}
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }
 
