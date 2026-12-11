@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "halifax-explosion-1917",
+      "content": {
+        "title": "핼리팩스 대폭발과 보스턴의 크리스마스트리",
+        "summary": "1917년 캐나다 핼리팩스항에서 탄약을 실은 배가 폭발해 약 2,000명이 숨졌습니다. 보스턴의 구호에 감사하며 노바스코샤주는 훗날 크리스마스트리를 보내는 전통을 이어갑니다",
+        "overview": "## 좁은 수로의 충돌\n1917년 12월 6일 아침, 캐나다 노바스코샤주 핼리팩스항의 좁은 수로에서 프랑스 화물선 몽블랑호와 노르웨이 선박 이모호가 충돌했습니다. 몽블랑호에는 제1차 세계대전 중 사용될 폭발물이 실려 있었고, 충돌 뒤 배에 불이 붙었습니다. 항구 주변 사람들은 배에 실린 위험한 화물의 존재를 알지 못한 채 불길을 구경하러 모여들었습니다.\n\n## 빈스 콜먼의 전보\n리치먼드 철도 조차장에서 일하던 열차 운행 담당자 빈센트(빈스) 콜먼은 불타는 배에 폭발물이 실려 있다는 경고를 듣고 대피하려다 전신기로 돌아왔습니다. 그는 핼리팩스로 들어오는 열차를 멈추라는 긴급 전보를 보냈고, 곧이어 일어난 폭발로 숨졌습니다. 이 전보가 약 300명이 탄 10호 여객열차를 직접 멈췄는지는 기록이 엇갈리지만, 철도망에 위험을 알리는 데 기여했습니다.\n\n## 오전 9시 4분\n오전 9시 4분 무렵 몽블랑호가 폭발하면서 강한 충격파가 핼리팩스와 건너편 다트머스를 덮쳤습니다. 집과 건물이 무너지고 창문이 산산이 부서졌으며, 많은 사람이 가족과 이웃을 잃었습니다. 약 2,000명이 숨지고 약 9,000명이 다쳤습니다.\n\n## 보스턴에서 온 열차\n미국 매사추세츠주 보스턴은 사고 소식을 듣고 의사와 간호사, 식량과 의료 물자를 실은 구호 열차를 준비했습니다. 폭설로 열차 운행이 늦어졌지만 12월 8일 아침 핼리팩스에 도착해 구조와 치료를 도왔습니다.\n\n## 크리스마스트리\n핼리팩스는 도움에 대한 감사의 뜻으로 1918년 보스턴에 크리스마스트리를 보냈습니다. 나무를 보내는 관습은 1971년 다시 시작되었고, 이후 노바스코샤주가 매년 보스턴에 나무를 선물하고 있습니다. 보스턴의 크리스마스트리는 참사의 희생자와 생존자, 그리고 어려운 순간 서로를 도운 사람들을 기억하게 합니다.",
+        "victimCountNote": "사망 약 2,000명 · 부상 약 9,000명",
+        "country": "OTHER",
+        "category": "OTHER",
+        "status": "SOLVED",
+        "location": "캐나다 노바스코샤주 핼리팩스항",
+        "occurredAt": "1917-12-06",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1917-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "빈스 콜먼의 경고 전보",
+            "description": "열차 운행 담당자 빈스 콜먼은 위험을 알리고 열차를 멈추라는 전보를 보낸 뒤 폭발로 숨졌습니다. 10호 여객열차가 그의 경고로 멈췄는지는 기록이 엇갈립니다."
+          },
+          {
+            "occurredAt": "1917-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "핼리팩스항에서 두 선박 충돌",
+            "description": "폭발물을 실은 몽블랑호와 이모호가 좁은 수로에서 충돌한 뒤 몽블랑호에 불이 붙었습니다."
+          },
+          {
+            "occurredAt": "1917-12-06",
+            "occurredAtPrecision": "DAY",
+            "title": "몽블랑호 폭발",
+            "description": "오전 9시 4분 무렵 배가 폭발해 핼리팩스와 다트머스에 막대한 인명과 건물 피해가 발생했습니다."
+          },
+          {
+            "occurredAt": "1917-12-08",
+            "occurredAtPrecision": "DAY",
+            "title": "보스턴 구호 열차 도착",
+            "description": "폭설로 지연된 구호 열차가 의료진과 구호 물자를 싣고 도착해 피해자들을 도왔습니다."
+          },
+          {
+            "occurredAt": "1918-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "감사의 크리스마스트리",
+            "description": "핼리팩스가 구호에 대한 감사의 뜻으로 보스턴에 크리스마스트리를 보냈습니다."
+          },
+          {
+            "occurredAt": "1971-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "나무를 보내는 전통 재개",
+            "description": "노바스코샤에서 보스턴으로 크리스마스트리를 보내는 전통이 다시 시작되었습니다."
+          }
+        ],
+        "victims": [],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "폭발물을 실은 배의 항구 진입은 어떻게 관리되었어야 할까요?"
+          },
+          {
+            "question": "빈스 콜먼의 경고는 얼마나 많은 사람을 구했을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1917-12-06"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Halifax_Explosion",
+          "title": "Halifax Explosion",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "charley-ross-kidnapping",
+      "content": {
+        "title": "찰리 로스 유괴 사건 (미국에서 알려진 첫 몸값 유괴)",
+        "summary": "1874년 7월 필라델피아에서 네 살 찰리 로스가 마차를 탄 두 남자에게 끌려가 2만 달러의 몸값 요구 편지가 이어졌지만, 아이는 끝내 돌아오지 않은 미국 최초의 대중적 몸값 유괴 사건",
+        "overview": "## 마차를 탄 두 남자\n1874년 7월 1일, 필라델피아 저먼타운의 부유한 동네 한 저택 앞마당에서 네 살 찰리 로스와 형 월터가 놀고 있었습니다. 며칠 전부터 마차를 타고 나타나 아이들에게 사탕을 건네던 두 남자가 이날은 독립기념일에 터뜨릴 폭죽을 사러 가자고 아이들을 꾀었습니다. 두 아이가 마차에 올랐고, 마차는 낯선 거리를 한참 달려 어느 상점 앞에 멈췄습니다. 남자들은 월터에게 25센트를 쥐여 주며 폭죽을 사 오라고 했고, 월터가 상점에서 나왔을 때 마차와 찰리는 사라지고 없었습니다.\n\n## 스물세 통의 편지\n며칠 뒤 첫 편지가 도착했습니다. 맞춤법이 엉망인 편지는 찰리를 돌려받고 싶으면 2만 달러를 내라고 했고 경찰에 알리지 말라고 경고했습니다. 아버지 크리스천 로스는 1873년 주식 시장 폭락으로 재산이 크게 줄어 큰돈을 마련할 수 없었고 결국 경찰을 찾았습니다. 편지는 모두 스물세 통이 이어졌습니다. 필라델피아의 유력 인사들이 핑커턴 탐정 사무소를 고용해 수백만 장의 전단을 뿌렸지만, 몸값을 건네려던 시도는 범인들이 나타나지 않아 번번이 무산되었습니다.\n\n## 브루클린의 총성\n그해 12월 뉴욕 브루클린의 한 판사 저택에 도둑 두 명이 들었다가 총에 맞았습니다. 윌리엄 모셔는 그 자리에서 숨졌고, 조지프 더글러스는 두 시간쯤 더 살아 자신들이 찰리를 데려갔다고 털어놓았습니다. 아이가 어디에 있는지는 모셔만 안다고 했다는 말도 전해졌습니다. 월터는 시신을 보고 마차에 탔던 바로 그 남자들이라고 말했습니다. 단서를 쥐고 있던 두 사람이 같은 날 밤 모두 세상을 떠난 것이었습니다.\n\n## 웨스터벨트 재판\n이듬해 모셔의 처남이자 전직 경찰이던 윌리엄 웨스터벨트가 재판에 넘겨졌습니다. 법원은 유괴 혐의는 무죄로 보았지만 공모 혐의는 유죄로 판단해 징역 6년을 선고했습니다. 웨스터벨트는 끝까지 결백을 주장했고, 감옥에 가기 전 로스에게 모셔가 숨질 때까지 찰리가 살아 있었다고 말했다고 전해졌습니다.\n\n## 끝나지 않은 수색\n아버지는 평생 아들을 찾아다녔습니다. 『찰리 로스 아버지의 이야기』를 펴내 그 수익을 수색에 보탰고, 가족은 수십 년 동안 6만 달러가 넘는 돈을 쓰며 자신이 찰리라고 나선 수백 명을 확인했지만 모두 아니었습니다. 1934년에는 애리조나의 목수 거스타브 블레어가 자신이 찰리라고 주장했고 1939년 현지 법원은 그를 찰리 로스로 인정했습니다. 그러나 로스 가족은 끝내 그를 받아들이지 않았고, 2011년 Y염색체 연구에서 블레어는 다른 가문 출신으로 확인되었습니다. 아버지는 1897년, 어머니는 1912년에 세상을 떠났고 찰리의 행방은 끝내 알려지지 않았습니다.",
+        "victimCountNote": "실종 1명",
+        "country": "US",
+        "category": "KIDNAPPING",
+        "status": "UNSOLVED",
+        "location": "미국 펜실베이니아주 필라델피아 저먼타운",
+        "occurredAt": "1874-07-01",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1874-07-01",
+            "occurredAtPrecision": "DAY",
+            "title": "마차를 탄 두 남자가 찰리를 데려감",
+            "description": "폭죽을 사러 가자는 말에 형제가 마차에 올랐고, 형 월터가 상점에 들어간 사이 마차가 찰리를 태우고 떠났습니다."
+          },
+          {
+            "occurredAt": "1874-07-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "2만 달러를 요구하는 첫 편지 도착",
+            "description": "며칠 뒤 첫 편지가 왔고, 편지는 모두 스물세 통이 이어졌습니다."
+          },
+          {
+            "occurredAt": "1874-12-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "브루클린 도둑 사건, 두 용의자 사망",
+            "description": "윌리엄 모셔는 즉사했고, 조지프 더글러스는 두 시간쯤 뒤 숨지기 전 자신들이 찰리를 데려갔다고 말했습니다."
+          },
+          {
+            "occurredAt": "1875-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "웨스터벨트 재판",
+            "description": "유괴 혐의는 무죄, 공모 혐의는 유죄로 징역 6년이 선고되었습니다."
+          },
+          {
+            "occurredAt": "1939-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "애리조나 법원, 블레어를 찰리 로스로 인정",
+            "description": "로스 가족은 이를 받아들이지 않았고, 2011년 Y염색체 연구에서 블레어는 다른 가문 출신으로 확인되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "찰리 로스 (찰스 브루스터 로스)",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "필라델피아의 부유한 동네 저먼타운에서 형 월터와 놀다 사라졌습니다.",
+            "age": 4
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "몸값 유괴는 왜 이 사건 뒤 미국에서 큰 문제가 되었을까요?"
+          },
+          {
+            "question": "애리조나의 남성은 왜 법원에서 찰리로 인정되었을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Charley_Ross",
+          "title": "Charley Ross",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "mary-celeste-disappearance-1872",
+      "content": {
+        "title": "유령선 메리 셀러스트호 10명 실종 사건",
+        "summary": "1872년 대서양에서 미국 상선 메리 셀러스트호가 사람이 없는 채 발견됐습니다. 배에 탔던 선장 가족과 선원 등 10명의 행방과 배를 떠난 이유는 밝혀지지 않았습니다",
+        "overview": "## 뉴욕에서 제노바로\n1872년 11월 7일 미국 상선 메리 셀러스트호는 산업용 알코올을 싣고 뉴욕에서 이탈리아 제노바로 향했습니다. 배에는 벤저민 브릭스 선장과 아내 세라, 두 살 딸 소피아, 선원 일곱 명 등 모두 열 명이 타고 있었습니다.\n\n## 사람 없는 배\n약 한 달 뒤 대서양 아조레스 제도 동쪽에서 영국 선박 데이 그라티아호가 메리 셀러스트호를 발견했습니다. 배에는 아무도 없었고 구명정도 보이지 않았습니다. 선창에는 물이 차 있었지만 선체는 항해할 수 있는 상태였고 화물과 식량도 남아 있었습니다. 데이 그라티아호 선원들은 배를 지브롤터까지 옮겼습니다.\n\n## 엇갈리는 기록\n마지막 항해 기록은 11월 25일 아조레스 제도 인근에 있던 때의 것입니다. 발견 날짜는 자료에 따라 12월 4일 또는 5일로 적히는데, 당시 육상 날짜와 선박에서 쓰던 날짜의 차이로 설명하는 기록도 있습니다. 지브롤터에서 구조 보상과 관련한 조사가 이뤄졌지만 탑승자들이 왜 배를 떠났는지는 밝혀지지 않았습니다.\n\n## 남은 가설들\n기상 악화나 선내 물과 펌프 문제, 화물에서 나온 증기에 대한 우려 등 여러 설명이 제시되었으나 확정된 결론은 아닙니다. 따뜻한 식사가 식탁에 남아 있었다는 식의 유명한 이야기도 당시 기록으로 뒷받침되지 않습니다. 메리 셀러스트호의 이야기는 이후 소설과 영화로도 알려졌지만, 각색된 장면과 실제로 확인된 기록을 구분해서 살펴볼 필요가 있습니다.",
+        "victimCountNote": "10명",
+        "country": "OTHER",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "대서양 아조레스 제도 동쪽",
+        "occurredAt": "1872-11-07",
+        "occurredAtPrecision": "MONTH",
+        "timeline": [
+          {
+            "occurredAt": "1872-11-07",
+            "occurredAtPrecision": "DAY",
+            "title": "뉴욕에서 출항",
+            "description": "선장 가족과 선원 등 10명이 탄 메리 셀러스트호가 산업용 알코올을 싣고 제노바를 향했습니다."
+          },
+          {
+            "occurredAt": "1872-11-25",
+            "occurredAtPrecision": "DAY",
+            "title": "마지막 항해 기록",
+            "description": "아조레스 제도 인근에서 마지막으로 알려진 항해 기록이 남았습니다."
+          },
+          {
+            "occurredAt": "1872-12-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "지브롤터에서 조사",
+            "description": "발견된 배가 지브롤터로 옮겨진 뒤 구조 보상과 관련한 조사가 진행되었습니다."
+          },
+          {
+            "occurredAt": "1872-12-04",
+            "occurredAtPrecision": "DAY",
+            "title": "사람 없는 배 발견",
+            "description": "데이 그라티아호가 대서양에서 메리 셀러스트호를 발견했습니다. 육상 날짜로 12월 4일이며, 당시 선박 날짜로는 5일로 기록되기도 합니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "벤저민 브릭스",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "메리 셀러스트호의 선장이었습니다."
+          },
+          {
+            "name": "세라 브릭스",
+            "gender": "FEMALE",
+            "status": "MISSING",
+            "description": "벤저민 브릭스의 아내로 딸과 함께 탑승했습니다."
+          },
+          {
+            "name": "소피아 브릭스",
+            "gender": "FEMALE",
+            "status": "MISSING",
+            "description": "선장 부부의 딸입니다.",
+            "age": 2
+          },
+          {
+            "name": "앨버트 리처드슨",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "일등 항해사였습니다."
+          },
+          {
+            "name": "앤드루 길링",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "이등 항해사였습니다."
+          },
+          {
+            "name": "에드워드 윌리엄 헤드",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "조리와 급사 업무를 맡았습니다."
+          },
+          {
+            "name": "아리안 마르텐스",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "선원으로 탑승했습니다."
+          },
+          {
+            "name": "볼케르트 로렌젠",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "선원으로 탑승했습니다."
+          },
+          {
+            "name": "보이 또는 보즈 로렌젠",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "선원으로 탑승했으며 이름 표기는 자료에 따라 다릅니다."
+          },
+          {
+            "name": "고틀리프 굴트샬",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "선원으로 탑승했으며 이름의 영문 표기는 자료에 따라 다릅니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "탑승자들은 왜 구명정을 타고 배를 떠났을까요?"
+          },
+          {
+            "question": "배는 어떻게 사람 없이 항해를 이어갔을까요?"
+          }
+        ],
+        "circumstances": []
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+          "title": "Mary Celeste",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "akashi-pedestrian-bridge-crush",
+      "content": {
+        "title": "아카시 육교 압사 사고",
+        "summary": "2001년 7월 21일 일본 효고현 아카시시 불꽃축제 뒤 육교에 사람이 몰려 어린이 9명을 포함한 11명이 숨진 압사 사고입니다. 경비를 맡은 경찰서와 경비회사, 시청 책임자들이 업무상 과실치사상죄로 유죄가 확정됐습니다",
+        "overview": "## 불꽃놀이가 끝난 밤\n2001년 7월 21일 밤, 아카시시 여름 축제의 불꽃놀이가 끝나자 역과 해변을 잇는 육교에 귀가하는 사람과 행사장으로 가는 사람이 한꺼번에 몰렸습니다. 수용 인원을 크게 넘는 인파가 좁은 공간에 갇히면서 군중이 한쪽으로 쓰러졌습니다.\n\n## 11명의 희생\n이 사고로 11명이 숨지고 200명 가까이 다쳤습니다. 부상자 수는 자료에 따라 183명에서 247명까지로 다르게 기록됩니다. 숨진 사람 가운데 9명이 어린이였고 2명은 노인이었습니다.\n\n## 경비 계획의 책임\n수사 결과 행사를 사실상 주최한 아카시시 직원 3명, 아카시 경찰서 지역관, 경비회사 지사장 등 5명이 업무상 과실치사상 혐의로 기소되어 모두 유죄 판결을 받았습니다. 2005년 6월 28일 고베지방재판소는 시와 경찰, 경비회사에 유족 배상을 명령했습니다. 지역관과 경비회사 지사장은 최고재판소까지 다퉜지만 2010년 5월 31일 상고가 기각되어 금고 2년 6개월의 실형이 확정되었습니다.\n\n## 강제 기소와 면소\n검찰심사회의 강제기소로 재판에 넘겨진 전 경찰서 부서장은 공소시효가 지났다는 이유로 면소 판결을 받았고, 2016년 7월 12일 최고재판소에서 확정되었습니다. 이 사고는 일본에서 혼잡 경비 계획을 세우는 방식에 큰 영향을 주었습니다.",
+        "victimCountNote": "11명 사망 (어린이 9명), 200명 가까이 부상 (자료에 따라 183~247명)",
+        "country": "JP",
+        "category": "OTHER",
+        "status": "SOLVED",
+        "location": "일본 효고현 아카시시 아사기리역 앞 육교",
+        "occurredAt": "2001-07-21",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "2001-07-21",
+            "occurredAtPrecision": "DAY",
+            "title": "불꽃축제 뒤 육교 압사 사고",
+            "description": "불꽃놀이가 끝난 뒤 육교에 인파가 몰려 군중이 쓰러졌습니다."
+          },
+          {
+            "occurredAt": "2005-06-28",
+            "occurredAtPrecision": "DAY",
+            "title": "민사 판결",
+            "description": "고베지방재판소가 시·경찰·경비회사에 유족 배상을 명령했습니다."
+          },
+          {
+            "occurredAt": "2010-05-31",
+            "occurredAtPrecision": "DAY",
+            "title": "최고재판소 상고 기각",
+            "description": "경찰서 지역관과 경비회사 지사장의 유죄가 확정되었습니다."
+          },
+          {
+            "occurredAt": "2016-07-12",
+            "occurredAtPrecision": "DAY",
+            "title": "전 부서장 면소 확정",
+            "description": "최고재판소가 공소시효 완성을 이유로 한 면소 판결을 유지했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "사망자 11명",
+            "gender": "UNKNOWN",
+            "status": "DECEASED",
+            "description": "9명이 어린이였고 2명은 노인이었습니다."
+          },
+          {
+            "alias": "부상자",
+            "gender": "UNKNOWN",
+            "status": "INJURED",
+            "description": "자료에 따라 183명에서 247명까지로 기록됩니다."
+          }
+        ],
+        "suspects": [
+          {
+            "alias": "아카시 경찰서 지역관",
+            "status": "CONVICTED",
+            "charges": "업무상 과실치사상",
+            "description": "행사 경비를 맡은 경찰서의 지역관이었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "최고재판소",
+                "type": "IMPRISONMENT",
+                "penalty": "상고 기각, 금고 2년 6개월 실형 확정",
+                "verdict": "2010년 5월 31일 상고가 기각되어 확정되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2010-05-31"
+              }
+            ]
+          },
+          {
+            "alias": "경비회사 오사카 지사장",
+            "status": "CONVICTED",
+            "charges": "업무상 과실치사상",
+            "description": "경비를 맡은 회사의 지사장이었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "최고재판소",
+                "type": "IMPRISONMENT",
+                "penalty": "상고 기각, 금고 2년 6개월 실형 확정",
+                "verdict": "2010년 5월 31일 상고가 기각되어 확정되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2010-05-31"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "혼잡 경비의 책임은 주최자와 경찰 중 누구에게 있었을까요?"
+          },
+          {
+            "question": "공소시효 때문에 처벌하지 못한 책임은 어떻게 기억되어야 할까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2010-05-31"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Akashi_pedestrian_bridge_accident",
+          "title": "Akashi pedestrian bridge accident",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "nsu-murders-germany",
+      "content": {
+        "title": "독일 NSU 연쇄살인 사건",
+        "summary": "2000년부터 2007년까지 독일 극우 테러조직 '국가사회주의지하당(NSU)'이 이민자 출신 9명과 경찰관 1명을 살해한 사건입니다. 생존 조직원에게 2018년 종신형이 선고돼 2021년 확정됐습니다",
+        "overview": "## 꽃 가게 남성의 죽음\n2000년 9월 9일 뉘른베르크에서 꽃 가게를 하던 이민자 출신 남성이 총에 맞았습니다. 이후 2006년까지 독일 여러 도시에서 터키계 8명과 그리스계 1명 등 이민자 출신 자영업자 9명이 같은 권총에 잇달아 살해되었고, 2007년 4월 25일에는 하일브론에서 순찰 중이던 여성 경찰관이 숨졌습니다.\n\n## 피해자 가족을 의심한 수사\n수사기관은 오랫동안 피해자 가족과 이민자 사회 내부의 범죄로 의심했고, 언론도 '되너 살인'이라는 편견 섞인 표현을 썼습니다. 피해자 가족은 슬픔 속에서 가해자로 의심받는 시간을 견뎌야 했습니다.\n\n## 2011년 11월\n2011년 11월 4일 조직원 2명이 은행 강도 뒤 아이제나흐에서 숨진 채 발견되었고, 며칠 뒤 남은 조직원 1명이 자수하면서 극우 테러조직의 범행이 드러났습니다.\n\n## 5년의 재판과 종신형\n2013년 5월 6일 시작된 뮌헨 고등법원 재판은 5년 넘게 이어졌고, 2018년 7월 11일 법원은 생존 조직원 베아테 체페에게 살인 10건 공범 등으로 종신형을 선고하며 특히 무거운 책임을 인정했습니다. 연방대법원은 2021년 8월 12일 상고를 기각해 판결을 확정했습니다. 이 사건은 독일 정보기관과 경찰의 구조적 문제를 조사하는 여러 의회 조사위원회로 이어졌습니다.",
+        "victimCountNote": "10명 사망",
+        "country": "OTHER",
+        "category": "TERROR",
+        "status": "SOLVED",
+        "location": "독일 뉘른베르크·함부르크·뮌헨·로스토크·도르트문트·카셀·하일브론 등",
+        "occurredAt": "2000-09-09",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "2000-09-09",
+            "occurredAtPrecision": "DAY",
+            "title": "첫 피해",
+            "description": "뉘른베르크에서 꽃 가게를 하던 이민자 출신 남성이 총에 맞았습니다."
+          },
+          {
+            "occurredAt": "2007-04-25",
+            "occurredAtPrecision": "DAY",
+            "title": "하일브론 경찰관 피살",
+            "description": "순찰 중이던 여성 경찰관이 숨졌습니다."
+          },
+          {
+            "occurredAt": "2011-11-04",
+            "occurredAtPrecision": "DAY",
+            "title": "조직 실체 드러남",
+            "description": "조직원 2명이 아이제나흐에서 숨진 채 발견되었고, 며칠 뒤 남은 조직원이 자수했습니다."
+          },
+          {
+            "occurredAt": "2013-05-06",
+            "occurredAtPrecision": "DAY",
+            "title": "뮌헨 재판 시작",
+            "description": "5년 넘게 이어진 재판이 시작되었습니다."
+          },
+          {
+            "occurredAt": "2018-07-11",
+            "occurredAtPrecision": "DAY",
+            "title": "종신형 선고",
+            "description": "뮌헨 고등법원이 살인 10건 등을 유죄로 인정했습니다."
+          },
+          {
+            "occurredAt": "2021-08-12",
+            "occurredAtPrecision": "DAY",
+            "title": "연방대법원 상고 기각",
+            "description": "종신형과 특히 무거운 책임 인정이 확정되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "이민자 출신 자영업자 9명",
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "터키계 8명과 그리스계 1명입니다."
+          },
+          {
+            "alias": "하일브론 경찰관 1명",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "2007년 순찰 중 숨진 여성 경찰관입니다."
+          }
+        ],
+        "suspects": [
+          {
+            "name": "베아테 체페 (Beate Zschäpe)",
+            "status": "CONVICTED",
+            "charges": "살인 10건 공범, 테러조직 가입, 방화 등",
+            "description": "생존 조직원이었고 2011년 자수했습니다.",
+            "sentences": [
+              {
+                "courtLevel": "SUPREME",
+                "courtName": "독일 연방대법원",
+                "type": "LIFE",
+                "penalty": "종신형 확정",
+                "verdict": "2021년 8월 12일 상고가 기각되어 확정되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2021-08-12"
+              }
+            ]
+          },
+          {
+            "alias": "숨진 조직원 2명",
+            "status": "DECEASED",
+            "charges": "살인 등 (사망으로 재판 없음)",
+            "description": "2011년 11월 은행 강도 뒤 숨진 채 발견되었습니다.",
+            "sentences": []
+          }
+        ],
+        "questions": [
+          {
+            "question": "정보기관과 경찰은 왜 피해자 가족을 의심했을까요?"
+          },
+          {
+            "question": "극우 테러 조직은 어떻게 수년간 발각되지 않았을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2021-08-12"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/National_Socialist_Underground",
+          "title": "National Socialist Underground",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
