@@ -253,7 +253,7 @@ body:has([aria-modal="true"]) .hv2-dock { opacity: 0; pointer-events: none; tran
 .pv2-wire__time { font-family: var(--serif-en); font-size: 1rem; color: var(--ink-soft); }
 
 /* ── 사건 파일 타임라인: 바람개비 시계 ── */
-.wd { --w-card: var(--card, var(--surface)); --w-ink: var(--ink, var(--foreground)); --w-soft: var(--ink-soft, var(--muted)); --w-faint: var(--ink-faint, var(--subtle)); --w-terra: var(--terra, #c67b5c); --w-gold: var(--gold, #b9975b); --w-hair: var(--hair, var(--line)); --w-spring: cubic-bezier(0.22, 1, 0.36, 1);
+.wd { --w-card: var(--card-solid, var(--surface)); --w-ink: var(--ink, var(--foreground)); --w-soft: var(--ink-soft, var(--muted)); --w-faint: var(--ink-faint, var(--subtle)); --w-terra: var(--terra, #c67b5c); --w-gold: var(--gold, #b9975b); --w-hair: var(--hair, var(--line)); --w-spring: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative; border-radius: 1.2rem; border: 1px solid var(--w-hair); background: radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--w-terra) 10%, transparent), transparent 60%), var(--w-card); box-shadow: 0 14px 30px -18px rgb(40 30 15 / 0.45); }
 .wd--row { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); align-items: center; gap: 0.9rem; padding: 0.75rem 1rem 0.75rem 0.6rem; }
 .wd--col { display: grid; gap: 0.6rem; padding: 1.2rem 1rem 1.1rem; text-align: center; }
@@ -269,8 +269,12 @@ body:has([aria-modal="true"]) .hv2-dock { opacity: 0; pointer-events: none; tran
 .wd__pin { transition: transform 1.3s var(--w-spring); transform-origin: 0 0; filter: drop-shadow(0 4px 5px rgb(60 40 20 / 0.2)); }
 .wd__blade { fill: var(--w-terra); opacity: 0.9; }
 .wd__blade2 { fill: color-mix(in oklab, var(--w-terra) 60%, #5a3424); opacity: 0.9; }
-:root[data-theme="dark"] .wd__blade, :root[data-theme="dark"] .wd__blade2 { fill-opacity: 0.28; stroke: var(--w-terra); stroke-width: 1.3; }
-:root[data-theme="dark"] .wd__blade2 { stroke: var(--w-gold); }
+/* 사건 흐름 바람개비: 홈과 같은 수채 4색 (밤에도 또렷하게) */
+.wd__pin path { opacity: 1; fill-opacity: 1; stroke: rgb(0 0 0 / 0.08); stroke-width: 0.8; }
+.wd__pin path:nth-of-type(1) { fill: #e3b6a0; }
+.wd__pin path:nth-of-type(2) { fill: #f1e2b8; }
+.wd__pin path:nth-of-type(3) { fill: #b7cfb8; }
+.wd__pin path:nth-of-type(4) { fill: #bccbdc; }
 .wd__cap { fill: #fff8ea; }
 .wd__text { display: grid; min-width: 0; gap: 0.15rem; }
 .wd__year { font-family: var(--serif-en, Georgia, serif); font-weight: 700; font-size: 2.1rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--w-ink); animation: wd-in .7s var(--w-spring) both; }
