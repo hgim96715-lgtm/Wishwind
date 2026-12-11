@@ -134,19 +134,18 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 .pv2-chron__year { display: flex; align-items: baseline; gap: 0.7rem; }
 .pv2-chron__year span { font-family: var(--serif-en); font-weight: 600; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .pv2-chron__year small { font-size: 0.78rem; color: var(--ink-faint); }
-/* 줄: 옆으로 넘기는 한 줄, 위에 늘어진 끈 */
-.pv2-line { position: relative; display: flex; align-items: flex-start; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0.4rem -1.25rem 0; padding: 1.55rem 1.25rem 1.5rem; scroll-padding: 0 1.25rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='30' viewBox='0 0 320 30'%3E%3Cpath d='M0 4 Q160 30 320 4' fill='none' stroke='%23b9975b' stroke-width='2' stroke-linecap='round' stroke-dasharray='1 5'/%3E%3C/svg%3E") repeat-x 0 0.35rem / 320px 30px; }
-.pv2-line::-webkit-scrollbar { display: none; }
-@media (min-width: 768px) { .pv2-line { margin: 0.4rem 0 0; padding: 1.55rem 0.2rem 1.5rem; scroll-padding: 0; } }
-.pv2-change { --k: #b4643f; --d: 1; position: relative; flex: none; width: min(82vw, 21rem); scroll-snap-align: start; transform-origin: 50% -0.9rem;
-  transform: rotate(calc(var(--gust) * var(--d) * 1deg)); transition: transform .5s var(--spring);
-  opacity: 0; translate: 0 -1.6rem; }
-.pv2-change[data-in] { opacity: 1; translate: 0 0; transition: transform .5s var(--spring), opacity .7s ease, translate 1s var(--spring); }
-.pv2-change__paper { position: relative; padding: 1.4rem 1.2rem 1.1rem; overflow: hidden; border-top: 4px solid var(--k); animation: pv2-sway 5.5s ease-in-out infinite; animation-delay: var(--delay, 0s); transform-origin: 50% -0.9rem; }
+/* 한 해의 카드들: 각 카드가 제 끈에 매달린 꼬리표 (옆으로 넘기지 않고 칸에 맞춰 줄 바꿈) */
+.pv2-line { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4rem 1.6rem; margin-top: 0.6rem; padding-top: 1.6rem; }
+@media (min-width: 768px) { .pv2-line { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .pv2-line { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pv2-change { --k: #b4643f; --d: 1; position: relative; min-width: 0; opacity: 0; translate: 0 -1.2rem; }
+.pv2-change[data-in] { opacity: 1; translate: 0 0; transition: opacity .7s ease, translate 1s var(--spring); }
+/* 카드 위 늘어진 끈 */
+.pv2-change::before { content: ""; position: absolute; z-index: 0; left: 8%; right: 8%; top: -1.45rem; height: 1.2rem; border-bottom: 2px dotted color-mix(in oklab, var(--gold) 85%, transparent); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.pv2-change__paper { position: relative; z-index: 1; height: 100%; padding: 1.4rem 1.2rem 1.1rem; overflow: hidden; border-top: 4px solid var(--k); animation: pv2-sway 6s ease-in-out infinite; animation-delay: var(--delay, 0s); transform-origin: 50% -0.6rem; transform: rotate(calc(var(--gust, 0) * var(--d) * 1deg)); transition: transform .6s var(--spring), box-shadow .4s ease; }
 .pv2-change__paper::after { content: ""; position: absolute; right: -3rem; bottom: -3rem; width: 9rem; height: 9rem; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--k) 16%, transparent), transparent); pointer-events: none; }
 /* 나무 집게 */
-.pv2-change__pin { position: absolute; z-index: 3; top: -1.25rem; left: 50%; width: 0.85rem; height: 2.1rem; translate: -50% 0; border-radius: 0.25rem; background: linear-gradient(90deg, #c9a46a, #e0c08a 50%, #b98f55); box-shadow: 0 2px 3px rgb(60 40 20 / 0.3); animation: pv2-sway 5.5s ease-in-out infinite; animation-delay: var(--delay, 0s); transform-origin: 50% 0; }
+.pv2-change__pin { position: absolute; z-index: 3; top: -1.15rem; left: 50%; width: 0.85rem; height: 2.1rem; translate: -50% 0; border-radius: 0.25rem; background: linear-gradient(90deg, #c9a46a, #e0c08a 50%, #b98f55); box-shadow: 0 2px 3px rgb(60 40 20 / 0.3); animation: pv2-sway 5.5s ease-in-out infinite; animation-delay: var(--delay, 0s); transform-origin: 50% 0; }
 .pv2-change__pin::after { content: ""; position: absolute; left: 50%; top: 45%; width: 0.2rem; height: 0.55rem; translate: -50% 0; border-radius: 1px; background: #8a6a3a; }
 :root[data-theme="dark"] .pv2-change__pin { background: linear-gradient(90deg, #8d98a6, #c8d2dc 50%, #8d98a6); }
 .pv2-change:hover .pv2-change__paper { box-shadow: var(--shadow-2); }
@@ -161,8 +160,8 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 .pv2-change__name { margin-top: 0.55rem; font-family: var(--serif-ko); font-weight: 700; font-size: 1.22rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
 .pv2-change__case { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--k) 55%, transparent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .pv2-change__case:hover { color: var(--k); }
-@keyframes pv2-sway { 0%, 100% { rotate: calc(var(--d) * -1.2deg); } 50% { rotate: calc(var(--d) * 1.4deg); } }
-@media (prefers-reduced-motion: reduce) { .pv2-change { opacity: 1; translate: none; transform: none; } }
+@keyframes pv2-sway { 0%, 100% { rotate: calc(var(--d) * -0.6deg); } 50% { rotate: calc(var(--d) * 0.7deg); } }
+@media (prefers-reduced-motion: reduce) { .pv2-change { opacity: 1; translate: none; } .pv2-change__paper { transform: none; } }
 
 /* ── 바람 브리핑: 신문 제호 ── */
 .pv2-mast { margin-bottom: 2rem; text-align: center; }

@@ -93,7 +93,7 @@ const KIND_ICON = { LAW: LuGavel, SYSTEM: LuLandmark, DAY: LuCalendarHeart } as 
 
 /**
  * 바람에 걸린 기록: 해마다 줄 하나를 걸고, 그해 생긴 변화를 집게로 집은 종이 카드로 매닮.
- * 카드는 늘 살랑이고, 스크롤(위아래·옆으로 넘기기)이 빠를수록 바람이 세게 불어 크게 흔들림 (동작 줄이기면 멈춤)
+ * 카드는 늘 살랑이고, 스크롤이 빠를수록 조금 더 흔들림 (서로 겹치지 않을 만큼만, 동작 줄이기면 멈춤)
  */
 function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase[]; en: boolean; highlightId: string | null }) {
   // 연도가 없는 기념일은 그 사건이 일어난 해에 묶음 (사건 날짜까지 없을 때만 '연도 미상')
@@ -121,7 +121,7 @@ function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase
   useEffect(() => {
     const el = root.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let gust = 0, raf = 0, lastY = window.scrollY, lastX = 0, lastT = performance.now();
+    let gust = 0, raf = 0, lastY = window.scrollY, lastT = performance.now();
     const tick = () => {
       gust *= 0.9;
       el.style.setProperty("--gust", gust.toFixed(2));
@@ -131,16 +131,15 @@ function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase
     const push = (delta: number) => {
       const now = performance.now(), dt = Math.max(16, now - lastT);
       lastT = now;
-      gust = Math.max(-9, Math.min(9, gust + (delta / dt) * 2.2));
+      gust = Math.max(-2.5, Math.min(2.5, gust + (delta / dt) * 0.9));
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const onScroll = (e: Event) => {
-      const t = e.target;
-      if (t instanceof HTMLElement && t.classList.contains("pv2-line")) { push(t.scrollLeft - lastX); lastX = t.scrollLeft; return; }
+      if (e.target !== document) return;
       const y = window.scrollY; push(y - lastY); lastY = y;
     };
-    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
-    return () => { document.removeEventListener("scroll", onScroll, { capture: true }); cancelAnimationFrame(raf); };
+    document.addEventListener("scroll", onScroll, { passive: true });
+    return () => { document.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
   let n = 0;
   return (
