@@ -260,11 +260,11 @@
             ]
           },
           {
-            "name": "김승일",
             "status": "DECEASED",
             "charges": "국가보안법 위반, 항공기 폭파치사 등 (기소 전 사망)",
             "description": "북한 공작원으로, 김현희와 함께 범행에 가담했습니다. 바레인 공항에서 검거되자 그 자리에서 청산가리를 먹고 숨졌습니다.",
-            "sentences": []
+            "sentences": [],
+            "alias": "김승일"
           }
         ],
         "questions": [
@@ -472,11 +472,11 @@
         ],
         "suspects": [
           {
-            "name": "이춘재",
             "status": "SUSPECTED",
             "charges": "연쇄살인 (공소시효 만료)",
             "description": "경찰이 진범으로 결론 내렸고 본인도 자백했습니다. 공소시효 만료로 이 사건으로는 기소되지 않았습니다. 1994년 다른 살인 사건으로 무기징역을 선고받아 복역 중입니다.",
-            "sentences": []
+            "sentences": [],
+            "alias": "이춘재"
           }
         ],
         "questions": [

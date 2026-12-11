@@ -384,7 +384,6 @@
         "victims": [],
         "suspects": [
           {
-            "name": "호텔 사장 김씨",
             "status": "ACQUITTED",
             "charges": "업무상과실치사상 등",
             "description": "화재 이후 업무상과실치사상 등 혐의로 기소되었으나, 상고심에서 무죄가 확정되었습니다.",
@@ -398,7 +397,8 @@
                 "isFinal": true,
                 "decidedAt": "1973-01-31"
               }
-            ]
+            ],
+            "alias": "호텔 사장 김씨"
           }
         ],
         "questions": [
