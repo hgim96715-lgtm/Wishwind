@@ -1,92 +1,42 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuChevronDown, LuMapPin } from "react-icons/lu";
 import { formatCaseDate } from "@/lib/cases/labels";
 import type { TimelineEvent } from "@/lib/cases/types";
 import { useLocale } from "@/i18n/client";
 
-type Pt = [number, number];
-
-/** 지도 위 길: 점들을 지그재그로 놓고 부드러운 곡선으로 이음 (실제 지리 좌표가 아닌 '사건의 흐름' 길) */
-function route(n: number, vertical: boolean): { pts: Pt[]; d: string; w: number; h: number } {
-  const w = vertical ? 240 : 340;
-  const h = vertical ? 320 : 130;
-  // 글자(지역·날짜)가 깔리는 아랫줄과 압정 머리가 들어갈 윗줄을 비워 두고 그 사이에 길을 놓음
-  // 사건이 많으면 위아래 흔들림을 줄여 점들이 서로·글자와 겹치지 않게 함
-  const swing = n > 6 ? 9 : 22;
-  const pts: Pt[] = Array.from({ length: n }, (_, i) => {
-    const t = n === 1 ? 0.5 : i / (n - 1);
-    const wobble = Math.sin(i * 2.3 + 0.7) * 0.12;
-    return vertical
-      ? [w * (i % 2 === 0 ? 0.28 + wobble : 0.72 + wobble), 44 + t * (h - 110)]
-      : [26 + t * (w - 52), 64 + (i % 2 === 0 ? -swing : swing) + wobble * 20];
-  });
-  let d = `M ${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) {
-    const [x0, y0] = pts[i - 1];
-    const [x1, y1] = pts[i];
-    d += vertical ? ` C ${x0} ${(y0 + y1) / 2}, ${x1} ${(y0 + y1) / 2}, ${x1} ${y1}` : ` C ${(x0 + x1) / 2} ${y0}, ${(x0 + x1) / 2} ${y1}, ${x1} ${y1}`;
-  }
-  return { pts, d, w, h };
-}
-
-/** 압정으로 꽂은 종이 지도: 읽은 사건까지 길이 이어지고, 지금 읽는 사건 자리에 압정이 꽂힘 */
-function RouteMap({ count, active, vertical, caption, dateLabel }: { count: number; active: number; vertical: boolean; caption?: string | null; dateLabel?: string }) {
-  const { pts, d, w, h } = useMemo(() => route(count, vertical), [count, vertical]);
+/**
+ * 바람개비 시계: 사건의 흐름을 길 대신 바람개비로 보여 줌.
+ * 둘레의 눈금이 사건 하나씩이고, 읽은 사건까지 눈금에 불이 들어옴. 다음 사건으로 넘어갈 때마다
+ * 바람이 한 번 불어 바람개비가 한 바퀴 돌고, 옆 종이에 그 사건의 해·날짜·장소가 새로 적힘
+ */
+function WindDial({ count, active, year, dateLabel, caption, compact }: { count: number; active: number; year?: string | null; dateLabel?: string; caption?: string | null; compact: boolean }) {
   const en = useLocale() === "en";
-  const progress = count <= 1 ? 100 : (active / (count - 1)) * 100;
+  const ticks = Math.max(count, 1);
+  const rot = active * (360 + 360 / Math.max(ticks, 4));
   return (
-    <div
-      className="relative h-full w-full rounded-md border border-line bg-paper"
-      style={{ backgroundImage: "radial-gradient(var(--dots) 1.2px, transparent 1.2px)", backgroundSize: "14px 14px" }}
-    >
-      <span aria-hidden className="absolute -top-2 left-1/2 z-10 h-4 w-14 -translate-x-1/2 rotate-[-2deg] bg-[#e3cf8f]/80" />
-      <svg viewBox={`0 0 ${w} ${h}`} className="absolute inset-0 h-full w-full" role="img" aria-label={en ? `Case timeline, step ${active + 1} of ${count}` : `사건의 흐름 ${count}단계 중 ${active + 1}번째`} preserveAspectRatio="xMidYMid meet">
-        {/* 가야 할 길 (점선) */}
-        <path d={d} style={{ fill: "none", stroke: "var(--ink-faint)" }} strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" />
-        {/* 지나온 길 */}
-        <path
-          d={d}
-          pathLength={100}
-          style={{ fill: "none", stroke: "var(--brand-fg)" }}
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeDasharray="100"
-          strokeDashoffset={100 - progress}
-          className="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none"
-        />
-        {pts.map(([x, y], i) => {
-          const past = i < active;
-          const now = i === active;
-          return (
-            <g key={i} transform={`translate(${x} ${y})`}>
-              {now ? (
-                <>
-                  <ellipse rx="9" ry="3.5" cy="1" opacity="0.25" style={{ fill: "var(--foreground)" }} />
-                  <path d="M 0 0 C -3 -6, -11 -10, -11 -18 A 11 11 0 1 1 11 -18 C 11 -10, 3 -6, 0 0 Z" style={{ fill: "var(--brand-fg)" }} />
-                  <circle cy="-18" r="7" style={{ fill: "var(--paper)" }} />
-                  <text y="-18" textAnchor="middle" dy="0.35em" fontSize="9.5" fontWeight="800" style={{ fill: "var(--brand-fg)" }}>{i + 1}</text>
-                </>
-              ) : (
-                <>
-                  <circle r="7" style={{ fill: past ? "var(--brand-fg)" : "var(--paper)", stroke: past ? "var(--brand-fg)" : "var(--ink-faint)" }} strokeWidth="1.5" strokeDasharray={past ? undefined : "2 2.5"} />
-                  <text textAnchor="middle" dy="0.35em" fontSize="8" fontWeight="700" style={{ fill: past ? "var(--paper)" : "var(--muted)" }}>{i + 1}</text>
-                </>
-              )}
-            </g>
-          );
+    <div className={`wd ${compact ? "wd--row" : "wd--col"}`} role="img" aria-label={en ? `Case timeline, step ${active + 1} of ${count}` : `사건의 흐름 ${count}단계 중 ${active + 1}번째`}>
+      <span aria-hidden className="wd__tape" />
+      <svg viewBox="-70 -70 140 140" className="wd__svg" aria-hidden>
+        <circle r="62" className="wd__ring" />
+        {Array.from({ length: ticks }, (_, i) => {
+          const ang = (i / ticks) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(ang) * 62, y = Math.sin(ang) * 62;
+          const state = i < active ? "past" : i === active ? "now" : "next";
+          return <circle key={i} cx={x} cy={y} r={state === "now" ? 5.5 : 3.2} className={`wd__tick wd__tick--${state}`} />;
         })}
+        <line x1="0" y1="8" x2="0" y2="70" className="wd__stick" />
+        <g className="wd__pin" style={{ transform: `rotate(${rot}deg)` }}>
+          {[0, 90, 180, 270].map((r, i) => <path key={r} transform={`rotate(${r})`} d="M0 0 L0 -46 Q30 -43 33 -13 Z" className={i % 2 ? "wd__blade2" : "wd__blade"} />)}
+          <circle r="4.5" className="wd__cap" />
+        </g>
       </svg>
-      {/* 글자는 SVG 밖(HTML)에 둠: 지도가 줄어도 글자가 같이 작아지거나 늘어나지 않게 */}
-      <div className="pointer-events-none absolute inset-x-3 bottom-2 flex items-end justify-between gap-2">
-        {caption ? (
-          <span className="flex min-w-0 items-center gap-1 font-display text-[0.8125rem] font-bold leading-tight text-foreground">
-            <LuMapPin aria-hidden className="size-3.5 shrink-0 text-brand-fg" />
-            <span className="truncate">{caption}</span>
-          </span>
-        ) : <span />}
-        <span className="shrink-0 text-[0.6875rem] font-semibold tabular-nums text-muted">{dateLabel ? `${dateLabel} · ` : ""}{active + 1}/{count}</span>
+      <div className="wd__text">
+        <span key={`y${active}`} className="wd__year">{year ?? "—"}</span>
+        <span key={`d${active}`} className="wd__date">{dateLabel}</span>
+        {caption && <span className="wd__place"><LuMapPin aria-hidden />{caption}</span>}
+        <span className="wd__step"><b>{String(active + 1).padStart(2, "0")}</b> / {String(count).padStart(2, "0")}</span>
       </div>
     </div>
   );
@@ -154,8 +104,8 @@ function TimelineItem({
 }
 
 /**
- * 타임라인: 왼쪽(휴대폰은 위)에 수채화 지도가 따라오고, 스크롤해서 읽는 사건마다
- * 지도 위 길이 한 칸씩 그려지고 그 자리에 핀이 찍힘
+ * 타임라인: 왼쪽(휴대폰은 위)에 바람개비 시계가 따라오고, 스크롤해서 읽는 사건마다
+ * 바람개비가 한 바퀴 돌며 눈금에 불이 하나씩 켜짐
  */
 export function TimelineView({ items, location }: { items: TimelineEvent[]; location?: string | null }) {
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
@@ -184,16 +134,14 @@ export function TimelineView({ items, location }: { items: TimelineEvent[]; loca
       return next;
     });
 
+  const at = items[active]?.occurredAt;
+  const year = at ? new Intl.DateTimeFormat("en", { timeZone: "Asia/Seoul", year: "numeric" }).format(new Date(at)) : null;
   const dateLabel = items[active] ? formatCaseDate(items[active].occurredAt, items[active].occurredAtPrecision, "Asia/Seoul", locale) : undefined;
   return (
     <div className="grid gap-6 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10">
       <div className="sticky z-[5] -mx-1 md:mx-0 md:self-start" style={{ top: "calc(var(--sheet-top, 0px) + 4.25rem)" }}>
-        <div className="aspect-[34/13] w-full shadow-[0_10px_24px_-16px_rgb(40_30_15/0.5)] md:hidden">
-          <RouteMap count={items.length} active={active} vertical={false} caption={location} dateLabel={dateLabel} />
-        </div>
-        <div className="hidden aspect-[3/4] shadow-[0_14px_30px_-18px_rgb(40_30_15/0.55)] md:block">
-          <RouteMap count={items.length} active={active} vertical caption={location} dateLabel={dateLabel} />
-        </div>
+        <div className="md:hidden"><WindDial compact count={items.length} active={active} year={year} caption={location} dateLabel={dateLabel} /></div>
+        <div className="hidden md:block"><WindDial compact={false} count={items.length} active={active} year={year} caption={location} dateLabel={dateLabel} /></div>
       </div>
 
       <ol className="pt-1">

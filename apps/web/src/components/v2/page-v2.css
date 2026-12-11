@@ -128,40 +128,36 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 @keyframes cs2-rise { from { opacity: 0; transform: translateY(2.5rem) rotate(0.6deg) scale(0.985); } }
 @media (prefers-reduced-motion: reduce) { .cs2-backdrop, .cs2-paper, .cs2-mark { animation: none !important; } }
 
-/* ── 사건이 바꾼 것들: 바람에 걸린 기록 ── */
+/* ── 사건이 바꾼 것들: 바람의 연대기 ── */
 .pv2-search-input { box-shadow: var(--shadow-1); background: var(--card); }
-.pv2-chron { --gust: 0; margin-top: 2rem; display: grid; gap: 2.2rem; }
-.pv2-chron__year { display: flex; align-items: baseline; gap: 0.7rem; }
-.pv2-chron__year span { font-family: var(--serif-en); font-weight: 600; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
-.pv2-chron__year small { font-size: 0.78rem; color: var(--ink-faint); }
-/* 한 해의 카드들: 각 카드가 제 끈에 매달린 꼬리표 (옆으로 넘기지 않고 칸에 맞춰 줄 바꿈) */
-.pv2-line { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4rem 1.6rem; margin-top: 0.6rem; padding-top: 1.6rem; }
-@media (min-width: 768px) { .pv2-line { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .pv2-line { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.pv2-change { --k: #b4643f; --d: 1; position: relative; min-width: 0; opacity: 0; translate: 0 -1.2rem; }
-.pv2-change[data-in] { opacity: 1; translate: 0 0; transition: opacity .7s ease, translate 1s var(--spring); }
-/* 카드 위 늘어진 끈 */
-.pv2-change::before { content: ""; position: absolute; z-index: 0; left: 8%; right: 8%; top: -1.45rem; height: 1.2rem; border-bottom: 2px dotted color-mix(in oklab, var(--gold) 85%, transparent); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
-.pv2-change__paper { position: relative; z-index: 1; height: 100%; padding: 1.4rem 1.2rem 1.1rem; overflow: hidden; border-top: 4px solid var(--k); animation: pv2-sway 6s ease-in-out infinite; animation-delay: var(--delay, 0s); transform-origin: 50% -0.6rem; transform: rotate(calc(var(--gust, 0) * var(--d) * 1deg)); transition: transform .6s var(--spring), box-shadow .4s ease; }
-.pv2-change__paper::after { content: ""; position: absolute; right: -3rem; bottom: -3rem; width: 9rem; height: 9rem; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--k) 16%, transparent), transparent); pointer-events: none; }
-/* 나무 집게 */
-.pv2-change__pin { position: absolute; z-index: 3; top: -1.15rem; left: 50%; width: 0.85rem; height: 2.1rem; translate: -50% 0; border-radius: 0.25rem; background: linear-gradient(90deg, #c9a46a, #e0c08a 50%, #b98f55); box-shadow: 0 2px 3px rgb(60 40 20 / 0.3); animation: pv2-sway 5.5s ease-in-out infinite; animation-delay: var(--delay, 0s); transform-origin: 50% 0; }
-.pv2-change__pin::after { content: ""; position: absolute; left: 50%; top: 45%; width: 0.2rem; height: 0.55rem; translate: -50% 0; border-radius: 1px; background: #8a6a3a; }
-:root[data-theme="dark"] .pv2-change__pin { background: linear-gradient(90deg, #8d98a6, #c8d2dc 50%, #8d98a6); }
-.pv2-change:hover .pv2-change__paper { box-shadow: var(--shadow-2); }
-.pv2-change[data-hl] .pv2-change__paper { box-shadow: 0 0 0 3px color-mix(in oklab, var(--k) 45%, transparent), var(--shadow-2); }
-.pv2-change__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; padding-right: 3.2rem; }
+.pv2-chron { position: relative; margin-top: 2.25rem; padding-left: 1.6rem; }
+.pv2-chron::before { content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0; width: 2px; background-image: linear-gradient(to bottom, color-mix(in oklab, var(--terra) 70%, transparent) 50%, transparent 50%); background-size: 2px 12px; opacity: 0.6; animation: pv2-flow 1.4s linear infinite; }
+@media (min-width: 768px) { .pv2-chron { padding-left: 0; } .pv2-chron::before { left: 8.2rem; } }
+.pv2-chron__group { position: relative; padding-bottom: 2.25rem; }
+@media (min-width: 768px) { .pv2-chron__group { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 2.75rem; } }
+.pv2-chron__year { position: sticky; top: 1rem; z-index: 2; align-self: start; margin-bottom: 0.9rem; }
+.pv2-chron__year span { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 1rem; margin-left: -1.6rem; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--hair); box-shadow: var(--shadow-1); font-family: var(--serif-en); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { .pv2-chron__year { top: 1.5rem; text-align: right; margin: 0; } .pv2-chron__year span { margin: 0; font-size: 1.9rem; min-height: 3rem; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; } }
+.pv2-chron__list { display: grid; gap: 1rem; }
+.pv2-change { --k: #b4643f; position: relative; padding: 1.15rem 1.2rem 1.1rem 1.35rem; overflow: hidden; opacity: 0; transform: translateY(16px) rotate(0.4deg); transition: opacity .8s ease, transform .9s var(--spring), box-shadow .5s var(--spring); }
+.pv2-change[data-in] { opacity: 1; transform: none; }
+.pv2-change::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--k); opacity: 0.85; }
+.pv2-change::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 9rem; height: 9rem; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--k) 16%, transparent), transparent); pointer-events: none; }
+.pv2-change:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+.pv2-change[data-hl] { box-shadow: 0 0 0 3px color-mix(in oklab, var(--k) 45%, transparent), var(--shadow-2); }
+.pv2-change__dot { position: absolute; display: none; }
+.pv2-change__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; padding-right: 3.5rem; }
 .pv2-change__badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: var(--k); background: color-mix(in oklab, var(--k) 12%, transparent); }
 :root[data-theme="dark"] .pv2-change__badge { color: color-mix(in oklab, var(--k) 55%, #fff); }
 .pv2-change__badge svg { width: 0.9rem; height: 0.9rem; }
-.pv2-change__cal { position: absolute; top: 1.1rem; right: 1rem; display: flex; flex-direction: column; align-items: center; width: 2.9rem; border-radius: 0.55rem; overflow: hidden; background: var(--card); border: 1px solid var(--hair); box-shadow: var(--shadow-1); transform: rotate(4deg); }
+.pv2-change__cal { position: absolute; top: 1rem; right: 1rem; display: flex; flex-direction: column; align-items: center; width: 2.9rem; border-radius: 0.55rem; overflow: hidden; background: var(--card); border: 1px solid var(--hair); box-shadow: var(--shadow-1); transform: rotate(4deg); }
 .pv2-change__cal small { width: 100%; text-align: center; font-size: 0.62rem; font-weight: 700; color: #fff; background: var(--k); padding: 0.1rem 0; }
 .pv2-change__cal b { font-family: var(--serif-en); font-size: 1.3rem; line-height: 1.5; }
-.pv2-change__name { margin-top: 0.55rem; font-family: var(--serif-ko); font-weight: 700; font-size: 1.22rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.pv2-change__name { margin-top: 0.55rem; font-family: var(--serif-ko); font-weight: 700; font-size: 1.28rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
 .pv2-change__case { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--k) 55%, transparent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .pv2-change__case:hover { color: var(--k); }
-@keyframes pv2-sway { 0%, 100% { rotate: calc(var(--d) * -0.6deg); } 50% { rotate: calc(var(--d) * 0.7deg); } }
-@media (prefers-reduced-motion: reduce) { .pv2-change { opacity: 1; translate: none; } .pv2-change__paper { transform: none; } }
+@keyframes pv2-flow { to { background-position: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .pv2-change { opacity: 1; transform: none; } }
 
 /* ── 바람 브리핑: 신문 제호 ── */
 .pv2-mast { margin-bottom: 2rem; text-align: center; }
@@ -240,3 +236,36 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 .pv2-wire__row a { position: relative; transition: background .3s, transform .45s var(--spring); }
 .pv2-wire__row a:active { transform: scale(0.985); }
 .pv2-wire__time { font-family: var(--serif-en); font-size: 1rem; color: var(--ink-soft); }
+
+/* ── 사건 파일 타임라인: 바람개비 시계 ── */
+.wd { --w-card: var(--card, var(--surface)); --w-ink: var(--ink, var(--foreground)); --w-soft: var(--ink-soft, var(--muted)); --w-faint: var(--ink-faint, var(--subtle)); --w-terra: var(--terra, #c67b5c); --w-gold: var(--gold, #b9975b); --w-hair: var(--hair, var(--line)); --w-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative; border-radius: 1.2rem; border: 1px solid var(--w-hair); background: radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--w-terra) 10%, transparent), transparent 60%), var(--w-card); box-shadow: 0 14px 30px -18px rgb(40 30 15 / 0.45); }
+.wd--row { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); align-items: center; gap: 0.9rem; padding: 0.75rem 1rem 0.75rem 0.6rem; }
+.wd--col { display: grid; gap: 0.6rem; padding: 1.2rem 1rem 1.1rem; text-align: center; }
+.wd--col .wd__svg { width: 82%; margin: 0 auto; }
+.wd__tape { position: absolute; top: -0.5rem; left: 50%; width: 3.4rem; height: 0.95rem; translate: -50% 0; rotate: -2deg; border-radius: 2px; background: color-mix(in oklab, var(--w-gold) 55%, transparent); }
+.wd__svg { width: 100%; overflow: visible; }
+.wd__ring { fill: none; stroke: var(--w-hair); stroke-width: 1.2; stroke-dasharray: 1.5 4; }
+.wd__tick { transition: r .5s var(--w-spring), fill .4s; }
+.wd__tick--past { fill: var(--w-terra); }
+.wd__tick--now { fill: var(--w-terra); stroke: color-mix(in oklab, var(--w-terra) 35%, transparent); stroke-width: 6; animation: wd-glow 2.2s ease-in-out infinite; }
+.wd__tick--next { fill: var(--w-card); stroke: var(--w-faint); stroke-width: 1.2; }
+.wd__stick { stroke: var(--w-gold); stroke-width: 2.5; stroke-linecap: round; }
+.wd__pin { transition: transform 1.3s var(--w-spring); transform-origin: 0 0; filter: drop-shadow(0 4px 5px rgb(60 40 20 / 0.2)); }
+.wd__blade { fill: var(--w-terra); opacity: 0.9; }
+.wd__blade2 { fill: color-mix(in oklab, var(--w-terra) 60%, #5a3424); opacity: 0.9; }
+:root[data-theme="dark"] .wd__blade, :root[data-theme="dark"] .wd__blade2 { fill-opacity: 0.28; stroke: var(--w-terra); stroke-width: 1.3; }
+:root[data-theme="dark"] .wd__blade2 { stroke: var(--w-gold); }
+.wd__cap { fill: #fff8ea; }
+.wd__text { display: grid; min-width: 0; gap: 0.15rem; }
+.wd__year { font-family: var(--serif-en, Georgia, serif); font-weight: 700; font-size: 2.1rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--w-ink); animation: wd-in .7s var(--w-spring) both; }
+.wd--col .wd__year { font-size: 2.6rem; }
+.wd__date { font-size: 0.78rem; font-weight: 600; color: var(--w-terra); animation: wd-in .7s .05s var(--w-spring) both; }
+.wd__place { display: flex; align-items: center; gap: 0.3rem; min-width: 0; margin-top: 0.2rem; font-size: 0.78rem; color: var(--w-soft); }
+.wd--col .wd__place { justify-content: center; }
+.wd__place svg { flex: none; width: 0.85rem; height: 0.85rem; color: var(--w-terra); }
+.wd__step { margin-top: 0.25rem; font-family: var(--serif-en, Georgia, serif); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--w-faint); }
+.wd__step b { color: var(--w-ink); font-weight: 700; }
+@keyframes wd-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes wd-glow { 0%, 100% { stroke-width: 4; } 50% { stroke-width: 8; } }
+@media (prefers-reduced-motion: reduce) { .wd__pin, .wd__tick { transition: none; } .wd__year, .wd__date, .wd__tick--now { animation: none; } }

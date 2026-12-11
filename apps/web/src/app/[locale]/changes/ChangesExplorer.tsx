@@ -3,7 +3,7 @@
 import { LinkArrow } from "@/components/common/LinkArrow";
 
 import Link from "@/i18n/Link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LuCalendarHeart, LuChevronDown, LuGavel, LuLandmark, LuSearch } from "react-icons/lu";
 import { RelatedDescription } from "@/components/cases/RelatedDescription";
 import { CHANGE_KIND_LABEL, CHANGE_KIND_LABEL_EN, observedLabel } from "@/lib/cases/change-labels";
@@ -92,8 +92,8 @@ const KIND_COLOR: Record<ChangeKind, string> = { LAW: "#b4643f", SYSTEM: "#4f8a6
 const KIND_ICON = { LAW: LuGavel, SYSTEM: LuLandmark, DAY: LuCalendarHeart } as const;
 
 /**
- * 바람에 걸린 기록: 해마다 줄 하나를 걸고, 그해 생긴 변화를 집게로 집은 종이 카드로 매닮.
- * 카드는 늘 살랑이고, 스크롤이 빠를수록 조금 더 흔들림 (서로 겹치지 않을 만큼만, 동작 줄이기면 멈춤)
+ * 바람의 연대기: 가운데로 점선 바람 줄기가 흐르고, 해마다 고운 바탕 연도 위에 그해 생긴 변화가 종이 카드로 놓임.
+ * 카드는 화면에 들어올 때 바람에 실려 오듯 떠오름 (동작 줄이기면 그대로)
  */
 function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase[]; en: boolean; highlightId: string | null }) {
   // 연도가 없는 기념일은 그 사건이 일어난 해에 묶음 (사건 날짜까지 없을 때만 '연도 미상')
@@ -105,11 +105,9 @@ function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase
     const key = y ? String(y) : en ? "Year unknown" : "연도 미상";
     groups.set(key, [...(groups.get(key) ?? []), item]);
   }
-  const root = useRef<HTMLOListElement>(null);
   const keys = items.map((i) => i.id).join(",");
-  // 화면에 들어오면 한 장씩 매달림
   useEffect(() => {
-    const els = [...(root.current?.querySelectorAll<HTMLElement>(".pv2-change:not([data-in])") ?? [])];
+    const els = [...document.querySelectorAll<HTMLElement>(".pv2-change:not([data-in])")];
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { els.forEach((e) => e.setAttribute("data-in", "")); return; }
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); }
@@ -117,38 +115,13 @@ function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
   }, [keys]);
-  // 바람 세기: 스크롤 속도를 --gust로 (서서히 잦아듦)
-  useEffect(() => {
-    const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let gust = 0, raf = 0, lastY = window.scrollY, lastT = performance.now();
-    const tick = () => {
-      gust *= 0.9;
-      el.style.setProperty("--gust", gust.toFixed(2));
-      raf = Math.abs(gust) > 0.05 ? requestAnimationFrame(tick) : 0;
-      if (!raf) el.style.setProperty("--gust", "0");
-    };
-    const push = (delta: number) => {
-      const now = performance.now(), dt = Math.max(16, now - lastT);
-      lastT = now;
-      gust = Math.max(-2.5, Math.min(2.5, gust + (delta / dt) * 0.9));
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-    const onScroll = (e: Event) => {
-      if (e.target !== document) return;
-      const y = window.scrollY; push(y - lastY); lastY = y;
-    };
-    document.addEventListener("scroll", onScroll, { passive: true });
-    return () => { document.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
-  }, []);
-  let n = 0;
   return (
-    <ol ref={root} className="pv2-chron">
+    <ol className="pv2-chron">
       {[...groups.entries()].map(([year, list]) => (
         <li key={year} className="pv2-chron__group">
-          <p className="pv2-chron__year"><span>{year}</span><small>{en ? `${list.length} change${list.length > 1 ? "s" : ""}` : `${list.length}가지`}</small></p>
-          <ul className="pv2-line">
-            {list.map((item) => <ChangeEntry key={item.id} item={item} en={en} highlighted={item.id === highlightId} n={n++} />)}
+          <p className="pv2-chron__year"><span>{year}</span></p>
+          <ul className="pv2-chron__list">
+            {list.map((item) => <ChangeEntry key={item.id} item={item} en={en} highlighted={item.id === highlightId} />)}
           </ul>
         </li>
       ))}
@@ -156,15 +129,14 @@ function ChangeChronicle({ items, en, highlightId }: { items: CaseChangeWithCase
   );
 }
 
-function ChangeEntry({ item, en, highlighted, n }: { item: CaseChangeWithCase; en: boolean; highlighted: boolean; n: number }) {
+function ChangeEntry({ item, en, highlighted }: { item: CaseChangeWithCase; en: boolean; highlighted: boolean }) {
   const color = KIND_COLOR[item.kind];
   const Icon = KIND_ICON[item.kind];
   const day = item.kind === "DAY" && item.observedOn ? item.observedOn.split("-").map(Number) : null;
   const meta = [item.country ? caseLabels(en ? "en" : "ko").country[item.country] : null, observedLabel(item.observedOn, en ? "en" : "ko")].filter(Boolean);
   return (
-    <li id={`change-${item.id}`} className="pv2-change scroll-mt-28" data-hl={highlighted || undefined} style={{ ["--k" as string]: color, ["--d" as string]: [1, -0.8, 0.6, -1.1][n % 4], ["--delay" as string]: `${(n % 5) * -0.7}s` }}>
-      <span aria-hidden className="pv2-change__pin" />
-      <div className="pv2-change__paper pv2-card">
+    <li id={`change-${item.id}`} className="pv2-change pv2-card scroll-mt-28" data-hl={highlighted || undefined} style={{ ["--k" as string]: color }}>
+      <span aria-hidden className="pv2-change__dot" />
       <div className="pv2-change__head">
         <span className="pv2-change__badge"><Icon aria-hidden /> {en ? CHANGE_KIND_LABEL_EN[item.kind] : CHANGE_KIND_LABEL[item.kind] === "기념일" ? "기억하는 날" : CHANGE_KIND_LABEL[item.kind]}</span>
         {meta.map((m) => <span key={m} className="text-xs text-subtle">{m}</span>)}
@@ -183,7 +155,6 @@ function ChangeEntry({ item, en, highlighted, n }: { item: CaseChangeWithCase; e
       </p>
       <div className="max-w-xl"><RelatedDescription text={item.description} /></div>
       <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-xs text-subtle hover:text-foreground">{en ? "Source" : "출처"} {item.sourceTitle} <LinkArrow direction="external" /></a>
-      </div>
     </li>
   );
 }
