@@ -4,12 +4,12 @@
    ───────────────────────────────────────────────────────────── */
 
 /* 탭바: 모든 페이지 공통. 창(대화상자)이 열리면 가리지 않게 숨김 */
-.hv2-tabbar { z-index: 45; }
-body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; transform: translate(-50%, 140%); }
-@media (max-width: 639px) { body:has(.cs2--page) .hv2-tabbar { opacity: 0; pointer-events: none; transform: translate(-50%, 140%); } }
+.hv2-dock { z-index: 45; }
+body:has([aria-modal="true"]) .hv2-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 140%); }
+@media (max-width: 639px) { body:has(.cs2--page) .hv2-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 140%); } }
 @media (max-width: 767px) {
   /* 새 틀이 아닌 페이지는 탭바 높이만큼 바닥을 띄움 (새 틀은 바닥글이 이미 띄움) */
-  body:has(.hv2-tabbar):not(:has(.hv2)) { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  body:has(.hv2-dock):not(:has(.hv2)) { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 
 .pv2-main { padding-bottom: 1rem; }
@@ -79,15 +79,26 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 .pv2-story:active { transform: scale(0.98); }
 
 /* ── 사건 기록실: 서류철 캐비닛 ── */
-.pv2-search form[role="search"] { border-radius: 1.4rem; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-2); }
+/* 캐비닛 서랍 필터바: 서랍 앞판처럼 손잡이 홈이 있는 판 */
+.pv2-search form[role="search"] { position: relative; border-radius: 0.9rem; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-2); padding-top: 1.35rem; }
+.pv2-search form[role="search"]::before { content: ""; position: absolute; top: 0.5rem; left: 50%; width: 3.2rem; height: 0.35rem; translate: -50% 0; border-radius: 999px; background: color-mix(in oklab, var(--ink) 16%, transparent); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.2); }
+:root[data-theme="dark"] .pv2-search form[role="search"] { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.pv2-search button[type="submit"] { border-radius: 8px; }
+/* 나라 칩 = 서랍 탭 */
+.pv2-drawers .hv2-chip { border-radius: 0.7rem 0.7rem 0.25rem 0.25rem; }
 .pv2-drawers { margin-top: 1.1rem; }
 .pv2-status { display: inline-flex; width: fit-content; margin-top: 0.4rem; padding: 0.25rem; gap: 0.2rem; border-radius: 999px; border: 1px solid var(--hair); background: color-mix(in oklab, var(--card) 70%, transparent); }
 .pv2-status__b { min-height: 2.25rem; padding: 0 0.95rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); transition: background .3s, color .3s, transform .4s var(--spring); }
 .pv2-status__b[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .pv2-status__b:active { transform: scale(0.94); }
 
-.pv2-cabinet { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 1.4rem 1rem; padding: 0.6rem 0.2rem 0.4rem; }
-@media (min-width: 768px) { .pv2-cabinet { gap: 1.8rem 1.25rem; } }
+/* 서류철 그리드: 휴대폰 1열 · 태블릿 2열 · PC 3열 */
+.pv2-cabinet { margin-top: 1.4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 1rem; padding: 0.6rem 0.2rem 0.4rem; }
+@media (min-width: 640px) { .pv2-cabinet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1.25rem; } }
+@media (min-width: 1024px) { .pv2-cabinet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pv2-cabinet .hv2-folder__tab { right: 0.9rem; max-width: calc(100% - 1.8rem); white-space: nowrap; overflow: hidden; }
+.pv2-fileno { font-family: var(--serif-en); letter-spacing: 0.1em; color: var(--ink-faint); }
+.pv2-badge { margin-left: auto; padding: 0 0.4rem; border: 1px solid currentColor; border-radius: 0.3rem; font-size: 0.6rem; line-height: 1.25rem; }
 .pv2-cabinet--picks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 .pv2-cabinet > li { min-width: 0; }
 .pv2-cabinet .hv2-folder { width: auto; }
@@ -114,7 +125,7 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 .cs2 { font-family: var(--sans); }
 .cs2 .font-display { font-family: var(--serif-ko); font-weight: 700; }
 .cs2-backdrop { background: radial-gradient(120% 90% at 50% 0%, rgb(60 40 20 / 0.28), rgb(30 20 12 / 0.55)); -webkit-backdrop-filter: blur(6px) saturate(1.1); backdrop-filter: blur(6px) saturate(1.1); animation: cs2-fade .45s ease both; }
-:root[data-theme="dark"] .cs2-backdrop { background: radial-gradient(120% 90% at 50% 0%, rgb(15 27 45 / 0.55), rgb(5 10 20 / 0.78)); }
+:root[data-theme="dark"] .cs2-backdrop { background: radial-gradient(120% 90% at 50% 0%, rgb(14 32 30 / 0.55), rgb(4 14 12 / 0.78)); }
 .cs2-paper { background: var(--card) !important; animation: cs2-rise .7s var(--spring) both; background-image: radial-gradient(40rem 22rem at 100% 0%, color-mix(in oklab, var(--terra) 9%, transparent), transparent 70%), radial-gradient(30rem 20rem at 0% 100%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 70%) !important; }
 .cs2-paper [data-sheet-bar] { background: color-mix(in oklab, var(--card) 78%, transparent) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
 .cs2-paper .sticky.border-b { background: color-mix(in oklab, var(--card) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
@@ -192,14 +203,14 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 
 /* 사건 파일 창 안의 보조 색 (예전 풍경 색 대신 홈과 같은 종이·밤하늘 결) */
 .cs2 { --tape: #dccaa5; --jade-ink: #3f6a54; --jade-wash: #e3ecdc; --clay-wash: #f6e4d8; --sky-top: #efe6d4; --sky-low: #f7f2e9; --ground: #f1e8d8; --pole: #8a7a60; color: var(--ink); }
-:root[data-theme="dark"] .cs2 { --tape: #8f8166; --jade-ink: #9cc9ae; --jade-wash: #1f3a3d; --clay-wash: #3a2c2c; --sky-top: #16283f; --sky-low: #1a2c44; --ground: #0f1b2d; --pole: #c8d2dc; }
+:root[data-theme="dark"] .cs2 { --tape: #8f8166; --jade-ink: #9cc9ae; --jade-wash: #1f3a3d; --clay-wash: #3a2c2c; --sky-top: #162e2b; --sky-low: #19332f; --ground: #0e201e; --pole: #a7b8b2; }
 .cs2-paper { --surface: color-mix(in oklab, var(--bg) 70%, var(--card)); }
-:root[data-theme="dark"] .cs2-paper { --surface: #213650; --line: rgb(200 210 220 / 0.14); }
+:root[data-theme="dark"] .cs2-paper { --surface: #1f3a36; --line: rgb(246 238 217 / 0.14); }
 
 /* 휴대폰: 화면 전체를 덮어도 서류철에서 꺼낸 종이로 보이게 (뒤는 서류철 색, 위에 색인 탭·클립) */
 @media (max-width: 639px) {
   .cs2 { background: linear-gradient(180deg, color-mix(in oklab, var(--gold) 38%, var(--bg)), color-mix(in oklab, var(--gold) 18%, var(--bg)) 40%) !important; }
-  :root[data-theme="dark"] .cs2 { background: linear-gradient(180deg, #2a3a52, #16283f 40%) !important; }
+  :root[data-theme="dark"] .cs2 { background: linear-gradient(180deg, #263f3b, #162e2b 40%) !important; }
   .cs2-paper { margin-top: 2.6rem; border-radius: 1.4rem 1.4rem 0 0; box-shadow: 0 -10px 30px -16px rgb(40 25 10 / 0.45); min-height: calc(100% - 2.6rem) !important; }
   .cs2-paper [data-sheet-bar] { border-radius: 1.4rem 1.4rem 0 0; }
   .cs2-tab { display: flex; align-items: center; position: absolute; top: -1.85rem; left: 1.1rem; height: 1.9rem; padding: 0 0.9rem; border-radius: 0.7rem 0.7rem 0 0; background: var(--card); font-family: var(--serif-en); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
@@ -277,12 +288,12 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 
 /* ─── 2026-12-11 다듬기: 겹침·밤 색·작은 화면 ─── */
 
-/* 밤: 서류철은 남색 위에 나라색이 살짝 비치는 정도로 (갈색·회색으로 탁해지지 않게) */
-:root[data-theme="dark"] .hv2-folder__tab { background: color-mix(in oklab, var(--tab) 26%, #22395a); color: #dfe5ec; }
-:root[data-theme="dark"] .hv2-folder__body { background: color-mix(in oklab, var(--tab) 9%, #1c304c); }
-:root[data-theme="dark"] .hv2-folder__paper { background-color: #16283f; }
-:root[data-theme="dark"] .hv2-folder__front { background: linear-gradient(180deg, color-mix(in oklab, var(--tab) 14%, #243c5d), color-mix(in oklab, var(--tab) 10%, #1f3553)); box-shadow: 0 -8px 16px -10px rgb(0 0 0 / 0.55); }
-:root[data-theme="dark"] .pv2-folder__tape { background: color-mix(in oklab, #c8d2dc 40%, transparent); opacity: 0.55; }
+/* 밤: 서류철은 청록 위에 나라색이 살짝 비치는 정도로 (갈색·회색으로 탁해지지 않게) */
+:root[data-theme="dark"] .hv2-folder__tab { background: color-mix(in oklab, var(--tab) 26%, #23413c); color: #e9e2cd; }
+:root[data-theme="dark"] .hv2-folder__body { background: color-mix(in oklab, var(--tab) 9%, #1b3531); }
+:root[data-theme="dark"] .hv2-folder__paper { background-color: #162e2b; }
+:root[data-theme="dark"] .hv2-folder__front { background: linear-gradient(180deg, color-mix(in oklab, var(--tab) 14%, #24443f), color-mix(in oklab, var(--tab) 10%, #1f3b37)); box-shadow: 0 -8px 16px -10px rgb(0 0 0 / 0.55); }
+:root[data-theme="dark"] .pv2-folder__tape { background: color-mix(in oklab, #a7b8b2 40%, transparent); opacity: 0.55; }
 
 /* 기억하는 날 카드: 긴 제목이 오른쪽 위 달력 밑으로 들어가지 않게 자리를 비움 */
 .pv2-change:has(.pv2-change__cal) .pv2-change__name { padding-right: 3.4rem; }
@@ -300,47 +311,67 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .hv2 :where(p, h1, h2, h3, h4, li, a, span) { min-width: 0; }
 
 /* 밤의 종이들(기록 카드·핵심질문 메모·관련 콘텐츠 표): 낮 종이를 그대로 오려 붙인 듯한 베이지 대신
-   달빛 받은 남색 종이 + 옅은 모눈 + 복숭아빛 테이프로, 사건 파일 바탕과 한 벌로 보이게 */
+   달빛 받은 청록 종이 + 옅은 모눈 + 복숭아빛 테이프로, 사건 파일 바탕과 한 벌로 보이게 */
 :root[data-theme="dark"] .cs2 .record-card, :root[data-theme="dark"] .cs2 .cq-card, :root[data-theme="dark"] .cs2 .rc-ticket {
-  filter: none; background-color: #213856; color: #f2f0e8;
-  border: 1px solid rgb(200 210 220 / 0.14);
+  filter: none; background-color: #203c37; color: #f6eed9;
+  border: 1px solid rgb(246 238 217 / 0.14);
   box-shadow: 0 22px 44px -22px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.04);
 }
-:root[data-theme="dark"] .cs2 .record-card { background-image: linear-gradient(rgb(200 210 220 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(200 210 220 / 0.06) 1px, transparent 1px); }
+:root[data-theme="dark"] .cs2 .record-card { background-image: linear-gradient(rgb(246 238 217 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(246 238 217 / 0.06) 1px, transparent 1px); }
 :root[data-theme="dark"] .cs2 .record-card > span[aria-hidden], :root[data-theme="dark"] .cs2 .cq-tape { background: rgb(232 180 138 / 0.38); }
 :root[data-theme="dark"] .cs2 .record-card figcaption { color: #e8b48a; }
-:root[data-theme="dark"] .cs2 .record-card dl > * { border-color: rgb(200 210 220 / 0.18); }
-:root[data-theme="dark"] .cs2 .record-card dt { color: #9fb0c4; }
-:root[data-theme="dark"] .cs2 .cq-q { color: #f2f0e8; }
+:root[data-theme="dark"] .cs2 .record-card dl > * { border-color: rgb(246 238 217 / 0.18); }
+:root[data-theme="dark"] .cs2 .record-card dt { color: #a7b8b2; }
+:root[data-theme="dark"] .cs2 .cq-q { color: #f6eed9; }
 :root[data-theme="dark"] .cs2 .cq-mark { border-color: #e8b48a; color: #e8b48a; }
-:root[data-theme="dark"] .cs2 .cq-desc, :root[data-theme="dark"] .cs2 .cq-lock, :root[data-theme="dark"] .cs2 .cq-card .text-muted, :root[data-theme="dark"] .cs2 .cq-card .text-subtle { color: #c4c8cc; }
+:root[data-theme="dark"] .cs2 .cq-desc, :root[data-theme="dark"] .cs2 .cq-lock, :root[data-theme="dark"] .cs2 .cq-card .text-muted, :root[data-theme="dark"] .cs2 .cq-card .text-subtle { color: #a7b8b2; }
 :root[data-theme="dark"] .cs2 .cq-answer { color: #9cc9ae; }
 :root[data-theme="dark"] .cs2 .cq-card .text-brand-fg { color: #e8b48a; }
-:root[data-theme="dark"] .cs2 .cq-card textarea, :root[data-theme="dark"] .cs2 .cq-card .bg-background { background: #16283f; color: #f2f0e8; border-color: rgb(200 210 220 / 0.2); }
-:root[data-theme="dark"] .cs2 .cq-card textarea::placeholder { color: #8d98a6; }
-:root[data-theme="dark"] .cs2 .cq-card .border-line { border-color: rgb(200 210 220 / 0.2); }
-:root[data-theme="dark"] .cs2 .cq-open { background: #e8b48a; color: #0f1b2d; }
+:root[data-theme="dark"] .cs2 .cq-card textarea, :root[data-theme="dark"] .cs2 .cq-card .bg-background { background: #162e2b; color: #f6eed9; border-color: rgb(246 238 217 / 0.2); }
+:root[data-theme="dark"] .cs2 .cq-card textarea::placeholder { color: #7f948d; }
+:root[data-theme="dark"] .cs2 .cq-card .border-line { border-color: rgb(246 238 217 / 0.2); }
+:root[data-theme="dark"] .cs2 .cq-open { background: #e8b48a; color: #0e201e; }
 :root[data-theme="dark"] .cs2 .cq-open:hover { background: #f0c49e; }
-:root[data-theme="dark"] .cs2 .rc-stub { background: color-mix(in srgb, var(--k) 20%, #1b2f4b); color: color-mix(in srgb, var(--k) 55%, #fff); }
-:root[data-theme="dark"] .cs2 .rc-stub::after { border-right-color: rgb(200 210 220 / 0.22); }
-:root[data-theme="dark"] .cs2 .rc-meta, :root[data-theme="dark"] .cs2 .rc-body .text-muted { color: #a9b6c6; }
-:root[data-theme="dark"] .cs2 .rc-tag { border-color: rgb(200 210 220 / 0.22); }
-:root[data-theme="dark"] .cs2 .rc-title { color: #f2f0e8; }
-:root[data-theme="dark"] .cs2 .rc-go { background: color-mix(in srgb, var(--k) 18%, #213856); color: color-mix(in srgb, var(--k) 45%, #fff); }
+:root[data-theme="dark"] .cs2 .rc-stub { background: color-mix(in srgb, var(--k) 20%, #1a3430); color: color-mix(in srgb, var(--k) 55%, #fff); }
+:root[data-theme="dark"] .cs2 .rc-stub::after { border-right-color: rgb(246 238 217 / 0.22); }
+:root[data-theme="dark"] .cs2 .rc-meta, :root[data-theme="dark"] .cs2 .rc-body .text-muted { color: #a7b8b2; }
+:root[data-theme="dark"] .cs2 .rc-tag { border-color: rgb(246 238 217 / 0.22); }
+:root[data-theme="dark"] .cs2 .rc-title { color: #f6eed9; }
+:root[data-theme="dark"] .cs2 .rc-go { background: color-mix(in srgb, var(--k) 18%, #203c37); color: color-mix(in srgb, var(--k) 45%, #fff); }
 :root[data-theme="dark"] .cs2-mark { opacity: 0.045; }
 .cs2 .rc-ticket::before, .cs2 .rc-ticket::after { background: var(--card); }
 
-/* 밤 카드뉴스 '글로 함께 읽기' 메모지: 사건 파일과 같은 남색 종이 */
-:root[data-theme="dark"] .story-memo { background-color: #213856; color: #f2f0e8; border: 1px solid rgb(200 210 220 / 0.14); background-image: linear-gradient(rgb(200 210 220 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(200 210 220 / 0.06) 1px, transparent 1px); box-shadow: 0 22px 44px -22px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.04); }
+/* 밤 카드뉴스 '글로 함께 읽기' 메모지: 사건 파일과 같은 청록 종이 */
+:root[data-theme="dark"] .story-memo { background-color: #203c37; color: #f6eed9; border: 1px solid rgb(246 238 217 / 0.14); background-image: linear-gradient(rgb(246 238 217 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(246 238 217 / 0.06) 1px, transparent 1px); box-shadow: 0 22px 44px -22px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.04); }
 :root[data-theme="dark"] .story-memo__tape { background: rgb(232 180 138 / 0.38); }
 :root[data-theme="dark"] .story-memo__q { color: #e8b48a; }
-:root[data-theme="dark"] .story-memo__rule { border-color: rgb(200 210 220 / 0.2); }
+:root[data-theme="dark"] .story-memo__rule { border-color: rgb(246 238 217 / 0.2); }
 :root[data-theme="dark"] .story-memo__p { color: #d6dbe1; }
 :root[data-theme="dark"] .story-memo__src { background: rgb(232 180 138 / 0.16); color: #f0c9a6; }
 :root[data-theme="dark"] .story-memo__src:hover { background: rgb(232 180 138 / 0.26); }
 
 /* 밤 서류철 앞면: 회청색으로 뜨지 않게 한 톤 깊게 */
-:root[data-theme="dark"] .hv2-folder__front { background: linear-gradient(180deg, color-mix(in oklab, var(--tab) 12%, #1f3554), color-mix(in oklab, var(--tab) 8%, #1a2e4a)); border-top-color: rgb(200 210 220 / 0.18); }
-:root[data-theme="dark"] .hv2-folder__body { background: color-mix(in oklab, var(--tab) 8%, #182b45); }
+:root[data-theme="dark"] .hv2-folder__front { background: linear-gradient(180deg, color-mix(in oklab, var(--tab) 12%, #1f3b37), color-mix(in oklab, var(--tab) 8%, #1a3430)); border-top-color: rgb(246 238 217 / 0.18); }
+:root[data-theme="dark"] .hv2-folder__body { background: color-mix(in oklab, var(--tab) 8%, #183330); }
 .pv2-folder .hv2-folder__front { justify-content: center; }
-:root[data-theme="dark"] .pv2-casefile { background: color-mix(in oklab, #e8b48a 10%, #1f3554); }
+:root[data-theme="dark"] .pv2-casefile { background: color-mix(in oklab, #e8b48a 10%, #1f3b37); }
+
+/* 사건 파일 끝 '이 사건이 바꾼 것' 카드 */
+.case-changed { margin-top: 3rem; border-radius: 1.1rem; border: 1px solid var(--line); background: color-mix(in oklab, var(--jade-wash, #e3f1ea) 70%, var(--surface)); padding: 1.3rem 1.2rem 1.1rem; }
+.case-changed__eyebrow { font-family: var(--serif-en, Georgia, serif); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--jade-ink); }
+.case-changed__title { margin-top: 0.3rem; font-family: var(--serif-ko, serif); font-weight: 700; font-size: 1.35rem; }
+.case-changed__list { position: relative; margin-top: 1rem; display: grid; gap: 0.85rem; padding-left: 1.2rem; }
+.case-changed__list::before { content: ""; position: absolute; left: 0.3rem; top: 0.4rem; bottom: 0.4rem; border-left: 1.5px dashed color-mix(in oklab, var(--jade-ink) 60%, transparent); }
+.case-changed__item { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; font-size: 0.92rem; line-height: 1.55; }
+.case-changed__item::before { content: ""; position: absolute; left: -1.2rem; top: 0.45rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--jade-ink); }
+.case-changed__kind { padding: 0 0.45rem; border-radius: 0.35rem; font-size: 0.7rem; font-weight: 700; color: var(--jade-ink); border: 1px solid color-mix(in oklab, var(--jade-ink) 40%, transparent); }
+.case-changed__name { font-weight: 700; word-break: keep-all; }
+.case-changed__year { font-size: 0.75rem; color: var(--subtle); }
+.case-changed__go { margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.5rem; font-size: 0.85rem; font-weight: 700; color: var(--jade-ink); }
+
+/* 출처 접기/펼치기 */
+.pv2-src > summary { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.25rem; cursor: pointer; list-style: none; font-size: 0.78rem; color: var(--ink-soft, var(--muted)); }
+.pv2-src > summary::-webkit-details-marker { display: none; }
+.pv2-src > summary::after { content: ""; width: 0.4rem; height: 0.4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .3s; }
+.pv2-src[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.pv2-src[open] > :not(summary) { animation: hv2-open .4s cubic-bezier(0.22, 1, 0.36, 1) both; }

@@ -122,6 +122,7 @@ export async function CaseDetailView({ slug }: { slug: string }) {
       </header>
 
       <CaseTabs tabs={tabs} />
+      <CaseChanges items={data.changes ?? []} caseSlug={data.slug} locale={locale} />
       <NextCases category={data.category} slug={data.slug} title={c$.nextTitle} locale={locale} />
       <CaseFeedbackLinks slug={data.slug} t={t} />
     </article>
@@ -329,7 +330,6 @@ function OverviewPanel({ data, t, locale }: { data: CaseDetail; t: Dictionary; l
           </a>
         </div>
       )}
-      <CaseChanges items={data.changes ?? []} caseSlug={data.slug} locale={locale} />
       <CaseTechniques slug={data.slug} locale={locale} />
       <RecentNews data={data} locale={locale} />
     </div>

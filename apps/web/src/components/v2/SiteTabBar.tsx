@@ -21,8 +21,8 @@ const TABS = [
 const isOn = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
 
 /**
- * 휴대폰 하단 유리 탭바 (모든 페이지 공통, 관리실 제외). 인스타그램처럼 글자 없이 그림만:
- * 홈 · 방 네 곳의 바라몽 · 마이(바라몽 얼굴, 누르면 다크 모드·글자 크기·내 기록·도움). 그래서 휴대폰 머리말의 햄버거는 숨김.
+ * 휴대폰 하단 5+1 분리형 유리 독 (모든 페이지 공통, 관리실 제외): 왼쪽 캡슐에 홈 · 방 네 곳의 바라몽,
+ * 오른쪽에 떨어진 원형 MY(누르면 다크 모드·글자 크기·내 기록·도움).
  * 아래로 읽을 때는 숨고 위로 올리면 다시 나타남
  */
 export function SiteTabBar({ accountLink }: { accountLink?: React.ReactNode }) {
@@ -48,16 +48,19 @@ export function SiteTabBar({ accountLink }: { accountLink?: React.ReactNode }) {
   const meOn = path === "/me" || path === "/login";
   return (
     <>
-      <nav className="hv2-tokens hv2-tabbar" data-hidden={hidden || undefined} aria-label={en ? "Main" : "주요 메뉴"}>
-        {TABS.map((t) => (
-          <Link key={t.href} href={t.href} className="hv2-tab" aria-current={isOn(path, t.href) ? "page" : undefined} aria-label={en ? t.en : t.ko} title={en ? t.en : t.ko}>
-            {t.img ? <Image src={t.img} alt="" width={96} height={96} className="hv2-tab__ch" /> : <LuHouse aria-hidden />}
-          </Link>
-        ))}
-        <button type="button" className="hv2-tab hv2-tab--me" aria-label={en ? "Me: settings and my records" : "마이: 설정과 내 기록"} aria-haspopup="dialog" aria-expanded={my} data-on={meOn || my || undefined} onClick={() => setMy(true)}>
-          <Image src="/images/brand/icon-512.png" alt="" width={64} height={64} className="hv2-tab__me" />
+      <div className="hv2-tokens hv2-dock" data-hidden={hidden || undefined}>
+        <nav className="hv2-tabbar" aria-label={en ? "Main" : "주요 메뉴"}>
+          {TABS.map((t) => (
+            <Link key={t.href} href={t.href} className="hv2-tab" aria-current={isOn(path, t.href) ? "page" : undefined} aria-label={en ? t.en : t.ko} title={en ? t.en : t.ko}>
+              {t.img ? <Image src={t.img} alt="" width={96} height={96} className="hv2-tab__ch" /> : <LuHouse aria-hidden />}
+            </Link>
+          ))}
+        </nav>
+        <button type="button" className="hv2-me" aria-label={en ? "My: settings and my records" : "마이: 설정과 내 기록"} aria-haspopup="dialog" aria-expanded={my} data-on={meOn || my || undefined} onClick={() => setMy(true)}>
+          <Image src="/images/brand/baramong-detective.png" alt="" width={96} height={114} />
+          <span className="hv2-me__l" aria-hidden>MY</span>
         </button>
-      </nav>
+      </div>
       <MobileDrawer open={my} onClose={() => setMy(false)} accountLink={accountLink} mode="my" />
     </>
   );

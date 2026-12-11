@@ -1,29 +1,30 @@
 import Link from "@/i18n/Link";
-import { LinkArrow } from "@/components/common/LinkArrow";
+import { LuArrowRight } from "react-icons/lu";
 import { CHANGE_KIND_LABEL, CHANGE_KIND_LABEL_EN } from "@/lib/cases/change-labels";
 import type { Locale } from "@/i18n/config";
 import type { CaseChange } from "@/lib/cases/types";
 
-/** 사건 개요 아래 '이 사건 뒤에 바뀐 것': 사건을 계기로 생긴 법·기념일·제도 */
+/** 사건 파일 맨 끝 '이 사건이 바꾼 것' 카드: 사건 → 법·제도·기념일로 이어지는 점선 */
 export function CaseChanges({ items, caseSlug, locale = "ko" }: { items: CaseChange[]; caseSlug: string; locale?: Locale }) {
   if (items.length === 0) return null;
   const en = locale === "en";
-  const title = en ? "What changed after this case" : "이 사건 뒤에 바뀐 것";
+  const title = en ? "What this case changed" : "이 사건이 바꾼 것";
   return (
-    <section aria-label={title} className="rounded-xl border border-jade/30 bg-jade/10 p-4">
-      <h3 className="text-sm font-semibold text-jade-ink">{title}</h3>
-      <ul className="mt-3 space-y-3">
+    <section aria-labelledby="case-changed-title" className="case-changed">
+      <p className="case-changed__eyebrow">What changed</p>
+      <h2 id="case-changed-title" className="case-changed__title">{title}</h2>
+      <ol className="case-changed__list">
         {items.map((c) => (
-          <li key={c.id} className="text-sm leading-6">
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="rounded-full bg-jade/15 px-2 py-0.5 text-xs font-medium text-jade-ink">{(en ? CHANGE_KIND_LABEL_EN : CHANGE_KIND_LABEL)[c.kind]}</span>
-              <span className="font-semibold">{c.name}</span>
-              {c.year && <span className="text-xs text-subtle">{en ? c.year : `${c.year}년`}</span>}
-            </div>
+          <li key={c.id} className="case-changed__item">
+            <span className="case-changed__kind">{(en ? CHANGE_KIND_LABEL_EN : CHANGE_KIND_LABEL)[c.kind]}</span>
+            <span className="case-changed__name">{c.name}</span>
+            {c.year && <span className="case-changed__year">{en ? c.year : `${c.year}년`}</span>}
           </li>
         ))}
-      </ul>
-      <Link href={`/changes?case=${encodeURIComponent(caseSlug)}#case-changes`} className="mt-3 inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-jade-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade">{en ? "See what this case changed" : "이 사건이 바꾼 것 자세히 보기"} <LinkArrow /></Link>
+      </ol>
+      <Link href={`/changes?case=${encodeURIComponent(caseSlug)}#case-changes`} className="case-changed__go">
+        {en ? "See the full story of what changed" : "바뀐 것들 자세히 보기"} <LuArrowRight aria-hidden />
+      </Link>
     </section>
   );
 }

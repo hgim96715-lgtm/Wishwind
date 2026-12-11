@@ -59,12 +59,14 @@ async function Story({ id, en }: { id: string; en: boolean }) {
             <div className="pv2-card mt-8 flex items-start gap-4 p-5">
               <Image src="/images/rooms/changes-character.webp" alt="" width={128} height={128} unoptimized className="size-12 shrink-0 object-contain" />
               <div className="min-w-0 text-sm">
-                <p className="font-semibold">{en ? "Source" : "출처"}</p>
-                <a href={story.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-start gap-1 break-all font-semibold text-[color:var(--accent)]">
-                  {story.sourceTitle}
-                  <LuArrowUpRight aria-hidden className="mt-0.5 size-4 shrink-0" />
-                </a>
-                <p className="mt-1.5 text-xs text-[color:var(--ink-faint)]">{en ? `Checked on ${story.checkedOn.slice(0, 10)}.` : `${story.checkedOn.slice(0, 10)}에 자료를 확인했어요.`}</p>
+                <details className="pv2-src">
+                  <summary className="font-semibold">{en ? "Source" : "출처"}</summary>
+                  <a href={story.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-start gap-1 break-all font-semibold text-[color:var(--accent)]">
+                    {story.sourceTitle}
+                    <LuArrowUpRight aria-hidden className="mt-0.5 size-4 shrink-0" />
+                  </a>
+                  <p className="mt-1.5 text-xs text-[color:var(--ink-faint)]">{en ? `Checked on ${story.checkedOn.slice(0, 10)}.` : `${story.checkedOn.slice(0, 10)}에 자료를 확인했어요.`}</p>
+                </details>
               </div>
             </div>
 

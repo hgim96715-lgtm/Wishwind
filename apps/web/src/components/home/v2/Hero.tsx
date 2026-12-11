@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LuArrowRight } from "react-icons/lu";
@@ -18,6 +17,7 @@ const COPY = {
     cta2: "기다리는 사람들",
     hint: "바람개비를 눌러 보세요",
     pin: "바람개비 돌리기",
+    mascot: "탐정 모자를 쓰고 새싹이 돋은 기록 책을 안고 있는 바라몽 캐릭터",
   },
   en: {
     eyebrow: "Wishwind · Archive",
@@ -29,6 +29,7 @@ const COPY = {
     cta2: "The people we wait for",
     hint: "Tap the pinwheel",
     pin: "Spin the pinwheel",
+    mascot: "Baramong in a detective hat, hugging a record book with a sprout growing from it",
   },
 } as const;
 
@@ -62,49 +63,82 @@ function CountUp({ value, locale }: { value: number; locale: string }) {
   return <span ref={ref}>{value.toLocaleString(locale)}</span>;
 }
 
-/** 수채화 바람개비 날개 넷. 낮은 파스텔 물감, 밤은 은빛 선 */
+/** 수채화 바람개비 날개 넷 (위에서 시계 방향): 뮤트 피치 · 버터 크림 · 세이지 민트 · 미스티 스카이 블루.
+ * hi=날개 바깥 밝은 물감, lo=가운데로 고이는 물감, edge=번진 가장자리 */
 const BLADES = [
-  { light: "#e9a98c", fold: "#cf8a6c", dark: "#e8b48a" },
-  { light: "#a3c9ad", fold: "#7fae8e", dark: "#c8d2dc" },
-  { light: "#ecca8e", fold: "#d3ab66", dark: "#e8b48a" },
-  { light: "#aac0d8", fold: "#86a0bf", dark: "#c8d2dc" },
+  { hi: "#f6d3c2", lo: "#d98f78", edge: "#c27a64", light: "#eab29c", dark: "#eab29c" },
+  { hi: "#fbefcd", lo: "#e3c27f", edge: "#c9a463", light: "#f0d9a0", dark: "#f0d9a0" },
+  { hi: "#dcebd6", lo: "#94b897", edge: "#7a9e80", light: "#b9d3b8", dark: "#b9d3b8" },
+  { hi: "#dde7f1", lo: "#93abc8", edge: "#7a93b2", light: "#bccbdf", dark: "#bccbdf" },
 ];
+
+/** 새 바라몽(탐정 모자 + 새싹 돋은 기록 책). 파일이 아직 없으면 기존 바라몽으로 대신함 */
+const HERO_MASCOT = "/images/brand/baramong-detective.png";
+const HERO_MASCOT_FALLBACK = "/images/rooms/principles-character.webp";
 
 function PinwheelArt() {
   return (
     <svg viewBox="-120 -120 240 240" aria-hidden>
       <defs>
-        {/* 가장자리가 살짝 번진 물감 느낌 (모양만 한 번 그려 두고, 돌리기는 바깥 요소가 맡아 매 프레임 다시 그리지 않음) */}
+        {/* 가장자리가 흔들리며 번진 물감 + 종이 결 (모양만 한 번 그리고, 돌리기는 바깥 요소가 맡음) */}
         <filter id="hv2-wc" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="5" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="4" result="warp" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="paint" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="grain" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.16 0" result="grainA" />
+          <feComposite in="grainA" in2="paint" operator="in" result="grainIn" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="21" result="bloom" />
+          <feColorMatrix in="bloom" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.9  0 0 0 0.35 -0.12" result="bloomA" />
+          <feComposite in="bloomA" in2="paint" operator="in" result="bloomIn" />
+          <feMerge><feMergeNode in="paint" /><feMergeNode in="bloomIn" /><feMergeNode in="grainIn" /></feMerge>
         </filter>
-        <radialGradient id="hv2-paper" r="0.7">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
+        {BLADES.map((b, i) => (
+          <g key={i}>
+            <linearGradient id={`hv2-back-${i}`} x1="0.55" y1="0" x2="0.15" y2="1">
+              <stop offset="0" stopColor={b.hi} />
+              <stop offset="0.5" stopColor={b.light} />
+              <stop offset="1" stopColor={b.lo} />
+            </linearGradient>
+            <linearGradient id={`hv2-flap-${i}`} x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor={b.lo} />
+              <stop offset="0.6" stopColor={b.light} />
+              <stop offset="1" stopColor={b.hi} />
+            </linearGradient>
+          </g>
+        ))}
       </defs>
       <g filter="url(#hv2-wc)">
         {BLADES.map((b, i) => (
           <g key={i} transform={`rotate(${i * 90})`}>
-            <path className="hv2-blade" d="M0 0 L0 -108 Q70 -102 78 -30 Z" style={{ ["--b" as string]: b.light, ["--bd" as string]: b.dark }} />
-            <path className="hv2-fold" d="M0 0 L78 -30 L32 -25 Z" style={{ ["--f" as string]: b.fold }} />
-            <path d="M0 0 L0 -108 Q70 -102 78 -30 Z" fill="url(#hv2-paper)" opacity="0.55" />
+            {/* 날개 뒷면: 넓은 종이 면 */}
+            <path d="M0 0 L-16 -102 L96 -98 Z" fill={`url(#hv2-back-${i})`} stroke={b.edge} strokeOpacity="0.3" strokeWidth="1" />
+            {/* 가운데로 둥글게 접혀 들어온 앞날개 (옆 날개 위로 살짝 겹침) */}
+            <path d="M0 0 L96 -98 C 92 -56 66 -14 10 8 Z" fill={`url(#hv2-flap-${i})`} stroke={b.edge} strokeOpacity="0.45" strokeWidth="1" />
+            {/* 접힌 자리: 안쪽 그늘 + 바깥 빛 */}
+            <path d="M3 -3 L94 -96" stroke={b.edge} strokeOpacity="0.35" strokeWidth="2.4" fill="none" />
+            <path d="M0 -1 L92 -97" stroke="#fffaf0" strokeOpacity="0.6" strokeWidth="1" fill="none" />
           </g>
         ))}
       </g>
-      <circle r="8.5" className="hv2-cap" />
-      <circle r="2.6" fill="#8a7a60" />
-      <style>{`
-        .hv2-blade{fill:var(--b);fill-opacity:.92;stroke:none}
-        .hv2-fold{fill:var(--f);fill-opacity:.85}
-        .hv2-cap{fill:#fff8ea}
-        :root[data-theme="dark"] .hv2-blade{fill:var(--bd);fill-opacity:.12;stroke:var(--bd);stroke-width:1.4;stroke-opacity:.85}
-        :root[data-theme="dark"] .hv2-fold{fill:#c8d2dc;fill-opacity:.18}
-        :root[data-theme="dark"] .hv2-cap{fill:#c8d2dc}
-      `}</style>
+      <circle r="9" fill="#f3e6cc" stroke="#b79a6c" strokeOpacity="0.6" />
+      <circle r="3" fill="#9c7f55" />
     </svg>
   );
+}
+
+/** 하이드레이션 전에 불러오기가 실패했어도 대신 그림으로 바꿔 줌 */
+function MascotImg({ alt }: { alt: string }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const fallback = useCallback(() => {
+    const img = ref.current;
+    if (img && !img.src.endsWith(HERO_MASCOT_FALLBACK)) img.src = HERO_MASCOT_FALLBACK;
+  }, []);
+  useEffect(() => {
+    const img = ref.current;
+    if (img?.complete && img.naturalWidth === 0) fallback();
+  }, [fallback]);
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img ref={ref} src={HERO_MASCOT} alt={alt} width={720} height={852} fetchPriority="high" decoding="async" onError={fallback} />;
 }
 
 type Particle = { x: number; y: number; vx: number; vy: number; life: number; max: number; size: number; rot: number; vr: number; kind: 0 | 1; color: string };
@@ -123,7 +157,7 @@ function InteractivePinwheel({ label }: { label: string }) {
     const cv = canvas.current;
     if (!cv || reduced()) return;
     const dark = isDark();
-    const colors = dark ? ["#e8b48a", "#f3d1b0", "#c8d2dc"] : BLADES.map((b) => b.light);
+    const colors = BLADES.map((b) => (dark ? b.dark : b.light));
     const w = cv.clientWidth, h = cv.clientHeight;
     const n = Math.min(46, Math.round(10 + power * 30));
     for (let i = 0; i < n; i++) {
@@ -252,6 +286,27 @@ function InteractivePinwheel({ label }: { label: string }) {
 
   return (
     <>
+      <span className="hv2-stage__glow" aria-hidden />
+      <svg className="hv2-stage__wind" viewBox="0 0 600 400" aria-hidden>
+        <defs>
+          <linearGradient id="hv2-gold" x1="0" x2="1">
+            <stop offset="0" stopColor="#e9d3a0" stopOpacity="0" />
+            <stop offset="0.3" stopColor="#e9d3a0" />
+            <stop offset="0.8" stopColor="#c9a66b" />
+            <stop offset="1" stopColor="#c9a66b" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M10 250 C 90 200 150 280 230 236 S 330 150 400 196 C 440 222 470 214 486 196 C 500 178 486 160 470 168 C 458 175 464 190 476 188" />
+        <path d="M0 290 C 80 262 140 318 220 290 S 330 240 390 262" />
+        <path d="M120 300 C 150 320 190 318 210 300 C 222 288 214 274 202 278 C 192 282 196 294 206 292" />
+        <path d="M410 120 C 460 90 520 100 560 70 C 584 52 578 30 560 34 C 546 38 548 54 560 54" />
+        <path d="M380 150 C 440 140 500 160 590 130" />
+        <path d="M440 330 C 490 318 540 330 590 312" />
+        <g className="hv2-spark">
+          <circle cx="96" cy="236" r="1.8" /><circle cx="300" cy="182" r="1.4" /><circle cx="520" cy="96" r="2" />
+          <circle cx="470" cy="250" r="1.5" /><circle cx="160" cy="320" r="1.3" /><circle cx="575" cy="200" r="1.6" />
+        </g>
+      </svg>
       <div className="hv2-stage__pole" aria-hidden />
       <div ref={pin} className="hv2-pin" role="button" tabIndex={0} aria-label={label} data-trail-start>
         <PinwheelArt />
@@ -292,7 +347,9 @@ export function Hero({ stats, lang }: { stats: Stats; lang: "ko" | "en" }) {
       </div>
       <div className="hv2-stage" onPointerDown={() => setHint(false)}>
         <InteractivePinwheel label={t.pin} />
-        <Image src="/images/rooms/principles-character.webp" alt="" width={408} height={512} priority className="hv2-stage__mascot" />
+        <span className="hv2-stage__mascot">
+          <MascotImg alt={t.mascot} />
+        </span>
         {hint && <span className="hv2-stage__hint" aria-hidden>{t.hint}</span>}
       </div>
     </section>

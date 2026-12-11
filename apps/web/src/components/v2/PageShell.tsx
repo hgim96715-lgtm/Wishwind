@@ -1,11 +1,6 @@
 import Image from "next/image";
-import { Suspense } from "react";
 import { getLocale } from "@/i18n/server";
-import { AccountLink } from "@/components/home/AccountLink";
-import { HomeLogo } from "@/components/common/HomeLogo";
-import { LangSwitch } from "@/components/common/LangSwitch";
-import { ThemeToggle } from "@/components/common/ThemeToggle";
-import { SiteMenu } from "@/components/home/HomeContent";
+import { SiteHeader } from "@/components/v2/SiteHeader";
 import { HomeLangProvider } from "@/components/home/HomeLangContext";
 import { Footer } from "@/components/home/v2/Sections";
 import { v2Fonts } from "./fonts";
@@ -20,14 +15,7 @@ export async function PageShell({ room, children }: { room: Room; children: Reac
   return (
     <HomeLangProvider>
       <div className={`hv2 pv2 ${v2Fonts}`} data-room={room}>
-        <header className="hv2-head">
-          <HomeLogo className="hv2-head__logo" />
-          <div className="hv2-head__tools">
-            <LangSwitch />
-            <span className="hidden md:inline-flex"><ThemeToggle /></span>
-            <SiteMenu accountLink={<Suspense fallback={null}><AccountLink /></Suspense>} />
-          </div>
-        </header>
+        <SiteHeader />
         <main className="hv2-wrap pv2-main">{children}</main>
         <div className="hv2-wrap"><Footer lang={lang} /></div>
       </div>

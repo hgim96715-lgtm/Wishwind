@@ -219,7 +219,7 @@ export const en: typeof ko = {
     unsolved: "Unsolved",
     closed: "Closed",
     wallEmpty: "No cases match. Try another country or status.",
-    more: (n: number) => `Show ${n} more`,
+    more: (n: number) => `Pull out ${n} more files`,
     openFile: (title: string) => `Open the file on ${title}`,
     sheetList: "All cases",
     sheetClose: "Close case file",

@@ -87,19 +87,13 @@ function CasesMotion({ titles }: { titles: string[] }) {
 
 function MissingMotion({ missing, lang }: { missing: number | null; lang: "ko" | "en" }) {
   const t = ROOMS[lang];
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const lines = [missing ? t.waiting(missing) : null, t.lantern].filter(Boolean) as string[];
   const i = useCycle(lines.length, 3600, ref);
-  const dots = [[8, 40], [22, 12], [38, 55], [55, 20], [70, 46], [86, 15], [93, 60]];
   return (
-    <div ref={ref}>
-      <div className="hv2-glow" aria-hidden>
-        {dots.map(([x, y], k) => <i key={k} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${k * -0.55}s` }} />)}
-      </div>
-      <span className="hv2-swap">
-        {lines.map((l, k) => <span key={l} data-off={k !== i % lines.length || undefined} aria-hidden={k !== i % lines.length}>{l}</span>)}
-      </span>
-    </div>
+    <span ref={ref} className="hv2-swap">
+      {lines.map((l, k) => <span key={l} data-off={k !== i % lines.length || undefined} aria-hidden={k !== i % lines.length}>{l}</span>)}
+    </span>
   );
 }
 
@@ -124,47 +118,28 @@ function BriefingMotion({ lines, lang }: { lines: string[]; lang: "ko" | "en" })
   const i = useCycle(list.length, 4000, ref);
   const cur = i % list.length;
   return (
-    <div ref={ref}>
-      <span className="hv2-feed__live">{ROOMS[lang].live}</span>
-      <div className="hv2-feed" aria-hidden>
-        {list.map((l, k) => <span key={k} data-pos={k === cur ? undefined : k === (cur - 1 + list.length) % list.length ? "prev" : "next"}>{l}</span>)}
-      </div>
+    <div ref={ref} className="hv2-feed" aria-hidden>
+      {list.map((l, k) => <span key={k} data-pos={k === cur ? undefined : k === (cur - 1 + list.length) % list.length ? "prev" : "next"}>{l}</span>)}
     </div>
   );
 }
 
+/** 카드 사이를 잇는 점선 화살표 (왼쪽 카드 → 오른쪽 카드, 다음은 반대로) */
+function Connector({ flip }: { flip: boolean }) {
+  return (
+    <svg className="hv2-way__link" data-flip={flip || undefined} viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden>
+      <path d="M20 0 V20 H80 V36" vectorEffect="non-scaling-stroke" />
+      <path d="M76 31 L80 38 L84 31" vectorEffect="non-scaling-stroke" style={{ strokeDasharray: "none", animation: "none" }} />
+    </svg>
+  );
+}
+
 /**
- * 둘러보기 4개 공간. 휴대폰에서는 스크롤하면 카드가 화면에 멈춰 서고 다음 카드가 그 위로 겹쳐 쌓임
- * (아래 카드는 살짝 작아지고 어두워짐). 태블릿·접는 화면은 CSS가 2x2 비대칭 격자로 바꿈
+ * 둘러보기 4개 공간: 서류철 탭이 달린 가로 카드 넷을 좌우로 엇갈려 놓고 점선 화살표로 이음.
+ * 카드마다 공간 색 미니 바람개비 + 그 방의 바라몽, 아래 한 줄은 공간마다 다른 미세 모션
  */
 export function Rooms({ lang, recent, missing, changes, briefing }: { lang: "ko" | "en"; recent: string[]; missing: number | null; changes: { caseTitle: string; name: string; year: number | null }[]; briefing: string[] }) {
   const t = ROOMS[lang];
-  const stack = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = stack.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const mq = window.matchMedia("(min-width: 768px)");
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const cards = [...el.querySelectorAll<HTMLElement>(".hv2-room")];
-      if (mq.matches) { cards.forEach((c) => { c.style.removeProperty("--shrink"); c.style.removeProperty("--dim"); }); return; }
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        if (!next) return;
-        const a = card.getBoundingClientRect(), b = next.getBoundingClientRect();
-        // 다음 카드가 이 카드를 얼마나 덮었는지 (0~1)
-        const cover = Math.max(0, Math.min(1, (a.bottom - b.top) / a.height));
-        card.style.setProperty("--shrink", String(1 - cover * 0.06));
-        card.style.setProperty("--dim", String(1 - cover * 0.12));
-      });
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
-  }, []);
   return (
     <section className="hv2-section hv2-rooms" aria-labelledby="hv2-rooms-title">
       <div data-trail className="hv2-reveal">
@@ -172,32 +147,34 @@ export function Rooms({ lang, recent, missing, changes, briefing }: { lang: "ko"
         <h2 id="hv2-rooms-title" className="hv2-h2 mt-3">{t.title}</h2>
         <p className="hv2-lead">{t.lead}</p>
       </div>
-      <div ref={stack} className="hv2-stack">
+      <ol className="hv2-way">
         {t.items.map((r, i) => {
           const slug = r.slug as Slug;
           return (
-            <Link key={slug} href={r.href} className="hv2-room" data-trail={i === 3 ? "" : undefined} style={{ ["--i" as string]: i, ["--room" as string]: COLOR[slug][0], ["--room-2" as string]: COLOR[slug][1] }}>
-              <div className="hv2-room__top">
-                <span className="hv2-room__no">{String(i + 1).padStart(2, "0")}</span>
-                <MiniPinwheel slug={slug} />
-              </div>
-              {/* 바라몽은 소개 글 옆 제자리에 둠 (아래 움직이는 글·띠와 겹치지 않게) */}
-              <div className="hv2-room__head">
-                <h3 className="hv2-room__title">{r.title}</h3>
-                <p className="hv2-room__text">{r.text}</p>
-                <Image src={`/images/rooms/${slug}-character.webp`} alt="" width={256} height={256} className="hv2-room__char" />
-              </div>
-              <div className="hv2-room__motion">
-                {slug === "cases" && <CasesMotion titles={recent} />}
-                {slug === "missing" && <MissingMotion missing={missing} lang={lang} />}
-                {slug === "changes" && <ChangesMotion changes={changes} lang={lang} />}
-                {slug === "briefing" && <BriefingMotion lines={briefing} lang={lang} />}
-                <span className="hv2-room__go">{t.go} <LuArrowRight aria-hidden /></span>
-              </div>
-            </Link>
+            <li key={slug} className="hv2-way__item" data-side={i % 2 ? "r" : "l"}>
+              <Link href={r.href} className="hv2-way__card hv2-reveal" data-trail={i === 3 ? "" : undefined} style={{ ["--room" as string]: COLOR[slug][0], ["--room-2" as string]: COLOR[slug][1] }}>
+                <span className="hv2-way__tab" aria-hidden />
+                <span className="hv2-way__copy">
+                  <span className="hv2-way__title"><span className="hv2-way__no">{String(i + 1).padStart(2, "0")}</span>{r.title}</span>
+                  <span className="hv2-way__text">{r.text}</span>
+                </span>
+                <span className="hv2-way__art" aria-hidden>
+                  <MiniPinwheel slug={slug} />
+                  <Image src={`/images/rooms/${slug}-character.webp`} alt="" width={256} height={256} className="hv2-way__char" />
+                </span>
+                <span className="hv2-way__motion">
+                  {slug === "cases" && <CasesMotion titles={recent} />}
+                  {slug === "missing" && <MissingMotion missing={missing} lang={lang} />}
+                  {slug === "changes" && <ChangesMotion changes={changes} lang={lang} />}
+                  {slug === "briefing" && <BriefingMotion lines={briefing} lang={lang} />}
+                </span>
+                <LuArrowRight aria-hidden className="hv2-way__go" />
+              </Link>
+              {i < t.items.length - 1 && <Connector flip={i % 2 === 1} />}
+            </li>
           );
         })}
-      </div>
+      </ol>
     </section>
   );
 }

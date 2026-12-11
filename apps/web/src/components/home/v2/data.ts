@@ -28,6 +28,8 @@ export interface HomeData {
   stats: { cases: number | null; missing: number | null; unsolved: number | null; videos: number | null };
   /** 나라별 서랍: 나라마다 대표 서류철 5장 + 전체 */
   drawers: Record<Country | "ALL", HomeCase[]>;
+  /** 서랍마다 실제 기록 건수 (바라몽 말풍선에 씀) */
+  drawerCounts: Record<Country | "ALL", number>;
   /** 사건 기록실 카드 티커: 최근 기록된 사건 제목 */
   recent: string[];
   /** 날짜가 정해진 사건 (오늘의 기억 고르기용, 가벼운 칸만) */
@@ -58,7 +60,7 @@ function toHomeCase(c: Awaited<ReturnType<typeof getCases>>["items"][number]): H
   };
 }
 
-/** 대표 서류철: 미제를 앞에, 그 안에서는 원래 순서(최근 기록 순)대로 */
+/** 대표 서류철 (홈은 4~5장만): 미제를 앞에, 그 안에서는 원래 순서(최근 기록 순)대로 */
 function pick(items: HomeCase[], n = 5) {
   return [...items.filter((c) => c.status === "UNSOLVED"), ...items.filter((c) => c.status !== "UNSOLVED")].slice(0, n);
 }
@@ -94,6 +96,10 @@ export async function loadHomeData(locale: Locale): Promise<HomeData> {
       videos: reels.status === "fulfilled" ? reelList.length : null,
     },
     drawers,
+    drawerCounts: Object.fromEntries([
+      ...COUNTRY_ORDER.map((c) => [c, items.filter((i) => i.country === c).length]),
+      ["ALL", items.length],
+    ]) as HomeData["drawerCounts"],
     recent: items.slice(0, 8).map((c) => shortTitle(c.title)),
     dated: items.filter((c) => c.mmdd).map(({ slug, title, category, year, mmdd, country }) => ({ slug, title, category, year, mmdd, country })),
     changes: (changes.status === "fulfilled" ? changes.value : [])

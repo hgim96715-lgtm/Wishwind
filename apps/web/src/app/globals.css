@@ -49,17 +49,17 @@
   --ink-faint: #cfc5b2;
 }
 
-/* 어두운 화면: 새 홈·방들과 같은 깊은 밤하늘 남색 바탕 + 밝은 종이색 글자.
+/* 어두운 화면: 새 홈·방들과 같은 딥 보태니컬 틸 바탕 + 밝은 종이색 글자.
    <html data-theme="dark">일 때 적용. 처음엔 '자동'이라 폰이 다크 모드면 어둡게 (ThemeToggle·layout 스크립트) */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #0f1b2d;
-  --foreground: #f2f0e8;
-  --surface: #1a2c44;
-  --line: #2d4260;
-  --muted: #c4c8cc;
-  --subtle: #8d98a6;
-  --dots: rgb(242 240 232 / 0.04);
+  --background: #0e201e;
+  --foreground: #f6eed9;
+  --surface: #19332f;
+  --line: #2a4a44;
+  --muted: #a7b8b2;
+  --subtle: #7f948d;
+  --dots: rgb(246 238 217 / 0.04);
   /* 캐비닛 전용 */
   --cabinet-body: #1a1612;
   --cabinet-drawer: #2f2822;
@@ -82,21 +82,21 @@
   --steel-ink: #93b6e2;
   --clay-wash: #3a2c2c;
   --jade-wash: #1f3a3d;
-  --paper: #1d3150;
-  --ink-faint: #8d98a6;
+  --paper: #1d3a36;
+  --ink-faint: #7f948d;
 }
 
 /* 스크립트가 data-theme을 붙이기 전(첫 화면, 자바스크립트 꺼짐)에도 기기가 다크면 어둡게 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --background: #0f1b2d;
-    --foreground: #f2f0e8;
-    --surface: #1a2c44;
-    --line: #2d4260;
-    --muted: #c4c8cc;
-    --subtle: #8d98a6;
-    --dots: rgb(242 240 232 / 0.04);
+    --background: #0e201e;
+    --foreground: #f6eed9;
+    --surface: #19332f;
+    --line: #2a4a44;
+    --muted: #a7b8b2;
+    --subtle: #7f948d;
+    --dots: rgb(246 238 217 / 0.04);
     --cork-bg: #3d2e14;
     --cork-border: #5a3e10;
     --cork-card: #e8dcc8;
@@ -507,18 +507,18 @@ html[data-garden="night"] .garden-page .text-\[\#b9772a\]:not([role="dialog"] *)
 /* 메뉴가 열려 있는 동안 뒤 페이지를 흐리고 어둡게 함: 아이폰은 메뉴(fixed)를 위·아래 막대 사이에만 그려서
    막대 밑으로 뒤 페이지가 선명하게 비쳤음. 흐리게 하면 왼쪽 엿보기와 막대 밑이 같은 느낌으로 이어짐 */
 html.site-menu-open body > :not(.site-drawer-layer) { filter: blur(5px) brightness(0.95); }
-/* 모바일 메뉴 서랍: 어두울 때 새 홈·방들과 같은 밤하늘 남색 */
+/* 모바일 메뉴 서랍: 어두울 때 새 홈·방들과 같은 딥 보태니컬 틸 */
 :root[data-theme="dark"] .site-drawer {
-  --background: #0f1b2d;
-  --surface: #1a2c44;
-  --line: rgb(200 210 220 / 0.16);
-  --foreground: #f2f0e8;
-  --muted: #c4c8cc;
-  --ink-faint: #8d98a6;
+  --background: #0e201e;
+  --surface: #19332f;
+  --line: rgb(246 238 217 / 0.16);
+  --foreground: #f6eed9;
+  --muted: #a7b8b2;
+  --ink-faint: #7f948d;
   --brand-fg: #e8b48a;
   --jade-ink: #9cc9ae;
-  --clay-wash: #2a3346;
-  --dots: rgb(242 240 232 / 0.04);
+  --clay-wash: #24342f;
+  --dots: rgb(246 238 217 / 0.04);
 }
 /* 로고 글자가 짙은 초록이라 어두운 바탕에서는 글씨를 밝게 바꾼 로고로 바꿔 보여 줌 */
 :root[data-theme="dark"] :not(:where(.garden-theme-scope, .garden-theme-scope *)).brand-logo {

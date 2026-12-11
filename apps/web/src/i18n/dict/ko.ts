@@ -222,7 +222,7 @@ export const ko = {
     unsolved: "미제",
     closed: "끝난 사건",
     wallEmpty: "이 조건에 맞는 사건이 없어요. 다른 나라나 상태를 골라 보세요.",
-    more: (n: number) => `사건 ${n}건 더 보기`,
+    more: (n: number) => `서류 더 꺼내기 (${n}건)`,
     openFile: (title: string) => `${title} 파일 열기`,
     sheetList: "사건 목록",
     sheetClose: "사건 파일 닫기",

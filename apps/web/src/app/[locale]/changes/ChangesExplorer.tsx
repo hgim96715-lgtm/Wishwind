@@ -154,7 +154,10 @@ function ChangeEntry({ item, en, highlighted }: { item: CaseChangeWithCase; en: 
         {!en && "에서 비롯됐어요"}
       </p>
       <div className="max-w-xl"><RelatedDescription text={item.description} /></div>
-      <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-xs text-subtle hover:text-foreground">{en ? "Source" : "출처"} {item.sourceTitle} <LinkArrow direction="external" /></a>
+      <details className="pv2-src mt-3">
+        <summary>{en ? "Source" : "출처"}</summary>
+        <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-xs text-subtle hover:text-foreground">{item.sourceTitle} <LinkArrow direction="external" /></a>
+      </details>
     </li>
   );
 }

@@ -89,7 +89,7 @@ export function ThemeToggle({ className = "", label = false }: { className?: str
         aria-label={t.nav.nightModeLabel}
         onClick={toggle}
         className={`theme-switch relative h-7 w-[54px] shrink-0 rounded-full border ${
-          dark ? "border-[#3a5272] bg-[#16283f]" : "border-[#e6cfa6] bg-[#f6e3bf]"
+          dark ? "border-[#2f524c] bg-[#162e2b]" : "border-[#e6cfa6] bg-[#f6e3bf]"
         } ${animate ? "transition-colors duration-300" : ""} ${theme ? "" : "invisible"}`}
       >
         {/* 밤에만 보이는 작은 별 */}

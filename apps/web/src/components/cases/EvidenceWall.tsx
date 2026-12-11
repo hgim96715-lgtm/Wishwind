@@ -15,7 +15,8 @@ import { useT } from "@/i18n/client";
 import type { CaseListItem, Country, MediaCaseItem } from "@/lib/cases/types";
 import { SheetPending } from "./SheetPending";
 
-const PAGE = 24;
+/** 한 번에 꺼내는 서류 수 (사건이 500건 넘어도 가볍게) */
+const PAGE = 16;
 
 function fileHref(params: URLSearchParams, slug: string) {
   const next = new URLSearchParams(params.toString());
@@ -42,7 +43,7 @@ const TAB: Partial<Record<Country, string>> = { KR: "#c67b5c", US: "#7f99b2", JP
  * 서류철 한 장: 탭에 일어난 해·나라, 안쪽 종이에 상태 도장·종류·요약, 앞 덮개에 제목.
  * 화면 가운데로 오거나(휴대폰) 마우스를 올리면 종이가 살짝 빠져나옴
  */
-function EvidenceCard({ item, href, eager, big = false }: { item: CaseListItem; href: string; eager: boolean; big?: boolean }) {
+function EvidenceCard({ item, href, eager, big = false, no }: { item: CaseListItem; href: string; eager: boolean; big?: boolean; no?: number }) {
   const { t, locale } = useT();
   const L = caseLabels(locale);
   const stamp = caseStamp(item, locale);
@@ -58,9 +59,11 @@ function EvidenceCard({ item, href, eager, big = false }: { item: CaseListItem; 
     >
       {big && <span aria-hidden className="pv2-folder__tape" />}
       <span className="hv2-folder__tab">
+        {no != null && <span className="pv2-fileno">No.{String(no).padStart(3, "0")}</span>}
         <span>{y ?? t.cases.yearUnknown}</span>
         <span aria-hidden>·</span>
         <span>{L.country[country]}</span>
+        <span className="pv2-badge" style={{ color: stamp.color }}>{stamp.label}</span>
       </span>
       <span className="hv2-folder__body">
         <span className="hv2-folder__paper">
@@ -130,6 +133,8 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
     return m;
   }, [items]);
   const unsolved = items.filter((i) => i.status === "UNSOLVED").length;
+  /** 서류 번호: 가장 먼저 기록된 사건이 001 (목록은 최근 기록 순) */
+  const fileNo = useMemo(() => new Map(items.map((i, k) => [i.slug, items.length - k])), [items]);
 
   const visible = items.filter(
     (i) =>
@@ -150,7 +155,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
           <ul className="pv2-cabinet pv2-cabinet--picks">
             {picks.map((item) => (
               <li key={item.slug} className="min-w-0">
-                <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager big />
+                <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager big no={fileNo.get(item.slug)} />
               </li>
             ))}
           </ul>
@@ -198,7 +203,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
           <ul className="pv2-cabinet">
             {visible.slice(0, shown).map((item, i) => (
               <li key={item.id} className="min-w-0">
-                <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager={i < 8} />
+                <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager={i < 8} no={fileNo.get(item.slug)} />
               </li>
             ))}
           </ul>

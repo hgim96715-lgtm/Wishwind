@@ -1,10 +1,6 @@
 import { Suspense } from "react";
 import { getLocale } from "@/i18n/server";
-import { AccountLink } from "@/components/home/AccountLink";
-import { HomeLogo } from "@/components/common/HomeLogo";
-import { LangSwitch } from "@/components/common/LangSwitch";
-import { ThemeToggle } from "@/components/common/ThemeToggle";
-import { SiteMenu } from "@/components/home/HomeContent";
+import { SiteHeader } from "@/components/v2/SiteHeader";
 import { HomeLangProvider } from "@/components/home/HomeLangContext";
 import { loadHomeData } from "./data";
 import { Hero } from "./Hero";
@@ -34,7 +30,7 @@ async function HomeBody() {
         </div>
       </div>
       <div className="hv2-wrap">
-        <Drawers drawers={data.drawers} lang={lang} />
+        <Drawers drawers={data.drawers} counts={data.drawerCounts} lang={lang} />
         <Gallery reels={data.reels} total={data.stats.videos} lang={lang} />
         <StoriesAndHelp stories={data.stories} lang={lang} />
         <Footer lang={lang} />
@@ -57,14 +53,7 @@ export function HomeV2() {
   return (
     <HomeLangProvider>
       <div className={`hv2 ${v2Fonts}`}>
-        <header className="hv2-head">
-          <HomeLogo className="hv2-head__logo" />
-          <div className="hv2-head__tools">
-            <LangSwitch />
-            <span className="hidden md:inline-flex"><ThemeToggle /></span>
-            <SiteMenu accountLink={<Suspense fallback={null}><AccountLink /></Suspense>} />
-          </div>
-        </header>
+        <SiteHeader />
         <main>
           <Suspense fallback={<HomeSkeleton />}>
             <HomeBody />
