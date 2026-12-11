@@ -132,3 +132,29 @@
 .pv2 .mc-source { border-top-color: var(--hair); color: var(--ink-faint); }
 .pv2 .mc-source a { color: var(--ink-soft); }
 :root[data-theme="dark"] .pv2 .mc-photo { background: #23413c; }
+
+/* 바람 보내기: 모달 한가운데에서 큰 바람개비가 커지며 힘차게 돌다가 사라짐 */
+.mc-burst { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1rem; pointer-events: none; animation: mc-burst-fade 2.6s ease both; }
+.mc-burst::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(70vw, 32rem); aspect-ratio: 1; translate: -50% -55%; border-radius: 50%; background: radial-gradient(closest-side, rgb(246 226 180 / 0.28), transparent); }
+.mc-burst__pin { position: relative; width: min(56vw, 18rem); height: auto; filter: drop-shadow(0 16px 24px rgb(0 0 0 / 0.35)); animation: mc-burst-spin 2.6s cubic-bezier(.2, .8, .2, 1) both; }
+.mc-burst__t { position: relative; padding: 0.5rem 1rem; border-radius: 999px; background: rgb(14 32 30 / 0.85); color: #f6eed9; font-family: serif; font-weight: 700; font-size: 1rem; animation: mc-burst-up .6s .35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes mc-burst-spin { 0% { transform: scale(.2) rotate(0deg); } 35% { transform: scale(1.08) rotate(540deg); } 70% { transform: scale(1) rotate(1080deg); } 100% { transform: scale(.94) rotate(1260deg); } }
+@keyframes mc-burst-fade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mc-burst-up { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .mc-burst__pin { animation: none; } }
+
+/* 넓은 화면: 모달을 크게, 화면 가운데쯤 */
+@media (min-width: 900px) {
+  .pv2 .mc-sheet { top: 4vh; bottom: auto !important; width: min(92vw, 1040px) !important; max-height: 92dvh; padding-left: 3rem; padding-right: 3rem; border-radius: 1.6rem; }
+  .pv2 .mc-bar { margin: 0 -3rem; padding: 0 3rem; }
+  .pv2 .mc-head { grid-template-columns: 220px minmax(0, 1fr); gap: 2.2rem; align-items: center; }
+  .pv2 .mc-name { font-size: clamp(2.2rem, 3.4vw, 3rem); }
+  .pv2 .mc-line { font-size: 1rem; }
+  .pv2 .mc-body { grid-template-columns: minmax(0, 1fr) 300px; gap: 2rem; margin-top: 2rem; }
+  .pv2 .mc-note > p { font-size: 0.95rem; }
+  .pv2 .mc-primary { min-height: 3.3rem; font-size: 1rem; }
+  .pv2 .mc-soft { min-height: 3rem; font-size: 0.95rem; }
+  .pv2 .mc-wind-card { padding: 1.2rem 1.4rem 1.2rem 1rem; }
+  .pv2 .mc-wind-baramong { width: 96px; height: 96px; }
+  .pv2 .mc-wind-text p { font-size: 1.15rem; }
+}
