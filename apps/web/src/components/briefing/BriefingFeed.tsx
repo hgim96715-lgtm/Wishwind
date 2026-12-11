@@ -162,6 +162,8 @@ function NumbersFold({ en, children }: { en: boolean; children: React.ReactNode 
   );
 }
 
+const RECENT_TAB: Partial<Record<Country, string>> = { KR: "#c67b5c", US: "#7f99b2", JP: "#d3a654", GB: "#76a487" };
+
 function RecentCases({ cases, locale }: { cases: Briefing["recentCases"]; locale: Locale }) {
   if (cases.length === 0) return null;
   const en = locale === "en";
@@ -169,31 +171,32 @@ function RecentCases({ cases, locale }: { cases: Briefing["recentCases"]; locale
   return (
     <section aria-labelledby="recent-title">
       <SectionHead id="recent-title" title={en ? "New case files" : "최근 들어온 사건 파일"} sub={en ? "Cases recently added to the case archive." : "사건 기록실에 새로 정리된 사건이에요."} link={{ href: "/cases", label: en ? "Open the case archive" : "사건 기록실 전체 보기" }} />
-      <ul className="grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="pv2-cabinet">
         {cases.slice(0, 3).map((c) => {
-          const color = CATEGORY_COLOR[c.category];
           const stamp = caseStamp(c, locale);
+          const country = caseRoomCountry(c.country);
+          const y = c.occurredAt?.slice(0, 4);
           return (
             <li key={c.slug}>
-              {/* 서류철 모양: 위 탭에 사건 종류, 안쪽에 제목과 요약 */}
-              <Link href={`/cases/${c.slug}`} className="group flex h-full flex-col outline-none">
-                <span
-                  className="relative z-10 ml-4 inline-flex w-fit items-center gap-1.5 rounded-t-xl px-3.5 pb-1.5 pt-2 text-xs font-semibold"
-                  style={{ backgroundColor: `color-mix(in srgb, ${color} 22%, var(--surface))`, color }}
-                >
-                  {L.category[c.category]}
+              <Link href={`/cases/${c.slug}`} className="hv2-folder pv2-folder" style={{ ["--tab" as string]: RECENT_TAB[country] ?? "#b9975b" }}>
+                <span className="hv2-folder__tab">
+                  {y && <span>{y}</span>}
+                  {y && <span aria-hidden>·</span>}
+                  <span>{L.country[country]}</span>
+                  <span className="pv2-badge" style={{ color: stamp.color }}>{stamp.label}</span>
                 </span>
-                <span
-                  className="flex flex-1 flex-col rounded-2xl border-t-[3px] bg-surface p-5 transition-transform duration-300 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-foreground motion-reduce:transition-none"
-                  style={{ borderTopColor: `color-mix(in srgb, ${color} 22%, var(--surface))` }}
-                >
-                  <span className="flex items-center gap-2 text-xs text-subtle">
-                    <span className="rounded-full border px-2 py-px font-semibold" style={{ color: stamp.color, borderColor: `${stamp.color}66` }}>{stamp.label}</span>
-                    <span>{L.country[caseRoomCountry(c.country)]}</span>
-                    <span className="ml-auto">{formatDate(c.createdAt, locale)}</span>
+                <span className="hv2-folder__body">
+                  <span className="hv2-folder__paper">
+                    <span className="flex items-center gap-1.5 text-[0.68rem] font-semibold text-[color:var(--ink-faint)]">
+                      <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: CATEGORY_COLOR[c.category] }} />
+                      {L.category[c.category]}
+                    </span>
+                    <span className="hv2-folder__sum">{c.summary}</span>
                   </span>
-                  <span className="mt-3 block text-lg font-bold leading-snug tracking-tight break-keep group-hover:text-brand-fg">{c.title}</span>
-                  <span className="mt-2 line-clamp-3 block text-sm leading-6 text-muted">{c.summary}</span>
+                  <span className="hv2-folder__front">
+                    <span className="hv2-folder__title">{c.title}</span>
+                    <span className="hv2-folder__meta">{en ? "Filed " : ""}{formatDate(c.createdAt, locale)}{en ? "" : " 정리"}</span>
+                  </span>
                 </span>
               </Link>
             </li>
