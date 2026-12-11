@@ -678,3 +678,6 @@ html:has(.hv2) body { background: transparent; }
 @media (hover: hover) { .hv2-pull:hover { border-color: color-mix(in oklab, var(--gold) 55%, transparent); } .hv2-pull:hover .hv2-pull__go { transform: translateX(3px); } .hv2-pull:hover .hv2-pull__handle { transform: translateX(-3px); } }
 .hv2-dock::before { content: ""; position: absolute; z-index: -1; left: -50vw; right: -50vw; top: -1.4rem; bottom: calc(-0.6rem - env(safe-area-inset-bottom)); background: linear-gradient(to top, color-mix(in oklab, var(--bg) 92%, transparent) 35%, transparent); pointer-events: none; }
 .hv2-tabbar, .hv2-me { background: color-mix(in oklab, var(--card-solid) 90%, transparent); }
+.hv2-wish .hv2-cta--ghost { background: color-mix(in oklab, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+:root[data-theme="dark"] .hv2-wish .hv2-cta--ghost { background: color-mix(in oklab, var(--bg) 82%, transparent); }
+.hv2-wish .hv2-lead, .hv2-wish__quote { text-shadow: 0 0 10px var(--bg), 0 0 18px var(--bg); }
