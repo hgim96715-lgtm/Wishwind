@@ -149,7 +149,7 @@
 
 /* 넓은 화면: 모달을 크게, 화면 가운데쯤 */
 @media (min-width: 900px) {
-  .pv2 .mc-sheet { top: 4vh; bottom: auto !important; width: min(92vw, 1040px) !important; max-height: 92dvh; padding-left: 3rem; padding-right: 3rem; border-radius: 1.6rem; }
+  .pv2 .mc-sheet { top: 50%; translate: 0 -50%; bottom: auto !important; width: min(92vw, 1040px) !important; max-height: 92dvh; padding-left: 3rem; padding-right: 3rem; border-radius: 1.6rem; }
   .pv2 .mc-bar { margin: 0 -3rem; padding: 0 3rem; }
   .pv2 .mc-head { grid-template-columns: 220px minmax(0, 1fr); gap: 2.2rem; align-items: center; }
   .pv2 .mc-name { font-size: clamp(2.2rem, 3.4vw, 3rem); }
