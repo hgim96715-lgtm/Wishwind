@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "jacqueline-dunleavy-murder",
+      "content": {
+        "title": "재클린 던리비 살해 사건",
+        "summary": "1968년 1월 캐나다 온타리오주 런던에서 16세 재클린 '재키' 던리비가 숨진 채 발견된 사건으로, 58년이 지난 2026년 보관된 DNA와 수사 유전 계보 분석(IGG)으로 범인이 특정됐습니다",
+        "overview": "## 잡화점에서 집으로 가던 길\n1968년 1월 9일, 캐나다 온타리오주 런던에서 중등학교 10학년이던 16세 재클린 '재키' 던리비는 스탠리 스트리트 근처 잡화점 일을 마치고 오후 6시 30분쯤 걸어서 집으로 향했습니다. 던리비는 런던 경찰관의 딸이었습니다. 그는 집에 닿지 못했고 연락이 끊겼습니다.\n\n## 학교 부지에서 발견되다\n같은 날 오후 8시쯤 캐서린 할리 학교(현 매튜스 홀) 부지에서 청소년 3명이 던리비를 발견했습니다. 사인은 질식사로 전해졌습니다. 사건은 오랫동안 풀리지 않았고, 경찰관의 딸이었던 피해자의 죽음은 지역사회에 오래 남았습니다.\n\n## 58년 만의 이름\n경찰은 보관해 둔 1968년의 생물학적 증거로 DNA를 다시 검사하고, 미국 법의학 업체 오스럼(Othram)과 수사 유전 계보 분석을 진행했습니다. 그 결과 범행 당시 25세였던 마이클 조지프 무어가 범인으로 특정되었습니다. 무어는 사건 뒤 런던 소방본부에서 약 28년간 일하다 2002년 소방대장으로 은퇴했고, 2018년 3월 3일 숨져 기소할 수 없었습니다.\n\n## 공개와 사생활\n경찰은 정확한 역사 기록을 남기고 유족과 지역사회의 오랜 질문에 답하기 위해 무어의 이름을 공개했고, 던리비 유족과 무어 가족은 모두 사생활 보호를 요청했습니다. 런던 경찰이 법유전계보학으로 사건을 푼 첫 사례라고 전해졌으며, 해결 사실은 2026년 11월 23일 런던 경찰청이 공식 발표했습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "OTHER",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "캐나다 온타리오주 런던",
+        "occurredAt": "1968-01-09",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1968-01-09",
+            "occurredAtPrecision": "DAY",
+            "title": "귀가 중 연락이 끊김",
+            "description": "스탠리 스트리트 근처 잡화점 일을 마친 던리비가 오후 6시 30분쯤 걸어서 집으로 향했습니다."
+          },
+          {
+            "occurredAt": "1968-01-09",
+            "occurredAtPrecision": "DAY",
+            "title": "학교 부지에서 발견",
+            "description": "같은 날 오후 8시쯤 캐서린 할리 학교 부지에서 청소년 3명이 던리비를 발견했습니다."
+          },
+          {
+            "occurredAt": "2018-03-03",
+            "occurredAtPrecision": "DAY",
+            "title": "무어 사망",
+            "description": "무어가 숨져 훗날 범인으로 특정되었을 때 기소할 수 없었습니다."
+          },
+          {
+            "occurredAt": "2026-11-23",
+            "occurredAtPrecision": "DAY",
+            "title": "58년 만에 범인 특정 발표",
+            "description": "런던 경찰청이 공식 발표했습니다. 보관된 1968년 증거의 DNA 재검사와 수사 유전 계보 분석으로 마이클 조지프 무어가 범인으로 특정되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "Jacqueline 'Jackie' Dunleavy",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "런던 경찰관의 딸이었습니다.",
+            "age": 16
+          }
+        ],
+        "suspects": [
+          {
+            "name": "Michael Joseph Moore",
+            "status": "DECEASED",
+            "charges": "살인 (기소 전 사망)",
+            "description": "범행 당시 25세였습니다. 사건 뒤 런던 소방본부에서 약 28년간 일하고 2002년 소방대장으로 은퇴했으며, 2018년 3월 3일 숨져 기소할 수 없었습니다.",
+            "sentences": []
+          }
+        ],
+        "questions": [
+          {
+            "question": "수십 년 된 증거는 어떻게 보관되어 왔을까요?"
+          },
+          {
+            "question": "유전 계보 수사에서 사생활은 어디까지 보호되어야 할까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "2026-11-23"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Genetic_genealogy",
+          "title": "Genetic genealogy",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "lindbergh-baby-kidnapping",
+      "content": {
+        "title": "린드버그 아기 유괴 사건",
+        "summary": "1932년 미국 비행사 찰스 린드버그의 20개월 된 아들이 집에서 유괴돼 숨진 채 발견된 사건입니다. 이 사건으로 유괴를 연방 범죄로 정한 '린드버그 법'이 생겼습니다",
+        "overview": "## 호프웰 2층 아기방\n1932년 3월 1일 밤, 미국 뉴저지주 호프웰의 린드버그 집 2층 아기방에서 20개월 된 아들 찰스 린드버그 주니어가 사라졌습니다. 아버지 찰스 린드버그는 대서양 단독 횡단 비행으로 전 세계의 영웅이 된 비행사였습니다. 창가에는 사다리의 흔적이 남아 있었고, 집에는 몸값을 요구하는 편지가 놓여 있었습니다.\n\n## 몸값과 숲속의 시신\n가족은 중개인을 통해 몸값을 건넸지만 아이는 돌아오지 않았습니다. 같은 해 5월 12일 아이는 집 근처 숲에서 숨진 채 발견되었습니다. 6월 22일에는 주 경계를 넘는 유괴를 연방 범죄로 정하고 FBI가 수사할 수 있게 하는 연방 유괴법, 이른바 '린드버그 법'이 제정되었습니다.\n\n## 몸값 지폐를 쓴 목수\n1934년 9월 19일 몸값으로 쓰인 지폐를 쓴 독일 출신 목수 브루노 리하르트 하웁트만이 체포되었습니다. 1935년 뉴저지주 플레밍턴 재판에서 2월 13일 유죄 평결과 사형 선고를 받았고, 1936년 4월 3일 형이 집행되었습니다.\n\n## 끝나지 않은 논쟁\n하웁트만은 끝까지 무죄를 주장했고, 수사와 재판 방식에 대한 논쟁은 지금까지 이어지고 있습니다. 이 사건은 유명인의 유괴가 불러온 여론과 수사의 압력이 재판에 어떤 영향을 미칠 수 있는지를 보여 주는 사례로 자주 언급됩니다.",
+        "victimCountNote": "아기 1명 사망",
+        "country": "US",
+        "category": "KIDNAPPING",
+        "status": "SOLVED",
+        "location": "미국 뉴저지주 호프웰",
+        "occurredAt": "1932-03-01",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1932-03-01",
+            "occurredAtPrecision": "DAY",
+            "title": "아기방에서 유괴, 몸값 편지 발견",
+            "description": "2층 아기방에서 20개월 된 아들이 사라졌고 몸값을 요구하는 편지가 발견되었습니다."
+          },
+          {
+            "occurredAt": "1932-05-12",
+            "occurredAtPrecision": "DAY",
+            "title": "집 근처 숲에서 아이 발견",
+            "description": "아이가 집 근처 숲에서 숨진 채 발견되었습니다."
+          },
+          {
+            "occurredAt": "1932-06-22",
+            "occurredAtPrecision": "DAY",
+            "title": "연방 유괴법(린드버그 법) 제정",
+            "description": "주 경계를 넘는 유괴를 연방 범죄로 정했습니다."
+          },
+          {
+            "occurredAt": "1934-09-19",
+            "occurredAtPrecision": "DAY",
+            "title": "몸값 지폐 추적으로 용의자 체포",
+            "description": "몸값으로 쓰인 지폐를 추적해 독일 출신 목수가 체포되었습니다."
+          },
+          {
+            "occurredAt": "1935-02-13",
+            "occurredAtPrecision": "DAY",
+            "title": "뉴저지 플레밍턴 재판 유죄 평결, 사형 선고",
+            "description": "배심원단이 유죄를 평결하고 사형이 선고되었습니다."
+          },
+          {
+            "occurredAt": "1936-04-03",
+            "occurredAtPrecision": "DAY",
+            "title": "사형 집행",
+            "description": "브루노 리하르트 하웁트만의 사형이 집행되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "찰스 린드버그 주니어",
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "생후 20개월에 집에서 유괴되었습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "name": "브루노 리하르트 하웁트만",
+            "status": "CONVICTED",
+            "charges": "살인 (유괴 중 살해)",
+            "description": "독일 출신 목수였고, 끝까지 무죄를 주장했습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "뉴저지주 헌터던 카운티 법원",
+                "type": "DEATH",
+                "penalty": "사형",
+                "verdict": "1935년 2월 13일 선고되었고 1936년 4월 3일 집행되었습니다.",
+                "isFinal": true,
+                "decidedAt": "1935-02-13"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "하웁트만의 재판은 공정했을까요?"
+          },
+          {
+            "question": "유명인 사건의 여론은 재판에 어떤 영향을 주었을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1935-02-13"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Lindbergh_kidnapping",
+          "title": "Lindbergh kidnapping",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "mirabal-sisters-murder",
+      "content": {
+        "title": "미라발 자매 사건",
+        "summary": "1960년 11월 25일 도미니카공화국에서 독재에 맞서던 미라발 세 자매와 운전기사가 트루히요 정권의 비밀경찰에게 살해된 사건으로, 자매가 숨진 날은 유엔이 정한 '세계 여성폭력 추방의 날'이 됐습니다",
+        "overview": "## 나비들\n도미니카공화국의 파트리아, 미네르바, 마리아 테레사 미라발 세 자매는 1930년부터 나라를 통치한 독재자 라파엘 트루히요에 맞선 저항 운동의 중심에 있었고, '나비들(라스 마리포사스)'이라고 불렸습니다. 맏이 파트리아와 막내 마리아 테레사는 남편과 함께 저항 운동에 참여했고, 법학을 공부한 미네르바는 남편과 함께 운동을 이끌었습니다.\n\n## 산길의 습격\n1960년 11월 25일, 세 자매는 감옥에 갇힌 남편들을 만나러 푸에르토플라타에 다녀오던 길이었습니다. 산길에서 트루히요 정권의 비밀경찰이 차를 세웠고, 운전기사 루피노 데 라 크루스와 세 자매를 때리고 목을 졸라 살해한 뒤 자동차가 절벽 아래로 떨어진 사고처럼 꾸몄습니다.\n\n## 교통사고라는 거짓말\n정권은 처음에 교통사고라고 발표했지만, 자매의 죽음은 국내외에서 독재에 대한 분노를 키웠습니다. 트루히요 정권이 무너진 뒤 살해에 가담한 요원들은 체포되어 1962년 11월 24일 살인죄로 30년 강제노역 등을 선고받았지만, 탈옥해 형을 다 살지 않았습니다.\n\n## 11월 25일\n1981년 중남미·카리브 지역 여성운동가들이 자매가 숨진 날을 여성 살해 희생자를 기리는 날로 정했고, 1999년 유엔이 이날을 '세계 여성폭력 추방의 날'로 지정했습니다. 살아남은 동생 데데 미라발은 언니들의 아이들을 키우며 자매의 이야기를 전했습니다.",
+        "victimCountNote": "사망 4명",
+        "country": "OTHER",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "도미니카공화국 푸에르토플라타 인근 산길",
+        "occurredAt": "1960-11-25",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1960-11-25",
+            "occurredAtPrecision": "DAY",
+            "title": "세 자매와 운전기사 살해",
+            "description": "남편들을 면회하고 돌아오던 길에 비밀경찰에게 붙잡혀 살해되었고, 정권은 교통사고로 꾸몄습니다."
+          },
+          {
+            "occurredAt": "1962-11-24",
+            "occurredAtPrecision": "DAY",
+            "title": "비밀경찰 요원들 유죄 선고",
+            "description": "살인죄로 30년 강제노역 등이 선고되었습니다."
+          },
+          {
+            "occurredAt": "1981-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "여성운동가들이 11월 25일을 기념일로",
+            "description": "중남미·카리브 지역 여성운동가들이 여성 살해 희생자를 기리는 날로 정했습니다."
+          },
+          {
+            "occurredAt": "1999-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "유엔, 세계 여성폭력 추방의 날 지정",
+            "description": "유엔이 11월 25일을 '세계 여성폭력 추방의 날'로 지정했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "파트리아 미라발 (Patria Mirabal)",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "세 자매 가운데 맏이입니다. 남편과 함께 저항 운동에 참여했습니다."
+          },
+          {
+            "name": "미네르바 미라발 (Minerva Mirabal)",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "법학을 공부했고, 남편과 함께 저항 운동을 이끌었습니다."
+          },
+          {
+            "name": "마리아 테레사 미라발 (María Teresa Mirabal)",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "세 자매 가운데 막내입니다. 남편과 함께 저항 운동에 참여했습니다."
+          },
+          {
+            "name": "루피노 데 라 크루스 (Rufino de la Cruz)",
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "자매가 탄 차를 운전했습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "alias": "트루히요 정권 군사정보국(SIM) 요원들",
+            "status": "CONVICTED",
+            "charges": "살인",
+            "description": "트루히요 정권이 무너진 뒤 체포되어 유죄를 선고받았지만, 탈옥해 형을 다 살지 않았습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "도미니카공화국 법원",
+                "type": "IMPRISONMENT",
+                "penalty": "30년 강제노역 등",
+                "verdict": "1962년 11월 24일 선고되었습니다.",
+                "isFinal": true,
+                "decidedAt": "1962-11-24"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "독재 정권의 범죄는 어떻게 기억되어야 할까요?"
+          },
+          {
+            "question": "탈옥한 가해자들에게는 어떤 책임이 남아 있을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1962-11-24"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mirabal_sisters",
+          "title": "Mirabal sisters",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "kitty-genovese-murder",
+      "content": {
+        "title": "키티 제노비스 사건",
+        "summary": "1964년 3월 미국 뉴욕 퀸스에서 28세 키티 제노비스가 퇴근길에 살해된 사건으로, '목격자 38명이 아무도 돕지 않았다'는 보도로 방관자 효과 연구와 911 긴급전화 도입 논의를 불러왔지만 그 보도는 훗날 과장된 것으로 확인됐습니다",
+        "overview": "## 퀸스의 새벽\n1964년 3월 13일 새벽, 뉴욕 퀸스 큐가든스에서 술집 매니저로 일하던 28세 키티 제노비스가 퇴근해 집 근처에 차를 세웠습니다. 그때 윈스턴 모슬리가 흉기로 그를 공격했습니다. 모슬리는 한 번 자리를 떴다가 돌아와 다시 공격했고, 제노비스는 결국 숨졌습니다. 5일 뒤 모슬리는 다른 절도 사건으로 붙잡힌 뒤 범행을 자백했습니다.\n\n## '목격자 38명'\n2주 뒤 뉴욕타임스는 이웃 38명이 이를 보거나 듣고도 아무도 경찰에 신고하지 않았다고 보도했고, 이 기사는 '도시의 무관심'을 상징하는 이야기로 퍼졌습니다. 심리학자들은 이 사건을 계기로 주변에 사람이 많을수록 서로 돕지 않게 되는 '방관자 효과'를 연구했고, 하나의 번호로 경찰을 부를 수 있는 긴급전화(911)를 만들자는 논의에도 영향을 주었습니다.\n\n## 과장된 보도\n하지만 이후 조사에서 실제로 공격 장면을 본 사람은 몇 명뿐이었고, 경찰에 전화한 이웃과 쓰러진 그를 안아 준 이웃도 있었던 것으로 드러났습니다. 뉴욕타임스는 2016년 당시 보도에 결함이 있었다고 인정했습니다.\n\n## 모슬리의 최후\n모슬리는 1964년 6월 15일 사형을 선고받았다가 1967년 무기징역으로 감형되었고, 52년을 복역하며 가석방을 18번 모두 거절당한 끝에 2016년 3월 28일 교도소에서 81세로 숨졌습니다.",
+        "victimCountNote": "1명 사망",
+        "country": "US",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "미국 뉴욕시 퀸스 큐가든스",
+        "occurredAt": "1964-03-13",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1964-03-13",
+            "occurredAtPrecision": "DAY",
+            "title": "퇴근길에 습격당해 숨짐",
+            "description": "퇴근해 집 근처에 차를 세운 뒤 공격당해 숨졌습니다."
+          },
+          {
+            "occurredAt": "1964-03-18",
+            "occurredAtPrecision": "DAY",
+            "title": "윈스턴 모슬리 체포",
+            "description": "다른 절도 사건으로 붙잡힌 뒤 범행을 자백했습니다."
+          },
+          {
+            "occurredAt": "1964-03-27",
+            "occurredAtPrecision": "DAY",
+            "title": "'목격자 38명' 보도",
+            "description": "뉴욕타임스 기사가 큰 반향을 일으켰지만, 훗날 과장된 것으로 확인되었습니다."
+          },
+          {
+            "occurredAt": "1964-06-15",
+            "occurredAtPrecision": "DAY",
+            "title": "사형 선고",
+            "description": "모슬리에게 사형이 선고되었습니다."
+          },
+          {
+            "occurredAt": "1967-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "무기징역으로 감형",
+            "description": "사형이 무기징역으로 감형되었습니다."
+          },
+          {
+            "occurredAt": "2016-03-28",
+            "occurredAtPrecision": "DAY",
+            "title": "모슬리 교도소에서 사망",
+            "description": "52년을 복역했고, 가석방은 18번 모두 거절되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "키티 제노비스 (Kitty Genovese)",
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "퀸스의 술집에서 매니저로 일했습니다.",
+            "age": 28
+          }
+        ],
+        "suspects": [
+          {
+            "name": "윈스턴 모슬리 (Winston Moseley)",
+            "status": "CONVICTED",
+            "charges": "살인",
+            "description": "체포 뒤 범행을 자백했습니다. 2016년 81세로 교도소에서 숨졌습니다.",
+            "sentences": [
+              {
+                "courtLevel": "APPEAL",
+                "courtName": "뉴욕주 항소법원",
+                "type": "LIFE",
+                "penalty": "무기징역",
+                "verdict": "사형이 무기징역으로 감형되어 확정되었습니다.",
+                "isFinal": true
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "언론의 과장 보도는 사건의 기억을 어떻게 바꾸었을까요?"
+          },
+          {
+            "question": "방관자 효과는 이 사건의 실제 사실과 얼마나 맞을까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1964-06-15"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Murder_of_Kitty_Genovese",
+          "title": "Murder of Kitty Genovese",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "cocoanut-grove-fire",
+      "content": {
+        "title": "코코넛 그로브 나이트클럽 화재",
+        "summary": "1942년 11월 28일 밤 미국 보스턴의 나이트클럽 코코넛 그로브에서 불이 나 492명이 숨졌습니다. 회전문이 사람들로 막히고 다른 출구는 안쪽으로 열리거나 잠겨 있었던 이 화재는, 비상구가 바깥으로 열리게 하고 회전문 옆에 여닫이문을 두는 규정이 퍼지는 계기가 됐습니다",
+        "overview": "## 토요일 밤의 나이트클럽\n1942년 11월 28일 토요일 밤, 미국 보스턴의 나이트클럽 코코넛 그로브는 법적 수용 인원 460명을 훌쩍 넘는 800명에서 1,000명 가까운 사람들로 붐볐다고 전해집니다. 가게는 야자수 장식과 천 장식으로 꾸며져 있었고, 출구는 좁고 일부는 가려져 있었습니다.\n\n## 지하 라운지에서 시작된 불\n불은 지하의 멜로디 라운지에서 시작해 순식간에 번졌습니다. 많은 사람이 하나뿐인 정문 회전문으로 몰렸고, 회전문이 사람들로 막혔습니다. 다른 출구는 안쪽으로 열리거나 잠겨 있었습니다. 사망자는 492명이었고, 자료에 따라 490명으로 적기도 합니다.\n\n## 책임\n불을 낸 것으로 몰렸던 종업원은 조사 끝에 책임이 없다고 판단되었고, 가게 주인 바니 웰란스키는 화재 전 안전 위반을 바로잡지 않았다는 이유로 과실치사 유죄를 받아 감옥에서 3년 6개월 남짓을 보냈습니다.\n\n## 남은 규정과 의학\n화재 나흘 뒤인 12월 2일 보스턴 시청은 회전문 두 곳을 떼어 냈고, 이듬해까지 매사추세츠를 비롯한 여러 주가 비상구 문이 바깥으로 열리게 하고 출구로 쓰는 회전문 옆에 일반 여닫이문을 두게 하는 규정을 새로 만들었습니다. 지금 미국의 화재안전 기준 NFPA 101에도 그 내용이 이어집니다. 이 화재로 화상 환자를 치료하는 방법도 크게 발전했습니다.",
+        "victimCountNote": "사망 492명 (자료에 따라 490명)",
+        "country": "US",
+        "category": "OTHER",
+        "status": "SOLVED",
+        "location": "미국 매사추세츠주 보스턴",
+        "occurredAt": "1942-11-28",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1942-11-28",
+            "occurredAtPrecision": "DAY",
+            "title": "지하 멜로디 라운지에서 불이 번짐",
+            "description": "정원 460명인 가게에 800명이 넘는 사람이 있던 토요일 밤이었습니다."
+          },
+          {
+            "occurredAt": "1942-11-28",
+            "occurredAtPrecision": "DAY",
+            "title": "회전문이 막히고 출구가 닫힘",
+            "description": "정문 회전문이 사람들로 막혔고, 다른 출구는 안쪽으로 열리거나 잠겨 있었습니다."
+          },
+          {
+            "occurredAt": "1942-12-02",
+            "occurredAtPrecision": "DAY",
+            "title": "보스턴 시청 회전문 두 곳 철거",
+            "description": "화재 나흘 뒤 보스턴 시청의 회전문 두 곳을 떼어 냈습니다."
+          },
+          {
+            "occurredAt": "1943-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "이듬해까지 출구 규정이 고쳐짐",
+            "description": "매사추세츠를 비롯한 여러 주가 비상구 문과 회전문, 출구 표시에 관한 규정을 새로 만들었습니다."
+          }
+        ],
+        "victims": [],
+        "suspects": [
+          {
+            "alias": "코코넛 그로브 주인",
+            "status": "CONVICTED",
+            "charges": "과실치사",
+            "description": "화재 전 안전 위반을 바로잡지 않았다는 이유로 과실치사 유죄를 받고 3년 6개월 남짓 복역했습니다.",
+            "sentences": [
+              {
+                "courtLevel": "OTHER",
+                "courtName": "보스턴 법원",
+                "type": "OTHER",
+                "penalty": "복역 3년 6개월 남짓",
+                "verdict": "과실치사 유죄가 인정되었습니다.",
+                "isFinal": true
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "회전문 하나뿐인 출입구는 왜 허가되었을까요?"
+          },
+          {
+            "question": "안전 위반을 바로잡지 않은 책임은 어디까지일까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1943-01-01"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Cocoanut_Grove_fire",
+          "title": "Cocoanut Grove fire",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
