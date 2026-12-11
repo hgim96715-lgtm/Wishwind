@@ -15,6 +15,31 @@ function year(iso: string | null) {
   return iso ? new Date(iso).getFullYear().toString() : null;
 }
 
+/** 사파리는 React가 그린 muted를 믿지 않아서, 직접 음소거하고 재생함. 막히면 처음 닿는 순간에 다시 시도 */
+function ShotVideo({ src, poster }: { src: string; poster?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    const go = () => { void v.play().catch(() => {}); };
+    const retry = () => { if (v.paused) go(); };
+    go();
+    v.addEventListener("loadeddata", go);
+    window.addEventListener("touchstart", retry, { once: true, passive: true });
+    window.addEventListener("scroll", retry, { once: true, passive: true });
+    return () => {
+      v.removeEventListener("loadeddata", go);
+      window.removeEventListener("touchstart", retry);
+      window.removeEventListener("scroll", retry);
+    };
+  }, [src]);
+  return <video ref={ref} className="rt-shot__video" src={src} muted autoPlay loop playsInline preload="auto" poster={poster} />;
+}
+
 function useInView<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
@@ -106,7 +131,7 @@ export function ReelTheater({ items, lang, total, layout = "row" }: { items: Ree
               )}
               {/* 지금 상영 중인 편만 소리 없이 미리보기 (인스타 API로 받은 영상 주소가 있을 때) */}
               {i === active && it.reelVideoUrl && !reduced && inView && (
-                <video key={it.slug} className="rt-shot__video" src={it.reelVideoUrl} muted autoPlay loop playsInline preload="metadata" poster={src ?? undefined} />
+                <ShotVideo key={it.slug} src={it.reelVideoUrl} poster={src ?? undefined} />
               )}
             </div>
           );
