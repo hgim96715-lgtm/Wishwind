@@ -66,8 +66,11 @@ const NAV_LINKS = [
 ] as const;
 
 /** 모바일 슬라이드 드로어 */
-function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: () => void; accountLink?: React.ReactNode }) {
-  const { t } = useT();
+export function MobileDrawer({ open, onClose, accountLink, mode = "menu" }: { open: boolean; onClose: () => void; accountLink?: React.ReactNode; mode?: "menu" | "my" }) {
+  const { t, locale } = useT();
+  // "my": 휴대폰 탭바의 '마이'에서 열 때. 방 목록은 탭바에 있으니 빼고 설정·내 기록·도움만
+  const my = mode === "my";
+  const title = my ? (locale === "en" ? "Me" : "마이") : t.nav.menu;
   // usePathname은 [slug] 같은 동적 페이지를 미리 만드는 중에 빌드를 막음 → 메뉴가 열려(=브라우저일 때) 그릴 때만 주소를 읽음
   const pathname = typeof window === "undefined" ? "/" : window.location.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 
@@ -120,7 +123,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
       {open && <div
         role="dialog"
         aria-modal
-        aria-label={t.nav.menu}
+        aria-label={title}
         // h-dvh는 아이폰 도구 막대가 접히는 순간 화면보다 짧아져 아래가 비었음 → 위·아래 끝에 붙임 (inset-y-0)
         // 안의 링크(관리실로 돌아가기처럼 바깥에서 받은 링크 포함)를 누르면 메뉴를 먼저 닫음
         onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) onClose(); }}
@@ -129,7 +132,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
       >
         <div className="flex items-center gap-3 border-b border-dashed border-ink-faint/70 px-5 pb-4 pt-6">
           <Image src="/images/brand/icon-512.png" alt="" width={96} height={96} className="size-12 shrink-0 rotate-[-4deg] rounded-full object-cover shadow-[0_3px_8px_-2px_rgb(0_0_0/0.35)] ring-2 ring-surface" />
-          <span className="font-display text-xl font-extrabold">{t.nav.menu}</span>
+          <span className="font-display text-xl font-extrabold">{title}</span>
           <button
             type="button"
             onClick={onClose}
@@ -148,7 +151,7 @@ function MobileDrawer({ open, onClose, accountLink }: { open: boolean; onClose: 
           </div>
           <div className="mb-4">{accountLink}</div>
           <ul className="space-y-2">
-            {NAV_LINKS.map((l) => (
+            {NAV_LINKS.filter((l) => !my || l.key === "contact" || l.key === "principles").map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -194,7 +197,7 @@ export function SiteMenu({ accountLink }: { accountLink?: React.ReactNode }) {
   const { t } = useT();
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label={t.nav.openMenu} aria-expanded={open} className="inline-flex size-9 items-center justify-center rounded-full text-foreground/80 transition-colors hover:bg-surface hover:text-foreground">
+      <button type="button" onClick={() => setOpen(true)} aria-label={t.nav.openMenu} aria-expanded={open} className="site-menu-btn inline-flex size-9 items-center justify-center rounded-full text-foreground/80 transition-colors hover:bg-surface hover:text-foreground">
         <LuMenu className="size-[22px]" />
       </button>
       <MobileDrawer open={open} onClose={() => setOpen(false)} accountLink={accountLink} />

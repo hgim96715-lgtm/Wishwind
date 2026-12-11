@@ -311,12 +311,21 @@ html:has(.hv2) body { background: transparent; }
 .hv2-foot a:hover { color: var(--ink); }
 
 /* ── 하단 유리 탭바 (휴대폰) ── */
-.hv2-tabbar { position: fixed; z-index: 55; left: 50%; bottom: calc(0.6rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(26rem, calc(100% - 1.5rem)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0.35rem; border-radius: 1.4rem; background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid var(--hair); box-shadow: var(--shadow-2); transition: transform .5s var(--spring), opacity .4s; }
+.hv2-tabbar { position: fixed; z-index: 55; left: 50%; bottom: calc(0.6rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(26rem, calc(100% - 1.5rem)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0.35rem; border-radius: 1.4rem; background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid var(--hair); box-shadow: var(--shadow-2); transition: transform .5s var(--spring), opacity .4s; }
 .hv2-tabbar[data-hidden] { transform: translate(-50%, 140%); opacity: 0; }
 .hv2-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 3rem; border-radius: 1.05rem; font-size: 0.66rem; font-weight: 600; color: var(--ink-soft); transition: transform .4s var(--spring), background .3s; }
 .hv2-tab svg { width: 1.25rem; height: 1.25rem; }
 .hv2-tab[aria-current="page"] { color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
 .hv2-tab:active { transform: scale(0.9); }
+/* 글자 없는 탭: 방 바라몽은 평소 살짝 흐리고, 지금 방이면 또렷하게 + 아래 작은 점 */
+.hv2-tab { position: relative; min-height: 3.1rem; }
+.hv2-tab__ch { width: 2.35rem; height: 2.35rem; object-fit: contain; filter: saturate(0.55); opacity: 0.72; transition: transform .45s var(--spring), filter .3s, opacity .3s; }
+.hv2-tab[aria-current="page"] .hv2-tab__ch { filter: none; opacity: 1; transform: translateY(-2px) scale(1.08); }
+.hv2-tab[aria-current="page"]::after, .hv2-tab--me[data-on]::after { content: ""; position: absolute; bottom: 0.25rem; width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--accent); }
+.hv2-tab__me { width: 1.85rem; height: 1.85rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--hair); transition: box-shadow .3s; }
+.hv2-tab--me[data-on] .hv2-tab__me { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--accent); }
+/* 휴대폰은 탭바가 길잡이 → 머리말 햄버거는 숨김 (마이에서 설정) */
+@media (max-width: 767px) { body:has(.hv2-tabbar) .site-menu-btn { display: none; } }
 @media (min-width: 768px) { .hv2-tabbar { display: none; } }
 
 /* ── 나타나기 ── */
