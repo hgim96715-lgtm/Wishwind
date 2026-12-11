@@ -34,14 +34,50 @@ export default async function ChangesPage({ searchParams }: { searchParams: Prom
           </nav>
         }
       />
-      <Suspense fallback={null}><CardSection en={en} /></Suspense>
+      <Suspense fallback={<CardSkeleton en={en} />}><CardSection en={en} /></Suspense>
       <section id="case-changes" className="pv2-section" aria-labelledby="case-changes-title">
         <SectionHead id="case-changes-title" eyebrow="What Changed" title={t.rooms.changes.caseChanges} sub={en ? "Laws, policies and annual days of remembrance that came out of cases." : "사건을 계기로 생긴 법과 제도, 매년 기억하는 날을 모았습니다."} />
-        <Suspense fallback={<p className="mt-10 text-sm text-subtle">{en ? "Loading…" : "불러오는 중입니다…"}</p>}>
+        <Suspense fallback={<ChangeSkeleton en={en} />}>
           <ChangeList searchParams={searchParams} en={en} />
         </Suspense>
       </section>
     </PageShell>
+  );
+}
+
+function CardSkeleton({ en }: { en: boolean }) {
+  return (
+    <section className="pv2-section !pt-4" role="status" aria-label={en ? "Loading card stories" : "카드뉴스를 불러오는 중"}>
+      <div className="sk-stack">
+        <span className="sk-line" style={{ width: "7rem" }} />
+        <span className="sk-line sk-line--xl" style={{ width: "min(100%, 15rem)" }} />
+        <span className="sk-line" style={{ width: "min(100%, 24rem)" }} />
+      </div>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden>
+        {[0, 1, 2].map((i) => (
+          <li key={i} className="sk-panel" style={{ minHeight: "21rem", display: "flex", flexDirection: "column", gap: "0.8rem", alignItems: "flex-start" }}>
+            <span className="sk sk-blob" style={{ width: "10.5rem", height: "12.5rem", margin: "1rem 0 0 2.5rem", borderRadius: "0.8rem" }} />
+            <span className="sk-line" style={{ width: "30%", marginTop: "0.6rem" }} />
+            <span className="sk-line sk-line--lg" style={{ width: "80%" }} />
+            <span className="sk-line" style={{ width: "95%" }} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function ChangeSkeleton({ en }: { en: boolean }) {
+  return (
+    <div className="sk-stack mt-8" role="status" aria-label={en ? "Loading" : "불러오는 중"}>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="sk-panel" style={{ display: "flex", flexDirection: "column", gap: "0.7rem", minHeight: "8rem" }}>
+          <span className="sk-line" style={{ width: "25%" }} />
+          <span className="sk-line sk-line--lg" style={{ width: "70%" }} />
+          <span className="sk-line" style={{ width: "92%" }} />
+        </div>
+      ))}
+    </div>
   );
 }
 
