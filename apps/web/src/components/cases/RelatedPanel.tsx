@@ -25,7 +25,7 @@ const TEXT = {
     intro: "이 사건을 더 깊이 살펴볼 수 있는 영상과 자료를 모았습니다.",
     ours: "위시윈드가 만든 영상",
     reels: "인스타그램 릴스",
-    official: "판결·공식 자료",
+    official: "판결 자료",
     foot: "모두 바깥 사이트로 연결됩니다. 영화·시리즈는 각색이 있어 실제 사건과 다를 수 있습니다.",
     goInfo: "정보 페이지 보기", goReel: "인스타그램에서 보기", goYoutube: "유튜브에서 보기", goBook: "책 정보 보기", go: "보러 가기",
     newWindow: "(새 창)",
@@ -40,7 +40,7 @@ const TEXT = {
     intro: "Videos and materials for looking deeper into this case.",
     ours: "Videos by Wishwind",
     reels: "Instagram Reels",
-    official: "Court rulings & official records",
+    official: "Court rulings",
     foot: "All links open external sites. Films and series may be dramatized and differ from the real case.",
     goInfo: "View info page", goReel: "Watch on Instagram", goYoutube: "Watch on YouTube", goBook: "View book details", go: "Watch",
     newWindow: "(opens in a new tab)",
@@ -65,7 +65,7 @@ const KIND_ICON: Partial<Record<RelatedKind, IconType>> = {
 /** 화면에서 묶는 순서: 다큐 → 방송 → 영화·시리즈 → 유튜브 → 팟캐스트 → 책. 등록된 관련 콘텐츠는 종류와 상관없이 모두 보여 줌 */
 const GROUPS: RelatedKind[][] = [["DOCUMENTARY"], ["TV_PROGRAM"], ["MOVIE", "SERIES"], ["YOUTUBE"], ["PODCAST"], ["BOOK"]];
 
-const OFFICIAL: SourceType[] = ["COURT", "GOVERNMENT"];
+const OFFICIAL: SourceType[] = ["COURT"];
 
 /** 표(티켓) 색: 종류마다 다른 수채 물감 */
 const KIND_TONE: Partial<Record<RelatedKind, string>> = {

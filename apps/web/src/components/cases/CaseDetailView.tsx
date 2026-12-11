@@ -62,7 +62,7 @@ export async function CaseDetailView({ slug }: { slug: string }) {
 
   const relatedCount =
     (data.relatedContents?.length ?? 0) +
-    (data.sources?.filter((source) => ["COURT", "GOVERNMENT"].includes(source.type) && !(data.changes ?? []).some((c) => c.sourceUrl === source.url)).length ?? 0);
+    (data.sources?.filter((source) => ["COURT"].includes(source.type) && !(data.changes ?? []).some((c) => c.sourceUrl === source.url)).length ?? 0);
 
   // 내용이 없는 탭은 아예 만들지 않음. "아직 없습니다" 화면이 이어지면 비어 있는 사이트로 보이기 때문
   const tabs: CaseTab[] = ([
