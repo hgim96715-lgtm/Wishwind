@@ -54,7 +54,8 @@ export function WindTrail() {
       if (reduced()) { p.style.strokeDashoffset = "0"; return; }
       const r = host.getBoundingClientRect();
       // 화면 위에서 70% 지점까지 내려온 만큼 그려짐
-      const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.7 - r.top) / r.height));
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+      const progress = atEnd ? 1 : Math.max(0, Math.min(1, (window.innerHeight * 0.85 - r.top) / r.height));
       p.style.strokeDashoffset = `${len * (1 - progress)}`;
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(draw); };

@@ -7,13 +7,13 @@ import { GARDEN_PATHS, gardenPathOf, type GardenPathKey } from "@/lib/missing/ga
 import { formatMissingDate, groupByRegion, regionLabel } from "@/lib/missing/regions";
 import type { MissingSummary } from "@/lib/missing/types";
 import { GardenIntro } from "./GardenIntro";
-import "./garden-v2.css";
 import { NoPhoto } from "./NoPhoto";
 import { MissingCard } from "./MissingCard";
 import { RegionPicker } from "./RegionPicker";
 import { useGardenLanterns } from "./useGardenLanterns";
 import { todayMissing } from "@/lib/missing/today";
 import "./garden.css";
+import "./garden-v2.css";
 import { useT } from "@/i18n/client";
 
 
@@ -34,10 +34,13 @@ function Polaroid({ person, remembered, onRemember, onSelect }: { person: Missin
   const photo = person.thumbUrl && !failed;
   const year = formatMissingDate(person.missingDate, locale);
   const place = regionLabel(person.region, locale).split(" · ").pop();
+  const from = person.missingDate ? Number(person.missingDate.slice(0, 4)) : NaN;
+  const waited = Number.isFinite(from) ? new Date().getFullYear() - from : 0;
   return (
     <article className="gp-card" style={{ "--tone": TONE[gardenPathOf(person)] } as React.CSSProperties}>
-      <span className="gp-tape" aria-hidden="true" />
+      <span className="gp-tab" aria-hidden="true" />
       <button type="button" className="gp-photo" onClick={onSelect} aria-label={t.garden.openPerson(person.name)}>
+        {waited > 0 && <span className="gp-waited" aria-hidden="true">{locale === "en" ? `${waited} yrs waiting` : `기다린 지 ${waited}년`}</span>}
         {photo
           // eslint-disable-next-line @next/next/no-img-element
           ? <img src={person.thumbUrl!} alt={t.person.publicPhotoAlt(person.name)} loading="lazy" referrerPolicy="no-referrer" onError={retryPhoto(() => setFailed(true))} />

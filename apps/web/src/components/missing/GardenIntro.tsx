@@ -88,7 +88,7 @@ export function GardenIntro({ total, counts, today, loading, onSelect }: { total
             {shown.map((p) => (
               <li key={p.id}>
                 <button type="button" className="gx-pol" onClick={() => onSelect(p.id)} aria-label={t.garden.openPerson(p.name)}>
-                  <span className="gx-pol__tape" aria-hidden />
+                  <span className="gx-pol__tab" aria-hidden />
                   <span className="gx-pol__photo">
                     {p.thumbUrl && !broken.has(p.id)
                       // eslint-disable-next-line @next/next/no-img-element
