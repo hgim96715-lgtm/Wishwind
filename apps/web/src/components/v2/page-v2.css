@@ -126,10 +126,9 @@ body:has([aria-modal="true"]) .hv2-dock { opacity: 0; pointer-events: none; tran
 .cs2-backdrop { background: radial-gradient(120% 90% at 50% 0%, rgb(60 40 20 / 0.28), rgb(30 20 12 / 0.55)); animation: cs2-fade .45s ease both; }
 :root[data-theme="dark"] .cs2-backdrop { background: radial-gradient(120% 90% at 50% 0%, rgb(14 32 30 / 0.55), rgb(4 14 12 / 0.78)); }
 .cs2-paper { transform-origin: 50% 0; background: var(--card-solid) !important; animation: cs2-rise .7s var(--spring) both; background-image: radial-gradient(40rem 22rem at 100% 0%, color-mix(in oklab, var(--terra) 9%, transparent), transparent 70%), radial-gradient(30rem 20rem at 0% 100%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 70%) !important; }
-.cs2-paper [data-sheet-bar] { background: var(--card-solid, var(--card)) !important; transform: translateZ(0); }
-.cs2-paper .sticky.border-b { background: var(--card-solid, var(--card)); transform: translateZ(0); }
+.cs2-paper [data-sheet-bar] { background: var(--card-solid, var(--card)) !important; }
+.cs2-paper .sticky.border-b { background: var(--card-solid, var(--card)); }
 .cs2-tab, .cs2-clip, .cs2-mark { display: none; }
-.cs2-clip { display: none !important; }
 @media (min-width: 640px) {
   .cs2-paper { margin-top: 3.25rem !important; border: 1px solid var(--hair); box-shadow: 0 2px 2px rgb(60 40 20 / 0.06), 0 30px 60px -24px rgb(40 25 10 / 0.45), 0 80px 120px -60px rgb(40 25 10 / 0.5) !important; }
   .cs2-tab { display: flex; align-items: center; position: absolute; top: -2.05rem; left: 2.5rem; height: 2.1rem; padding: 0 1.1rem; border-radius: 0.8rem 0.8rem 0 0; background: color-mix(in oklab, var(--gold) 34%, var(--card)); border: 1px solid var(--hair); border-bottom: 0; font-family: var(--serif-en); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
@@ -505,3 +504,6 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .sk-panel { padding: 1.2rem; border-radius: 1rem; border: 1px solid var(--hair, rgb(0 0 0 / 0.1)); background: color-mix(in oklab, var(--card-solid, #fff) 70%, transparent); }
 :root[data-theme="dark"] .sk-panel { background: rgb(22 46 43 / 0.6); }
 @media (prefers-reduced-motion: reduce) { .sk::after, .sk-line::after, .sk-blob::after, .sk-folder::after { animation: none; display: none; } }
+
+.cs2-clip { z-index: 29 !important; background: transparent; }
+.cs2-clip::after { content: ""; position: absolute; left: 2px; right: 2px; top: 6px; bottom: -4px; border: 2px solid color-mix(in oklab, var(--gold) 80%, var(--ink-faint)); border-top: 0; border-radius: 0 0 .5rem .5rem; }
