@@ -299,7 +299,7 @@ function OverviewPanel({ data, t, locale }: { data: CaseDetail; t: Dictionary; l
     return groups.filter(Boolean).map((text, i) => ({ heading: i === 0 ? heading?.[1] : undefined, text }));
   });
   const FOLD_AT = 3;
-  const folded = blocks && blocks.length > FOLD_AT + 1;
+  const folded = blocks && blocks.length > FOLD_AT + 1 && !blocks.some((block) => block.heading);
   const shown = folded ? blocks.slice(0, FOLD_AT) : blocks;
   const rest = folded ? blocks.slice(FOLD_AT) : [];
   const renderBlock = (block: { heading?: string; text: string }, index: number) => (
