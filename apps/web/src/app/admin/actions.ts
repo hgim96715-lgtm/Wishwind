@@ -455,13 +455,14 @@ export async function dismissAllNews() {
 // ---- 인스타 성과 기록 ----
 
 export async function linkInstagramPost(id: string, _: ActionState, form: FormData) {
-  return run(() => adminSend(`/instagram/posts/${id}/link`, "POST", { url: text(form, "url") }), "릴스를 연결했습니다. 지금 수집을 누르면 수치가 갱신됩니다.");
+  return runCase(() => adminSend(`/instagram/posts/${id}/link`, "POST", { url: text(form, "url") }), "릴스를 연결했습니다. 지금 수집을 누르면 수치가 갱신됩니다.");
 }
 
 export async function syncInstagram(_: ActionState, __: FormData) {
   try {
     const result = await adminSend<{ created: number; updated: number; skipped: number; failed: number }>("/instagram/sync", "POST");
     refresh();
+    updateTag("cases");
     return { ok: `새 릴스 ${result.created}개, 갱신 ${result.updated}개, 확인 필요 ${result.skipped}개, 실패 ${result.failed}개` };
   } catch (error) {
     if (error instanceof AdminApiError) return { error: error.message };
@@ -528,11 +529,11 @@ export async function updateInstagramPost(id: string, _: ActionState, form: Form
   if (text(form, "thumbnailState") === "processing" || text(form, "thumbnailState") === "error") return { error: "이미지 처리를 완료하거나 다시 선택해 주세요." };
   let body: Awaited<ReturnType<typeof instagramBody>>;
   try { body = await instagramBody(form); } catch { return { error: "이미지를 변환하지 못했습니다. 다른 이미지를 선택해 주세요." }; }
-  return run(() => adminSend(`/instagram/posts/${id}`, "PATCH", body), "수정했습니다.");
+  return runCase(() => adminSend(`/instagram/posts/${id}`, "PATCH", body), "수정했습니다.");
 }
 
 export async function deleteInstagramPost(id: string, _: ActionState, __: FormData) {
-  return run(() => adminSend(`/instagram/posts/${id}`, "DELETE"), "삭제했습니다.");
+  return runCase(() => adminSend(`/instagram/posts/${id}`, "DELETE"), "삭제했습니다.");
 }
 
 export async function setHomeFeatured(slug: string, featured: boolean, _: ActionState, __: FormData) {

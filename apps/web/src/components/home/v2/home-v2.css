@@ -636,3 +636,13 @@ html:has(.hv2) body { background: transparent; }
 /* 극장 분류 줄: 색 점이 혼자 윗줄로 떨어지지 않게 글과 한 줄로 */
 .rt-cat { display: block; }
 .rt-cat i { display: inline-block; vertical-align: 0.08em; }
+
+/* 휴대폰 극장: 높이를 글 길이에 맞춰 늘림 (긴 제목·요약·버튼이 잘리지 않게), 긴 제목은 조금 작게 세 줄까지 */
+@media (max-width: 639px) {
+  .rt-stage { aspect-ratio: auto; max-height: none; min-height: 30rem; display: flex; flex-direction: column; justify-content: flex-end; }
+  .rt-copy { position: relative; inset: auto; padding-top: 9rem; }
+  .rt-title { font-size: clamp(1.4rem, 6.2vw, 2rem); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .rt-actions { flex-wrap: nowrap; }
+  .rt-btn { min-height: 2.6rem; padding: 0 0.95rem; font-size: 0.82rem; white-space: nowrap; }
+}
+.rt-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
