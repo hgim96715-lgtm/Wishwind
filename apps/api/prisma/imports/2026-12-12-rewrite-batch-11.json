@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "odaeyang-mass-death",
+      "content": {
+        "title": "오대양 집단 변사 사건",
+        "summary": "1987년 8월 경기도 용인의 공예품 회사 오대양 공장 천장에서 대표 박순자 등 32명이 숨진 채 발견된 사건으로, 수사기관은 집단 자살로 결론 냈지만 의혹이 남아 있음",
+        "overview": "1987년 8월 29일 새벽, 경기도 용인군 남사면의 공예품 회사 '오대양' 공장 식당 천장 위 좁은 공간에서 32구의 시신이 발견되었습니다. 시신들은 속옷이나 잠옷 차림으로 겹겹이 포개져 있었고, 대표 박순자 씨와 그의 자녀, 직원과 가족들이었습니다. 박 씨의 남편이 공장 직원을 추궁해 숨은 장소를 알아냈고, 오후 3시 30분쯤 경찰에 신고되었습니다.\n\n박순자 씨는 대전에서 자수성가한 사업가로 알려져 있었고, 오대양은 직원 복지에 아낌없이 투자하는 '꿈의 직장'으로 통했습니다. 그러나 회사는 170억 원에 이르는 사채를 쓰고 있었고, 8월 16일에는 돈을 빌려준 사업가가 빚을 독촉하러 공장에 갔다가 신도들에게 집단으로 맞는 일이 벌어졌습니다. 채권자는 3백여 명으로 늘었고 경찰은 8월 28일 공장을 수색해 직원 49명을 연행했지만, 박 씨를 포함한 32명은 천장 위에 숨어 있어 찾아내지 못했습니다.\n\n부검의들은 7시간 30분에 걸친 부검 끝에 31명은 약물에 중독된 상태에서 목이 졸려 숨졌고, 나머지 1명은 이들이 숨진 것을 확인한 뒤 목을 매 숨진 것으로 보인다는 소견을 밝혔습니다. 수사기관은 집단 자살로 정리했지만 사망의 동기와 사채의 행방은 밝히지 못한 채 수사를 끝냈습니다. 8월 30일에는 오대양 총무 노순호 씨와 기숙사 가정부, 육아원 보모 등 3명이 실종되어 수배되었습니다.\n\n사건은 4년 가까이 지난 1991년 7월 다시 움직였습니다. 수배 중이던 오대양 직원 6명이 자수해, 1987년 8월 15일 회사 규율을 어겼다는 이유로 노순호 씨를 때려 숨지게 한 뒤 충남 대덕군의 농장 옆에 암매장했다고 진술했습니다. 신문은 이를 '87년 참극 이전 3명 살해 암장'이라고 보도했고, 경찰은 자수자 7명을 폭행치사와 사체유기 혐의로 구속했습니다. 그러나 자수는 32명의 집단 변사와의 관련성을 밝히지 못했고, 사채의 행방과 배후를 둘러싼 의혹만 커졌습니다.\n\n검찰은 재수사에 나서 사채의 흐름과 기독교복음침례회, 주식회사 세모와의 관계를 집중적으로 살폈습니다. 재수사 끝에도 32명의 죽음은 다시 집단 자살로 정리되었습니다. 사채 170억 원이 어디로 갔는지, 이들이 왜 그 천장 위에서 숨졌는지는 지금도 의문으로 남아 있습니다.",
+        "victimCountNote": "32명 사망",
+        "country": "KR",
+        "category": "OTHER",
+        "status": "UNSOLVED",
+        "location": "경기도 용인시",
+        "occurredAt": "1987-08-29",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1987-08-15",
+            "occurredAtPrecision": "DAY",
+            "title": "노순호 씨 살해·암매장",
+            "description": "회사 규율을 어겼다는 이유로 숨졌다고 1991년 자수자들이 진술했습니다."
+          },
+          {
+            "occurredAt": "1987-08-16",
+            "occurredAtPrecision": "DAY",
+            "title": "채권자 집단 구타",
+            "description": "돈을 빌려준 사업가가 빚을 독촉하러 공장에 갔다가 신도들에게 맞았고, 이후 채권자들의 신고가 이어졌습니다."
+          },
+          {
+            "occurredAt": "1987-08-28",
+            "occurredAtPrecision": "DAY",
+            "title": "경찰 공장 수색",
+            "description": "직원 49명을 연행했지만 천장에 숨은 32명은 찾지 못했습니다."
+          },
+          {
+            "occurredAt": "1987-08-29",
+            "occurredAtPrecision": "DAY",
+            "title": "공장 천장에서 32명 발견",
+            "description": "박순자 대표 등 32명이 숨진 채 발견되었고 오후 3시 30분쯤 경찰에 신고되었습니다."
+          },
+          {
+            "occurredAt": "1987-08-30",
+            "occurredAtPrecision": "DAY",
+            "title": "실종된 총무 등 3명 수배",
+            "description": "총무 노순호 씨 등 3명이 수배되었습니다."
+          },
+          {
+            "occurredAt": "1991-07-10",
+            "occurredAtPrecision": "DAY",
+            "title": "옛 직원 6명 자수",
+            "description": "1987년 이전 직원 살해·암매장을 진술했고 경찰은 자수자 7명을 구속했습니다."
+          },
+          {
+            "occurredAt": "1991-08-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "검찰 재수사",
+            "description": "사채의 흐름과 세모 등과의 관계를 조사했고, 32명의 죽음은 다시 집단 자살로 정리되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "박순자 등 32명",
+            "gender": "UNKNOWN",
+            "status": "DECEASED",
+            "description": "오대양 대표 박순자 씨와 직원·가족들로, 1987년 8월 29일 공장 천장에서 발견되었습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "170억 원의 사채는 어디로 갔을까요?"
+          },
+          {
+            "question": "32명은 왜 같은 천장 위에서 숨졌을까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "큰 사채와 채권자의 독촉",
+            "description": "170억 원 규모의 사채로 채권자가 3백여 명까지 늘었고, 사건 직전 채권자가 공장에서 폭행을 당했습니다."
+          },
+          {
+            "title": "1991년 옛 직원들의 자수",
+            "description": "1987년 이전 직원 살해·암매장이 드러났지만 32명의 죽음의 경위를 밝히지는 못했습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://m.seoul.co.kr/news/1991/07/11/19910711019001",
+          "title": "87년 참극이전 3명 살해 암장",
+          "publisher": "서울신문",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.seoul.co.kr/news/1991/07/11/19910711019001",
+          "title": "오대양 박사장 지시로 범행",
+          "publisher": "서울신문",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://v.daum.net/v/7o7QCYatY2",
+          "title": "8월29일 미스터리한 32명 집단자살 오대양 사건",
+          "publisher": "뉴시스",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.seoul.co.kr/news/1991/07/12/19910712018003",
+          "title": "노순호씨 행적·사채 1백억 행방 추적",
+          "publisher": "서울신문",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "ben-needham-disappearance",
+      "content": {
+        "title": "벤 니덤 실종 사건",
+        "summary": "1991년 그리스 코스섬에서 영국인 아기 벤 니덤(당시 21개월)이 사라진 사건",
+        "overview": "1991년 7월 24일, 영국 셰필드에서 온 21개월 아기 벤 니덤이 그리스 코스섬 이라클리스 마을의 농가 근처에서 놀다 사라졌습니다. 벤은 1989년 10월 29일 링컨셔 보스턴에서 태어났고, 조부모가 집을 고치던 코스섬에 어머니 케리와 함께 머물고 있었습니다. 가족이 농가를 고치는 동안 아기는 마당 근처에서 놀고 있었습니다.\n\n처음 수색에서 아이를 찾지 못하자 사람들은 아이가 납치되었을 것이라고 생각했습니다. 가족은 해마다 세계 곳곳에서 들어온 수백 건의 목격 제보를 확인했고, 1992년 9월 사우스요크셔 경찰은 세 살이 된 벤의 모습을 짐작한 합성 얼굴 사진을 만들어 공개했습니다. 어머니 케리 니덤은 그리스 방송에도 출연하며 아들을 찾는 호소를 이어 갔습니다.\n\n2012년 10월 사우스요크셔 경찰은 아이가 농가 옆 들판에서 일하던 굴착기 기사에게 사고로 깔려 죽고, 흙더미 아래 묻혔을 수 있다는 가설을 따라 그리스 당국과 함께 첫 발굴을 했습니다. 이 수색에서는 벤의 유해나 소지품이 나오지 않았습니다. 2016년 9월에는 굴착기 기사 콘스탄티노스 바르카스와 관련한 새 제보가 가족에게 전해졌습니다. 바르카스는 2015년에 숨진 뒤였습니다.\n\n2016년 9월 26일 무렵 시작된 두 번째 발굴은 약 3주 동안 이어졌습니다. 경찰은 10월 15일 토요일 쓰레기 투기장에서 벤이 가지고 있었을 것으로 보이는 노란 장난감 자동차를 발견했고, 16일 일요일 두 곳의 물리적 수색을 공식 종료했습니다. 이튿날인 10월 17일 수사 책임자 존 카우진스 경위는 '벤이 농가 근처에서 사고로 숨졌다고 직업적으로 믿는다'고 밝혔습니다. 1991년 7월 24일 농가 뒤편 땅을 고르던 대형 굴착기가 있었다는 점도 근거로 들었습니다.\n\n그러나 벤의 유해는 아직 찾지 못했고, 가족은 아이에게 작별 인사를 하지 못했다고 말합니다. 사건은 '납치'에서 '사고 은폐'로 가설이 바뀐 뒤에도 끝나지 않았습니다.",
+        "victimCountNote": "1명 실종",
+        "country": "OTHER",
+        "category": "MISSING",
+        "status": "UNSOLVED",
+        "location": "그리스 코스섬 이라클리스",
+        "occurredAt": "1991-07-24",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1991-07-24",
+            "occurredAtPrecision": "DAY",
+            "title": "코스섬 농가 근처에서 실종",
+            "description": "21개월 벤 니덤이 농가 마당 근처에서 놀다 사라졌습니다."
+          },
+          {
+            "occurredAt": "1992-09-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "세 살 모습의 합성 얼굴 사진 공개",
+            "description": "경찰이 얼굴 인식 소프트웨어로 만든 이미지를 공개했습니다."
+          },
+          {
+            "occurredAt": "2012-10-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "첫 발굴",
+            "description": "굴착기 사고 가설에 따라 농가 주변 흙더미를 발굴했지만 유해는 나오지 않았습니다."
+          },
+          {
+            "occurredAt": "2016-09-26",
+            "occurredAtPrecision": "DAY",
+            "title": "두 번째 발굴 시작",
+            "description": "굴착기 기사가 2015년 숨진 뒤 들어온 제보에 따라 두 곳을 발굴했습니다."
+          },
+          {
+            "occurredAt": "2016-10-15",
+            "occurredAtPrecision": "DAY",
+            "title": "노란 장난감 자동차 발견",
+            "description": "벤이 가지고 있었을 것으로 보이는 물건이 나왔습니다."
+          },
+          {
+            "occurredAt": "2016-10-17",
+            "occurredAtPrecision": "DAY",
+            "title": "경찰 '사고로 숨졌다고 믿는다' 발표",
+            "description": "수색은 하루 전에 공식 종료되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "Ben Needham",
+            "gender": "MALE",
+            "status": "MISSING",
+            "description": "실종 당시 21개월이었습니다.",
+            "age": 1
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "굴착기 사고 가설이 맞다면 유해는 어디에 묻혀 있을까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "농가 뒤편의 대형 굴착기",
+            "description": "1991년 7월 24일 농가 뒤편 땅을 고르는 데 대형 굴착기가 쓰였다고 경찰은 밝혔습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Disappearance_of_Ben_Needham",
+          "title": "Disappearance of Ben Needham",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://itv.com/news/2016-10-17/police-believe-ben-needham-died-in-digger-accident",
+          "title": "Police believe Ben Needham died in digger accident",
+          "publisher": "ITV News",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.aol.co.uk/2016/10/16/police-end-dig-for-clues-for-missing-toddler-ben-needham-on-island-of-kos/",
+          "title": "Police end dig for clues for missing toddler Ben Needham",
+          "publisher": "Press Association",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.yorkshirepost.co.uk/news/shadow-party-capital-will-land-finally-give-its-secrets-ben-needham-1790597",
+          "title": "Will the land finally give up its secrets on Ben Needham",
+          "publisher": "Yorkshire Post",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "olof-palme-assassination",
+      "content": {
+        "title": "올로프 팔메 스웨덴 총리 암살 사건",
+        "summary": "1986년 2월 28일 밤 스톡홀름에서 스웨덴 총리 올로프 팔메가 총에 맞아 숨진 사건으로, 2020년 검찰이 이미 숨진 남성을 유력 용의자로 지목하고 수사를 종결했지만 의문이 남아 있음",
+        "overview": "1986년 2월 28일 밤 11시 21분, 스웨덴 총리 올로프 팔메는 아내 리스베트와 영화관을 나와 스톡홀름 시내 스베아베겐 거리를 걸어서 집으로 가고 있었습니다. 그날 그는 경호원을 물리쳤고, 부부 곁에는 경호원이 없었습니다. 팔메는 등 뒤에서 가까운 거리에서 쏜 총에 맞아 숨졌고, 아내는 두 번째 총알에 가볍게 다쳤습니다. 범인은 달아났고 범행에 쓰인 총기는 끝내 찾지 못했습니다.\n\n수사는 오랜 세월 방향을 잡지 못했습니다. 리스베트 팔메가 크리스테르 페테르손이라는 전과자를 범인으로 지목했고 팔메의 아들 마르텐도 그를 지목했습니다. 페테르손은 이미 다른 사건으로 과실치사 유죄를 받은 적이 있는 마약 중독자였고, 1989년 1심에서는 팔메 살해 유죄를 받았지만 항소심은 증거가 부족하다며 그를 풀어 주었습니다.\n\n2020년 6월 10일 크리스테르 페테르손 검사장은 기자회견을 열어 수사 종결을 발표했습니다. 검사장은 사건 당시 현장 근처에서 목격자로 조사받았던 그래픽 디자이너 스티그 엥스트룀을 가장 유력한 용의자라고 지목했습니다. 엥스트룀은 사건 당시 근처 스칸디아 보험회사에서 일해 '스칸디아 맨'이라고 불렸고, 2000년에 이미 숨진 뒤라 기소할 수 없었습니다. 검사장은 그에 대한 목격자 진술이 그의 모습과 잘 맞는다고 설명했습니다.\n\n그러나 이 발표에는 결정적인 물증이 없었습니다. 총기도 찾지 못했고 직접 증거가 제시되지 않았기 때문에 스웨덴 안팎에서 이 결론에 의문을 제기하는 목소리가 나왔고, 아들 마르텐 팔메도 수사 과정에 오류가 있었음을 인정했습니다. 34년 만에 수사는 문을 닫았지만, 팔메를 누가 왜 쏘았는지는 지금도 많은 사람들에게 풀리지 않은 질문으로 남아 있습니다.",
+        "victimCountNote": "1명 사망, 1명 부상",
+        "country": "OTHER",
+        "category": "MURDER",
+        "status": "UNSOLVED",
+        "location": "스웨덴 스톡홀름 스베아베겐 거리",
+        "occurredAt": "1986-02-28",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1986-02-28",
+            "occurredAtPrecision": "DAY",
+            "title": "스베아베겐 거리에서 총격",
+            "description": "밤 11시 21분 영화관에서 돌아오던 팔메 총리가 총에 맞아 숨지고 아내 리스베트가 가볍게 다쳤습니다."
+          },
+          {
+            "occurredAt": "1989-01-01",
+            "occurredAtPrecision": "YEAR",
+            "title": "페테르손 1심 유죄, 항소심 무죄",
+            "description": "리스베트 팔메의 지목을 바탕으로 유죄를 받았지만 항소심이 증거 부족으로 풀어 주었습니다."
+          },
+          {
+            "occurredAt": "2020-06-10",
+            "occurredAtPrecision": "DAY",
+            "title": "검사장, 스티그 엥스트룀을 유력 용의자로 지목하고 수사 종결",
+            "description": "2000년에 숨진 그래픽 디자이너였고, 결정적 물증은 없었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "Olof Palme",
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "스웨덴 총리로, 1986년 2월 28일 밤 총격으로 숨졌습니다."
+          },
+          {
+            "name": "리스베트 팔메",
+            "gender": "FEMALE",
+            "status": "INJURED",
+            "description": "총리의 아내로, 두 번째 총알에 가볍게 다쳤습니다."
+          }
+        ],
+        "suspects": [],
+        "questions": [
+          {
+            "question": "경호원 없이 걷던 총리의 동선은 누가, 어떻게 알았을까요?"
+          },
+          {
+            "question": "직접 물증이 없는 결론을 사건의 종결로 볼 수 있을까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "경호원 없는 귀갓길",
+            "description": "팔메는 그날 경호원을 물리쳤고, 부부는 걸어서 집으로 가고 있었습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Assassination_of_Olof_Palme",
+          "title": "Assassination of Olof Palme",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.npr.org/2020/06/10/873629885/prosecutors-in-sweden-finally-close-case-on-1986-assassination-of-olaf-palme",
+          "title": "Prosecutors in Sweden finally close case on 1986 assassination of Olof Palme",
+          "publisher": "NPR",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.aklagare.se/en/for-the-media/press-releases/2020/june/decision-in-the-investigation-into-the-murder-of-former-swedish-prime-minister-olof-palme/",
+          "title": "Decision in the investigation into the murder of Olof Palme",
+          "publisher": "스웨덴 검찰청",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2020/06/sweden-drops-probe-unsolved-1986-murder-pm-olof-palme-200610064750341.html",
+          "title": "Sweden drops probe into unsolved 1986 murder of PM Olof Palme",
+          "publisher": "Al Jazeera",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "port-arthur-massacre",
+      "content": {
+        "title": "포트아서 총기 난사 사건",
+        "summary": "1996년 4월 오스트레일리아 태즈메이니아의 관광지 포트아서에서 총기 난사로 35명이 숨진 사건으로, 이후 호주는 전국 총기 협약으로 반자동 소총을 금지하고 총기 환수를 했음",
+        "overview": "1996년 4월 28일 일요일, 스물여덟 살 마틴 브라이언트는 노란 볼보를 몰고 태즈메이니아주 포트아서로 갔습니다. 그는 먼저 근처 숙소 '시스케이프'를 찾아가 주인 데이비드 마틴과 샐리 마틴 부부를 쏘아 숨지게 했습니다. 이어 점심시간에 포트아서 역사 유적지의 브로드 애로 카페로 갔고, 그곳에는 약 60명의 방문객이 있었습니다. 그는 가방에서 AR-15 반자동 소총을 꺼냈습니다.\n\n총격은 카페와 유적지 주변, 도로로 이어졌고 다음 날 아침까지 계속되었습니다. 이 사건으로 35명이 숨졌고 20명 안팎이 다쳤습니다. 브라이언트는 4월 29일 불타는 숙소에서 붙잡혔습니다. 그는 처음에는 혐의를 부인했지만 나중에 유죄를 인정했고, 사건의 동기를 끝내 설명하지 않았습니다. 지능이 낮았다는 평가가 있었고 범행 직전 몇 달 동안 알코올 문제가 심해졌다는 기록도 있습니다.\n\n1996년 11월 22일 태즈메이니아 대법원의 윌리엄 콕스 대법원장은 35건의 살인에 각각 종신형을, 나머지 혐의에는 21년 형 37건을 선고하고 평생 가석방 없이 복역하도록 명령했습니다. 그는 지금도 리스던 교도소에서 복역하고 있습니다.\n\n사건은 호주의 총기법을 바꾸었습니다. 사건 12일 뒤인 5월 10일 존 하워드 총리의 연방정부와 각 주는 전국 총기 협약에 합의했습니다. 협약은 자동·반자동 소총을 금지하고 면허와 등록, 신원 조회, 보관 규정을 강화했으며 대기 기간도 두었습니다. 정부 매입 사업으로 약 70만 정의 총기가 반납되었습니다. 이 협약은 이후에도 호주가 총기 규제를 이야기할 때 기준이 되는 사례로 남았습니다.",
+        "victimCountNote": "사망 35명, 20명 안팎 부상",
+        "country": "OTHER",
+        "category": "MURDER",
+        "status": "SOLVED",
+        "location": "오스트레일리아 태즈메이니아주 포트아서",
+        "occurredAt": "1996-04-28",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1996-04-28",
+            "occurredAtPrecision": "DAY",
+            "title": "시스케이프 숙소와 포트아서 유적지 총격",
+            "description": "주인 부부를 먼저 쏘고, 점심때 브로드 애로 카페에서 총을 쏘았습니다."
+          },
+          {
+            "occurredAt": "1996-04-29",
+            "occurredAtPrecision": "DAY",
+            "title": "범인 체포",
+            "description": "불타는 숙소에서 붙잡혔습니다."
+          },
+          {
+            "occurredAt": "1996-05-10",
+            "occurredAtPrecision": "DAY",
+            "title": "전국 총기 협약 합의",
+            "description": "연방정부와 각 주가 총기 규제 강화에 합의했습니다."
+          },
+          {
+            "occurredAt": "1996-11-22",
+            "occurredAtPrecision": "DAY",
+            "title": "종신형 35건 선고",
+            "description": "태즈메이니아 대법원이 평생 가석방 없는 복역을 명령했습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "사망자 35명",
+            "gender": "UNKNOWN",
+            "status": "DECEASED",
+            "description": "데이비드·샐리 마틴 부부를 포함해 35명이 숨졌습니다."
+          },
+          {
+            "alias": "부상자",
+            "gender": "UNKNOWN",
+            "status": "INJURED",
+            "description": "20명 안팎이 다쳤습니다."
+          }
+        ],
+        "suspects": [
+          {
+            "name": "마틴 브라이언트",
+            "status": "CONVICTED",
+            "charges": "살인 35건, 살인미수 등",
+            "description": "28세에 범행했고 1996년 11월 22일 가석방 없는 종신형이 선고되었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "FIRST",
+                "courtName": "태즈메이니아 대법원",
+                "type": "LIFE",
+                "penalty": "가석방 없는 종신형 35회",
+                "verdict": "처음에는 부인했지만 유죄를 인정했고, 35건 종신형과 나머지 혐의 21년 형 37건이 선고되었습니다.",
+                "isFinal": true,
+                "decidedAt": "1996-11-22"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "한 번의 참사가 총기 규제를 이렇게 빠르게 바꿀 수 있었던 이유는 무엇일까요?"
+          }
+        ],
+        "circumstances": [],
+        "solvedAt": "1996-04-29"
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Port_Arthur_massacre_(Australia)",
+          "title": "Port Arthur massacre (Australia)",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.britannica.com/event/Port-Arthur-Massacre",
+          "title": "Port Arthur Massacre",
+          "publisher": "Britannica",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://nma.gov.au/defining-moments/resources/port-arthur-massacre",
+          "title": "Port Arthur massacre",
+          "publisher": "호주 국립박물관",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline/events/national-firearms-agreement",
+          "title": "National Firearms Agreement",
+          "publisher": "호주 의회 교육청",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.sbs.com.au/news/article/how-tragic-events-unfolded-at-port-arthur/ggkx5h0od",
+          "title": "How tragic events unfolded at Port Arthur",
+          "publisher": "SBS",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "sealand-youth-camp-fire",
+      "content": {
+        "title": "씨랜드 청소년수련원 화재 참사",
+        "summary": "1999년 6월 30일 새벽 경기도 화성 씨랜드 청소년수련원에서 불이 나 수련회에 온 유치원생 19명과 교사·강사 4명 등 23명이 숨진 참사",
+        "overview": "1999년 6월 30일 새벽, 경기도 화성군 서신면 백미리의 씨랜드 청소년수련원에서 불이 났습니다. 이곳에는 서울 송파구 소망유치원 원생들이 첫 수련회로 와 있었고, 수련원 전체에는 5백 명이 넘는 아이들이 머무르고 있었습니다. 불은 3층 301호에서 시작되었고, 그 방에서 자던 유치원생 18명은 모두 숨졌습니다. 방에는 어른 보호자가 없었습니다.\n\n이 화재로 유치원생 19명과 인솔교사 1명, 레크리에이션 강사 3명 등 23명이 숨졌습니다. 숨진 교사 가운데에는 마도초등학교 김영재 교사도 있었습니다. 국립과학수사연구소는 방에 켜 둔 모기향이 인화성 물질이 든 가방에 닿아 불이 난 것으로 보았습니다. 건물은 콘크리트 건물 위에 컨테이너를 얹은 임시 건물이어서 불에 매우 약했고, 불은 20분 안팎에 건물 전체로 번졌습니다. 비치된 소화기도 대부분 쓸 수 없는 상태였습니다. 진입로가 좁아 소방차가 들어가기도 어려웠습니다.\n\n수사 결과 이 건물은 불법 건축물이었고 인허가 과정에서 군청 공무원의 비리가 드러났습니다. 1999년 11월 29일 수원지방법원은 수련원장과 유치원장, 군청 공무원 등에게 실형을 선고했고, 2000년 4월 서울고등법원 항소심에서 일부 형량이 줄고 공무원 일부가 법정구속되었습니다.\n\n유가족은 한국어린이안전재단을 세워 어린이 안전 교육에 힘써 왔습니다. 이 참사는 청소년 수련시설의 안전 기준을 강화하는 계기가 되었습니다.",
+        "victimCountNote": "23명 사망",
+        "country": "KR",
+        "category": "OTHER",
+        "status": "SOLVED",
+        "location": "경기도 화성군 서신면 백미리 (현 화성시)",
+        "occurredAt": "1999-06-30",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1999-06-30",
+            "occurredAtPrecision": "DAY",
+            "title": "수련원 3층 301호에서 화재",
+            "description": "새벽에 모기향에서 시작된 불이 컨테이너 건물 전체로 번져 23명이 숨졌습니다."
+          },
+          {
+            "occurredAt": "1999-11-29",
+            "occurredAtPrecision": "DAY",
+            "title": "1심 선고",
+            "description": "수원지법이 수련원장과 유치원장, 군청 공무원 등에게 실형을 선고했습니다."
+          },
+          {
+            "occurredAt": "2000-04-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "항소심 선고",
+            "description": "서울고법 항소심에서 일부 형량이 줄고 공무원 일부가 법정구속되었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "alias": "유치원생 19명",
+            "gender": "UNKNOWN",
+            "status": "DECEASED",
+            "description": "수련회에 참가한 소망유치원 원생들입니다.",
+            "age": 5
+          },
+          {
+            "alias": "인솔교사·강사 4명",
+            "gender": "UNKNOWN",
+            "status": "DECEASED",
+            "description": "교사 1명과 레크리에이션 강사 3명입니다."
+          }
+        ],
+        "suspects": [
+          {
+            "name": "수련원장 박 모 씨",
+            "status": "CONVICTED",
+            "charges": "업무상과실치사상, 건축법 위반, 뇌물공여 등",
+            "description": "씨랜드 수련원의 원장이었습니다.",
+            "sentences": [
+              {
+                "courtLevel": "APPEAL",
+                "courtName": "서울고등법원",
+                "type": "IMPRISONMENT",
+                "penalty": "징역 1년 및 금고 4년, 벌금 500만 원",
+                "verdict": "항소심에서 형이 정해졌고 확정되었습니다.",
+                "isFinal": true,
+                "decidedAt": "2000-04-01"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "인허가 비리와 불법 건축은 어떻게 걸러낼 수 있었을까요?"
+          },
+          {
+            "question": "어린이 수련 시설에는 어떤 안전 기준이 있어야 할까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "컨테이너를 얹은 임시 건물",
+            "description": "콘크리트 건물 위에 컨테이너를 얹은 구조여서 화재에 취약했습니다."
+          },
+          {
+            "title": "사용할 수 없던 소화기",
+            "description": "비치된 소화기 대부분이 쓸 수 없는 상태였습니다."
+          }
+        ],
+        "solvedAt": "2000-04-01"
+      },
+      "sources": [
+        {
+          "url": "https://www.seoul.co.kr/news/1999/07/03/19990703022002",
+          "title": "씨랜드 화재 특별취재",
+          "publisher": "서울신문",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://m.seoul.co.kr/news/2019/06/26/20190626800003",
+          "title": "씨랜드 참사 20년",
+          "publisher": "서울신문",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.wikitree.co.kr/articles/712756",
+          "title": "씨랜드 화재 참사",
+          "publisher": "위키트리",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "url": "https://hangyo.com/mobile/article.html?no=469",
+          "title": "수련원서 불…23명 사망",
+          "publisher": "한겨레",
+          "type": "NEWS",
+          "accessedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
