@@ -111,7 +111,8 @@ export function RelatedPanel({ data, locale = "ko" }: { data: CaseDetail; locale
   const wishwindVideos = related.filter((r) => (r.kind === "YOUTUBE" || r.kind === "INSTAGRAM_REEL") && r.creator?.trim().toLowerCase() === "wishwind");
   const otherReels = related.filter((r) => r.kind === "INSTAGRAM_REEL" && r.creator?.trim().toLowerCase() !== "wishwind");
   const sources = data.sources ?? [];
-  const official = sources.filter((s) => OFFICIAL.includes(s.type));
+  const changeUrls = new Set((data.changes ?? []).map((c) => c.sourceUrl));
+  const official = sources.filter((s) => OFFICIAL.includes(s.type) && !changeUrls.has(s.url));
 
   const hasMedia = GROUPS.some((kinds) => related.some((r) => kinds.includes(r.kind) && !wishwindVideos.includes(r)));
 
