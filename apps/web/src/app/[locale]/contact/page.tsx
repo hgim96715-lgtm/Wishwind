@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/i18n/Link";
-import { HomeLogo } from "@/components/common/HomeLogo";
-import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
+import { PageShell } from "@/components/v2/PageShell";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/briefing/ContactForm";
 import { getT } from "@/i18n/server";
@@ -19,9 +18,8 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
   const { locale } = await getT();
   const en = locale === "en";
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
-      <MobileSiteHeader />
-      <div className="hidden md:block"><HomeLogo /></div>
+    <PageShell room="help">
+      <div className="pv2-doc">
       <div className="mt-2 flex items-center gap-4 md:mt-10">
         <Image src="/images/rooms/contact-character.webp" alt="" width={256} height={256} priority unoptimized className="size-16 shrink-0 object-contain sm:size-20" />
         <div>
@@ -52,6 +50,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
           />
         ))}
       </Suspense>
-    </main>
+      </div>
+    </PageShell>
   );
 }

@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/i18n/Link";
 import { Suspense } from "react";
 import { API_URL } from "@/lib/cases/api";
-import { HomeLogo } from "@/components/common/HomeLogo";
-import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
+import { PageShell } from "@/components/v2/PageShell";
 import { getT } from "@/i18n/server";
 import { pageMeta } from "@/i18n/metadata";
 
@@ -24,9 +23,8 @@ export default async function PrivacyPage() {
 /** 방침 화면 공통 틀: 로그인 화면처럼 마스킹 테이프로 붙인 종이 카드. 소제목(h2)은 명조체 + 점선으로 구분 */
 function PolicyShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16 pt-6 md:py-16">
-      <MobileSiteHeader />
-      <div className="hidden md:block"><HomeLogo /></div>
+    <PageShell room="help">
+      <div className="pv2-doc">
       <article className="relative mx-auto mt-9 max-w-2xl rotate-[-0.3deg] rounded-md border border-line bg-surface px-6 pb-10 pt-10 shadow-[0_12px_26px_-16px_rgb(0_0_0/0.5)] md:mt-12 md:px-10">
         <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-[-3deg] bg-[#e3cf8f]/80 shadow-sm" />
         <h1 className="font-display text-3xl font-extrabold tracking-tight">{title}</h1>
@@ -34,7 +32,8 @@ function PolicyShell({ title, children }: { title: string; children: React.React
           {children}
         </div>
       </article>
-    </main>
+      </div>
+    </PageShell>
   );
 }
 

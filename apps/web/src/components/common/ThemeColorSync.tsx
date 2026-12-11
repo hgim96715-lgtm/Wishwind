@@ -34,9 +34,8 @@ export function ThemeColorSync() {
       document.querySelectorAll<HTMLElement>(".hv2, .hv2-tokens").forEach((el) => { el.dataset.themeSync = theme; });
     };
     const onChange = () => { syncFrames(); apply(); };
-    syncFrames();
     apply();
-    const t = window.setTimeout(onChange, 300);
+    const t = window.setTimeout(apply, 300);
     const mo = new MutationObserver(onChange);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-garden-phase"] });
     return () => { mo.disconnect(); window.clearTimeout(t); };

@@ -12,8 +12,7 @@ import {
   LuSearchCheck,
   LuShieldCheck,
 } from "react-icons/lu";
-import { HomeLogo } from "@/components/common/HomeLogo";
-import { MobileSiteHeader } from "@/components/home/MobileSiteHeader";
+import { PageShell } from "@/components/v2/PageShell";
 import { getT } from "@/i18n/server";
 import { pageMeta } from "@/i18n/metadata";
 
@@ -85,11 +84,8 @@ export default async function PrinciplesPage() {
   const principles = PRINCIPLES.map((p, i) => (en ? { ...p, ...PRINCIPLES_EN[i] } : p));
   const steps = en ? STEPS_EN : STEPS;
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-20 pt-6 md:py-16">
-      <MobileSiteHeader />
-      <div className="hidden md:block">
-        <HomeLogo />
-      </div>
+    <PageShell room="help">
+      <div className="pv2-doc">
 
       {/* 첫 화면: 한 문장 원칙 */}
       <header className="relative mt-4 overflow-hidden rounded-3xl border border-line bg-surface px-6 py-10 sm:px-10 md:mt-10 md:py-14">
@@ -173,6 +169,7 @@ export default async function PrinciplesPage() {
         <br />
         {en ? "We keep refining these principles and update this page when they change." : "이 원칙은 운영하면서 계속 다듬으며, 바뀌면 이 페이지에 반영합니다."}
       </p>
-    </main>
+      </div>
+    </PageShell>
   );
 }

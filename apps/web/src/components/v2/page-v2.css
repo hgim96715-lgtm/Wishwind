@@ -466,3 +466,8 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
   .lg-card a[href^="/api/auth/"] { height: 3.6rem; font-size: 1.05rem; }
   .lg-mascot { width: 7rem; top: -3.4rem; }
 }
+
+/* 글 위주 방(운영 원칙·개인정보처리방침·문의): 새 머리말 아래 가운데 한 줄 */
+.pv2-doc { max-width: 56rem; margin: 0 auto; padding: 6rem 0 2rem; }
+@media (min-width: 768px) { .pv2-doc { padding-top: 8rem; } }
+.pv2-doc h1 { font-family: var(--serif-ko); font-weight: 700; }
