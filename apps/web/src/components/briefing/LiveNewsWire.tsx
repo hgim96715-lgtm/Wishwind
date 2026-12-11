@@ -66,9 +66,9 @@ const ext = (it: BoardItem) => (it.external ? { target: "_blank", rel: "noreferr
 
 function WireRow({ it, en }: { it: BoardItem; en: boolean }) {
   return (
-    <li className="border-b border-line last:border-b-0">
+    <li className="pv2-wire__row border-b border-line last:border-b-0">
       <a href={it.href} {...ext(it)} className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-3 px-6 py-4 transition-colors hover:bg-background/50 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:px-8">
-        <span className="pt-0.5 text-sm tabular-nums text-subtle">{it.time}</span>
+        <span className="pv2-wire__time pt-0.5 text-sm tabular-nums text-subtle">{it.time}</span>
         <span className="min-w-0">
           <span className="block font-semibold leading-snug break-keep group-hover:text-brand-fg">{it.title}</span>
           <span className="mt-1.5 flex flex-wrap gap-x-3 text-xs text-muted">
@@ -90,8 +90,8 @@ function NewsWire({ items, news, en }: { items: BoardItem[]; news: Briefing["new
   const onBoard = new Set(items.map((i) => i.href));
   const more = [...rest.slice(VISIBLE), ...news.filter((n) => !onBoard.has(n.url)).map((n) => newsItem(n, en))];
   return (
-    <div className="min-w-0 overflow-hidden rounded-3xl bg-surface">
-      <a href={lead.href} {...ext(lead)} className="group block px-6 pb-7 pt-6 sm:px-8 sm:pt-8">
+    <div className="pv2-wire min-w-0 overflow-hidden rounded-3xl bg-surface">
+      <a href={lead.href} {...ext(lead)} className="pv2-wire__lead group block px-6 pb-7 pt-6 sm:px-8 sm:pt-8">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
           <span className="relative flex size-2">
             <span className="absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:hidden" style={{ backgroundColor: lead.kindColor }} />
@@ -101,7 +101,7 @@ function NewsWire({ items, news, en }: { items: BoardItem[]; news: Briefing["new
           <span className="tabular-nums text-subtle">{lead.time}</span>
           {lead.region && <span className="text-subtle">{wireCountry(lead.region, en)}</span>}
         </p>
-        <h3 className="mt-4 font-display text-[clamp(1.45rem,4.2vw,2.1rem)] font-extrabold leading-[1.35] tracking-[-0.01em] break-keep group-hover:text-brand-fg">
+        <h3 className="mt-3 font-display text-[clamp(1.25rem,3.6vw,1.7rem)] font-extrabold leading-[1.4] tracking-[-0.01em] break-keep group-hover:text-brand-fg">
           {lead.title}
         </h3>
         {lead.source && <p className="mt-3 text-sm text-muted">{lead.source}</p>}

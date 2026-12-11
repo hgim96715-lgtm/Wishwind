@@ -66,7 +66,7 @@ export async function CaseSheet({
   }
 
   return (
-    <div data-case-sheet className={`home-scene hv2-tokens cs2 ${v2Fonts} fixed inset-x-0 top-0 z-[70] h-lvh overflow-y-auto overscroll-contain bg-background sm:bg-transparent`} role="dialog" aria-modal="true" aria-label={title ? c$.sheetLabel(title) : c$.sheetDefault}>
+    <div data-case-sheet className={`hv2-tokens cs2 ${v2Fonts} fixed inset-x-0 top-0 z-[70] h-lvh overflow-y-auto overscroll-contain bg-background sm:bg-transparent`} role="dialog" aria-modal="true" aria-label={title ? c$.sheetLabel(title) : c$.sheetDefault}>
       <ScrollLock />
       <CaseSheetEsc href={closeHref} back={back} />
       <CaseSheetClose href={closeHref} back={back} label={c$.sheetClose} className="cs2-backdrop fixed inset-0 hidden cursor-default sm:block">{null}</CaseSheetClose>

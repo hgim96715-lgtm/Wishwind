@@ -34,7 +34,7 @@ export function HelpBar({ accountLink }: { accountLink?: React.ReactNode }) {
   const pathname = stripLocale(usePathname());
   const hasMobileHeader = pathname === "/cases" || pathname.startsWith("/cases/") || pathname.startsWith("/changes/") || ["/help", "/changes", "/briefing", "/reels", "/me", "/login", "/contact", "/principles", "/privacy"].includes(pathname);
   // 새 틀(홈과 같은 머리말)을 쓰는 방은 자체 머리말이 있음
-  if (V2_PAGES.includes(pathname)) return null;
+  if (V2_PAGES.includes(pathname) || pathname.startsWith("/changes/cards/")) return null;
   if (pathname === "/" || pathname === "/weekly" || pathname.startsWith("/missing") || pathname.startsWith("/admin")) return null;
   // 하늘·언덕 풍경으로 시작하는 방은 띠를 풍경 위에 겹쳐 둠 (띠 뒤로 바탕색이 따로 보이지 않게)
   const onScene = ["/briefing", "/cases", "/reels", "/changes"].includes(pathname) || pathname.startsWith("/changes/");

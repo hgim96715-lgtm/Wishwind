@@ -128,36 +128,41 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 @keyframes cs2-rise { from { opacity: 0; transform: translateY(2.5rem) rotate(0.6deg) scale(0.985); } }
 @media (prefers-reduced-motion: reduce) { .cs2-backdrop, .cs2-paper, .cs2-mark { animation: none !important; } }
 
-/* ── 사건이 바꾼 것들: 바람의 연대기 ── */
+/* ── 사건이 바꾼 것들: 바람에 걸린 기록 ── */
 .pv2-search-input { box-shadow: var(--shadow-1); background: var(--card); }
-.pv2-chron { position: relative; margin-top: 2.25rem; padding-left: 1.6rem; }
-.pv2-chron::before { content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0; width: 2px; background-image: linear-gradient(to bottom, color-mix(in oklab, var(--terra) 70%, transparent) 50%, transparent 50%); background-size: 2px 12px; opacity: 0.6; animation: pv2-flow 1.4s linear infinite; }
-@media (min-width: 768px) { .pv2-chron { padding-left: 0; } .pv2-chron::before { left: 8.2rem; } }
-.pv2-chron__group { position: relative; padding-bottom: 2.25rem; }
-@media (min-width: 768px) { .pv2-chron__group { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 2.75rem; } }
-.pv2-chron__year { position: sticky; top: 1rem; z-index: 2; align-self: start; margin-bottom: 0.9rem; }
-.pv2-chron__year span { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 1rem; margin-left: -1.6rem; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--hair); box-shadow: var(--shadow-1); font-family: var(--serif-en); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-@media (min-width: 768px) { .pv2-chron__year { top: 1.5rem; text-align: right; margin: 0; } .pv2-chron__year span { margin: 0; font-size: 1.9rem; min-height: 3rem; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; } }
-.pv2-chron__list { display: grid; gap: 1rem; }
-.pv2-change { --k: #b4643f; position: relative; padding: 1.15rem 1.2rem 1.1rem 1.35rem; overflow: hidden; opacity: 0; transform: translateY(16px) rotate(0.4deg); transition: opacity .8s ease, transform .9s var(--spring), box-shadow .5s var(--spring); }
-.pv2-change[data-in] { opacity: 1; transform: none; }
-.pv2-change::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--k); opacity: 0.85; }
-.pv2-change::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 9rem; height: 9rem; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--k) 16%, transparent), transparent); pointer-events: none; }
-.pv2-change:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
-.pv2-change[data-hl] { box-shadow: 0 0 0 3px color-mix(in oklab, var(--k) 45%, transparent), var(--shadow-2); }
-.pv2-change__dot { position: absolute; display: none; }
-.pv2-change__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; padding-right: 3.5rem; }
+.pv2-chron { --gust: 0; margin-top: 2rem; display: grid; gap: 2.2rem; }
+.pv2-chron__year { display: flex; align-items: baseline; gap: 0.7rem; }
+.pv2-chron__year span { font-family: var(--serif-en); font-weight: 600; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.pv2-chron__year small { font-size: 0.78rem; color: var(--ink-faint); }
+/* 줄: 옆으로 넘기는 한 줄, 위에 늘어진 끈 */
+.pv2-line { position: relative; display: flex; align-items: flex-start; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0.4rem -1.25rem 0; padding: 1.55rem 1.25rem 1.5rem; scroll-padding: 0 1.25rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='30' viewBox='0 0 320 30'%3E%3Cpath d='M0 4 Q160 30 320 4' fill='none' stroke='%23b9975b' stroke-width='2' stroke-linecap='round' stroke-dasharray='1 5'/%3E%3C/svg%3E") repeat-x 0 0.35rem / 320px 30px; }
+.pv2-line::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { .pv2-line { margin: 0.4rem 0 0; padding: 1.55rem 0.2rem 1.5rem; scroll-padding: 0; } }
+.pv2-change { --k: #b4643f; --d: 1; position: relative; flex: none; width: min(82vw, 21rem); scroll-snap-align: start; transform-origin: 50% -0.9rem;
+  transform: rotate(calc(var(--gust) * var(--d) * 1deg)); transition: transform .5s var(--spring);
+  opacity: 0; translate: 0 -1.6rem; }
+.pv2-change[data-in] { opacity: 1; translate: 0 0; transition: transform .5s var(--spring), opacity .7s ease, translate 1s var(--spring); }
+.pv2-change__paper { position: relative; padding: 1.4rem 1.2rem 1.1rem; overflow: hidden; border-top: 4px solid var(--k); animation: pv2-sway 5.5s ease-in-out infinite; animation-delay: var(--delay, 0s); transform-origin: 50% -0.9rem; }
+.pv2-change__paper::after { content: ""; position: absolute; right: -3rem; bottom: -3rem; width: 9rem; height: 9rem; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--k) 16%, transparent), transparent); pointer-events: none; }
+/* 나무 집게 */
+.pv2-change__pin { position: absolute; z-index: 3; top: -1.25rem; left: 50%; width: 0.85rem; height: 2.1rem; translate: -50% 0; border-radius: 0.25rem; background: linear-gradient(90deg, #c9a46a, #e0c08a 50%, #b98f55); box-shadow: 0 2px 3px rgb(60 40 20 / 0.3); animation: pv2-sway 5.5s ease-in-out infinite; animation-delay: var(--delay, 0s); transform-origin: 50% 0; }
+.pv2-change__pin::after { content: ""; position: absolute; left: 50%; top: 45%; width: 0.2rem; height: 0.55rem; translate: -50% 0; border-radius: 1px; background: #8a6a3a; }
+:root[data-theme="dark"] .pv2-change__pin { background: linear-gradient(90deg, #8d98a6, #c8d2dc 50%, #8d98a6); }
+.pv2-change:hover .pv2-change__paper { box-shadow: var(--shadow-2); }
+.pv2-change[data-hl] .pv2-change__paper { box-shadow: 0 0 0 3px color-mix(in oklab, var(--k) 45%, transparent), var(--shadow-2); }
+.pv2-change__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; padding-right: 3.2rem; }
 .pv2-change__badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: var(--k); background: color-mix(in oklab, var(--k) 12%, transparent); }
 :root[data-theme="dark"] .pv2-change__badge { color: color-mix(in oklab, var(--k) 55%, #fff); }
 .pv2-change__badge svg { width: 0.9rem; height: 0.9rem; }
-.pv2-change__cal { position: absolute; top: 1rem; right: 1rem; display: flex; flex-direction: column; align-items: center; width: 2.9rem; border-radius: 0.55rem; overflow: hidden; background: var(--card); border: 1px solid var(--hair); box-shadow: var(--shadow-1); transform: rotate(4deg); }
+.pv2-change__cal { position: absolute; top: 1.1rem; right: 1rem; display: flex; flex-direction: column; align-items: center; width: 2.9rem; border-radius: 0.55rem; overflow: hidden; background: var(--card); border: 1px solid var(--hair); box-shadow: var(--shadow-1); transform: rotate(4deg); }
 .pv2-change__cal small { width: 100%; text-align: center; font-size: 0.62rem; font-weight: 700; color: #fff; background: var(--k); padding: 0.1rem 0; }
 .pv2-change__cal b { font-family: var(--serif-en); font-size: 1.3rem; line-height: 1.5; }
-.pv2-change__name { margin-top: 0.55rem; font-family: var(--serif-ko); font-weight: 700; font-size: 1.28rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.pv2-change__name { margin-top: 0.55rem; font-family: var(--serif-ko); font-weight: 700; font-size: 1.22rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
 .pv2-change__case { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--k) 55%, transparent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .pv2-change__case:hover { color: var(--k); }
-@keyframes pv2-flow { to { background-position: 0 12px; } }
-@media (prefers-reduced-motion: reduce) { .pv2-change { opacity: 1; transform: none; } }
+@keyframes pv2-sway { 0%, 100% { rotate: calc(var(--d) * -1.2deg); } 50% { rotate: calc(var(--d) * 1.4deg); } }
+@media (prefers-reduced-motion: reduce) { .pv2-change { opacity: 1; translate: none; transform: none; } }
 
 /* ── 바람 브리핑: 신문 제호 ── */
 .pv2-mast { margin-bottom: 2rem; text-align: center; }
@@ -184,3 +189,55 @@ body:has([aria-modal="true"]) .hv2-tabbar { opacity: 0; pointer-events: none; tr
 .pv2-fold__sum:active .pv2-fold__open { transform: scale(0.95); }
 .pv2-fold__body { margin-top: 1.4rem; animation: cs2-rise .6s var(--spring) both; }
 .pv2-fold__body > section > .mt-4 { background: color-mix(in oklab, var(--bg) 60%, var(--card)); }
+
+/* 사건 파일 창 안의 보조 색 (예전 풍경 색 대신 홈과 같은 종이·밤하늘 결) */
+.cs2 { --tape: #dccaa5; --jade-ink: #3f6a54; --jade-wash: #e3ecdc; --clay-wash: #f6e4d8; --sky-top: #efe6d4; --sky-low: #f7f2e9; --ground: #f1e8d8; --pole: #8a7a60; color: var(--ink); }
+:root[data-theme="dark"] .cs2 { --tape: #8f8166; --jade-ink: #9cc9ae; --jade-wash: #1f3a3d; --clay-wash: #3a2c2c; --sky-top: #16283f; --sky-low: #1a2c44; --ground: #0f1b2d; --pole: #c8d2dc; }
+.cs2-paper { --surface: color-mix(in oklab, var(--bg) 70%, var(--card)); }
+:root[data-theme="dark"] .cs2-paper { --surface: #213650; --line: rgb(200 210 220 / 0.14); }
+
+/* 휴대폰: 화면 전체를 덮어도 서류철에서 꺼낸 종이로 보이게 (뒤는 서류철 색, 위에 색인 탭·클립) */
+@media (max-width: 639px) {
+  .cs2 { background: linear-gradient(180deg, color-mix(in oklab, var(--gold) 38%, var(--bg)), color-mix(in oklab, var(--gold) 18%, var(--bg)) 40%) !important; }
+  :root[data-theme="dark"] .cs2 { background: linear-gradient(180deg, #2a3a52, #16283f 40%) !important; }
+  .cs2-paper { margin-top: 2.6rem; border-radius: 1.4rem 1.4rem 0 0; box-shadow: 0 -10px 30px -16px rgb(40 25 10 / 0.45); min-height: calc(100% - 2.6rem) !important; }
+  .cs2-paper [data-sheet-bar] { border-radius: 1.4rem 1.4rem 0 0; }
+  .cs2-tab { display: flex; align-items: center; position: absolute; top: -1.85rem; left: 1.1rem; height: 1.9rem; padding: 0 0.9rem; border-radius: 0.7rem 0.7rem 0 0; background: var(--card); font-family: var(--serif-en); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .cs2-clip { display: block; position: absolute; z-index: 40; top: -1.3rem; right: 4.2rem; width: 0.95rem; height: 2.8rem; border: 2.5px solid color-mix(in oklab, var(--gold) 80%, var(--ink-faint)); border-radius: 0.55rem; transform: rotate(8deg); }
+  .cs2-mark { display: block; position: absolute; top: 4.5rem; right: -2rem; width: 10rem; height: 10rem; fill: var(--terra); opacity: 0.06; pointer-events: none; }
+  .cs2-paper { overflow-x: clip; }
+}
+
+/* ── 카드뉴스 한 편 ── */
+.pv2-story-page { padding-top: 5.75rem; }
+@media (min-width: 768px) { .pv2-story-page { padding-top: 7.5rem; } }
+.pv2-story-grid { margin-top: 1.75rem; display: grid; gap: 2.5rem; }
+@media (min-width: 1024px) { .pv2-story-grid { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 3.5rem; } .pv2-deck { position: sticky; top: 2rem; align-self: start; } }
+.pv2-deck { position: relative; padding: 1.5rem 0.75rem 0.5rem; }
+.pv2-deck__wash { position: absolute; inset: -4% -6% 12%; border-radius: 48% 52% 46% 54% / 52% 44% 56% 48%; background: radial-gradient(closest-side, color-mix(in oklab, #d3a654 30%, transparent), transparent 75%), radial-gradient(55% 45% at 80% 80%, color-mix(in oklab, var(--terra) 20%, transparent), transparent 70%); filter: blur(4px); animation: pv2-breathe 10s ease-in-out infinite; }
+.pv2-deck__pin { position: absolute; z-index: 20; top: -0.6rem; right: -0.2rem; width: 4.6rem; filter: drop-shadow(0 6px 8px rgb(60 40 20 / 0.2)); animation: hv2-spin 9s linear infinite; }
+:root[data-theme="dark"] .pv2-deck__pin path { fill-opacity: 0.25; stroke: var(--terra); stroke-width: 1.5; }
+.pv2-deck__cards { position: relative; transform: rotate(-1.2deg); transition: transform .8s var(--spring); }
+.pv2-deck:hover .pv2-deck__cards { transform: rotate(0deg); }
+.pv2-deck__cards img { border-radius: 1.1rem !important; border: 6px solid var(--card); box-shadow: var(--shadow-2) !important; }
+.pv2-deck__cards button[aria-label] { border: 1px solid var(--hair); }
+.pv2-story-page .pv2-title { font-size: clamp(1.85rem, 7.5vw, 3rem); }
+.pv2-casefile { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.3rem 1.1rem; border-radius: 0.4rem 1.2rem 1.2rem 1.2rem; background: color-mix(in oklab, var(--gold) 26%, var(--card)); border: 1px solid var(--hair); box-shadow: var(--shadow-1); color: var(--ink); transition: transform .5s var(--spring), box-shadow .5s var(--spring); }
+.pv2-casefile:hover { transform: translateY(-3px) rotate(-0.4deg); box-shadow: var(--shadow-2); }
+.pv2-casefile:active { transform: scale(0.98); }
+.pv2-casefile__tab { position: absolute; top: -1.35rem; left: -1px; height: 1.4rem; padding: 0 0.8rem; display: flex; align-items: center; border-radius: 0.55rem 0.55rem 0 0; background: inherit; border: 1px solid var(--hair); border-bottom: 0; font-family: var(--serif-en); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.pv2-story-head .pv2-lede { margin-top: 0.7rem; }
+@media (min-width: 1024px) {
+  .pv2-story-grid { grid-template-areas: "deck head" "deck body"; grid-template-rows: auto 1fr; row-gap: 0; }
+  .pv2-story-head { grid-area: head; }
+  .pv2-deck { grid-area: deck; }
+  .pv2-story-body { grid-area: body; }
+}
+
+/* 바람 브리핑 소식판: 신문 지면처럼 (첫 기사 위 'Lead' 머리, 시각은 세리프, 옆으로 바람 점선) */
+.pv2-wire { border: 1px solid var(--hair); box-shadow: var(--shadow-1); background: var(--card) !important; }
+.pv2-wire__lead { position: relative; background: linear-gradient(180deg, color-mix(in oklab, var(--gold) 10%, transparent), transparent 70%); }
+.pv2-wire__lead::before { content: "Lead story"; display: block; margin-bottom: 0.7rem; font-family: var(--serif-en); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-faint); border-bottom: 1px solid var(--hair); padding-bottom: 0.55rem; }
+.pv2-wire__row a { position: relative; transition: background .3s, transform .45s var(--spring); }
+.pv2-wire__row a:active { transform: scale(0.985); }
+.pv2-wire__time { font-family: var(--serif-en); font-size: 1rem; color: var(--ink-soft); }
