@@ -70,8 +70,17 @@ export class InstagramSyncService implements OnApplicationBootstrap, OnApplicati
     try { url = new URL(link); } catch { throw new BadRequestException('올바른 릴스 링크를 입력하세요.'); }
     const shortcode = url.pathname.match(/^\/(?:[A-Za-z0-9._]+\/)?reel\/([A-Za-z0-9_-]+)\/?$/)?.[1];
     if (url.protocol !== 'https:' || !['instagram.com', 'www.instagram.com'].includes(url.hostname) || !shortcode) throw new BadRequestException('instagram.com/reel/ 형식의 링크를 입력하세요.');
-    const body = await this.get(await this.mediaPath(), { fields: 'id,permalink,media_product_type', limit: '100' }) as { data?: Media[] };
-    const match = body.data?.find((item) => item.media_product_type === 'REELS' && item.permalink && new URL(item.permalink).pathname.match(/\/reel\/([A-Za-z0-9_-]+)\/?$/)?.[1] === shortcode);
+    // 최근 몇 편만 한 쪽에 오므로 다음 쪽까지 찾아봄 (최대 5쪽)
+    const path = await this.mediaPath();
+    const items: Media[] = [];
+    let after: string | undefined;
+    for (let page = 0; page < 5; page++) {
+      const body = await this.get(path, { fields: 'id,permalink,media_product_type', limit: '100', ...(after ? { after } : {}) }) as { data?: Media[]; paging?: { cursors?: { after?: string }; next?: string } };
+      items.push(...(body.data ?? []));
+      after = body.paging?.next ? body.paging.cursors?.after : undefined;
+      if (!after) break;
+    }
+    const match = items.find((item) => item.media_product_type === 'REELS' && item.permalink && new URL(item.permalink).pathname.match(/\/reel\/([A-Za-z0-9_-]+)\/?$/)?.[1] === shortcode);
     if (!match) throw new BadRequestException('연결된 계정의 최근 릴스에서 해당 링크를 찾지 못했습니다.');
     const post = await this.prisma.instagramPost.findUnique({ where: { id: postId } });
     if (!post || post.kind !== 'REEL') throw new BadRequestException('릴스 기록을 찾지 못했습니다.');

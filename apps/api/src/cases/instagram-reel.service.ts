@@ -65,12 +65,13 @@ export class InstagramReelService {
     if (!token) throw new ServiceUnavailableException('Instagram not configured');
     const unified = this.config.get('INSTAGRAM_API_MODE', { infer: true }) === 'unified';
     const host = unified ? 'graph.facebook.com' : 'graph.instagram.com';
-    const get = async (path: string, fields: string) => {
+    const get = async (path: string, fields: string, after?: string) => {
       const url = new URL(`https://${host}/v27.0/${path}`);
       url.searchParams.set('fields', fields); url.searchParams.set('limit', '100');
+      if (after) url.searchParams.set('after', after);
       const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10_000) });
       if (!res.ok) throw new Error('Instagram API unavailable');
-      return res.json() as Promise<{ data?: unknown }>;
+      return res.json() as Promise<{ data?: unknown; paging?: { cursors?: { after?: string }; next?: string } }>;
     };
     let path = 'me/media';
     if (unified) {
@@ -80,9 +81,17 @@ export class InstagramReelService {
       if (matches.length !== 1) throw new Error('Instagram account unavailable');
       path = `${matches[0].id}/media`;
     }
-    const response = await get(path, 'id,caption,timestamp,media_type,media_product_type,media_url,thumbnail_url,permalink');
-    if (!Array.isArray(response.data)) throw new Error('Instagram response invalid');
-    return (response.data as Media[]).filter((m) => m.media_product_type === 'REELS' && m.media_type === 'VIDEO' && /^\d+$/.test(m.id ?? '') && Number.isFinite(Date.parse(m.timestamp ?? ''))).sort((a, b) => Date.parse(b.timestamp!) - Date.parse(a.timestamp!));
+    // 한 번에 몇 편만 주므로 다음 쪽을 이어 받음 (오래된 릴스도 사건과 이어지게, 최대 5쪽)
+    const all: Media[] = [];
+    let after: string | undefined;
+    for (let page = 0; page < 5; page++) {
+      const response = await get(path, 'id,caption,timestamp,media_type,media_product_type,media_url,thumbnail_url,permalink', after);
+      if (!Array.isArray(response.data)) throw new Error('Instagram response invalid');
+      all.push(...(response.data as Media[]));
+      after = response.paging?.next ? response.paging.cursors?.after : undefined;
+      if (!after) break;
+    }
+    return all.filter((m) => m.media_product_type === 'REELS' && m.media_type === 'VIDEO' && /^\d+$/.test(m.id ?? '') && Number.isFinite(Date.parse(m.timestamp ?? ''))).sort((a, b) => Date.parse(b.timestamp!) - Date.parse(a.timestamp!));
   }
 
   private async read(): Promise<Reel | null> {
