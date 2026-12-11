@@ -376,18 +376,17 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .pv2-src[open] > :not(summary) { animation: hv2-open .4s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 /* ── 마이페이지 ── */
-.me { max-width: 40rem; margin: 0 auto; padding-top: 5.5rem; display: grid; gap: 1.6rem; }
+.me { width: 100%; max-width: 40rem; margin: 0 auto; padding-top: 5.5rem; display: grid; gap: 1.6rem; }
 .me-main, .me-side { display: grid; gap: 1.6rem; align-content: start; min-width: 0; }
-/* 넓은 화면: 왼쪽 프로필·기록, 오른쪽 설정·도움 (오른쪽은 따라 내려옴) */
+/* 넓은 화면: 한 줄 세로로, 조금 넓고 크게 */
 @media (min-width: 900px) {
-  .me { max-width: 68rem; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 2rem; align-items: start; }
-  .me-side { position: sticky; top: 6rem; }
+  .me { max-width: 48rem; }
   .me-profile { padding: 2rem 2rem 1.8rem; column-gap: 1.5rem; }
-  .me-avatar { width: 7rem; height: 7rem; }
-  .me-name { font-size: 2rem; }
+  .me-avatar { width: 6.5rem; height: 6.5rem; }
+  .me-name { font-size: 1.9rem; }
   .me-sub { font-size: 0.92rem; }
-  .me-perks li { padding: 1.3rem 1.2rem; }
-  .me-perks b { font-size: 1.1rem; }
+  .me-perks li { padding: 1.2rem 1.1rem; }
+  .me-perks b { font-size: 1.08rem; }
   .me-perks span { font-size: 0.84rem; }
 }
 @media (min-width: 768px) { .me { padding-top: 7rem; } }
@@ -450,7 +449,7 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 .pv2:has(.lg, .me) { display: flex; flex-direction: column; }
 .pv2:has(.lg, .me) > main { flex: 1; display: flex; flex-direction: column; }
 @media (min-width: 900px) {
-  .pv2:has(.lg, .me) .hv2-wrap { max-width: 84rem; padding-left: 3.5rem; padding-right: 3.5rem; }
+  .pv2:has(.lg) .hv2-wrap { max-width: 84rem; padding-left: 3.5rem; padding-right: 3.5rem; }
   .lg { flex: 1; max-width: none; width: 100%; align-content: center; padding: 7rem 0 3rem; gap: 6rem; }
   .lg-title { font-size: clamp(2.8rem, 4.2vw, 4.2rem); }
   .lg-lede { font-size: 1.08rem; max-width: 34rem; }
@@ -462,5 +461,4 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
   .lg-card__sub { font-size: 0.95rem; }
   .lg-card a[href^="/api/auth/"] { height: 3.6rem; font-size: 1.05rem; }
   .lg-mascot { width: 7rem; top: -3.4rem; }
-  .me { flex: 1; max-width: none; width: 100%; padding-top: 8rem; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 2.5rem; align-content: center; }
 }
