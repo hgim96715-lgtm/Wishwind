@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import { getCase } from "@/lib/cases/api";
+import { localizePath } from "@/i18n/config";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import {
   CaseDetailSkeleton,
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cases/[s
   return {
     title: data.title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: localizePath(path, locale === "en" ? "en" : "ko"), languages: { ko: path, en: `/en${path}`, "x-default": path } },
     // openGraph·twitter는 통째로 덮어써지므로 공유 이미지도 다시 넣음
     openGraph: {
       type: "article",
