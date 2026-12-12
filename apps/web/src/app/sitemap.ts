@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
 import { API_URL } from "@/lib/cases/api";
 import type { CaseListResponse } from "@/lib/cases/types";
+import { localizePath } from "@/i18n/config";
 import { SITE_URL } from "@/lib/site";
 
 const STATIC_PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
@@ -39,12 +40,19 @@ async function caseEntries(): Promise<{ slug: string; updatedAt?: string }[]> {
   return out;
 }
 
+function pair(path: string) {
+  const ko = `${SITE_URL}${path}`;
+  const en = `${SITE_URL}${localizePath(path || "/", "en")}`;
+  return { languages: { ko, en } };
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cases = await caseEntries();
   return [
-    ...STATIC_PAGES.map((p) => ({ url: `${SITE_URL}${p.path}`, changeFrequency: p.changeFrequency, priority: p.priority })),
+    ...STATIC_PAGES.map((p) => ({ url: `${SITE_URL}${p.path}`, alternates: pair(p.path), changeFrequency: p.changeFrequency, priority: p.priority })),
     ...cases.map((c) => ({
       url: `${SITE_URL}/cases/${encodeURIComponent(c.slug)}`,
+      alternates: pair(`/cases/${encodeURIComponent(c.slug)}`),
       ...(c.updatedAt && { lastModified: c.updatedAt }),
       changeFrequency: "weekly" as const,
       priority: 0.7,
