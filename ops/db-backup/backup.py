@@ -7,6 +7,7 @@ import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import boto3
 from botocore.config import Config
@@ -17,6 +18,23 @@ def required(name):
     if not value:
         raise ValueError(f'Missing required environment variable: {name}')
     return value
+
+
+def pg_environment(url):
+    parsed = urlsplit(url)
+    if parsed.scheme not in ('postgres', 'postgresql') or not parsed.hostname or not parsed.path.lstrip('/'):
+        raise ValueError('DATABASE_URL must be a PostgreSQL connection URL')
+    env = dict(os.environ)
+    env.update(PGHOST=parsed.hostname, PGPORT=str(parsed.port or 5432),
+               PGDATABASE=unquote(parsed.path.lstrip('/')), PGCONNECT_TIMEOUT='15')
+    if parsed.username is not None:
+        env['PGUSER'] = unquote(parsed.username)
+    if parsed.password is not None:
+        env['PGPASSWORD'] = unquote(parsed.password)
+    options = parse_qs(parsed.query)
+    if options.get('sslmode'):
+        env['PGSSLMODE'] = options['sslmode'][-1]
+    return env
 
 
 def main():
@@ -34,7 +52,7 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix='wishwind-backup-') as directory:
         archive = Path(directory) / 'database.dump'
-        env = dict(os.environ, PGDATABASE=database_url, PGCONNECT_TIMEOUT='15')
+        env = pg_environment(database_url)
         subprocess.run(['pg_dump', '--format=custom', '--no-owner', '--no-acl',
                         '--file', str(archive)], env=env, check=True)
         subprocess.run(['pg_restore', '--list', str(archive)], stdout=subprocess.DEVNULL, check=True)

@@ -52,5 +52,12 @@ class BackupTest(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True), self.assertRaisesRegex(ValueError, 'DATABASE_URL'):
             backup.main()
 
+    def test_connection_url_sets_postgres_host_and_credentials(self):
+        env = backup.pg_environment('postgresql://user:p%40ss@postgres.railway.internal:5432/railway?sslmode=require')
+        self.assertEqual(env['PGHOST'], 'postgres.railway.internal')
+        self.assertEqual(env['PGDATABASE'], 'railway')
+        self.assertEqual(env['PGPASSWORD'], 'p@ss')
+        self.assertEqual(env['PGSSLMODE'], 'require')
+
 
 if __name__ == '__main__': unittest.main()
