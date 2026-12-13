@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "@/i18n/Link";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { LuHouse } from "react-icons/lu";
 import { stripLocale } from "@/i18n/config";
@@ -28,10 +29,25 @@ export function SiteTabBar() {
   const { locale } = useT();
   const en = locale === "en";
   const meOn = path === "/me" || path === "/login";
+  const dockRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sync = () => {
+      const el = dockRef.current;
+      if (!el) return;
+      const covered = [...document.querySelectorAll('[aria-modal="true"], .cs2--page')].some((e) => e.getClientRects().length > 0 && (e.matches('[aria-modal="true"]') || window.innerWidth < 640));
+      if (covered) el.setAttribute("data-hidden", "");
+      else el.removeAttribute("data-hidden");
+    };
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class", "hidden", "aria-modal"] });
+    window.addEventListener("resize", sync);
+    return () => { mo.disconnect(); window.removeEventListener("resize", sync); };
+  }, [path]);
   if (path.startsWith("/admin")) return null;
   return (
     <>
-      <div className="hv2-tokens hv2-dock">
+      <div ref={dockRef} className="hv2-tokens hv2-dock">
         <nav className="hv2-tabbar" aria-label={en ? "Main" : "주요 메뉴"}>
           {TABS.map((t) => (
             <Link key={t.href} href={t.href} className="hv2-tab" aria-current={isOn(path, t.href) ? "page" : undefined} aria-label={en ? t.en : t.ko} title={en ? t.en : t.ko}>

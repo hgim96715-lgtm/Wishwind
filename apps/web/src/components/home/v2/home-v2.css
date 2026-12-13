@@ -321,7 +321,7 @@ html:has(.hv2) body { background: transparent; }
 :root[data-theme="dark"] .hv2-way__tab { background: color-mix(in oklab, var(--room) 55%, #1d3a36); }
 .hv2-way__copy { min-width: 0; display: grid; gap: 0.25rem; }
 .hv2-way__title { display: flex; align-items: baseline; gap: 0.55rem; font-family: var(--serif-ko); font-weight: 700; font-size: clamp(1.15rem, 5vw, 1.4rem); letter-spacing: -0.01em; }
-.hv2-way__no { font-family: var(--serif-en); font-size: 0.95rem; font-weight: 600; color: var(--room); }
+.hv2-way__no { flex-shrink: 0; white-space: nowrap; font-family: var(--serif-en); font-size: 0.95rem; font-weight: 600; color: var(--room); }
 :root[data-theme="dark"] .hv2-way__no { color: color-mix(in oklab, var(--room) 60%, #fff); }
 .hv2-way__text { font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
 .hv2-way__motion { grid-column: 1 / -1; display: block; min-width: 0; margin-top: 0.15rem; min-height: 1.6rem; font-size: 0.78rem; color: var(--ink-faint); }
@@ -477,11 +477,11 @@ html:has(.hv2) body { background: transparent; }
 .hv2-help { margin-top: 3.5rem; border-radius: 1.5rem; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-1); padding: 1.3rem; display: grid; gap: 1rem; }
 @media (min-width: 768px) { .hv2-help { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; padding: 1.5rem 1.8rem; } }
 .hv2-help__calls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
-.hv2-call { display: flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 3rem; padding: 0 0.9rem; border-radius: 10px; border: 1px solid color-mix(in oklab, var(--c) 35%, var(--hair)); background: color-mix(in oklab, var(--c) 8%, transparent); transition: transform .45s var(--spring); }
+.hv2-call { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.1rem 0.45rem; min-height: 3rem; padding: 0.3rem 0.5rem; border-radius: 10px; border: 1px solid color-mix(in oklab, var(--c) 35%, var(--hair)); background: color-mix(in oklab, var(--c) 8%, transparent); transition: transform .45s var(--spring); }
 .hv2-call:active { transform: scale(0.95); }
 .hv2-call b { font-family: var(--serif-en); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c); }
 :root[data-theme="dark"] .hv2-call b { color: color-mix(in oklab, var(--c) 55%, #fff); }
-.hv2-call span { font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
+.hv2-call span { white-space: nowrap; word-break: keep-all; overflow-wrap: normal; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
 
 /* ── 푸터 ── */
 .hv2-foot { margin-top: 4rem; padding: 2rem 0 calc(6.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; font-size: 0.85rem; color: var(--ink-soft); }
