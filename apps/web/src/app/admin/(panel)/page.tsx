@@ -30,26 +30,21 @@ export default function AdminHome() {
 }
 
 async function CalendarSection() {
-  const [changes, posts, youtube] = await Promise.allSettled([
+  const [changes, posts] = await Promise.allSettled([
     fetch(`${API_URL}/cases/changes`, { cache: "no-store" }).then(async response => {
       if (!response.ok) throw new Error("기념일 조회 실패");
       return (await response.json()) as { items: CaseChangeWithCase[] };
     }),
     adminGet<InstagramPosts>("/instagram/posts"),
-    adminGet<{ snapshot: { videos: { snippet?: { title?: string; publishedAt?: string } }[] } | null }>("/youtube"),
   ]);
-  const marks: { date: string; title: string; type: "기념일" | "릴스" | "인스타 피드" | "유튜브" }[] = [];
+  const marks: { date: string; title: string; type: "기념일" | "릴스" | "인스타 피드" }[] = [];
   if (changes.status === "fulfilled") for (const item of changes.value.items) {
     if (item.kind === "DAY" && item.observedOn) marks.push({ date: item.observedOn, title: item.name, type: "기념일" });
   }
   if (posts.status === "fulfilled") for (const item of posts.value.items) {
     if (item.kind === "REEL" || item.kind === "FEED") marks.push({ date: item.postedOn.slice(0, 10), title: item.title, type: item.kind === "REEL" ? "릴스" : "인스타 피드" });
   }
-  if (youtube.status === "fulfilled") for (const video of youtube.value.snapshot?.videos ?? []) {
-    const date = new Date(video.snippet?.publishedAt ?? "");
-    if (Number.isFinite(date.getTime())) marks.push({ date: new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(date), title: video.snippet?.title ?? "유튜브 영상", type: "유튜브" });
-  }
-  const unavailable = [changes.status === "rejected" ? "기념일" : null, posts.status === "rejected" ? "인스타 기록" : null, youtube.status === "rejected" || !youtube.value.snapshot ? "유튜브 영상" : null].filter((value): value is string => value !== null);
+  const unavailable = [changes.status === "rejected" ? "기념일" : null, posts.status === "rejected" ? "인스타 기록" : null].filter((value): value is string => value !== null);
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   return <MonthlyCalendar today={today} marks={marks} unavailable={unavailable} />;
 }

@@ -10,7 +10,6 @@ import type { InstagramPostRow, InstagramPosts } from "@/lib/admin/types";
 
 export const metadata: Metadata = { title: "릴스 분석" };
 
-const COLORS = ["#3f8f84", "#b5543a", "#4f78a8", "#a07a2c", "#7a5ea8", "#5b8a3c"];
 const fmt = (n: number, d = 0) => n.toLocaleString("ko-KR", { maximumFractionDigits: d });
 
 export default function ReelsPage() {
@@ -49,13 +48,11 @@ async function Charts() {
 
   const withSkip = reels.filter((r) => r.skipRate !== null);
   const withAverageWatch = reels.filter((r) => r.avgWatchSec !== null);
-  const withWatch = reels.filter((r) => r.avgWatchSec !== null && r.durationSec);
-  const withSrc = reels.filter((r) => r.srcReels !== null || r.srcExplore !== null || r.srcProfile !== null || r.srcStory != null || r.srcSearch != null || r.srcFeed != null);
 
   const avgSkip = withSkip.length > 0 ? withSkip.reduce((n, r) => n + (r.skipRate ?? 0), 0) / withSkip.length : null;
   const withViews = reels.filter((r) => r.views !== null);
   const totalViews = withViews.reduce((n, r) => n + (r.views ?? 0), 0);
-  const missingWatch = reels.filter((r) => r.avgWatchSec === null || !r.durationSec);
+  const missingWatch = reels.filter((r) => r.avgWatchSec === null);
   const totalFollows = reels.reduce((n, r) => n + r.followsGained, 0);
   const totalVisits = reels.reduce((n, r) => n + r.profileVisits, 0);
   const totalLikes = reels.reduce((n, r) => n + r.likes, 0);
@@ -74,8 +71,8 @@ async function Charts() {
 
       <Card className="border-jade-ink/30 bg-jade/5">
         <h2 className="font-semibold">분석 전 확인</h2>
-        <p className="mt-2 text-sm leading-6 text-muted">평균 시청 시간 {withAverageWatch.length}/{reels.length}개 · 영상 길이와 비교 가능 {withWatch.length}/{reels.length}개. 수치의 수집 시점은 서로 다를 수 있습니다.</p>
-        {missingWatch.length > 0 && <p className="mt-2 text-xs leading-5 text-muted">시청 시간 또는 영상 길이 확인 필요: {missingWatch.map((r) => r.postedOn.slice(5)).join(", ")} · <Link href="/admin/instagram/manage" className="font-semibold text-jade-ink underline">게시물 관리에서 확인</Link></p>}
+        <p className="mt-2 text-sm leading-6 text-muted">평균 시청 시간 {withAverageWatch.length}/{reels.length}개. 수치의 수집 시점은 서로 다를 수 있습니다.</p>
+        {missingWatch.length > 0 && <p className="mt-2 text-xs leading-5 text-muted">평균 시청 시간 확인 필요: {missingWatch.map((r) => r.postedOn.slice(5)).join(", ")} · <Link href="/admin/instagram/manage" className="font-semibold text-jade-ink underline">게시물 관리에서 확인</Link></p>}
       </Card>
 
       <ChartCard title="릴스별 조회 비교" note="게시 순서대로 각 릴스의 조회수를 비교합니다. 시간에 따른 한 영상의 조회 변화가 아니며 집계 시점은 다를 수 있습니다.">
@@ -88,45 +85,6 @@ async function Charts() {
 
       <ChartCard title="평균 시청 시간" note="인스타그램이 제공한 평균 시청 시간입니다. 영상 길이가 없어도 수집된 값을 표시합니다.">
         <ReelsTrendChart points={reels.map((r) => ({ id: r.id, day: r.postedOn, title: r.title, value: r.avgWatchSec }))} mode="lollipop" unit="초" color="#82cdbb" empty="수집된 평균 시청 시간이 없습니다." />
-      </ChartCard>
-
-      <ChartCard title="평균 시청 시간 ÷ 영상 길이" note="평균 시청 시간과 영상 길이를 비교합니다. 반복 재생이 포함될 수 있어 100%를 넘을 수 있습니다.">
-        <ReelsTrendChart points={reels.map((r) => ({ id: r.id, day: r.postedOn, title: r.title, value: r.avgWatchSec !== null && r.durationSec ? r.avgWatchSec / r.durationSec * 100 : null }))} mode="lollipop" unit="%" color="#d7b363" empty="평균 시청 시간과 영상 길이 기록이 없습니다." />
-      </ChartCard>
-
-      <ChartCard title="조회 출처" note="기록된 릴스 탭·탐색 탭·프로필·스토리·검색·피드 출처 비율입니다.">
-        {withSrc.length === 0 ? (
-          <Empty>조회 출처 기록이 없습니다.</Empty>
-        ) : (
-          <div className="space-y-2">
-            {withSrc.map((r) => {
-              const parts = [
-                ["릴스 탭", r.srcReels, COLORS[0]],
-                ["탐색 탭", r.srcExplore, COLORS[2]],
-                ["프로필", r.srcProfile, COLORS[3]],
-                ["스토리", r.srcStory, COLORS[4]],
-                ["검색", r.srcSearch, COLORS[1]],
-                ["피드", r.srcFeed, COLORS[5]],
-              ] as const;
-              return (
-                <div key={r.id} className="text-sm">
-                  <p className="text-xs text-muted">{label(r)}</p>
-                  <div className="mt-1 flex h-4 overflow-hidden rounded-full bg-line/60">
-                    {parts.map(([name, v, c]) => (v ? <span key={name} title={`${name} ${v}%`} style={{ width: `${v}%`, background: c }} /> : null))}
-                  </div>
-                </div>
-              );
-            })}
-            <p className="flex flex-wrap gap-3 pt-1 text-xs text-muted">
-              {[["릴스 탭", COLORS[0]], ["탐색 탭", COLORS[2]], ["프로필", COLORS[3]], ["스토리", COLORS[4]], ["검색", COLORS[1]], ["피드", COLORS[5]]].map(([n, c]) => (
-                <span key={n} className="inline-flex items-center gap-1">
-                  <span className="size-2 rounded-full" style={{ background: c }} />
-                  {n}
-                </span>
-              ))}
-            </p>
-          </div>
-        )}
       </ChartCard>
 
       <ChartCard title="기록된 반응과 방문" note="게시물 기록의 합계입니다. 확인되지 않은 값은 0일 수 있으며, 수집 기준이 달라 전환율이나 유입 경로로 해석할 수 없습니다.">

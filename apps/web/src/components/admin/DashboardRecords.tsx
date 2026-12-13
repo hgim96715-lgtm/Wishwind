@@ -102,7 +102,6 @@ export async function OverviewCards() {
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4 text-sm font-semibold text-jade-ink">
           <Link href="/admin/growth">운영 목표·기록 <LinkArrow /></Link>
           <Link href="/admin/instagram/reels">릴스 성과 <LinkArrow /></Link>
-          <Link href="/admin/youtube">유튜브 성과 <LinkArrow /></Link>
         </div>
       </Card>
 

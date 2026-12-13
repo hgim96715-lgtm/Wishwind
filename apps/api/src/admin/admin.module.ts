@@ -12,7 +12,6 @@ import { AdminInstagramRepository } from './instagram/admin-instagram.repository
 import { AdminInstagramService } from './instagram/admin-instagram.service.js';
 import { AdminMissingController } from './missing/admin-missing.controller.js';
 import { AdminPrivacyPolicyController, PrivacyPolicyController, PrivacyPolicyService } from './privacy/privacy.controller.js';
-import { YoutubeController, YoutubeService } from './youtube/youtube.js';
 import { AdminAuthController } from './auth/admin-auth.controller.js';
 import { AdminLoginLimitRepository } from './auth/admin-login-limit.repository.js';
 import { AdminLoginAttemptsRepository } from './auth/admin-login-attempts.repository.js';
@@ -37,7 +36,7 @@ import { ReelStorageModule } from '../storage/reel-storage.module.js';
  */
 @Module({
   imports: [ReelStorageModule],
-  controllers: [AdminDatabaseController, AdminLoginAttemptsController, GrowthController, AdminUsersController, AdminMissingController, AdminAuthController, AdminOverviewController, AdminCasesController, AdminModerationController, AdminInstagramController, YoutubeController, PrivacyPolicyController, AdminPrivacyPolicyController],
+  controllers: [AdminDatabaseController, AdminLoginAttemptsController, GrowthController, AdminUsersController, AdminMissingController, AdminAuthController, AdminOverviewController, AdminCasesController, AdminModerationController, AdminInstagramController, PrivacyPolicyController, AdminPrivacyPolicyController],
   providers: [
     AdminLoginLimitRepository,
     AdminLoginAttemptsRepository,
@@ -52,7 +51,6 @@ import { ReelStorageModule } from '../storage/reel-storage.module.js';
     AdminInstagramService,
     PrivacyPolicyService,
     InstagramSyncService,
-    YoutubeService,
     AdminOverviewRepository,
     AdminOverviewService,
     AdminCasesRepository,

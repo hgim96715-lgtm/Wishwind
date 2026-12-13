@@ -36,7 +36,6 @@ export const TABLE_CATALOG: Record<string, TableInfo> = {
   instagram_posts: { group: '채널·콘텐츠', label: '인스타 게시물', description: '인스타 게시물·릴스와 사건 연결.', href: '/admin/instagram/manage' },
   instagram_account_snapshot: { group: '채널·콘텐츠', label: '인스타 계정 현황', description: '계정 지표의 최근 스냅샷.' },
   instagram_follower_history: { group: '채널·콘텐츠', label: '팔로워 추이', description: '날짜별 팔로워 수.' },
-  youtube_connection: { group: '채널·콘텐츠', label: '유튜브 연결', description: '유튜브 채널 연동 정보.' },
   page_views: { group: '방문 분석', label: '페이지 조회', description: '방문 기록. 가장 빨리 커지는 테이블입니다.', href: '/admin/analytics' },
   language_switches: { group: '방문 분석', label: '언어 전환', description: '언어 전환 버튼을 누른 기록.', href: '/admin/analytics' },
   file_events: { group: '방문 분석', label: '파일 이벤트', description: '파일 열람·내려받기 기록.' },
