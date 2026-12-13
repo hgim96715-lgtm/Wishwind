@@ -1605,7 +1605,7 @@ function Scenery({ phase, still, view, onView, counts, snow, winter }: { phase: 
   );
 }
 
-export interface LookPerson { id: string; lightCount?: number; garden: number }
+export interface LookPerson { id: string; windCount?: number; garden: number }
 export interface LookBoost { id: string; at: number }
 
 let BLADE: THREE.ShapeGeometry | null = null;
@@ -1754,7 +1754,7 @@ function Pinwheels({ people, boost, still, phase, onSpots }: { people: LookPerso
         const p = peopleRef.current[i];
         if (!p) continue;
         // 응원 수가 많을수록 평소에도 조금 더 빨리 돎
-        let speed = 1.5 + Math.min(p.lightCount ?? 0, 40) * 0.03;
+        let speed = 1.5 + Math.min(p.windCount ?? 0, 40) * 0.03;
         if (b && b.id === p.id && age < 9) speed += 9 * Math.exp(-age / 3.2);
         spin[i] -= speed * dt;
       }

@@ -33,7 +33,7 @@ export function GardenHero({ grouped, covered = false, weather = null, onSelect 
     if (box.current) io.observe(box.current);
     return () => { cancelAnimationFrame(first); clearInterval(timer); io.disconnect(); delete document.documentElement.dataset.expoPhase; };
   }, []);
-  const people = useMemo(() => grouped.flatMap((rows, garden) => rows.map(p => ({ id: p.id, lightCount: p.lightCount, garden }))), [grouped]);
+  const people = useMemo(() => grouped.flatMap((rows, garden) => rows.map(p => ({ id: p.id, windCount: p.windCount, garden }))), [grouped]);
   const noop = useMemo(() => () => {}, []);
   // 오늘 다시 기억할 세 분: 사진이 공개된 분들 중 날마다 다른 분이 앞에 오도록 고름 (네 길을 번갈아)
   const [day, setDay] = useState(0);

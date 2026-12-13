@@ -6,7 +6,7 @@ import type { ListMissingQuery } from './dto/missing.dto.js';
 
 const listSelect = {
   id: true,
-  _count: { select: { lightings: true } },
+  _count: { select: { winds: true } },
   source: true,
   name: true,
   gender: true,
@@ -35,17 +35,17 @@ const ACTIVE = { status: MissingStatus.ACTIVE } as const;
 export class MissingRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  lightingStats(id: string, voterId?: string) {
+  windStats(id: string, voterId?: string) {
     return this.prisma.$transaction(async tx => ({
-      count: await tx.missingLanternLighting.count({ where: { personId: id } }),
-      lit: voterId ? !!(await tx.missingLanternLighting.findUnique({ where: { personId_voterId: { personId: id, voterId } } })) : false,
+      count: await tx.missingWind.count({ where: { personId: id } }),
+      lit: voterId ? !!(await tx.missingWind.findUnique({ where: { personId_voterId: { personId: id, voterId } } })) : false,
     }));
   }
 
-  light(id: string, voterId: string) {
+  sendWind(id: string, voterId: string) {
     return this.prisma.$transaction(async tx => {
-      const result = await tx.missingLanternLighting.createMany({ data: [{ personId: id, voterId }], skipDuplicates: true });
-      const count = await tx.missingLanternLighting.count({ where: { personId: id } });
+      const result = await tx.missingWind.createMany({ data: [{ personId: id, voterId }], skipDuplicates: true });
+      const count = await tx.missingWind.count({ where: { personId: id } });
       return { count, lit: true, added: result.count > 0 };
     });
   }

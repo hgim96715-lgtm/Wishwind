@@ -202,7 +202,7 @@ export function MissingPictureBook() {
       <WindBurst burst={burst} onDone={clearBurst} />
       {lights.selected && <>
         <div className="gp-veil fixed inset-0 z-40" onClick={lights.close} />
-        <MissingCard id={lights.selected} key={lights.selected} preview={lights.people.find(p => p.id === lights.selected)} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "", locale)} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onLighting={lights.updateLighting} onSupported={name => setNotice(n => ({ text: t.garden.windNotice(name), n: (n?.n ?? 0) + 1 }))} />
+        <MissingCard id={lights.selected} key={lights.selected} preview={lights.people.find(p => p.id === lights.selected)} regionLabel={regionLabel(lights.people.find(p => p.id === lights.selected)?.region ?? "", locale)} onClose={lights.close} onNext={nextPerson} onViewed={lights.remember} onWind={lights.updateWind} onSupported={name => setNotice(n => ({ text: t.garden.windNotice(name), n: (n?.n ?? 0) + 1 }))} />
       </>}
     </div>
   );

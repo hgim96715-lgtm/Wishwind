@@ -26,7 +26,7 @@ export const TABLE_CATALOG: Record<string, TableInfo> = {
   case_remembers: { group: '참여·의견', label: '기억하기', description: '사건을 기억하겠다고 누른 기록(사건 페이지의 기억하기).' },
   blocked_voters: { group: '참여·의견', label: '참여 제한', description: '글쓰기·투표를 막은 브라우저 ID.', href: '/admin/moderation' },
   missing_persons: { group: '실종자', label: '실종자', description: '안전Dream·FBI 공개 자료에서 받아 온 실종자 정보.', href: '/admin/missing' },
-  missing_lantern_lightings: { group: '실종자', label: '바람 보내기(등불)', description: '실종자 카드의 ‘바람 보내기’ 기록입니다. 예전 이름이 등불이라 테이블 이름은 그대로입니다. 지금 쓰는 기능입니다.' },
+  missing_winds: { group: '실종자', label: '바람 보내기', description: '실종자 카드의 ‘바람 보내기’ 기록입니다.' },
   briefing_posts: { group: '운영·소통', label: '브리핑·공지', description: '브리핑 글과 공지.', href: '/admin/briefing' },
   inquiries: { group: '운영·소통', label: '문의·의견', description: '문의와 의견 접수.', href: '/admin/inquiries' },
   news_items: { group: '운영·소통', label: '새 뉴스', description: '자동 수집한 기사와 분류 결과.', href: '/admin/news' },

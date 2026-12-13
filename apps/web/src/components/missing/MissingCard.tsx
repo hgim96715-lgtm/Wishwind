@@ -14,7 +14,7 @@ import { useT } from "@/i18n/client";
 import { appearanceText, sourceLabel, tipLabel } from "@/lib/missing/localize";
 
 type Load={state:"loading"}|{state:"error";message:string}|{state:"ready";data:MissingDetail};
-export function MissingCard({id,regionLabel,preview,onClose,onViewed,onLighting,onSupported,onNext}:{id:string;regionLabel:string;preview?:MissingSummary;onClose:()=>void;onViewed?:(id:string)=>void;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void;onNext?:()=>void}){
+export function MissingCard({id,regionLabel,preview,onClose,onViewed,onWind,onSupported,onNext}:{id:string;regionLabel:string;preview?:MissingSummary;onClose:()=>void;onViewed?:(id:string)=>void;onWind?:(id:string,count:number)=>void;onSupported?:(name:string)=>void;onNext?:()=>void}){
   const {t}=useT();
   const [load,setLoad]=useState<Load>({state:"loading"});
   const closeRef=useRef<HTMLButtonElement>(null),dragY=useRef<number|null>(null);
@@ -29,12 +29,12 @@ export function MissingCard({id,regionLabel,preview,onClose,onViewed,onLighting,
     <button ref={closeRef} type="button" aria-label={t.nav.close} onClick={onClose} className="mc-close"><LuX size={20}/></button></div>
     {load.state==="loading"&&<>{preview&&<CardHead name={preview.name} thumb={preview.thumbUrl} photo={null} missingDate={preview.missingDate} age={preview.ageAtMissing!==null?t.person.ageThen(preview.ageAtMissing):""} place={preview.lastSeenPlace||regionLabel}/>}<p role="status" className="mc-loading">{t.person.loading}</p></>}
     {load.state==="error"&&<p role="alert" className="py-12 text-center text-sm">{load.message}</p>}
-    {load.state==="ready"&&<><CardBody data={load.data} thumb={preview?.thumbUrl??null} regionLabel={regionLabel} onLighting={onLighting} onSupported={onSupported}/>{onNext&&<div className="mt-3 flex justify-center"><button type="button" onClick={onNext} className="mc-next">{t.person.next} <span aria-hidden="true">→</span></button></div>}</>}
+    {load.state==="ready"&&<><CardBody data={load.data} thumb={preview?.thumbUrl??null} regionLabel={regionLabel} onWind={onWind} onSupported={onSupported}/>{onNext&&<div className="mt-3 flex justify-center"><button type="button" onClick={onNext} className="mc-next">{t.person.next} <span aria-hidden="true">→</span></button></div>}</>}
   </motion.div>;
 }
-function CardBody({data,thumb,regionLabel,onLighting,onSupported}:{data:MissingDetail;thumb:string|null;regionLabel:string;onLighting?:(id:string,count:number)=>void;onSupported?:(name:string)=>void}){
+function CardBody({data,thumb,regionLabel,onWind,onSupported}:{data:MissingDetail;thumb:string|null;regionLabel:string;onWind?:(id:string,count:number)=>void;onSupported?:(name:string)=>void}){
   const {t,locale}=useT();
-  const [count,setCount]=useState(data.lightCount??0),[lit,setLit]=useState(false),[busy,setBusy]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState("");
+  const [count,setCount]=useState(data.windCount??0),[lit,setLit]=useState(false),[busy,setBusy]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState("");
   const [supportMessage,setSupportMessage]=useState("");
   const [burst,setBurst]=useState<Burst|null>(null);
   const clearBurst=useCallback(()=>setBurst(null),[]);
@@ -42,15 +42,15 @@ function CardBody({data,thumb,regionLabel,onLighting,onSupported}:{data:MissingD
   const [translation,setTranslation]=useState<string|null>(null),[translating,setTranslating]=useState(false),[translationError,setTranslationError]=useState("");
   const pending=useRef(false),version=useRef(0),alive=useRef(true);
   const storageKey=`wishwind-lit:${data.id}`;
-  const sync=useCallback((value:number)=>{setCount(value);onLighting?.(data.id,value);},[data.id,onLighting]);
+  const sync=useCallback((value:number)=>{setCount(value);onWind?.(data.id,value);},[data.id,onWind]);
   useEffect(()=>{alive.current=true;const ac=new AbortController();const initialVersion=version.current;let saved=false;try{saved=localStorage.getItem(storageKey)==="1";}catch{}
-    fetch(`/missing/person/${data.id}/light`,{signal:ac.signal,cache:"no-store"}).then(async r=>{if(!r.ok)throw new Error();return r.json() as Promise<{count:number;lit:boolean}>;}).then(result=>{if(ac.signal.aborted||version.current!==initialVersion)return;sync(result.count);setLit(result.lit||saved);setReady(true);}).catch(e=>{if(e.name!=="AbortError"){setLit(saved);setReady(true);setError(t.person.windLoadFailed);}});
+    fetch(`/missing/person/${data.id}/wind`,{signal:ac.signal,cache:"no-store"}).then(async r=>{if(!r.ok)throw new Error();return r.json() as Promise<{count:number;lit:boolean}>;}).then(result=>{if(ac.signal.aborted||version.current!==initialVersion)return;sync(result.count);setLit(result.lit||saved);setReady(true);}).catch(e=>{if(e.name!=="AbortError"){setLit(saved);setReady(true);setError(t.person.windLoadFailed);}});
     return()=>{ac.abort();alive.current=false;};
   },[data.id,storageKey,sync,t]);
   const light=async()=>{
     if(lit||pending.current)return;pending.current=true;setBusy(true);setError("");version.current++;const before=count;sync(before+1);setLit(true);setBurst(burstAt(document.querySelector(".mc-sheet"),t.person.windDone(data.name)));
-    try{const r=await fetch(`/missing/person/${data.id}/light`,{method:"POST",headers:{"content-type":"application/json"},body:"{}"});if(!r.ok)throw new Error();const result=await r.json() as {count:number;lit:boolean;added?:boolean};if(result.added!==false){onSupported?.(data.name);if(alive.current)setSupportMessage(t.person.windDone(data.name));}try{localStorage.setItem(storageKey,"1");}catch{}onLighting?.(data.id,result.count);if(alive.current){setCount(result.count);setLit(result.lit);}}
-    catch{onLighting?.(data.id,before);if(alive.current){setCount(before);setLit(false);setError(t.person.windSaveFailed);}}
+    try{const r=await fetch(`/missing/person/${data.id}/wind`,{method:"POST",headers:{"content-type":"application/json"},body:"{}"});if(!r.ok)throw new Error();const result=await r.json() as {count:number;lit:boolean;added?:boolean};if(result.added!==false){onSupported?.(data.name);if(alive.current)setSupportMessage(t.person.windDone(data.name));}try{localStorage.setItem(storageKey,"1");}catch{}onWind?.(data.id,result.count);if(alive.current){setCount(result.count);setLit(result.lit);}}
+    catch{onWind?.(data.id,before);if(alive.current){setCount(before);setLit(false);setError(t.person.windSaveFailed);}}
     finally{pending.current=false;if(alive.current)setBusy(false);}
   };
   const translate=async()=>{setTranslating(true);setTranslationError("");try{const r=await fetch(`/missing/person/${data.id}/translation`),body=await r.json();if(!r.ok||!body.descriptionKo)throw new Error();setTranslation(body.descriptionKo);}catch{setTranslationError(t.person.translateFailed);}finally{setTranslating(false);}};

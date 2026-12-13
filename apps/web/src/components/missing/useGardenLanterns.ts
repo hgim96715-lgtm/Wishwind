@@ -48,7 +48,7 @@ export function useGardenLanterns(scene = true) {
   };
   const search=useCallback((value:string)=>{setQuery(value);setPages([0,0,0,0]);},[]);
   const retry=()=>{setStatus("loading");setAttempt(n=>n+1);};
-  const updateLighting=useCallback((id:string,count:number)=>setPeople(rows=>rows.map(p=>p.id===id?{...p,lightCount:count}:p)),[]);
+  const updateWind=useCallback((id:string,count:number)=>setPeople(rows=>rows.map(p=>p.id===id?{...p,windCount:count}:p)),[]);
   const close=useCallback(()=>setSelected(null),[]);
-  return {day,updateLighting,pages,pageCounts,visibleGroups,nextGroup,reveal,people,status,retry,groups,grouped,query,search,lanterns,visited,remember,selected,select:setSelected,close};
+  return {day,updateWind,pages,pageCounts,visibleGroups,nextGroup,reveal,people,status,retry,groups,grouped,query,search,lanterns,visited,remember,selected,select:setSelected,close};
 }

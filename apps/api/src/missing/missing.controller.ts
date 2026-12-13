@@ -18,14 +18,14 @@ export class MissingController {
     return this.missing.regions();
   }
 
-  @Get(':id/light')
-  lighting(@Param('id', new ZodPipe(missingIdSchema)) id: string, @OptionalVoterId() voterId?: string) {
-    return this.missing.lighting(id,voterId);
+  @Get(':id/wind')
+  wind(@Param('id', new ZodPipe(missingIdSchema)) id: string, @OptionalVoterId() voterId?: string) {
+    return this.missing.wind(id,voterId);
   }
 
-  @Post(':id/light')
-  light(@Param('id', new ZodPipe(missingIdSchema)) id: string, @VoterId() voterId: string) {
-    return this.missing.light(id,voterId);
+  @Post(':id/wind')
+  sendWind(@Param('id', new ZodPipe(missingIdSchema)) id: string, @VoterId() voterId: string) {
+    return this.missing.sendWind(id,voterId);
   }
 
   @Get(':id/translation')
