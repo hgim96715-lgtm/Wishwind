@@ -105,8 +105,11 @@ async function CardSection({ en }: { en: boolean }) {
         <p className="mt-6 rounded-2xl bg-surface px-6 py-10 text-center text-sm text-muted">{en ? "No card stories yet." : "아직 공개된 카드뉴스가 없습니다."}</p>
       ) : (
         <ul className="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
-          {stories.map((story) => <li key={story.id} className="w-[76%] shrink-0 snap-start sm:w-auto"><StoryTile story={story} en={en} /></li>)}
+          {stories.slice(0, 6).map((story) => <li key={story.id} className="w-[76%] shrink-0 snap-start sm:w-auto"><StoryTile story={story} en={en} /></li>)}
         </ul>
+      )}
+      {stories.length > 6 && (
+        <Link href="/changes/cards" className="hv2-chip mt-4 w-fit">{en ? `All ${stories.length} card stories` : `카드뉴스 전체 ${stories.length}개 보기`}</Link>
       )}
     </section>
   );
