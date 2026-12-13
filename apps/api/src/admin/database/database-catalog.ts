@@ -24,8 +24,6 @@ export const TABLE_CATALOG: Record<string, TableInfo> = {
   sentence_votes: { group: '참여·의견', label: '형량 의견', description: '확정 형량에 대한 시민 의견(브라우저별 1표).' },
   question_votes: { group: '참여·의견', label: '질문 투표', description: '질문에 대한 투표.' },
   case_remembers: { group: '참여·의견', label: '기억하기', description: '사건을 기억하겠다고 누른 기록(사건 페이지의 기억하기).' },
-  weekly_picks: { group: '참여·의견', label: '이번 주의 사건 파일', description: '한 주에 사건 하나를 골라 질문 하나로 참여를 모으는 홈 최상단 코너.', href: '/admin/weekly' },
-  weekly_votes: { group: '참여·의견', label: '이번 주 투표', description: '이번 주의 사건 파일 투표.' },
   blocked_voters: { group: '참여·의견', label: '참여 제한', description: '글쓰기·투표를 막은 브라우저 ID.', href: '/admin/moderation' },
   missing_persons: { group: '실종자', label: '실종자', description: '안전Dream·FBI 공개 자료에서 받아 온 실종자 정보.', href: '/admin/missing' },
   missing_lantern_lightings: { group: '실종자', label: '바람 보내기(등불)', description: '실종자 카드의 ‘바람 보내기’ 기록입니다. 예전 이름이 등불이라 테이블 이름은 그대로입니다. 지금 쓰는 기능입니다.' },
