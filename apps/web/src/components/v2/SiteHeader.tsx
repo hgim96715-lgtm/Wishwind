@@ -1,7 +1,10 @@
 import Image from "next/image";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
 import Link from "@/i18n/Link";
 import { getT } from "@/i18n/server";
 import { LangNudge } from "./LangNudge";
+import { ADMIN_HINT_COOKIE } from "@/lib/admin/session";
 
 /** 머리말 워드마크용 작은 수채 바람개비 (캐릭터는 히어로에만 둠) */
 function PinwheelMark() {
@@ -14,6 +17,12 @@ function PinwheelMark() {
       <circle r="6" className="hv2-mark__cap" />
     </svg>
   );
+}
+
+async function AdminBack() {
+  if ((await cookies()).get(ADMIN_HINT_COOKIE)?.value !== "1") return null;
+  const { t } = await getT();
+  return <a href="/admin" className="hv2-nav__a">{t.nav.adminBack}</a>;
 }
 
 const NAV = [
@@ -41,6 +50,7 @@ export async function SiteHeader() {
         {NAV.map(([href, key]) => (
           <Link key={href} href={href} className="hv2-nav__a">{t.nav[key]}</Link>
         ))}
+        <Suspense fallback={null}><AdminBack /></Suspense>
         <Link href="/me" className="hv2-nav__me" aria-label={en ? "My page" : "마이페이지"}>
           <Image src="/images/brand/baramong-detective.png" alt="" width={64} height={76} />
           <span>MY</span>
