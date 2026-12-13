@@ -69,7 +69,6 @@ async function EngagementReport({ days }: { days: number }) {
         <Metric label="수사 노트 답변" value={p.answers} hint="사건 질문에 남긴 생각" />
         <Metric label="형량 의견" value={p.votes} hint="확정 형량에 대한 투표" />
         <Metric label="사용자 질문" value={p.questions} hint="사건에서 더 궁금한 점" />
-        <Metric label="실종자들의 정원 응원" value={p.clouds} hint="실종자에게 보낸 마음" />
         <Metric label="함께 기억하기" value={p.remembers} hint="기간 내 남아 있는 기록" />
       </div>
 
@@ -143,7 +142,6 @@ async function EngagementReport({ days }: { days: number }) {
             <li><strong className="text-foreground">수사 노트:</strong> UserAnswer / user_answers의 status, question_id, empathy_count. 공개 여부와 공감을 확인합니다.</li>
             <li><strong className="text-foreground">형량 의견:</strong> SentenceVote / sentence_votes의 sentence_id, choice, direction. 형량별 선택과 세부 이유를 확인합니다.</li>
             <li><strong className="text-foreground">사용자 질문:</strong> UserQuestion / user_questions의 case_id, status, curious_count. 사건과 공개 상태, 궁금해요 수를 확인합니다.</li>
-            <li><strong className="text-foreground">정원 응원:</strong> CloudMessage / cloud_messages의 status, category. 공개 상태와 응원 분류를 확인합니다.</li>
             <li><strong className="text-foreground">함께 기억하기:</strong> CaseRemember / case_remembers의 case_slug, created_at. 어느 사건에 기록이 남았는지 확인합니다.</li>
           </ul>
           <p className="mt-3 text-xs text-subtle">모델 이름은 Prisma 기준이며, 슬래시 뒤는 실제 DB 테이블 이름입니다.</p>

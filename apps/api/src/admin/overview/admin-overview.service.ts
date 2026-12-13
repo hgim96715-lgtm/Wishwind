@@ -64,14 +64,6 @@ export class AdminOverviewService {
         lastAt: last.missing,
         enabled: missingOn,
       },
-      {
-        key: 'clouds',
-        name: '보류된 바람개비 다시 검사',
-        schedule: '1시간마다',
-        description: 'AI 검사가 일시적인 오류로 보류한 응원 메시지를 다시 검사해 공개합니다.',
-        lastAt: null,
-        enabled: true,
-      },
     ];
   }
 }

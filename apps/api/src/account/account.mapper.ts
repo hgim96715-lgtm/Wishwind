@@ -42,23 +42,21 @@ export const mapActivity = {
       penalty: x.sentence.penalty,
       case: caseRef(x.sentence.suspect.case),
     })),
-  clouds: (rows: Rows['clouds']) => rows,
   inquiries: (rows: Rows['inquiries']) =>
     rows.map((x) => ({ ...x, body: x.body.length > 120 ? `${x.body.slice(0, 120)}…` : x.body })),
 };
 
 /** 내 기록 응답. 익명 ID(voterId)는 내보내지 않음 */
 export function toMe(user: UserRow, a: Activity) {
-  const [answers, questions, votes, clouds, curious, inquiries] = a.counts;
+  const [answers, questions, votes, curious, inquiries] = a.counts;
   return {
     nickname: accountNickname(user),
     providers: user.accounts.map((x) => x.provider),
     joinedAt: user.createdAt,
-    counts: { answers, questions, votes, clouds, curious, inquiries },
+    counts: { answers, questions, votes, curious, inquiries },
     answers: mapActivity.answers(a.answers),
     questions: mapActivity.questions(a.questions),
     votes: mapActivity.votes(a.votes),
-    clouds: mapActivity.clouds(a.clouds),
     inquiries: mapActivity.inquiries(a.inquiries),
   };
 }

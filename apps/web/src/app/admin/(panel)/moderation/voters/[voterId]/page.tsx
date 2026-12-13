@@ -34,7 +34,6 @@ async function Voter({ voterId }: { voterId: string }) {
   const groups = [
     { type: "answer" as const, posts: v.answers },
     { type: "question" as const, posts: v.questions },
-    { type: "cloud" as const, posts: v.clouds },
   ];
   return (
     <div className="space-y-6">
@@ -98,7 +97,7 @@ async function Voter({ voterId }: { voterId: string }) {
   );
 }
 
-function PostRow({ type, post }: { type: "answer" | "question" | "cloud"; post: VoterPost }) {
+function PostRow({ type, post }: { type: "answer" | "question"; post: VoterPost }) {
   return (
     <li className="rounded-lg border border-line bg-surface p-3">
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted">

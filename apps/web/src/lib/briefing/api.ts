@@ -83,7 +83,7 @@ export interface Briefing {
     curious: { id: string; body: string; curiousCount: number; case: { slug: string; title: string } }[];
     mostAnswered: { id: string; question: string; answers: number; caseSlug: string; caseTitle: string }[];
   };
-  participation: { answers: number; questions: number; votes: number; clouds: number };
+  participation: { answers: number; questions: number; votes: number };
 }
 
 /**

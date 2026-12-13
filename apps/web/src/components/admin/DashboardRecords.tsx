@@ -118,7 +118,7 @@ export async function OverviewCards() {
                 <span className={`text-xs ${j.enabled ? "text-jade-ink" : "text-subtle"}`}>{j.enabled ? j.schedule : "꺼져 있음"}</span>
               </p>
               <p className="mt-0.5 text-sm leading-6 text-muted">{j.description}</p>
-              <p className="mt-0.5 text-xs text-subtle">마지막으로 한 때: {j.lastAt ? kstTime(j.lastAt) : j.key === "clouds" ? "보류된 글이 있을 때만 기록됩니다" : "아직 기록이 없습니다"}</p>
+              <p className="mt-0.5 text-xs text-subtle">마지막으로 한 때: {j.lastAt ? kstTime(j.lastAt) : "아직 기록이 없습니다"}</p>
             </li>
           ))}
         </ol>

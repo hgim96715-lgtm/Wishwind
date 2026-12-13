@@ -144,7 +144,7 @@ function LoggedIn({ me, sp, en }: { me: Me; sp: Awaited<PageProps<"/[locale]/me"
       <section className="me-group" aria-labelledby="me-records">
         <h2 id="me-records" className="me-group__h">{en ? "My records" : "내 기록"}</h2>
         <MyRecords
-          initial={{ answers: me.answers, questions: me.questions, votes: me.votes, clouds: me.clouds, inquiries: me.inquiries }}
+          initial={{ answers: me.answers, questions: me.questions, votes: me.votes, inquiries: me.inquiries }}
           counts={me.counts}
         />
       </section>
@@ -228,7 +228,6 @@ function Counts({ counts, en }: { counts: Me["counts"]; en: boolean }) {
     [en ? "Questions" : "질문", counts.questions],
     [en ? "Me too" : "나도 궁금", counts.curious],
     [en ? "Sentences" : "형량 의견", counts.votes],
-    [en ? "Pinwheels" : "바람개비", counts.clouds],
   ] as const;
   return (
     <dl className="me-counts">

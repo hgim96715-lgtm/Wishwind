@@ -218,7 +218,7 @@ async function Report({ days }: { days: number }) {
   const discoveryVisitors = a.sources.search + a.sources.sns + a.sources.other;
   const directShare = sourceTotal > 0 ? Math.round((a.sources.direct / sourceTotal) * 100) : 0;
   const periodLabel = days === 1 ? "오늘" : `최근 ${days}일`;
-  const participationTotal = p.answers + p.questions + p.votes + p.clouds + p.remembers + p.inquiries + p.feedback;
+  const participationTotal = p.answers + p.questions + p.votes + p.remembers + p.inquiries + p.feedback;
 
   return (
     <div className="space-y-6">

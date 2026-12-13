@@ -44,12 +44,11 @@ export class AdminOverviewRepository {
     return Promise.all([
       this.prisma.userAnswer.count({ where: held }),
       this.prisma.userQuestion.count({ where: held }),
-      this.prisma.cloudMessage.count({ where: held }),
       this.prisma.userAnswer.count({ where: reported }),
       this.prisma.userQuestion.count({ where: reported }),
       this.prisma.blockedVoter.count(),
-    ]).then(([heldAnswers, heldQuestions, heldClouds, reportedAnswers, reportedQuestions, blockedVoters]) => ({
-      held: heldAnswers + heldQuestions + heldClouds,
+    ]).then(([heldAnswers, heldQuestions, reportedAnswers, reportedQuestions, blockedVoters]) => ({
+      held: heldAnswers + heldQuestions,
       reported: reportedAnswers + reportedQuestions,
       blockedVoters,
     }));

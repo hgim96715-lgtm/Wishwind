@@ -24,7 +24,6 @@ const SELECTS = {
     createdAt: true,
     sentence: { select: { penalty: true, suspect: { select: { case: caseSelect } } } },
   },
-  clouds: { id: true, body: true, status: true, createdAt: true },
   inquiries: { id: true, kind: true, status: true, body: true, createdAt: true, reply: true, repliedAt: true },
 } as const;
 
@@ -34,7 +33,6 @@ type ActivityRows = {
   answers: Prisma.UserAnswerGetPayload<{ select: typeof SELECTS.answers }>[];
   questions: Prisma.UserQuestionGetPayload<{ select: typeof SELECTS.questions }>[];
   votes: Prisma.SentenceVoteGetPayload<{ select: typeof SELECTS.votes }>[];
-  clouds: Prisma.CloudMessageGetPayload<{ select: typeof SELECTS.clouds }>[];
   inquiries: Prisma.InquiryGetPayload<{ select: typeof SELECTS.inquiries }>[];
 };
 
@@ -105,7 +103,6 @@ export class AccountRepository {
           SELECT 1 FROM user_content_reports o
           WHERE o.voter_id = ${to}::uuid
             AND (o.answer_id = t.answer_id OR o.question_id = t.question_id))`;
-    await db.cloudMessage.updateMany({ where: { voterId: from }, data: { voterId: to } });
     await db.inquiry.updateMany({ where: { voterId: from }, data: { voterId: to } });
     await db.$executeRaw`
       INSERT INTO blocked_voters (voter_id, reason, created_at)
@@ -116,22 +113,20 @@ export class AccountRepository {
   /** 내 기록: 계정 익명 ID로 남긴 활동 (칸마다 최근 RECENT개 + 전체 개수) */
   async activity(voterId: string) {
     const where = { voterId };
-    const [answers, questions, votes, clouds, inquiries, counts] = await Promise.all([
+    const [answers, questions, votes, inquiries, counts] = await Promise.all([
       this.activityPage(voterId, 'answers'),
       this.activityPage(voterId, 'questions'),
       this.activityPage(voterId, 'votes'),
-      this.activityPage(voterId, 'clouds'),
       this.activityPage(voterId, 'inquiries'),
       Promise.all([
         this.prisma.userAnswer.count({ where }),
         this.prisma.userQuestion.count({ where }),
         this.prisma.sentenceVote.count({ where }),
-        this.prisma.cloudMessage.count({ where }),
         this.prisma.userQuestionCurious.count({ where }),
         this.prisma.inquiry.count({ where }),
       ]),
     ]);
-    return { answers, questions, votes, clouds, inquiries, counts };
+    return { answers, questions, votes, inquiries, counts };
   }
 
   /** 한 칸의 기록을 최신순으로 take개. before가 있으면 그 시각보다 앞선 것만 ('더 불러오기') */
@@ -145,7 +140,6 @@ export class AccountRepository {
       answers: () => this.prisma.userAnswer.findMany({ ...args, select: SELECTS.answers }),
       questions: () => this.prisma.userQuestion.findMany({ ...args, select: SELECTS.questions }),
       votes: () => this.prisma.sentenceVote.findMany({ ...args, select: SELECTS.votes }),
-      clouds: () => this.prisma.cloudMessage.findMany({ ...args, select: SELECTS.clouds }),
       inquiries: () => this.prisma.inquiry.findMany({ ...args, select: SELECTS.inquiries }),
     };
     return run[kind]() as Promise<ActivityRows[K]>;

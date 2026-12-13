@@ -1,7 +1,6 @@
 import { UserContentStatus } from '../../generated/prisma/enums.js';
-import type { AnswerRecord, CloudRecord, QuestionRecord } from './admin-moderation.repository.js';
+import type { AnswerRecord, QuestionRecord } from './admin-moderation.repository.js';
 
-const CLOUD_CONTEXT = '실종자들의 정원 응원 메시지';
 
 /** 관리실 '부적절한 글' 목록의 한 줄. 세 종류의 글을 같은 모양으로 맞춤 */
 export function answerItem(a: AnswerRecord, blocked: Set<string>) {
@@ -38,36 +37,16 @@ export function questionItem(q: QuestionRecord, blocked: Set<string>) {
   };
 }
 
-export function cloudItem(c: CloudRecord, blocked: Set<string>) {
-  return {
-    type: 'cloud' as const,
-    id: c.id,
-    body: c.body,
-    status: c.status,
-    voterId: c.voterId,
-    voterBlocked: blocked.has(c.voterId),
-    reportCount: 0,
-    at: c.createdAt,
-    context: CLOUD_CONTEXT,
-    caseSlug: null,
-    moderations: c.category
-      ? [{ stage: null, verdict: null, category: c.category, reason: null, createdAt: c.createdAt }]
-      : [],
-    reports: [],
-  };
-}
-
 type VoterActivity = [
   { id: string; body: string; status: UserContentStatus; reportCount: number; updatedAt: Date; question: { question: string; case: { title: string } } }[],
   { id: string; body: string; status: UserContentStatus; reportCount: number; updatedAt: Date; case: { title: string } }[],
-  { id: string; body: string; status: UserContentStatus; createdAt: Date }[],
   unknown,
   number,
 ];
 
 /** 한 사람의 활동 요약 + 글 목록 */
-export function toVoterDetail(voterId: string, [answers, questions, clouds, blocked, inquiries]: VoterActivity) {
-  const all = [...answers, ...questions, ...clouds];
+export function toVoterDetail(voterId: string, [answers, questions, blocked, inquiries]: VoterActivity) {
+  const all = [...answers, ...questions];
   const byStatus = Object.fromEntries(
     Object.values(UserContentStatus).map((s) => [s, all.filter((x) => x.status === s).length]),
   );
@@ -95,14 +74,6 @@ export function toVoterDetail(voterId: string, [answers, questions, clouds, bloc
       reportCount: q.reportCount,
       at: q.updatedAt,
       context: q.case.title,
-    })),
-    clouds: clouds.map((c) => ({
-      id: c.id,
-      body: c.body,
-      status: c.status,
-      reportCount: 0,
-      at: c.createdAt,
-      context: CLOUD_CONTEXT,
     })),
   };
 }

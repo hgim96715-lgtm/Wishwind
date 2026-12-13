@@ -42,20 +42,10 @@ export const questionSelect = {
   reports,
 } as const satisfies Prisma.UserQuestionSelect;
 
-export const cloudSelect = {
-  id: true,
-  body: true,
-  status: true,
-  voterId: true,
-  category: true,
-  createdAt: true,
-} as const satisfies Prisma.CloudMessageSelect;
-
 export type AnswerRecord = Prisma.UserAnswerGetPayload<{ select: typeof answerSelect }>;
 export type QuestionRecord = Prisma.UserQuestionGetPayload<{ select: typeof questionSelect }>;
-export type CloudRecord = Prisma.CloudMessageGetPayload<{ select: typeof cloudSelect }>;
 
-/** 상태 필터 → 세 테이블(답변·질문·구름)이 같이 쓰는 where */
+/** 상태 필터 → 두 테이블(답변·질문)이 같이 쓰는 where */
 function statusWhere(filter: ModerationListQuery['filter']) {
   switch (filter) {
     case 'held':
@@ -94,15 +84,6 @@ export class AdminModerationRepository {
     });
   }
 
-  clouds(filter: ModerationListQuery['filter']) {
-    return this.prisma.cloudMessage.findMany({
-      where: statusWhere(filter) as Prisma.CloudMessageWhereInput,
-      orderBy: { createdAt: 'desc' },
-      take: TAKE,
-      select: cloudSelect,
-    });
-  }
-
   async blockedAmong(voterIds: string[]) {
     if (voterIds.length === 0) return new Set<string>();
     const rows = await this.prisma.blockedVoter.findMany({
@@ -118,10 +99,6 @@ export class AdminModerationRepository {
 
   updateQuestion(id: string, data: Prisma.UserQuestionUpdateInput) {
     return this.prisma.userQuestion.update({ where: { id }, data });
-  }
-
-  updateCloud(id: string, data: Prisma.CloudMessageUpdateInput) {
-    return this.prisma.cloudMessage.update({ where: { id }, data });
   }
 
   /** 신고 기각: 신고 기록을 지우고 신고 수를 0으로, 상태는 공개로 (검사 기록에 관리자 판단을 남김) */
@@ -166,11 +143,6 @@ export class AdminModerationRepository {
           case: { select: { title: true, slug: true } },
         },
       }),
-      this.prisma.cloudMessage.findMany({
-        where: { voterId },
-        orderBy: { createdAt: 'desc' },
-        select: { id: true, body: true, status: true, category: true, createdAt: true },
-      }),
       this.prisma.blockedVoter.findUnique({ where: { voterId } }),
       this.prisma.inquiry.count({ where: { voterId } }),
     ]);
@@ -188,7 +160,6 @@ export class AdminModerationRepository {
       }),
       this.prisma.userAnswer.updateMany({ where: visible, data: hidden }),
       this.prisma.userQuestion.updateMany({ where: visible, data: hidden }),
-      this.prisma.cloudMessage.updateMany({ where: visible, data: hidden }),
     ]);
   }
 

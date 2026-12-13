@@ -29,7 +29,6 @@ const TYPES = [
   { key: "all", label: "모든 글" },
   { key: "answer", label: "수사 노트 답변" },
   { key: "question", label: "사용자 질문" },
-  { key: "cloud", label: "실종자들의 정원 응원" },
 ] as const;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
@@ -148,7 +147,7 @@ function ModerationRow({ item }: { item: ModerationItem }) {
         )}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        {item.reportCount > 0 && item.type !== "cloud" && (
+        {item.reportCount > 0 && (
           <ActionForm
             inline
             action={moderate.bind(null, item.type, item.id, "dismiss")}

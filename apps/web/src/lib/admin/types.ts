@@ -101,7 +101,7 @@ export interface ModerationLog {
 }
 
 export interface ModerationItem {
-  type: "answer" | "question" | "cloud";
+  type: "answer" | "question";
   id: string;
   body: string;
   status: ContentStatus;
@@ -131,7 +131,6 @@ export interface VoterDetail {
   summary: { total: number; byStatus: Record<ContentStatus, number>; reports: number };
   answers: VoterPost[];
   questions: VoterPost[];
-  clouds: VoterPost[];
 }
 
 export interface BriefingPost {
@@ -191,7 +190,6 @@ export interface Analytics {
     answers: number;
     questions: number;
     votes: number;
-    clouds: number;
     remembers: number;
     inquiries: number;
     feedback: number;

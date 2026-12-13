@@ -28,14 +28,11 @@ export class BriefingService {
     return { notices, posts, news: news.map(toPublicNews), recentCases: recentCases.map(withClosure), missing, stats, opinions, participation, board };
   }
 
-  /** 사람들의 생각 게시판: 오늘의 질문 + 그 질문에 남긴 수사 노트(질문이 없을 때만 최근 노트) + 실종자들의 정원 응원. 공개(PUBLISHED) 글만 */
+  /** 사람들의 생각 게시판: 오늘의 질문 + 그 질문에 남긴 수사 노트(질문이 없을 때만 최근 노트). 공개(PUBLISHED) 글만 */
   private async notesBoard() {
     const dayNumber = Math.floor((Date.now() + 9 * 3_600_000) / 86_400_000);
     const question = await this.repo.questionOfDay(dayNumber);
-    const [own, cheers] = await Promise.all([
-      question ? this.repo.recentAnswers(question.id, NOTES) : Promise.resolve([]),
-      this.repo.recentCheers(6),
-    ]);
+    const own = question ? await this.repo.recentAnswers(question.id, NOTES) : [];
     // 오늘의 질문이 있으면 그 질문에 남긴 노트만 보여 줌 (어제 질문의 답이 섞이지 않게).
     // 답이 아직 없으면 화면에서 '첫 생각을 남겨 주세요'로 안내함. 질문이 아예 없을 때만 최근 노트를 보여 줌
     const extra = question ? [] : await this.repo.recentAnswers(null, NOTES);
@@ -53,8 +50,6 @@ export class BriefingService {
         ? { id: question.id, question: question.question, caseSlug: question.case.slug, caseTitle: question.case.title }
         : null,
       notes,
-      // 같은 응원 문구가 여러 번 있으면 하나만
-      cheers: cheers.filter((c, i) => cheers.findIndex((x) => x.body === c.body) === i).slice(0, 2),
     };
   }
 

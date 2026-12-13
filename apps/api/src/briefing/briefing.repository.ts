@@ -255,21 +255,11 @@ export class BriefingRepository {
     });
   }
 
-  recentCheers(take: number) {
-    return this.prisma.cloudMessage.findMany({
-      where: publishedContent,
-      orderBy: { createdAt: 'desc' },
-      take,
-      select: { id: true, body: true, createdAt: true },
-    });
-  }
-
   participationCounts() {
     return Promise.all([
       this.prisma.userAnswer.count({ where: publishedContent }),
       this.prisma.userQuestion.count({ where: publishedContent }),
       this.prisma.sentenceVote.count(),
-      this.prisma.cloudMessage.count({ where: publishedContent }),
-    ]).then(([answers, questions, votes, clouds]) => ({ answers, questions, votes, clouds }));
+    ]).then(([answers, questions, votes]) => ({ answers, questions, votes }));
   }
 }

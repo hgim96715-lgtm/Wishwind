@@ -15,7 +15,7 @@ export interface Me {
   nickname: string;
   providers: ("NAVER" | "GOOGLE" | "APPLE")[];
   joinedAt: string;
-  counts: { answers: number; questions: number; votes: number; clouds: number; curious: number; inquiries: number };
+  counts: { answers: number; questions: number; votes: number; curious: number; inquiries: number };
   answers: { id: string; body: string; status: ContentStatus; createdAt: string; question: string; case: CaseRef }[];
   questions: { id: string; body: string; status: ContentStatus; curiousCount: number; createdAt: string; case: CaseRef }[];
   votes: {
@@ -26,7 +26,6 @@ export interface Me {
     penalty: string | null;
     case: CaseRef;
   }[];
-  clouds: { id: string; body: string; status: ContentStatus; createdAt: string }[];
   inquiries: {
     id: string;
     kind: "QUESTION" | "CORRECTION" | "FEEDBACK" | "REMOVAL";
@@ -40,4 +39,4 @@ export interface Me {
 }
 
 /** 나의 기록 칸 이름 ('더 불러오기'에 씀) */
-export type ActivityKind = "answers" | "questions" | "votes" | "clouds" | "inquiries";
+export type ActivityKind = "answers" | "questions" | "votes" | "inquiries";
