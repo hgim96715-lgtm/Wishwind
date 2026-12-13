@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  LuCalendarDays, LuChartColumn, LuClapperboard, LuClipboardList, LuExternalLink, LuFolderSearch, LuInbox,
+  LuCalendarDays, LuChartColumn, LuDatabase, LuClapperboard, LuClipboardList, LuExternalLink, LuFolderSearch, LuInbox,
   LuLayoutDashboard, LuLogOut, LuMenu, LuMessageSquareHeart, LuNewspaper, LuShieldAlert, LuShieldCheck,
   LuSparkles, LuUserRoundSearch, LuUsers, LuX,
 } from "react-icons/lu";
@@ -37,6 +37,9 @@ export const ADMIN_GROUPS = [
     { href: "/admin/feedback", label: "의견", icon: LuMessageSquareHeart },
     { href: "/admin/moderation", label: "부적절한 글", icon: LuShieldAlert },
     { href: "/admin/users", label: "사용자 관리", icon: LuUsers },
+  ] },
+  { title: "DB 관리실", links: [
+    { href: "/admin/database", label: "DB 목록·변경 기록", icon: LuDatabase },
   ] },
   { title: "규정집", links: [
     { href: "/admin/privacy", label: "개인정보 처리방침", icon: LuShieldCheck },

@@ -28,6 +28,7 @@ import { AdminModerationService } from './moderation/admin-moderation.service.js
 import { AdminOverviewController } from './overview/admin-overview.controller.js';
 import { AdminOverviewRepository } from './overview/admin-overview.repository.js';
 import { AdminOverviewService } from './overview/admin-overview.service.js';
+import { AdminDatabaseController } from './database/admin-database.controller.js';
 import { ReelStorageModule } from '../storage/reel-storage.module.js';
 
 /**
@@ -36,7 +37,7 @@ import { ReelStorageModule } from '../storage/reel-storage.module.js';
  */
 @Module({
   imports: [ReelStorageModule],
-  controllers: [AdminLoginAttemptsController, GrowthController, AdminUsersController, AdminMissingController, AdminAuthController, AdminOverviewController, AdminCasesController, AdminModerationController, AdminInstagramController, YoutubeController, PrivacyPolicyController, AdminPrivacyPolicyController],
+  controllers: [AdminDatabaseController, AdminLoginAttemptsController, GrowthController, AdminUsersController, AdminMissingController, AdminAuthController, AdminOverviewController, AdminCasesController, AdminModerationController, AdminInstagramController, YoutubeController, PrivacyPolicyController, AdminPrivacyPolicyController],
   providers: [
     AdminLoginLimitRepository,
     AdminLoginAttemptsRepository,
