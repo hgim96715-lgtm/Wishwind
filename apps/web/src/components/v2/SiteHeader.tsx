@@ -19,10 +19,10 @@ function PinwheelMark() {
   );
 }
 
-async function AdminBack() {
+export async function AdminBack({ className = "hv2-nav__a" }: { className?: string }) {
   if ((await cookies()).get(ADMIN_HINT_COOKIE)?.value !== "1") return null;
   const { t } = await getT();
-  return <a href="/admin" className="hv2-nav__a">{t.nav.adminBack}</a>;
+  return <a href="/admin" className={className}>{t.nav.adminBack}</a>;
 }
 
 const NAV = [

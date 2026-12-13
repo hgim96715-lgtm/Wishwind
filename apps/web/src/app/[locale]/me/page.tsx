@@ -15,6 +15,7 @@ import { NicknameForm } from "./NicknameForm";
 import { WithdrawButton } from "./WithdrawButton";
 import type { Me } from "@/lib/account/types";
 import { getT } from "@/i18n/server";
+import { AdminBack } from "@/components/v2/SiteHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getT();
@@ -42,6 +43,9 @@ export default async function MePage({ searchParams }: PageProps<"/[locale]/me">
   return (
     <PageShell room="me">
       <div className="me">
+        <Suspense fallback={null}>
+          <AdminBack className="mb-4 inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:text-foreground" />
+        </Suspense>
         <Suspense fallback={<div className="sk-panel" style={{ height: "10rem" }} aria-hidden><span className="sk-line" style={{ width: "40%" }} /></div>}>
           <MyPage searchParams={searchParams} en={en} />
         </Suspense>
