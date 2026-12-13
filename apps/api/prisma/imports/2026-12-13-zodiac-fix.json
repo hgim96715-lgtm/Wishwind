@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "slug": "zodiac-killer",
+      "content": {
+        "title": "조디악 킬러 사건",
+        "summary": "암호문을 보내며 경찰과 언론을 조롱한 미국 캘리포니아의 연쇄살인범",
+        "overview": "## 베니시아의 첫 사건\n1968년 12월 20일 밤, 샌프란시스코 북동쪽 베니시아의 레이크 허먼 로드에 차 한 대가 서 있었습니다. 안에는 열여섯 살의 베티 루 젠슨과 열일곱 살의 데이비드 패러데이가 있었습니다. 두 사람은 총격을 받고 숨졌고, 이것이 훗날 '조디악'으로 불리는 연쇄살인범의 첫 범행으로 알려져 있습니다. 그때는 아직 아무도 이 사건이 어떤 이야기의 시작인지 알지 못했습니다.\n\n## 발레호 공원\n이듬해 7월 4일 밤에서 5일 새벽 사이에는 발레호 블루 록 스프링스 공원의 주차장에서 스물두 살의 달린 페린과 열아홉 살의 마이클 마조가 총격을 당했습니다. 페린은 숨졌고 마조는 살아남았습니다. 한 달이 채 지나지 않은 7월 31일 발송된 편지가 다음 날인 8월 1일 샌프란시스코 〈크로니클〉, 〈이그재미너〉, 발레호 〈타임스-헤럴드〉 세 신문사에 거의 같은 내용으로 도착했습니다. 편지는 앞선 두 사건이 자신의 소행이라고 주장하면서, 408개의 기호로 이루어진 암호문의 조각들을 함께 동봉하고 있었습니다. 암호문은 8월 초 평범한 부부 도널드 하든과 베티 하든이 풀어냈습니다. 그러나 해독문은 편지에서 약속한 것과 달리 범인의 신원을 밝히지 않았고 경찰을 조롱하는 내용뿐이었습니다.\n\n## 베리에사 호수\n9월 27일에는 나파 카운티 베리에사 호수 가에서 스물두 살의 세실리아 셰퍼드와 스무 살의 브라이언 하트널이 칼에 찔렸습니다. 셰퍼드는 숨졌고 하트널은 살아남았습니다. 10월 11일에는 샌프란시스코 프레시디오 하이츠에서 택시 기사 폴 스타인이 총격으로 숨졌습니다. 범인은 이 사건의 현장에서 스타인의 셔츠 조각을 가져갔고, 이후 신문사에 보낸 편지에 그 조각을 동봉했습니다. 이 때문에 편지가 진짜일 것이라는 믿음이 더욱 굳어졌습니다.\n\n## 암호문\n11월 8일, 340개의 기호로 이루어진 새 암호문이 〈크로니클〉로 발송되었고 12일 무렵 지면에 공개되었습니다. 기호는 가로 17칸, 세로 20줄의 표 모양으로 적혀 있었습니다. 한 글자가 여러 기호로 바뀌어 있는 데다 기호의 순서까지 뒤섞여 있어서, 이 암호문은 반세기 넘게 아무도 풀지 못했습니다.\n\n2020년 12월 5일 미국의 데이비드 오랜착, 호주의 샘 블레이크, 벨기에의 야를 판 에이커 세 사람이 해독안을 연방수사국에 보냈습니다. 이들은 표를 네 구역으로 나누고 아래로 한 칸, 오른쪽으로 두 칸씩 건너뛰며 읽는 규칙을 찾아냈고, 연방수사국도 이 풀이를 독립적으로 확인했습니다. 12월 11일 공개된 해독문에서 조디악은 경찰을 조롱하며 쫓고 쫓기는 일이 즐겁다고 말했습니다. TV 프로그램에 나온 사람은 자신이 아니라고 부인했고, 가스실이 두렵지 않다고 했습니다. 죽으면 천국에서 노예들을 거느리게 될 것이라는 주장도 담겨 있었습니다. 그러나 이름이나 신원을 짐작하게 하는 말은 없었습니다.\n\n1974년 1월의 편지에서 조디악은 피해자가 37명이라고 주장했지만, 경찰이 확인한 사망은 5명입니다.\n\n## 수없이 많은 용의자\n수사는 수없이 많은 이름을 지나갔습니다. 경찰이 공식적으로 용의자로 지목했던 인물은 전직 초등학교 교사 아서 리 앨런 한 사람이었고, 그는 1992년에 숨졌으며 끝까지 범행을 부인했습니다. 수사관 데이브 토스키는 훗날 앨런에 대한 증거가 오히려 부정적으로 드러났다고 말했습니다. 연방수사국과 캘리포니아 법무부, 나파와 솔라노 카운티 보안관실은 지금도 이 사건을 열어 두고 있습니다.",
+        "victimCountNote": "7명 중 5명 사망, 2명 생존",
+        "country": "US",
+        "category": "MURDER",
+        "status": "UNSOLVED",
+        "location": "미국 캘리포니아주 베이 에어리어",
+        "occurredAt": "1968-12-20",
+        "occurredAtPrecision": "DAY",
+        "timeline": [
+          {
+            "occurredAt": "1968-12-20",
+            "occurredAtPrecision": "DAY",
+            "title": "레이크 허먼 로드 사건",
+            "description": "베니시아의 레이크 허먼 로드에서 차 안에 있던 베티 루 젠슨(16)과 데이비드 패러데이(17)가 총격을 받고 숨졌습니다."
+          },
+          {
+            "occurredAt": "1969-07-04",
+            "occurredAtPrecision": "DAY",
+            "title": "블루 록 스프링스 사건",
+            "description": "발레호의 공원 주차장에서 달린 페린(22)과 마이클 마조(19)가 총격을 당했습니다. 페린은 숨졌고 마조는 살아남았습니다."
+          },
+          {
+            "occurredAt": "1969-07-31",
+            "occurredAtPrecision": "DAY",
+            "title": "신문사 세 곳으로 편지와 암호문 발송",
+            "description": "7월 31일 소인이 찍힌 거의 같은 내용의 편지가 〈크로니클〉, 〈이그재미너〉, 발레호 〈타임스-헤럴드〉로 발송되었습니다. 편지마다 408개 기호 암호문의 3분의 1이 동봉되어 있었습니다."
+          },
+          {
+            "occurredAt": "1969-08-01",
+            "occurredAtPrecision": "DAY",
+            "title": "편지와 암호문 도착",
+            "description": "발송된 편지가 다음 날인 8월 1일 세 신문사에 도착했습니다."
+          },
+          {
+            "occurredAt": "1969-08-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "408자 암호문 해독",
+            "description": "8월 초 평범한 부부 도널드와 베티 하든이 408개 기호 암호문을 풀어냈고, 풀이는 8월 8일 〈크로니클〉에 전달되었습니다. 해독문에는 범인의 신원이 담겨 있지 않았습니다."
+          },
+          {
+            "occurredAt": "1969-09-27",
+            "occurredAtPrecision": "DAY",
+            "title": "베리에사 호수 사건",
+            "description": "나파 카운티 호숫가에서 세실리아 셰퍼드(22)와 브라이언 하트널(20)이 칼에 찔렸습니다. 셰퍼드는 숨졌고 하트널은 살아남았습니다."
+          },
+          {
+            "occurredAt": "1969-10-11",
+            "occurredAtPrecision": "DAY",
+            "title": "샌프란시스코 택시 기사 폴 스타인 피살",
+            "description": "프레시디오 하이츠에서 택시 기사 폴 스타인(29)이 총격으로 숨졌습니다. 범인은 이후 편지에 스타인의 셔츠 조각을 동봉했습니다."
+          },
+          {
+            "occurredAt": "1969-11-08",
+            "occurredAtPrecision": "DAY",
+            "title": "340자 암호문 발송",
+            "description": "11월 8일 340개 기호로 이루어진 새 암호문이 〈크로니클〉로 발송되었고, 12일 무렵 지면에 공개되었습니다. 기호는 가로 17칸, 세로 20줄로 적혀 있었습니다."
+          },
+          {
+            "occurredAt": "1974-01-01",
+            "occurredAtPrecision": "MONTH",
+            "title": "조디악이 피해자 37명을 주장",
+            "description": "편지에서 피해자가 37명이라고 주장했지만 경찰이 확인한 사망은 5명입니다."
+          },
+          {
+            "occurredAt": "2020-12-05",
+            "occurredAtPrecision": "DAY",
+            "title": "340자 암호문 해독",
+            "description": "데이비드 오랜착, 샘 블레이크, 야를 판 에이커가 51년 만에 암호문을 풀어 연방수사국에 보냈습니다. 연방수사국이 풀이를 확인했고 12월 11일 공개되었지만, 해독문에는 범인의 이름이 없었습니다."
+          }
+        ],
+        "victims": [
+          {
+            "name": "베티 루 젠슨",
+            "age": 16,
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1968년 12월 20일 베니시아에서 숨졌습니다."
+          },
+          {
+            "name": "데이비드 패러데이",
+            "age": 17,
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "1968년 12월 20일 베니시아에서 숨졌습니다."
+          },
+          {
+            "name": "달린 페린",
+            "age": 22,
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1969년 7월 발레호에서 숨졌습니다."
+          },
+          {
+            "name": "마이클 마조",
+            "age": 19,
+            "gender": "MALE",
+            "status": "INJURED",
+            "description": "총격을 당했지만 살아남았습니다."
+          },
+          {
+            "name": "세실리아 셰퍼드",
+            "age": 22,
+            "gender": "FEMALE",
+            "status": "DECEASED",
+            "description": "1969년 9월 27일 베리에사 호수에서 숨졌습니다."
+          },
+          {
+            "name": "브라이언 하트널",
+            "age": 20,
+            "gender": "MALE",
+            "status": "INJURED",
+            "description": "칼에 찔렸지만 살아남았습니다."
+          },
+          {
+            "name": "폴 스타인",
+            "age": 29,
+            "gender": "MALE",
+            "status": "DECEASED",
+            "description": "1969년 10월 11일 샌프란시스코에서 숨진 택시 기사입니다."
+          }
+        ],
+        "suspects": [
+          {
+            "alias": "조디악 (신원 미상)",
+            "status": "AT_LARGE",
+            "charges": "연쇄살인",
+            "description": "편지에서 스스로를 '조디악'이라 칭했습니다. 생존자 증언과 몽타주가 남아 있습니다."
+          }
+        ],
+        "questions": [
+          {
+            "question": "조디악의 정체는 누구일까요?"
+          },
+          {
+            "question": "해독된 암호문에서 풀리지 않은 것은 무엇일까요?"
+          }
+        ],
+        "circumstances": [
+          {
+            "title": "범행 직후 언론사로 보낸 편지",
+            "description": "범인만 알 수 있는 내용이 담겨 있어 편지가 진짜임을 뒷받침했습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Zodiac_Killer",
+          "title": "Zodiac Killer",
+          "publisher": "Wikipedia",
+          "type": "OTHER",
+          "accessedAt": "2026-12-11"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2403.17350",
+          "title": "The Solution of the Zodiac Killer's 340-Character Cipher",
+          "publisher": "arXiv (Oranchak, Blake 외)",
+          "type": "OTHER",
+          "publishedAt": "2024-03-26",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "url": "https://www.theregister.com/2020/12/12/zodiac_killers_cipher_solved/",
+          "title": "FBI confirms Zodiac Killer's 340 cipher solved by trio of amateur math and software codebreakers",
+          "publisher": "The Register",
+          "type": "NEWS",
+          "publishedAt": "2020-12-12",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "url": "https://www.aetv.com/real-crime/zodiac-killer-messages",
+          "title": "Zodiac Killer messages",
+          "publisher": "A&E",
+          "type": "NEWS",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "url": "https://www.history.com/articles/the-zodiac-killer-a-timeline",
+          "title": "The Zodiac Killer: A Timeline",
+          "publisher": "HISTORY",
+          "type": "NEWS",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "url": "https://www.oxygen.com/index%2ephp/crime-news/the-zodiac-killer-letters-ciphers-solved",
+          "title": "How the Zodiac Killer Taunted Investigators with Letters and Ciphers",
+          "publisher": "Oxygen",
+          "type": "NEWS",
+          "accessedAt": "2026-12-13"
+        }
+      ]
+    }
+  ]
+}
