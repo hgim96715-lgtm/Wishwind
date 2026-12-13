@@ -27,6 +27,7 @@ async function Body() {
   return <div className="space-y-6">
     <Card>
       <p className="text-sm">데이터베이스 <b>{d.database.name}</b> · PostgreSQL {d.database.version} · 전체 {size(d.database.bytes)} · 테이블 {d.tables.length}개</p>
+      <p className="mt-1 text-xs text-muted">운영 DB는 Railway에서 관리합니다. 백업·용량·접속 정보는 Railway 대시보드에서 확인하세요.</p>
       <p className="mt-1 text-xs text-muted">건수는 지금 센 실제 값입니다. 새로고침하면 다시 셉니다.</p>
       {failed.length > 0 && <p className="mt-3 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">끝나지 않은 마이그레이션이 있습니다: {failed.map((m) => m.name).join(", ")}</p>}
       {d.missingFromCatalog.length > 0 && <p className="mt-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">설명이 없는 새 테이블: {d.missingFromCatalog.join(", ")}. <code>database-catalog.ts</code>에 적어 두면 여기에 설명이 나옵니다.</p>}
