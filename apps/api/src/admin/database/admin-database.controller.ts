@@ -29,6 +29,7 @@ export class AdminDatabaseController {
             label: meta?.label ?? t.name,
             description: meta?.description ?? '설명이 아직 없습니다. database-catalog.ts에 적어 주세요.',
             href: meta?.href ?? null,
+            retired: meta?.retired ?? false,
             rows: r?.n ?? 0,
             bytes: Number(t.size),
           };

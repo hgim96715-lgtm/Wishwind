@@ -6,7 +6,7 @@ import { AdminApiError, adminGet } from "@/lib/admin/session";
 
 export const metadata: Metadata = { title: "DB 관리실" };
 
-type Table = { name: string; group: string; label: string; description: string; href: string | null; rows: number; bytes: number };
+type Table = { name: string; group: string; label: string; description: string; href: string | null; retired: boolean; rows: number; bytes: number };
 type Migration = { name: string; finishedAt: string | null; startedAt: string };
 type Data = { database: { name: string; bytes: number; version: string }; tables: Table[]; missingFromCatalog: string[]; migrations: Migration[] };
 
@@ -42,7 +42,7 @@ async function Body() {
           <ul className="divide-y divide-line">
             {rows.map((t) => <li key={t.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
               <div className="min-w-0 flex-1 basis-64">
-                <p className="text-sm font-semibold">{t.label} <code className="ml-1 text-xs font-normal text-subtle">{t.name}</code></p>
+                <p className="text-sm font-semibold">{t.label}{t.retired && <span className="ml-2 rounded border border-line px-1.5 py-0.5 text-[11px] font-normal text-subtle">지금은 안 씀</span>} <code className="ml-1 text-xs font-normal text-subtle">{t.name}</code></p>
                 <p className="mt-0.5 text-xs leading-5 text-muted">{t.description}</p>
               </div>
               <div className="flex items-baseline gap-4 text-sm tabular-nums">
