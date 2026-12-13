@@ -144,6 +144,7 @@
 
 /* ── 사건이 바꾼 것들: 바람의 연대기 ── */
 .pv2-search-input { box-shadow: var(--shadow-1); background: var(--card); }
+.pv2-search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
 .pv2-chron { position: relative; margin-top: 2.25rem; padding-left: 1.6rem; }
 .pv2-chron::before { content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0; width: 2px; background-image: linear-gradient(to bottom, color-mix(in oklab, var(--terra) 70%, transparent) 50%, transparent 50%); background-size: 2px 12px; opacity: 0.6; animation: pv2-flow 1.4s linear infinite; }
 @media (min-width: 768px) { .pv2-chron { padding-left: 0; } .pv2-chron::before { left: 8.2rem; } }

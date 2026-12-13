@@ -4,7 +4,7 @@ import { LinkArrow } from "@/components/common/LinkArrow";
 
 import Link from "@/i18n/Link";
 import { useEffect, useMemo, useState } from "react";
-import { LuCalendarHeart, LuChevronDown, LuGavel, LuLandmark, LuSearch } from "react-icons/lu";
+import { LuCalendarHeart, LuChevronDown, LuGavel, LuLandmark, LuSearch, LuX } from "react-icons/lu";
 import { RelatedDescription } from "@/components/cases/RelatedDescription";
 import { CHANGE_KIND_LABEL, CHANGE_KIND_LABEL_EN, observedLabel } from "@/lib/cases/change-labels";
 import { caseLabels } from "@/lib/cases/labels";
@@ -64,7 +64,8 @@ export function ChangesExplorer({ items, initialCaseSlug, focusId }: { items: Ca
         <label htmlFor="change-search" className="sr-only">{en ? "Search changes" : "관심 있는 변화를 찾아보세요"}</label>
         <div className="relative lg:w-72 lg:shrink-0">
           <LuSearch aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
-          <input id="change-search" type="search" value={query} onChange={(event) => { setQuery(event.target.value); setVisible(PAGE_SIZE); }} placeholder={en ? "Search by case, law or country" : "사건, 법, 나라 이름으로 검색"} className="pv2-search-input h-12 w-full rounded-full border border-line bg-surface pl-10 pr-3 text-[0.9375rem] text-foreground outline-none focus:border-foreground/40" />
+          <input id="change-search" type="search" value={query} onChange={(event) => { setQuery(event.target.value); setVisible(PAGE_SIZE); }} placeholder={en ? "Search by case, law, country or year" : "사건, 법, 나라, 연도로 검색"} className="pv2-search-input h-12 w-full rounded-full border border-line bg-surface pl-10 pr-10 text-[0.9375rem] text-foreground outline-none focus:border-foreground/40" />
+          {query && <button type="button" aria-label={en ? "Clear search" : "검색어 지우기"} onClick={() => { setQuery(""); setVisible(PAGE_SIZE); }} className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-foreground"><LuX aria-hidden className="size-4" /></button>}
         </div>
         <div className="pv2-jump lg:order-first" role="group" aria-label={en ? "Type of change" : "변화 유형 선택"}>
           {FILTERS.map((filter) => (
