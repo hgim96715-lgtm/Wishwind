@@ -477,7 +477,7 @@ html:has(.hv2) body { background: transparent; }
 .hv2-help { margin-top: 3.5rem; border-radius: 1.5rem; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-1); padding: 1.3rem; display: grid; gap: 1rem; }
 @media (min-width: 768px) { .hv2-help { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; padding: 1.5rem 1.8rem; } }
 .hv2-help__calls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
-.hv2-call { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.1rem 0.45rem; min-height: 3rem; padding: 0.3rem 0.5rem; border-radius: 10px; border: 1px solid color-mix(in oklab, var(--c) 35%, var(--hair)); background: color-mix(in oklab, var(--c) 8%, transparent); transition: transform .45s var(--spring); }
+.hv2-call { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; min-height: 3rem; padding: 0.3rem 0.5rem; border-radius: 10px; border: 1px solid color-mix(in oklab, var(--c) 35%, var(--hair)); background: color-mix(in oklab, var(--c) 8%, transparent); transition: transform .45s var(--spring); }
 .hv2-call:active { transform: scale(0.95); }
 .hv2-call b { font-family: var(--serif-en); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c); }
 :root[data-theme="dark"] .hv2-call b { color: color-mix(in oklab, var(--c) 55%, #fff); }
