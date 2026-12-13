@@ -69,7 +69,7 @@ export async function CaseFiltersForm({ filters }: { filters: CaseFilters }) {
           ))}
         </Select>
         <Select name="status" label={c$.status} allLabel={c$.allOf(c$.status)} value={filters.status}>
-          {(Object.keys(L.stamp) as CaseStampKey[]).filter((s) => s !== "IN_PROGRESS" && s !== "ON_TRIAL").map((s) => (
+          {(Object.keys(L.stamp) as CaseStampKey[]).map((s) => (
             <option key={s} value={s}>
               {L.stamp[s].label}
             </option>

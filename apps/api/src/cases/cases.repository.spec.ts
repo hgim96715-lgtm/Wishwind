@@ -23,20 +23,12 @@ describe('case search visibility and parameter binding', () => {
     expect(query.values).toContain('CLEARED');
   });
 
-  it('excludes ongoing cases even when requested explicitly', async () => {
+  it('includes published ongoing and on-trial cases', async () => {
     const { db, repo } = setup();
     await repo.findPage({ status: 'IN_PROGRESS', take: 20 }, false);
-    expect(db.case.findMany.mock.calls[0][0].where).toMatchObject({
-      isPublished: true, status: 'IN_PROGRESS', AND: [{ status: { notIn: ['IN_PROGRESS', 'ON_TRIAL'] } }],
-    });
-  });
-
-  it('excludes cases still on trial from public results', async () => {
-    const { db, repo } = setup();
+    expect(db.case.findMany.mock.calls[0][0].where).toMatchObject({ isPublished: true, status: 'IN_PROGRESS' });
     await repo.findPage({ status: 'ON_TRIAL', take: 20 }, false);
-    expect(db.case.findMany.mock.calls[0][0].where).toMatchObject({
-      status: 'ON_TRIAL', AND: [{ status: { notIn: ['IN_PROGRESS', 'ON_TRIAL'] } }],
-    });
+    expect(db.case.findMany.mock.calls[1][0].where).toMatchObject({ isPublished: true, status: 'ON_TRIAL' });
   });
 
   it('binds punctuation as literal search text instead of SQL or wildcard syntax', async () => {
