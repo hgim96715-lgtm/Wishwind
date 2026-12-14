@@ -22,7 +22,7 @@
 .bm-close { width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; color: var(--ink); opacity: 0.7; }
 .bm-close:hover { opacity: 1; background: color-mix(in oklab, var(--ink) 8%, transparent); }
 
-.bm-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.bm-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1rem 1.5rem; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.25rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.25rem), transparent); display: flex; flex-direction: column; gap: 0.75rem; }
 .bm-me { align-self: flex-end; max-width: 80%; padding: 0.6rem 0.9rem; border-radius: 1.1rem 1.1rem 0.3rem 1.1rem; background: var(--accent); color: var(--card-solid); font-size: 0.94rem; line-height: 1.5; word-break: keep-all; }
 .bm-bara { align-self: flex-start; max-width: 92%; display: flex; flex-direction: column; gap: 0.5rem; animation: bm-in .45s var(--spring); }
 .bm-bara__text { padding: 0.75rem 0.95rem; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; background: color-mix(in oklab, var(--ink) 6%, var(--card-solid)); border: 1px solid var(--hair); font-family: var(--serif-ko); font-size: 0.98rem; line-height: 1.65; word-break: keep-all; }
@@ -40,7 +40,7 @@
 @keyframes bm-dot { 0%, 100% { opacity: .3; transform: none; } 50% { opacity: 1; transform: translateY(-3px); } }
 @keyframes bm-in { from { opacity: 0; transform: translateY(6px); } }
 
-.bm-chips { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0 1rem 0.6rem; scrollbar-width: none; }
+.bm-chips { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.4rem 1rem 0.7rem; scrollbar-width: none; }
 .bm-chips button { flex: none; padding: 0.42rem 0.8rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--hair)); color: var(--ink); font-size: 0.82rem; background: transparent; transition: background .25s; }
 .bm-chips button:hover { background: color-mix(in oklab, var(--accent) 14%, transparent); }
 .bm-form { display: flex; gap: 0.5rem; padding: 0.3rem 0.8rem 0.4rem; }
