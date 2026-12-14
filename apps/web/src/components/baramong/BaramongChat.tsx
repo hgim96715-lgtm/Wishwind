@@ -103,13 +103,13 @@ export function BaramongChat() {
             <div key={m.id} className="bm-bara">
               <p className="bm-bara__text">{m.text}</p>
               {m.reply?.cards?.map((c) => (
-                <Link key={c.slug} href={`/cases?file=${encodeURIComponent(c.slug)}`} className="bm-card">
+                <Link key={c.slug} href={`/cases?file=${encodeURIComponent(c.slug)}`} className="bm-card" onClick={() => setOpen(false)}>
                   <span className="bm-card__top"><span className="bm-card__meta">{c.meta}</span><span className="bm-card__stamp" style={{ color: c.stamp.color, borderColor: c.stamp.color }}>{c.stamp.label}</span></span>
                   <strong>{c.title}</strong>
                   <span className="bm-card__sum">{c.summary}</span>
                 </Link>
               ))}
-              {m.reply?.link && <Link href={m.reply.link.href} className="bm-go">{m.reply.link.label} <LuArrowRight aria-hidden /></Link>}
+              {m.reply?.link && <Link href={m.reply.link.href} className="bm-go" onClick={() => setOpen(false)}>{m.reply.link.label} <LuArrowRight aria-hidden /></Link>}
             </div>
           ))}
           {busy && <p className="bm-typing" aria-label={en ? "Baramong is looking" : "바라몽이 찾는 중"}><i /><i /><i /></p>}
