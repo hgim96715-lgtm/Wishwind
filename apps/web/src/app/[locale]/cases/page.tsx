@@ -12,9 +12,23 @@ import { PageHero, PageShell } from "@/components/v2/PageShell";
 import { hasActiveFilters, parseCaseFilters } from "@/lib/cases/filters";
 import { getCase } from "@/lib/cases/api";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ searchParams }: PageProps<"/[locale]/cases">): Promise<Metadata> {
   const { t, locale } = await getT();
-  return pageMeta(locale, "/cases", { title: t.rooms.cases.title, description: t.rooms.cases.meta });
+  const meta = pageMeta(locale, "/cases", { title: t.rooms.cases.title, description: t.rooms.cases.meta });
+  const sp = await searchParams;
+  const file = Array.isArray(sp.file) ? sp.file[0] : sp.file;
+  // 서류철을 연 주소(?file=)는 그 사건의 정식 주소를 대표 주소로 알림
+  if (file && /^[^/?#\\]{1,200}$/.test(file)) {
+    const path = `/cases/${encodeURIComponent(file)}`;
+    return {
+      ...meta,
+      alternates: {
+        canonical: localizePath(path, locale),
+        languages: { ko: localizePath(path, "ko"), en: localizePath(path, "en"), "x-default": localizePath(path, "ko") },
+      },
+    };
+  }
+  return meta;
 }
 
 /**
