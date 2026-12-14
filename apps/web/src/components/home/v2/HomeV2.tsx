@@ -28,7 +28,7 @@ async function HomeBody() {
           <Wish lang={lang} />
           <Rooms lang={lang} recent={data.recent} missing={data.stats.missing} changes={data.changes} briefing={data.briefing} />
           <Drawers drawers={data.drawers} counts={data.drawerCounts} lang={lang} />
-          <Gallery reels={data.reels} total={data.stats.videos} lang={lang} />
+          <div className="hv2-reels-slot"><Gallery reels={data.reels} total={data.stats.videos} lang={lang} /></div>
           <StoriesAndHelp stories={data.stories} lang={lang} />
         </div>
       </div>
