@@ -44,7 +44,7 @@ export default async function CasesPage({ searchParams }: PageProps<"/[locale]/c
   const { t, locale } = await getT();
   const frame = (filters: ReturnType<typeof parseCaseFilters>, body: React.ReactNode) => (
     <PageShell room="cases">
-      <PageHero room="cases" eyebrow="Case Archive" title={t.rooms.cases.title} lede={t.rooms.cases.description} character="cases" />
+      <PageHero room="cases" eyebrow="Case Archive" title={t.rooms.cases.title} lede={t.rooms.cases.description} character="cases" loading />
       <section className="pv2-search relative z-10">
         <CaseFiltersForm filters={filters} />
       </section>

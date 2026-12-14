@@ -45,6 +45,7 @@ export function PageHero({
   character,
   children,
   facts,
+  loading,
 }: {
   room: Room;
   eyebrow: string;
@@ -54,13 +55,14 @@ export function PageHero({
   character: string;
   children?: React.ReactNode;
   facts?: React.ReactNode;
+  loading?: boolean;
 }) {
   const [c, f] = ROOM_COLOR[room];
   return (
     <section className="pv2-hero" style={{ "--room": c, "--room-2": f } as React.CSSProperties}>
       <div className="pv2-hero__copy">
         <p className="hv2-eyebrow">{eyebrow}</p>
-        <h1 className="pv2-title">{title}</h1>
+        {loading ? <p className="pv2-title">{title}</p> : <h1 className="pv2-title">{title}</h1>}
         <p className="pv2-lede">{lede}</p>
         {children}
       </div>
