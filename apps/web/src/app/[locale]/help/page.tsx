@@ -143,7 +143,7 @@ export default async function HelpPage() {
         </div>
       )}
 
-      <nav aria-label={en ? "Jump to a situation" : "상황 바로가기"} className="pv2-jump mt-8">
+      <nav aria-label={en ? "Jump to a situation" : "상황 바로가기"} className="pv2-jump !mt-10">
         {SITUATIONS.map((s) => (
           <a
             key={s.key}
