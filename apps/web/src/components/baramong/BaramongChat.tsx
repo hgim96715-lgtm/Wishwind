@@ -92,7 +92,7 @@ export function BaramongChat() {
           <Image src="/images/baramong-chat.webp" alt="" width={96} height={96} className="bm-head__face" />
           <div className="bm-head__t">
             <strong>{en ? "Baramong" : "바라몽"}</strong>
-            <span>{en ? "Keeper of the records" : "기록을 지키는 탐정"}</span>
+            <span>{en ? "Friend of the records" : "기록을 지키는 친구"}</span>
           </div>
           <button type="button" className="bm-close" onClick={() => setOpen(false)} aria-label={en ? "Close" : "닫기"}><LuX aria-hidden /></button>
         </header>
