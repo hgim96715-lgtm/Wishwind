@@ -88,10 +88,11 @@ export function RevealOnView() {
   return null;
 }
 
-/** 인스타(utm_source=ig)로 새로 들어온 방문자는 영상으로 다룬 사건 자리로 바로 내려감. 직접 스크롤하면 멈춤 */
+/** 인스타·페이스북(utm_source=ig, facebook)으로 새로 들어온 방문자는 영상으로 다룬 사건 자리로 바로 내려감. 직접 스크롤하면 멈춤 */
 export function IgJump() {
   useEffect(() => {
-    if (new URLSearchParams(location.search).get("utm_source") !== "ig") return;
+    const from = new URLSearchParams(location.search).get("utm_source");
+    if (from !== "ig" && from !== "facebook") return;
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     if (nav && nav.type !== "navigate") return;
     let touched = false;
