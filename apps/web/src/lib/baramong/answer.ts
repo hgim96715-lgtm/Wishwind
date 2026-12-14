@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 export type Chip = { label: string; intent: Intent };
 export type CaseCard = { slug: string; title: string; meta: string; summary: string; stamp: { label: string; color: string } };
 export type Reply = { text: string; cards?: CaseCard[]; link?: { href: string; label: string }; chips?: Chip[] };
-export type Intent = "hello" | "today" | "stats" | "recent" | "unsolved" | "missing" | "report" | "help" | "briefing" | "search";
+export type Intent = "hello" | "today" | "stats" | "recent" | "unsolved" | "missing" | "report" | "help" | "care" | "briefing" | "search";
 
 const kstToday = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const shortTitle = (t: string) => t.replace(/\s*\([^)]*\)\s*$/, "").trim();
@@ -71,6 +71,7 @@ const FILLER = /(사건|기록|파일|에 ?대해|대해서?|관련(된)?|알려
 export function route(q: string): { intent: Intent; filters?: CaseFilters } {
   const s = q.trim();
   if (!s || /^(안녕|하이|hi\b|hello|hey)/i.test(s)) return { intent: "hello" };
+  if (/폭행|맞았|맞고|맞아서|때려|때리|괴롭|왕따|따돌|성폭|성추행|스토킹|가정폭력|학대|자살|죽고 ?싶|우울|외로|너무 ?힘들|힘들어|무서워|두려워|abused|assault|beaten|suicid|overwhelmed|so scared/i.test(s)) return { intent: "care" };
   if (/182|신고|실종됐|사라졌|연락이 안|report|went missing/i.test(s)) return { intent: "report" };
   if (/도움|상담|긴급|위험해|학대|폭력|스토킹|자살|죽고 ?싶|힘들|연락(해야|할 ?곳)|전화 ?번호|help|hotline|crisis|emergency|abuse|violence/i.test(s)) return { intent: "help" };
   if (/정원|실종자|garden|missing people/i.test(s)) return { intent: "missing" };
@@ -165,6 +166,13 @@ export async function answer(intent: Intent, locale: Locale, filters?: CaseFilte
           : "실종 신고는 24시간을 기다릴 필요가 없어요. 지금 바로 182(급할 때는 112)에 알려 주세요. 최근 사진, 입고 있던 옷, 마지막으로 본 곳을 함께 말해 주면 찾는 데 큰 도움이 돼요.",
         link: { href: "/help", label: en ? "Numbers to call" : "신고·상담 번호" },
         chips: chips(en, "report"),
+      };
+    case "care":
+      return {
+        text: en
+          ? "I'm so sorry you're going through this, and I'm glad you told me. It isn't your fault, and you don't have to carry it alone. If you're in danger right now, call 112 (or text 112; if you can't speak, call and press any number key). If it's all too heavy, 109 is open 24 hours. For violence, sexual violence or stalking, call 1366; for ages 9 to 24, 1388."
+          : "많이 힘들었겠어요. 이렇게 이야기해 줘서 고마워요. 당신 잘못이 아니에요. 혼자 견디지 않아도 괜찮아요. 지금 위험하다면 112에 알려 주세요. 말하기 어려우면 문자 112를 보내거나, 전화를 연결한 뒤 아무 숫자 버튼을 눌러도 돼요. 마음이 너무 무거울 때는 109가 24시간 들어 줘요. 폭행·성폭력·스토킹은 1366, 9세부터 24세까지의 청소년은 1388에서도 이야기할 수 있어요.",
+        link: { href: "/help", label: en ? "Numbers to call" : "신고·상담 번호" },
       };
     case "help":
       return {
