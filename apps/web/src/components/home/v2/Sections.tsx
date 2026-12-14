@@ -30,7 +30,7 @@ export function Gallery({ reels, total, lang }: { reels: ReelCaseItem[]; total: 
   const en = lang === "en";
   if (reels.length === 0) return null;
   return (
-    <section className="hv2-section" aria-labelledby="hv2-reels-title">
+    <section id="hv2-reels" className="hv2-section" aria-labelledby="hv2-reels-title">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between hv2-reveal" data-trail>
         <div>
           <p className="hv2-eyebrow">On screen{total ? ` · ${total}` : ""}</p>

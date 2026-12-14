@@ -87,3 +87,31 @@ export function RevealOnView() {
   }, []);
   return null;
 }
+
+/** 인스타에서 온 방문자는 영상으로 다룬 사건 자리로 바로 내려감 (처음 한 번만, 직접 스크롤하면 멈춤) */
+export function IgJump() {
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("ww-from") !== "ig" || sessionStorage.getItem("ww-ig-jumped")) return;
+    } catch { return; }
+    let touched = false;
+    const stop = () => { touched = true; };
+    const opts = { passive: true, once: true } as const;
+    window.addEventListener("wheel", stop, opts);
+    window.addEventListener("touchstart", stop, opts);
+    window.addEventListener("keydown", stop, { once: true });
+    const go = () => {
+      if (touched) return;
+      document.getElementById("hv2-reels")?.scrollIntoView({ block: "start" });
+      try { sessionStorage.setItem("ww-ig-jumped", "1"); } catch {}
+    };
+    const timers = [150, 700, 1500].map((ms) => window.setTimeout(go, ms));
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    };
+  }, []);
+  return null;
+}

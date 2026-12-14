@@ -702,6 +702,4 @@ html:has(.hv2) body { background: transparent; }
 .hv2-cab { margin-top: 4rem; }
 .hv2-cab__guide { top: -4.2rem; }
 
-:root[data-from="ig"] .hv2-flow > .hv2-wrap { display: flex; flex-direction: column; }
-:root[data-from="ig"] .hv2-reels-slot { order: -1; }
-:root[data-from="ig"] .hv2-trail { display: none; }
+#hv2-reels { scroll-margin-top: 4.5rem; }

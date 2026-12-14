@@ -9,7 +9,7 @@ import { Rooms } from "./Rooms";
 import { Drawers } from "./Drawers";
 import { Footer, Gallery, StoriesAndHelp, Wish } from "./Sections";
 import { v2Fonts } from "@/components/v2/fonts";
-import { RevealOnView, WindTrail } from "./Motion";
+import { IgJump, RevealOnView, WindTrail } from "./Motion";
 import "./home-v2.css";
 
 
@@ -28,7 +28,7 @@ async function HomeBody() {
           <Wish lang={lang} />
           <Rooms lang={lang} recent={data.recent} missing={data.stats.missing} changes={data.changes} briefing={data.briefing} />
           <Drawers drawers={data.drawers} counts={data.drawerCounts} lang={lang} />
-          <div className="hv2-reels-slot"><Gallery reels={data.reels} total={data.stats.videos} lang={lang} /></div>
+          <Gallery reels={data.reels} total={data.stats.videos} lang={lang} />
           <StoriesAndHelp stories={data.stories} lang={lang} />
         </div>
       </div>
@@ -36,6 +36,7 @@ async function HomeBody() {
         <Footer lang={lang} />
       </div>
       <RevealOnView />
+      <IgJump />
     </>
   );
 }
