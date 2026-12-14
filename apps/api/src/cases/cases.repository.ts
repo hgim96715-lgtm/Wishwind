@@ -21,6 +21,7 @@ const caseListSelect = {
   occurredAtPrecision: true,
   isPublished: true,
   reviewStatus: true,
+  updatedAt: true,
   ...closureSelect,
 } satisfies Prisma.CaseSelect;
 

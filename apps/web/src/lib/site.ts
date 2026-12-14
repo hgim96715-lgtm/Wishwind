@@ -7,8 +7,11 @@ export const SITE_URL = (
   process.env.NODE_ENV === "production" ? CANONICAL_ORIGIN : (process.env.SITE_URL ?? "http://localhost:3001")
 ).replace(/\/+$/, "");
 export const SITE_NAME = "Wishwind";
+/** 한글 검색에서도 이름이 잡히도록 제목·공유 이름에 함께 씀 */
+export const SITE_NAME_KO = "위시윈드";
+export const SITE_TITLE_NAME = `${SITE_NAME_KO} ${SITE_NAME}`;
 export const SITE_DESCRIPTION =
-  "지난 사건을 함께 기억하고, 실종자가 돌아오길, 같은 일이 다시 없기를 바라는 곳입니다.";
+  "위시윈드는 지난 사건을 함께 기억하고, 실종자가 돌아오길, 같은 일이 다시 없기를 바라는 곳입니다.";
 export const SITE_KEYWORDS = ["미제사건", "사건 기록", "실종자", "실종자 찾기", "사건 파일", "Wishwind", "위시윈드"];
 /** 공식 인스타그램 (홈 아래 링크, 검색엔진 sameAs) */
 export const INSTAGRAM_URL = "https://www.instagram.com/wishwind.log/";

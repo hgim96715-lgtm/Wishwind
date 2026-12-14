@@ -8,7 +8,7 @@ import "@/app/globals.css";
 import "@/app/case-reading.css";
 import { LocaleProvider } from "@/i18n/client";
 import type { Locale } from "@/i18n/config";
-import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/site";
+import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_NAME_KO, SITE_TITLE_NAME, SITE_URL } from "@/lib/site";
 import { HelpBar } from "@/components/help/HelpBar";
 import { SiteTabBar } from "@/components/v2/SiteTabBar";
 import { BaramongChat } from "@/components/baramong/BaramongChat";
@@ -39,7 +39,7 @@ export const rootViewport: Viewport = {
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} - 사건을 기억하고 실종자가 돌아오길 바라는 곳`,
+    default: `${SITE_TITLE_NAME} - 사건을 기억하고 실종자가 돌아오길 바라는 곳`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -48,15 +48,15 @@ export const rootMetadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    siteName: SITE_NAME,
-    title: SITE_NAME,
+    siteName: SITE_TITLE_NAME,
+    title: SITE_TITLE_NAME,
     description: SITE_DESCRIPTION,
     url: "/",
     images: [{ url: "/og-image.png?v=2", width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_NAME,
+    title: SITE_TITLE_NAME,
     description: SITE_DESCRIPTION,
     images: ["/og-image.png?v=2"],
   },
@@ -81,15 +81,16 @@ const jsonLd = (lang: Locale) => ({
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: SITE_NAME,
-      alternateName: "위시윈드",
+      name: SITE_NAME_KO,
+      alternateName: SITE_NAME,
       description: SITE_DESCRIPTION,
       inLanguage: lang === "en" ? "en" : "ko-KR",
     },
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
+      name: SITE_NAME_KO,
+      alternateName: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/icon.png`,
       sameAs: [INSTAGRAM_URL],

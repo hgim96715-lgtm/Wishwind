@@ -13,6 +13,7 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: MetadataR
   { path: "/missing", priority: 0.8, changeFrequency: "daily" },
   { path: "/help", priority: 0.6, changeFrequency: "monthly" },
   { path: "/changes", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/changes/cards", priority: 0.5, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.3, changeFrequency: "yearly" },
   { path: "/principles", priority: 0.4, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
@@ -40,22 +41,30 @@ async function caseEntries(): Promise<{ slug: string; updatedAt?: string }[]> {
   return out;
 }
 
-function pair(path: string) {
+function alternates(path: string) {
   const ko = `${SITE_URL}${path}`;
   const en = `${SITE_URL}${localizePath(path || "/", "en")}`;
-  return { languages: { ko, en } };
+  return { languages: { ko, en, "x-default": ko } };
+}
+
+/** 한국어·영어 주소를 각각 항목으로 내보내고, 둘 다 서로를 대체 언어로 알려 줌 */
+function both(path: string, extra: Omit<MetadataRoute.Sitemap[number], "url" | "alternates">): MetadataRoute.Sitemap {
+  return [
+    { url: `${SITE_URL}${path}`, alternates: alternates(path), ...extra },
+    { url: `${SITE_URL}${localizePath(path || "/", "en")}`, alternates: alternates(path), ...extra },
+  ];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cases = await caseEntries();
   return [
-    ...STATIC_PAGES.map((p) => ({ url: `${SITE_URL}${p.path}`, alternates: pair(p.path), changeFrequency: p.changeFrequency, priority: p.priority })),
-    ...cases.map((c) => ({
-      url: `${SITE_URL}/cases/${encodeURIComponent(c.slug)}`,
-      alternates: pair(`/cases/${encodeURIComponent(c.slug)}`),
-      ...(c.updatedAt && { lastModified: c.updatedAt }),
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    })),
+    ...STATIC_PAGES.flatMap((p) => both(p.path, { changeFrequency: p.changeFrequency, priority: p.priority })),
+    ...cases.flatMap((c) =>
+      both(`/cases/${encodeURIComponent(c.slug)}`, {
+        ...(c.updatedAt && { lastModified: c.updatedAt }),
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+      }),
+    ),
   ];
 }
