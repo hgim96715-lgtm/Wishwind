@@ -88,12 +88,12 @@ export function RevealOnView() {
   return null;
 }
 
-/** 인스타에서 온 방문자는 영상으로 다룬 사건 자리로 바로 내려감 (처음 한 번만, 직접 스크롤하면 멈춤) */
+/** 인스타(utm_source=ig)로 새로 들어온 방문자는 영상으로 다룬 사건 자리로 바로 내려감. 직접 스크롤하면 멈춤 */
 export function IgJump() {
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem("ww-from") !== "ig" || sessionStorage.getItem("ww-ig-jumped")) return;
-    } catch { return; }
+    if (new URLSearchParams(location.search).get("utm_source") !== "ig") return;
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (nav && nav.type !== "navigate") return;
     let touched = false;
     const stop = () => { touched = true; };
     const opts = { passive: true, once: true } as const;
@@ -107,10 +107,7 @@ export function IgJump() {
     };
     go();
     const timer = window.setInterval(go, 200);
-    const end = window.setTimeout(() => {
-      clearInterval(timer);
-      try { sessionStorage.setItem("ww-ig-jumped", "1"); } catch {}
-    }, 4000);
+    const end = window.setTimeout(() => clearInterval(timer), 4000);
     return () => {
       clearInterval(timer);
       clearTimeout(end);
