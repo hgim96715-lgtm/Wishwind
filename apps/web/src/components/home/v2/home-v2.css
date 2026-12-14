@@ -169,6 +169,7 @@ html:has(.hv2) body { background: transparent; }
 .hv2-hero__copy { grid-area: copy; }
 .hv2-hero__facts { grid-area: facts; }
 .hv2-hero .hv2-stage { grid-area: stage; }
+@media (max-width: 899px) { .hv2-hero { min-height: 0; } }
 @media (min-width: 900px) {
   .hv2-hero { grid-template-columns: 1.05fr 0.95fr; grid-template-areas: "copy stage" "facts stage"; align-content: center; column-gap: 2rem; padding-top: 7rem; }
   .hv2-hero__facts { align-self: start; }
