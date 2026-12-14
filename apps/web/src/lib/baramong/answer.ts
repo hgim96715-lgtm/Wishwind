@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 export type Chip = { label: string; intent: Intent };
 export type CaseCard = { slug: string; title: string; meta: string; summary: string; stamp: { label: string; color: string } };
 export type Reply = { text: string; cards?: CaseCard[]; link?: { href: string; label: string }; chips?: Chip[] };
-export type Intent = "hello" | "today" | "stats" | "recent" | "unsolved" | "missing" | "report" | "briefing" | "search";
+export type Intent = "hello" | "today" | "stats" | "recent" | "unsolved" | "missing" | "report" | "help" | "briefing" | "search";
 
 const kstToday = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const shortTitle = (t: string) => t.replace(/\s*\([^)]*\)\s*$/, "").trim();
@@ -27,6 +27,7 @@ export function chips(en: boolean, except?: Intent): Chip[] {
         { label: "How many cases?", intent: "stats" },
         { label: "Newest records", intent: "recent" },
         { label: "An unsolved case", intent: "unsolved" },
+        { label: "I need help", intent: "help" },
         { label: "The garden", intent: "missing" },
         { label: "Someone is missing", intent: "report" },
       ]
@@ -35,10 +36,11 @@ export function chips(en: boolean, except?: Intent): Chip[] {
         { label: "기록은 몇 건이야?", intent: "stats" },
         { label: "최근 들어온 기록", intent: "recent" },
         { label: "미제 사건 하나", intent: "unsolved" },
+        { label: "도움이 필요해요", intent: "help" },
         { label: "실종자들의 정원", intent: "missing" },
         { label: "가족이 실종됐어요", intent: "report" },
       ];
-  return all.filter((c) => c.intent !== except).slice(0, 4);
+  return all.filter((c) => c.intent !== except).slice(0, 5);
 }
 
 type ListItem = Awaited<ReturnType<typeof getCases>>["items"][number];
@@ -70,6 +72,7 @@ export function route(q: string): { intent: Intent; filters?: CaseFilters } {
   const s = q.trim();
   if (!s || /^(안녕|하이|hi\b|hello|hey)/i.test(s)) return { intent: "hello" };
   if (/182|신고|실종됐|사라졌|연락이 안|report|went missing/i.test(s)) return { intent: "report" };
+  if (/도움|상담|긴급|위험해|학대|폭력|스토킹|자살|죽고 ?싶|힘들|연락(해야|할 ?곳)|전화 ?번호|help|hotline|crisis|emergency|abuse|violence/i.test(s)) return { intent: "help" };
   if (/정원|실종자|garden|missing people/i.test(s)) return { intent: "missing" };
   if (/오늘의 기억|오늘.*(일어난|사건)|today/i.test(s)) return { intent: "today" };
   if (/몇 ?건|몇 ?개|통계|얼마나|how many|stats/i.test(s)) return { intent: "stats" };
@@ -162,6 +165,14 @@ export async function answer(intent: Intent, locale: Locale, filters?: CaseFilte
           : "실종 신고는 24시간을 기다릴 필요가 없어요. 지금 바로 182(급할 때는 112)에 알려 주세요. 최근 사진, 입고 있던 옷, 마지막으로 본 곳을 함께 말해 주면 찾는 데 큰 도움이 돼요.",
         link: { href: "/help", label: en ? "Numbers to call" : "신고·상담 번호" },
         chips: chips(en, "report"),
+      };
+    case "help":
+      return {
+        text: en
+          ? "If you're in danger right now, call 112 (or text 112; if you can't speak, call and press any number key). When you're struggling emotionally, 109 is open 24 hours. For domestic or sexual violence and stalking, call 1366; for ages 9 to 24, 1388; for a missing person, 182."
+          : "지금 위험하다면 112예요. 말하기 어려우면 문자 112를 보내거나, 전화를 연결한 뒤 아무 숫자 버튼을 눌러도 돼요. 마음이 힘들 때는 109(24시간), 가정폭력·성폭력·스토킹은 1366, 9세부터 24세까지의 청소년은 1388, 실종은 182에 연락할 수 있어요.",
+        link: { href: "/help", label: en ? "Numbers to call" : "신고·상담 번호" },
+        chips: chips(en, "help"),
       };
     case "briefing": {
       const lines = data.briefing.slice(0, 3);
