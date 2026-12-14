@@ -101,13 +101,19 @@ export function IgJump() {
     window.addEventListener("touchstart", stop, opts);
     window.addEventListener("keydown", stop, { once: true });
     const go = () => {
-      if (touched) return;
-      document.getElementById("hv2-reels")?.scrollIntoView({ block: "start" });
-      try { sessionStorage.setItem("ww-ig-jumped", "1"); } catch {}
+      const el = document.getElementById("hv2-reels");
+      if (touched || !el) return;
+      if (Math.abs(el.getBoundingClientRect().top - 72) > 3) el.scrollIntoView({ block: "start" });
     };
-    const timers = [150, 700, 1500].map((ms) => window.setTimeout(go, ms));
+    go();
+    const timer = window.setInterval(go, 200);
+    const end = window.setTimeout(() => {
+      clearInterval(timer);
+      try { sessionStorage.setItem("ww-ig-jumped", "1"); } catch {}
+    }, 4000);
     return () => {
-      timers.forEach(clearTimeout);
+      clearInterval(timer);
+      clearTimeout(end);
       window.removeEventListener("wheel", stop);
       window.removeEventListener("touchstart", stop);
       window.removeEventListener("keydown", stop);
