@@ -66,6 +66,11 @@ export function BaramongChat() {
 
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" }); }, [msgs, busy]);
   useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    if (open) return;
+    const t = window.setTimeout(() => { setMsgs([]); setText(""); setBusy(false); greeted.current = false; }, 400);
+    return () => clearTimeout(t);
+  }, [open]);
 
   if (path.startsWith("/admin")) return null;
 
