@@ -442,7 +442,7 @@ async function Report({ days }: { days: number }) {
                 {a.engagement.map((r) => (
                   <tr key={r.path} className="border-t border-line">
                     <td className="py-1.5 pr-3" title={safeDecode(r.path)}>{r.label}</td>
-                    <td className="py-1.5 pr-3 text-right tabular-nums">{r.visitors}명</td>
+                    <td className="py-1.5 pr-3 text-right tabular-nums">{r.visitors}명{r.visitors < 10 && <span className="ml-1 text-xs text-subtle">표본 적음</span>}</td>
                     <td className="py-1.5 pr-3 text-right tabular-nums">{Math.round((r.dwell / r.visitors) * 100)}% <span className="text-subtle">({r.dwell})</span></td>
                     <td className="py-1.5 text-right tabular-nums">{Math.round((r.scroll / r.visitors) * 100)}% <span className="text-subtle">({r.scroll})</span></td>
                   </tr>
