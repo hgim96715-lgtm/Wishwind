@@ -13,6 +13,33 @@ export class AnalyticsRepository {
     return this.prisma.pageView.create({ data });
   }
 
+  async createEngagement(path: string, kind: 'DWELL_30' | 'SCROLL_90', visitorHash: string) {
+    await this.prisma.$executeRaw`
+      INSERT INTO page_engagements (id, path, kind, visitor_hash)
+      VALUES (gen_random_uuid(), ${path}, ${kind}::"PageEngagementKind", ${visitorHash})
+      ON CONFLICT (path, kind, visitor_hash) DO NOTHING`;
+  }
+
+  engagement(since: Date) {
+    return this.prisma.$queryRaw<{ path: string; visitors: number; dwell: number; scroll: number }[]>`
+      SELECT v.path, v.visitors,
+             coalesce(e.dwell, 0)::int AS dwell, coalesce(e.scroll, 0)::int AS scroll
+      FROM (
+        SELECT path, count(DISTINCT visitor_hash)::int AS visitors
+        FROM page_views WHERE created_at >= ${since} AND path LIKE '/cases/%'
+        GROUP BY path
+      ) v
+      LEFT JOIN (
+        SELECT path,
+               count(*) FILTER (WHERE kind = 'DWELL_30') AS dwell,
+               count(*) FILTER (WHERE kind = 'SCROLL_90') AS scroll
+        FROM page_engagements WHERE created_at >= ${since}
+        GROUP BY path
+      ) e ON e.path = v.path
+      ORDER BY v.visitors DESC
+      LIMIT 20`;
+  }
+
   createLanguageSwitch(data: { visitorHash: string; language: string }) {
     return this.prisma.languageSwitch.create({ data });
   }

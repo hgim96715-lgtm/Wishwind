@@ -166,6 +166,8 @@ export interface Analytics {
   daily: { day: string; views: number; visitors: number }[];
   topPaths: { path: string; label: string; views: number; visitors: number }[];
   topCases: { path: string; label: string; views: number; visitors: number }[];
+  /** 사건별 방문자 중 30초 넘게 머문 사람·글 90%까지 내려간 사람 */
+  engagement?: { path: string; label: string; visitors: number; dwell: number; scroll: number }[];
   referrers: { host: string; views: number }[];
   rooms: { room: string; views: number }[];
   /** 방문자(하루 단위)가 처음 들어온 곳 */

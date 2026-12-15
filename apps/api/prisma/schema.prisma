@@ -734,6 +734,25 @@ model PageView {
   @@map("page_views")
 }
 
+enum PageEngagementKind {
+  DWELL_30
+  SCROLL_90
+}
+
+/** 페이지에서 30초 넘게 머문 사람, 글의 90%까지 내려간 사람 수. 방문자 해시는 날마다 바뀌어 하루 1회만 셈 */
+model PageEngagement {
+  id          String               @id @default(uuid(7)) @db.Uuid
+  path        String               @db.VarChar(300)
+  kind        PageEngagementKind
+  visitorHash String               @map("visitor_hash") @db.VarChar(64)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([path, kind, visitorHash])
+  @@index([createdAt])
+  @@map("page_engagements")
+}
+
 model LanguageSwitch {
   id          String   @id @default(uuid(7)) @db.Uuid
   visitorHash String   @map("visitor_hash") @db.VarChar(64)

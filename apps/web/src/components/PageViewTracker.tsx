@@ -36,5 +36,37 @@ export function PageViewTracker() {
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [pathname, file]);
+
+  useEffect(() => {
+    if (!pathname || navigator.webdriver) return;
+    const path = file && /^[a-zA-Z0-9_-]{1,200}$/.test(file) ? `/cases/${file}` : pathname;
+    if (!/^(\/en)?\/cases\/[^/]+$/.test(path)) return;
+    const done = new Set<string>();
+    const report = (event: "dwell30" | "scroll90") => {
+      if (done.has(event)) return;
+      done.add(event);
+      const blob = new Blob([JSON.stringify({ path, event })], { type: "application/json" });
+      navigator.sendBeacon?.("/api/pageview", blob);
+    };
+    let seconds = 0;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      if (++seconds >= 30) {
+        window.clearInterval(timer);
+        report("dwell30");
+      }
+    }, 1000);
+    const onScroll = (e: Event) => {
+      const t = e.target;
+      const el = t instanceof Element ? t : document.documentElement;
+      const reached = el.scrollTop + el.clientHeight;
+      if (el.scrollHeight > el.clientHeight + 200 && reached / el.scrollHeight >= 0.9) report("scroll90");
+    };
+    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("scroll", onScroll, { capture: true });
+    };
+  }, [pathname, file]);
   return null;
 }

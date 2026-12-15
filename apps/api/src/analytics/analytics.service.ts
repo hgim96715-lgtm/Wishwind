@@ -86,6 +86,11 @@ export class AnalyticsService {
     const referrer = referrerHost(input.referrer, siteHost);
     // localhost 페이지에서 눌러 들어온 것은 내가 개발 중에 확인한 것이므로 세지 않음
     if (referrer && LOCAL_HOST.test(referrer)) return { recorded: false };
+    if (input.event === 'dwell30' || input.event === 'scroll90') {
+      if (!stripEnPrefix(path).startsWith('/cases/')) return { recorded: false };
+      await this.repo.createEngagement(path, input.event === 'dwell30' ? 'DWELL_30' : 'SCROLL_90', this.visitorHash(ip, ua, kstDay()));
+      return { recorded: true };
+    }
     if (input.event === 'language_switch') {
       if (!input.language) return { recorded: false };
       await this.repo.createLanguageSwitch({ visitorHash: this.visitorHash(ip, ua, kstDay()), language: input.language });
@@ -129,6 +134,7 @@ export class AnalyticsService {
       this.repo.languageSwitches(since),
     ]);
     const journeys = await this.journeys(since);
+    const engagement = await this.engagement(since);
     // 들어온 곳(검색·SNS·직접·다른 사이트)과 처음 연 페이지
     const sources: Record<TrafficSource, number> = { search: 0, sns: 0, direct: 0, other: 0 };
     const socialChannels: Record<SocialChannel, number> = { instagram: 0, facebook: 0, threads: 0, x: 0, youtube: 0, youtubeShorts: 0 };
@@ -171,6 +177,7 @@ export class AnalyticsService {
       countryPages: await this.labelPaths(countryPageRows),
       languageSwitches,
       journeys,
+      engagement,
       tips: growthTips({
         days,
         visitorDays,
@@ -194,6 +201,22 @@ export class AnalyticsService {
       sentenceVotes,
       rememberedCases,
     };
+  }
+
+  /** 영어 페이지는 한국어 사건과 합쳐서 같은 사건으로 셈 */
+  private async engagement(since: Date) {
+    const rows = await this.repo.engagement(since);
+    const merged = new Map<string, { path: string; visitors: number; dwell: number; scroll: number }>();
+    for (const r of rows) {
+      const path = stripEnPrefix(r.path);
+      const cur = merged.get(path) ?? { path, visitors: 0, dwell: 0, scroll: 0 };
+      cur.visitors += r.visitors;
+      cur.dwell += r.dwell;
+      cur.scroll += r.scroll;
+      merged.set(path, cur);
+    }
+    const labeled = await this.labelPaths([...merged.values()].sort((a, b) => b.visitors - a.visitors).slice(0, 15));
+    return labeled.map((r) => ({ path: r.path, label: r.label.replace(/^사건 기록실 · /, ''), visitors: r.visitors, dwell: r.dwell, scroll: r.scroll }));
   }
 
   private async journeys(since: Date) {

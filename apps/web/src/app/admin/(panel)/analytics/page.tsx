@@ -424,6 +424,36 @@ async function Report({ days }: { days: number }) {
           )}
         </Card>
       </div>
+      <Card>
+        <h2 className="mb-1 text-sm font-semibold">사건별 머문 시간·끝까지 읽은 비율</h2>
+        <p className="mb-4 text-xs text-subtle">사건을 연 방문자 중 30초 넘게 머문 사람, 글의 90%까지 내려간 사람의 비율입니다. 사람별 기록은 남기지 않고 사건별 개수만 셉니다. 집계를 시작한 뒤의 방문부터 반영됩니다.</p>
+        {a.engagement?.length ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-xs text-subtle">
+                  <th className="py-1 pr-3 font-medium">사건</th>
+                  <th className="py-1 pr-3 text-right font-medium">방문자</th>
+                  <th className="py-1 pr-3 text-right font-medium">30초 이상</th>
+                  <th className="py-1 text-right font-medium">90%까지 읽음</th>
+                </tr>
+              </thead>
+              <tbody>
+                {a.engagement.map((r) => (
+                  <tr key={r.path} className="border-t border-line">
+                    <td className="py-1.5 pr-3" title={safeDecode(r.path)}>{r.label}</td>
+                    <td className="py-1.5 pr-3 text-right tabular-nums">{r.visitors}명</td>
+                    <td className="py-1.5 pr-3 text-right tabular-nums">{Math.round((r.dwell / r.visitors) * 100)}% <span className="text-subtle">({r.dwell})</span></td>
+                    <td className="py-1.5 text-right tabular-nums">{Math.round((r.scroll / r.visitors) * 100)}% <span className="text-subtle">({r.scroll})</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="text-sm text-subtle">아직 기록이 없습니다.</p>
+        )}
+      </Card>
     </div>
   );
 }
