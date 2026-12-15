@@ -597,7 +597,10 @@ html:has(.hv2) body { background: transparent; }
 .rt-arrow { display: none; }
 @media (hover: hover) and (min-width: 768px) {
   .rt-arrow { position: absolute; z-index: 2; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--glass); color: var(--ink); box-shadow: var(--shadow-1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity .3s; }
-  .rt-rowwrap:hover .rt-arrow { opacity: 1; }
+  .rt-arrow { opacity: 0.92; }
+  .rt-row { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--ink) 28%, transparent) transparent; }
+  .rt-row::-webkit-scrollbar { display: block; height: 6px; }
+  .rt-row::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--ink) 28%, transparent); border-radius: 999px; }
   .rt-arrow--l { left: -1rem; } .rt-arrow--r { right: -1rem; }
 }
 @keyframes rt-drift { from { transform: scale(1.08); } to { transform: scale(1); } }
