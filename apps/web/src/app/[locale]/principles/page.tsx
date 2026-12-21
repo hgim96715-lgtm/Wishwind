@@ -12,6 +12,7 @@ import {
   LuSearchCheck,
   LuShieldCheck,
 } from "react-icons/lu";
+import { SupportCard } from "@/components/support/SupportCard";
 import { PageShell } from "@/components/v2/PageShell";
 import { getT } from "@/i18n/server";
 import { pageMeta } from "@/i18n/metadata";
@@ -169,6 +170,8 @@ export default async function PrinciplesPage() {
         <br />
         {en ? "We keep refining these principles and update this page when they change." : "이 원칙은 운영하면서 계속 다듬으며, 바뀌면 이 페이지에 반영합니다."}
       </p>
+
+      <SupportCard lang={en ? "en" : "ko"} className="mt-12" />
       </div>
     </PageShell>
   );

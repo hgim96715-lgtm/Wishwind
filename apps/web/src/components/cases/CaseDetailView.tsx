@@ -25,6 +25,7 @@ import { SentenceVote } from "./SentenceVote";
 import { ReviewStamp, StatusStamp } from "./StatusStamp";
 import { TimelineView } from "./TimelineView";
 import { SheetPending } from "./SheetPending";
+import { SupportCard } from "@/components/support/SupportCard";
 import { CaseFileLink } from "./CaseFileLink";
 export { CaseDetailSkeleton } from "./CaseDetailSkeleton";
 
@@ -130,6 +131,7 @@ export async function CaseDetailView({ slug }: { slug: string }) {
 
       <CaseTabs tabs={tabs} />
       <NextCases category={data.category} slug={data.slug} title={c$.nextTitle} locale={locale} />
+      <SupportCard lang={locale === "en" ? "en" : "ko"} variant="case" className="mt-12" />
       <CaseFeedbackLinks slug={data.slug} t={t} />
     </article>
   );

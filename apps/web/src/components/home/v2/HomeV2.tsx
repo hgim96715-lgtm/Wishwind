@@ -8,6 +8,7 @@ import { Guide } from "./Guide";
 import { Rooms } from "./Rooms";
 import { Drawers } from "./Drawers";
 import { Footer, Gallery, StoriesAndHelp, Wish } from "./Sections";
+import { SupportCard } from "@/components/support/SupportCard";
 import { v2Fonts } from "@/components/v2/fonts";
 import { IgJump, RevealOnView, WindTrail } from "./Motion";
 import "./home-v2.css";
@@ -33,6 +34,7 @@ async function HomeBody() {
         </div>
       </div>
       <div className="hv2-wrap">
+        <SupportCard lang={lang} className="mt-16 mb-4" />
         <Footer lang={lang} />
       </div>
       <RevealOnView />
