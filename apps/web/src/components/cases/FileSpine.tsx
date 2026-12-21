@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "@/i18n/Link";
+import { CaseFileLink } from "./CaseFileLink";
 import { useSearchParams } from "next/navigation";
 import {
   CATEGORY_COLOR,
@@ -68,9 +68,9 @@ export function FileSpine({ item, fileNo }: { item: CaseListItem; fileNo: number
   const width = columns === 2 ? "w-[4.5rem]" : "w-16";
 
   return (
-    <Link
-      href={`/cases?${params.toString()}`}
-      scroll={false}
+    <CaseFileLink
+      slug={item.slug}
+      keepParams
       draggable={false}
       aria-label={`${item.title} (${CATEGORY_LABEL[item.category]}, ${stamp.label})`}
       title={item.summary}
@@ -104,6 +104,6 @@ export function FileSpine({ item, fileNo }: { item: CaseListItem; fileNo: number
         </span>
       </span>
       <SheetPending />
-    </Link>
+    </CaseFileLink>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "@/i18n/Link";
-import { useSearchParams } from "next/navigation";
+import { CaseFileLink } from "./CaseFileLink";
 import { useEffect, useMemo, useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
 import {
@@ -17,12 +16,6 @@ import { SheetPending } from "./SheetPending";
 
 /** 한 번에 꺼내는 서류 수 (사건이 500건 넘어도 가볍게) */
 const PAGE = 16;
-
-function fileHref(params: URLSearchParams, slug: string) {
-  const next = new URLSearchParams(params.toString());
-  next.set("file", slug);
-  return `/cases?${next.toString()}`;
-}
 
 const year = (iso: string | null) => (iso ? new Date(iso).getUTCFullYear() : null);
 
@@ -43,16 +36,16 @@ const TAB: Partial<Record<Country, string>> = { KR: "#c67b5c", US: "#7f99b2", JP
  * 서류철 한 장: 탭에 일어난 해·나라, 안쪽 종이에 상태 도장·종류·요약, 앞 덮개에 제목.
  * 화면 가운데로 오거나(휴대폰) 마우스를 올리면 종이가 살짝 빠져나옴
  */
-function EvidenceCard({ item, href, eager, big = false, no }: { item: CaseListItem; href: string; eager: boolean; big?: boolean; no?: number }) {
+function EvidenceCard({ item, eager, big = false, no }: { item: CaseListItem; eager: boolean; big?: boolean; no?: number }) {
   const { t, locale } = useT();
   const L = caseLabels(locale);
   const stamp = caseStamp(item, locale);
   const y = year(item.occurredAt);
   const country = caseRoomCountry(item.country);
   return (
-    <Link
-      href={href}
-      scroll={false}
+    <CaseFileLink
+      slug={item.slug}
+      keepParams
       className={`hv2-folder pv2-folder${big ? " pv2-folder--pick" : ""}`}
       style={{ ["--tab" as string]: TAB[country] ?? "#b9975b" }}
       onPointerDown={(e) => e.currentTarget.setAttribute("data-focus", "")}
@@ -81,7 +74,7 @@ function EvidenceCard({ item, href, eager, big = false, no }: { item: CaseListIt
         </span>
       </span>
       <SheetPending />
-    </Link>
+    </CaseFileLink>
   );
 }
 
@@ -109,7 +102,6 @@ function useFolderFocus(dep: unknown) {
 type StatusFilter = "all" | "unsolved" | "closed";
 
 export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtered = false }: { items: CaseListItem[]; pinnedSlugs?: string[]; mediaItems?: MediaCaseItem[]; filtered?: boolean }) {
-  const searchParams = useSearchParams();
   const { t, locale } = useT();
   const c$ = t.cases;
   const L = caseLabels(locale);
@@ -155,7 +147,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
           <ul className="pv2-cabinet pv2-cabinet--picks">
             {picks.map((item) => (
               <li key={item.slug} className="min-w-0">
-                <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager big no={fileNo.get(item.slug)} />
+                <EvidenceCard item={item} eager big no={fileNo.get(item.slug)} />
               </li>
             ))}
           </ul>
@@ -203,7 +195,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
           <ul className="pv2-cabinet">
             {visible.slice(0, shown).map((item, i) => (
               <li key={item.id} className="min-w-0">
-                <EvidenceCard item={item} href={fileHref(searchParams, item.slug)} eager={i < 8} no={fileNo.get(item.slug)} />
+                <EvidenceCard item={item} eager={i < 8} no={fileNo.get(item.slug)} />
               </li>
             ))}
           </ul>

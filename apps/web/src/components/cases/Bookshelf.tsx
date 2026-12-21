@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "@/i18n/Link";
-import { useSearchParams } from "next/navigation";
+import { CaseFileLink } from "./CaseFileLink";
 import { useEffect, useMemo, useState } from "react";
 import { LuClapperboard, LuLayoutList, LuLibrary } from "react-icons/lu";
 import {
@@ -29,12 +28,6 @@ function recommended(items: CaseListItem[], dayIndex: number, pinnedSlugs: strin
   return [...pinned, ...filled];
 }
 
-function fileHref(params: URLSearchParams, slug: string) {
-  const next = new URLSearchParams(params.toString());
-  next.set("file", slug);
-  return `/cases?${next.toString()}`;
-}
-
 const MEDIA_KIND: Record<RelatedKind, string> = {
   DOCUMENTARY: "다큐멘터리",
   TV_PROGRAM: "방송",
@@ -56,7 +49,6 @@ export function Bookshelf({
   /** 오늘의 영상 연결 사건 (최대 1건). 있으면 '오늘의 사건 파일' 자리에 먼저 보여 줌 */
   mediaItems?: MediaCaseItem[];
 }) {
-  const searchParams = useSearchParams();
   const [view, setView] = useState<"shelf" | "list">("shelf");
   // 날짜는 브라우저에서 정해 prerender 때 시각 값이 굳지 않게 함 (그 전에는 추천 칸을 비움)
   const [dayIndex, setDayIndex] = useState<number | null>(null);
@@ -76,9 +68,9 @@ export function Bookshelf({
           </h2>
           <div>
             {todayMedia && (
-              <Link
-                href={fileHref(searchParams, todayMedia.slug)}
-                scroll={false}
+              <CaseFileLink
+                slug={todayMedia.slug}
+                keepParams
                 className="group block rounded-2xl border border-line bg-surface p-4 transition-all hover:-translate-y-1 hover:shadow-md sm:p-5"
               >
                 <span className="inline-block whitespace-nowrap rounded-full bg-brand/10 px-2.5 py-0.5 text-[0.6875rem] font-medium text-brand-fg">
@@ -89,7 +81,7 @@ export function Bookshelf({
                 <span className="mt-2 block text-lg font-semibold leading-snug">{todayMedia.title}</span>
                 <span className="mt-1 line-clamp-2 block text-sm leading-6 text-muted">{todayMedia.summary}</span>
                 <SheetPending />
-              </Link>
+              </CaseFileLink>
             )}
           </div>
         </section>
@@ -105,9 +97,9 @@ export function Bookshelf({
               const stamp = caseStamp(item);
               return (
                 <li key={item.id}>
-                  <Link
-                    href={fileHref(searchParams, item.slug)}
-                    scroll={false}
+                  <CaseFileLink
+                    slug={item.slug}
+                    keepParams
                     className="group block h-full rounded-xl border border-line bg-surface p-4 transition-all hover:-translate-y-1 hover:shadow-md"
                   >
                     <span className="flex items-center gap-2 text-xs">
@@ -118,7 +110,7 @@ export function Bookshelf({
                     <span className="mt-2 block font-semibold leading-snug">{item.title}</span>
                     <span className="mt-1 line-clamp-2 block text-sm leading-6 text-muted">{item.summary}</span>
                     <SheetPending />
-                  </Link>
+                  </CaseFileLink>
                 </li>
               );
             })}
@@ -147,9 +139,9 @@ export function Bookshelf({
             const stamp = caseStamp(item);
             return (
               <li key={item.id}>
-                <Link
-                  href={fileHref(searchParams, item.slug)}
-                  scroll={false}
+                <CaseFileLink
+                  slug={item.slug}
+                  keepParams
                   className="flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-background"
                 >
                   <span className="size-2.5 shrink-0 rounded-full" style={{ background: CATEGORY_COLOR[item.category] }} />
@@ -158,7 +150,7 @@ export function Bookshelf({
                   <span className="text-xs text-subtle">{formatCaseDate(item.occurredAt, "YEAR")}</span>
                   <span className="font-mono text-xs font-bold" style={{ color: stamp.color }}>{stamp.label}</span>
                   <SheetPending />
-                </Link>
+                </CaseFileLink>
               </li>
             );
           })}

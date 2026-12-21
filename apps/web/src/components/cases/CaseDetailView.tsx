@@ -25,6 +25,7 @@ import { SentenceVote } from "./SentenceVote";
 import { ReviewStamp, StatusStamp } from "./StatusStamp";
 import { TimelineView } from "./TimelineView";
 import { SheetPending } from "./SheetPending";
+import { CaseFileLink } from "./CaseFileLink";
 export { CaseDetailSkeleton } from "./CaseDetailSkeleton";
 
 /** 개발 중에만 서버 실행 방법 같은 안내를 보여 줌 (배포 사이트에는 노출하지 않음) */
@@ -144,9 +145,8 @@ async function NextCases({ category, slug, title, locale }: { category: string; 
       <ul className="mt-5 grid gap-3">
         {items.map((c) => (
           <li key={c.slug}>
-            <Link
-              href={`/cases?file=${encodeURIComponent(c.slug)}`}
-              scroll={false}
+            <CaseFileLink
+              slug={c.slug}
               className="group flex items-center gap-4 rounded-2xl bg-surface px-5 py-4 transition-colors hover:bg-foreground hover:text-background"
             >
               <span className="w-12 shrink-0 font-display text-lg font-extrabold tabular-nums opacity-70">{c.occurredAt ? new Date(c.occurredAt).getUTCFullYear() : "—"}</span>
@@ -156,7 +156,7 @@ async function NextCases({ category, slug, title, locale }: { category: string; 
               </span>
               <LuArrowUpRight aria-hidden className="size-5 shrink-0 opacity-60" />
               <SheetPending title={c.title} />
-            </Link>
+            </CaseFileLink>
           </li>
         ))}
       </ul>

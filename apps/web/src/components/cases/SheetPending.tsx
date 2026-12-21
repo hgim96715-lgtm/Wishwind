@@ -1,10 +1,11 @@
 "use client";
 
 import { useLinkStatus } from "next/link";
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { LuLoaderCircle } from "react-icons/lu";
 import { CaseDetailSkeleton } from "@/components/cases/CaseDetailSkeleton";
+import { CaseFileLinkPending } from "@/components/cases/file-link-pending";
 import { sheetPending } from "@/components/cases/sheet-pending";
 import { useT } from "@/i18n/client";
 
@@ -13,7 +14,9 @@ import { useT } from "@/i18n/client";
  * 진짜 시트가 도착하면 이 임시 시트는 사라지고 같은 자리에서 이어짐 (BottomSheet가 sheetPending을 보고 애니메이션 생략)
  */
 export function SheetPending({ title }: { title?: string }) {
-  const { pending } = useLinkStatus();
+  const linkPending = useLinkStatus().pending;
+  const filePending = useContext(CaseFileLinkPending);
+  const pending = linkPending || filePending;
   const { t } = useT();
 
   useEffect(() => {
