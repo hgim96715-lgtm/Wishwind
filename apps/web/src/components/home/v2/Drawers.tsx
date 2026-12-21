@@ -7,6 +7,7 @@ import { LuArrowRight } from "react-icons/lu";
 import { caseLabels, caseStamp } from "@/lib/cases/labels";
 import type { Country } from "@/lib/cases/types";
 import type { HomeCase } from "./data";
+import { CaseFileLink } from "@/components/cases/CaseFileLink";
 
 type Key = Country | "ALL";
 const KEYS: { key: Key; ko: string; en: string; code: string }[] = [
@@ -78,9 +79,9 @@ export function Drawers({ drawers, counts, lang }: { drawers: Record<Key, HomeCa
                     <h3 className="hv2-cab__ptitle">{c.title}</h3>
                     <p className="hv2-cab__meta">{L.category[c.category]} · {L.country[c.country]}{c.location ? ` · ${c.location}` : ""}</p>
                     <p className="hv2-cab__sum">{c.summary}</p>
-                    <Link href={`/cases?file=${encodeURIComponent(c.slug)}`} className="hv2-cab__go">
+                    <CaseFileLink slug={c.slug} className="hv2-cab__go">
                       {en ? "Open the case file" : "사건 기록 펼쳐 보기"} <LuArrowRight aria-hidden />
-                    </Link>
+                    </CaseFileLink>
                   </div>
                 </div>
               </li>
