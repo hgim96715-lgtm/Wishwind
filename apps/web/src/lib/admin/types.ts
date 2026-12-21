@@ -184,6 +184,8 @@ export interface Analytics {
   countries?: { country: string | null; visitors: number; views: number }[];
   countryPages?: { country: string; path: string; label: string; visitors: number; views: number }[];
   languageSwitches?: { language: string; switches: number; visitors: number }[];
+  /** 응원하기 링크를 누른 사람 수 (하루 단위, 페이지별) */
+  supportClicks?: { total: number; pages: { path: string; label: string; clicks: number }[] };
   journeys?: { firstAt: string; lastAt: string; country: string | null; lang: string | null; device: string | null; os: string | null; source: string; views: number; pages: { label: string; en: boolean }[] }[];
   sourcePages?: { host: string; pages: { path: string; label: string; visitors: number; views: number }[] }[];
   /** 숫자를 보고 만든 할 일 제안 */

@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { LuHeart } from "react-icons/lu";
 import { SUPPORT_URL, SUPPORT_URL_KO } from "@/lib/site";
@@ -18,6 +20,28 @@ const COPY = {
     mascot: "Baramong holding a record book",
   },
 } as const;
+
+/** 지금 보고 있는 페이지 경로. 사건 기록실 서류철(?file=)은 사건 상세 경로로 바꿔 셈 */
+function currentPath() {
+  const { pathname, search } = window.location;
+  if (!/\/cases$/.test(pathname)) return pathname;
+  const file = new URLSearchParams(search).get("file");
+  return file && /^[a-zA-Z0-9_-]{1,200}$/.test(file) ? `${pathname}/${file}` : pathname;
+}
+
+/** 응원 링크를 누른 사람 수를 통계에 남김 (같은 사람이 같은 날 같은 페이지에서 여러 번 눌러도 1건) */
+function reportClick() {
+  if (navigator.webdriver) return;
+  try {
+    const body = JSON.stringify({ path: currentPath(), event: "support_click" });
+    const blob = new Blob([body], { type: "application/json" });
+    if (!navigator.sendBeacon?.("/api/pageview", blob)) {
+      void fetch("/api/pageview", { method: "POST", body, keepalive: true, headers: { "content-type": "application/json" } });
+    }
+  } catch {
+    // 집계가 실패해도 응원 페이지로 가는 것을 막지 않음
+  }
+}
 
 /** 종이 위에 그린 작은 바람개비 (장식) */
 function Pinwheel({ className }: { className?: string }) {
@@ -81,6 +105,7 @@ export function SupportCard({
             href={url}
             target="_blank"
             rel="noreferrer noopener"
+            onClick={reportClick}
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <LuHeart aria-hidden className="size-4" />

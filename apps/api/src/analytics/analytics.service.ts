@@ -86,6 +86,10 @@ export class AnalyticsService {
     const referrer = referrerHost(input.referrer, siteHost);
     // localhost 페이지에서 눌러 들어온 것은 내가 개발 중에 확인한 것이므로 세지 않음
     if (referrer && LOCAL_HOST.test(referrer)) return { recorded: false };
+    if (input.event === 'support_click') {
+      await this.repo.createEngagement(path, 'SUPPORT_CLICK', this.visitorHash(ip, ua, kstDay()));
+      return { recorded: true };
+    }
     if (input.event === 'dwell30' || input.event === 'scroll90') {
       if (!stripEnPrefix(path).startsWith('/cases/')) return { recorded: false };
       await this.repo.createEngagement(path, input.event === 'dwell30' ? 'DWELL_30' : 'SCROLL_90', this.visitorHash(ip, ua, kstDay()));
@@ -113,7 +117,7 @@ export class AnalyticsService {
   async stats(days: number) {
     const since = kstPeriodStart(days);
     const todayStart = new Date(`${kstDay()}T00:00:00+09:00`);
-    const [daily, topPaths, topCases, referrers, rooms, today, participation, topAnsweredQuestions, firstVisits, singlePageVisitors, hourlyRows, bounceRows, sentenceVotes, rememberedCases, sourcePageRows, countryRows, countryPageRows, languageSwitches] = await Promise.all([
+    const [daily, topPaths, topCases, referrers, rooms, today, participation, topAnsweredQuestions, firstVisits, singlePageVisitors, hourlyRows, bounceRows, sentenceVotes, rememberedCases, sourcePageRows, countryRows, countryPageRows, languageSwitches, supportClickRows] = await Promise.all([
       this.repo.daily(since),
       this.repo.topPaths(since),
       this.repo.topCases(since),
@@ -132,6 +136,7 @@ export class AnalyticsService {
       this.repo.countries(since),
       this.repo.countryPages(since),
       this.repo.languageSwitches(since),
+      this.repo.supportClicks(since),
     ]);
     const journeys = await this.journeys(since);
     const engagement = await this.engagement(since);
@@ -176,6 +181,7 @@ export class AnalyticsService {
       countries: countryRows,
       countryPages: await this.labelPaths(countryPageRows),
       languageSwitches,
+      supportClicks: await this.supportClicks(supportClickRows),
       journeys,
       engagement,
       tips: growthTips({
@@ -234,6 +240,17 @@ export class AnalyticsService {
       views: r.views,
       pages: r.paths.map((path) => ({ label: labels.get(stripEnPrefix(path))?.replace(/ \(영어\)$/, '') ?? path, en: path === '/en' || path.startsWith('/en/') })),
     }));
+  }
+
+  /** 응원 링크 누름: 영어 페이지는 한국어 페이지와 합쳐서 셈 */
+  private async supportClicks(rows: { path: string; clicks: number }[]) {
+    const merged = new Map<string, number>();
+    for (const r of rows) {
+      const path = stripEnPrefix(r.path);
+      merged.set(path, (merged.get(path) ?? 0) + r.clicks);
+    }
+    const pages = await this.labelPaths([...merged].map(([path, clicks]) => ({ path, clicks })));
+    return { total: pages.reduce((n, r) => n + r.clicks, 0), pages: pages.sort((a, b) => b.clicks - a.clicks) };
   }
 
   private async labelPaths<T extends { path: string }>(rows: T[]) {

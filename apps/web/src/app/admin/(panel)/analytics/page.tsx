@@ -357,7 +357,12 @@ async function Report({ days }: { days: number }) {
               </details>;
             })}</div> : <p className="text-sm text-muted">아직 기록이 없습니다.</p>}
           </div>
+          <div className="space-y-4">
           <div className="rounded-lg border border-line bg-background/40 p-4"><h3 className="text-sm font-semibold">영어로 전환</h3><p className="mt-2 text-2xl font-bold tabular-nums">{a.languageSwitches?.find((row) => row.language === "en")?.switches ?? 0}회</p><p className="mt-2 text-xs leading-5 text-muted">영어 전환 버튼을 누른 횟수입니다. 같은 사람이 여러 번 누를 수 있으며, 저장된 영어 설정으로 다시 방문한 경우는 포함하지 않습니다. 기능 추가 이후부터 기록됩니다.</p></div>
+          <div className="rounded-lg border border-line bg-background/40 p-4"><h3 className="text-sm font-semibold">응원하기 누름</h3><p className="mt-2 text-2xl font-bold tabular-nums">{a.supportClicks?.total ?? 0}건</p>
+            {a.supportClicks?.pages.length ? <ul className="mt-3 max-h-40 space-y-1 overflow-y-auto text-sm">{a.supportClicks.pages.map((p) => <li key={p.path} className="flex justify-between gap-3"><span className="min-w-0 truncate">{p.label}</span><span className="shrink-0 text-xs text-muted tabular-nums">{p.clicks}건</span></li>)}</ul> : null}
+            <p className="mt-2 text-xs leading-5 text-muted">응원 카드의 버튼을 누른 사람 수입니다. 같은 사람이 같은 날 같은 페이지에서 여러 번 눌러도 1건으로 셉니다. 실제 후원 여부는 알 수 없습니다. 기능 추가 이후부터 기록됩니다.</p></div>
+          </div>
         </div>
         <p className="mt-4 text-xs leading-5 text-muted">기기·일은 하루 단위 기기·접속 환경의 추정치입니다. 같은 사람도 다른 날이나 다른 기기에서는 다시 셉니다. 국가와 사용하는 언어가 같다고 단정할 수 없습니다.</p>
       </Card>

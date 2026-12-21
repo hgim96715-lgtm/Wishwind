@@ -13,11 +13,22 @@ export class AnalyticsRepository {
     return this.prisma.pageView.create({ data });
   }
 
-  async createEngagement(path: string, kind: 'DWELL_30' | 'SCROLL_90', visitorHash: string) {
+  async createEngagement(path: string, kind: 'DWELL_30' | 'SCROLL_90' | 'SUPPORT_CLICK', visitorHash: string) {
     await this.prisma.$executeRaw`
       INSERT INTO page_engagements (id, path, kind, visitor_hash)
       VALUES (gen_random_uuid(), ${path}, ${kind}::"PageEngagementKind", ${visitorHash})
       ON CONFLICT (path, kind, visitor_hash) DO NOTHING`;
+  }
+
+  /** 응원 링크를 누른 사람 수 (페이지별). 같은 사람이 같은 날 같은 페이지에서 여러 번 눌러도 1건 */
+  supportClicks(since: Date) {
+    return this.prisma.$queryRaw<{ path: string; clicks: number }[]>`
+      SELECT path, count(*)::int AS clicks
+      FROM page_engagements
+      WHERE created_at >= ${since} AND kind = 'SUPPORT_CLICK'
+      GROUP BY path
+      ORDER BY clicks DESC
+      LIMIT 20`;
   }
 
   engagement(since: Date) {

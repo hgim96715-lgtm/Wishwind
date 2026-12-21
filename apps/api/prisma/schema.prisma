@@ -737,9 +737,10 @@ model PageView {
 enum PageEngagementKind {
   DWELL_30
   SCROLL_90
+  SUPPORT_CLICK
 }
 
-/** 페이지에서 30초 넘게 머문 사람, 글의 90%까지 내려간 사람 수. 방문자 해시는 날마다 바뀌어 하루 1회만 셈 */
+/** 페이지에서 30초 넘게 머문 사람, 글의 90%까지 내려간 사람, 응원 링크를 누른 사람 수. 방문자 해시는 날마다 바뀌어 하루 1회만 셈 */
 model PageEngagement {
   id          String               @id @default(uuid(7)) @db.Uuid
   path        String               @db.VarChar(300)
