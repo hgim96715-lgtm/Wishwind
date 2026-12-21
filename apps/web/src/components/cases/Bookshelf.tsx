@@ -1,7 +1,8 @@
 "use client";
 
 import { CaseFileLink } from "./CaseFileLink";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useKstDayIndex } from "./use-kst-day-index";
 import { LuClapperboard, LuLayoutList, LuLibrary } from "react-icons/lu";
 import {
   CATEGORY_COLOR,
@@ -51,8 +52,7 @@ export function Bookshelf({
 }) {
   const [view, setView] = useState<"shelf" | "list">("shelf");
   // 날짜는 브라우저에서 정해 prerender 때 시각 값이 굳지 않게 함 (그 전에는 추천 칸을 비움)
-  const [dayIndex, setDayIndex] = useState<number | null>(null);
-  useEffect(() => setDayIndex(Math.floor((Date.now() + 9 * 3_600_000) / 86_400_000)), []);
+  const dayIndex = useKstDayIndex();
   const picks = useMemo(() => (dayIndex === null ? [] : recommended(items, dayIndex, pinnedSlugs)), [items, dayIndex, pinnedSlugs]);
 
   // 오늘의 한 건은 서버가 날짜로 골라 보냄 (하루 동안 같은 사건)

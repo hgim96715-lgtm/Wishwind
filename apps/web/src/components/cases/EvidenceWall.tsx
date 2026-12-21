@@ -2,6 +2,7 @@
 
 import { CaseFileLink } from "./CaseFileLink";
 import { useEffect, useMemo, useState } from "react";
+import { useKstDayIndex } from "./use-kst-day-index";
 import { LuChevronDown } from "react-icons/lu";
 import {
   CATEGORY_COLOR,
@@ -107,9 +108,11 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
   const L = caseLabels(locale);
   const [country, setCountry] = useState<Country | "all">("all");
   const [status, setStatus] = useState<StatusFilter>("all");
-  const [shown, setShown] = useState(PAGE);
-  const [dayIndex, setDayIndex] = useState<number | null>(null);
-  useEffect(() => setDayIndex(Math.floor((Date.now() + 9 * 3_600_000) / 86_400_000)), []);
+  const filterKey = `${country}|${status}`;
+  const [page, setPage] = useState({ key: filterKey, shown: PAGE });
+  // 필터가 바뀌면 처음 페이지로 돌아감
+  const shown = page.key === filterKey ? page.shown : PAGE;
+  const dayIndex = useKstDayIndex();
 
   const picks = useMemo(() => {
     if (filtered || dayIndex === null) return [];
@@ -133,7 +136,6 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
       (country === "all" || caseRoomCountry(i.country) === country) &&
       (status === "all" || (status === "unsolved" ? i.status === "UNSOLVED" : i.status !== "UNSOLVED")),
   );
-  useEffect(() => setShown(PAGE), [country, status]);
   useFolderFocus(`${country}|${status}|${shown}|${picks.length}`);
 
 
@@ -205,7 +207,7 @@ export function EvidenceWall({ items, pinnedSlugs = [], mediaItems = [], filtere
           <div className="mt-12 flex justify-center">
             <button
               type="button"
-              onClick={() => setShown((n) => n + PAGE)}
+              onClick={() => setPage({ key: filterKey, shown: shown + PAGE })}
               className="hv2-cta hv2-cta--ghost"
             >
               {c$.more(Math.min(PAGE, visible.length - shown))}
