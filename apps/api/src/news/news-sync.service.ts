@@ -207,12 +207,31 @@ export class NewsSyncService implements OnApplicationBootstrap, OnApplicationShu
     for (let i = 0; i < rows.length; i += CLASSIFY_BATCH) {
       const batch = rows.slice(i, i + CLASSIFY_BATCH);
       const verdicts = await this.classifier.classify(batch);
+      // 분류가 돌려준 제목에 한자·가나가 남아 있으면 제목 번역기로 다시 옮김 (일본어 제목이 그대로 공개되지 않게)
+      const titles = new Map<number, string | null>();
+      const retry: { index: number; title: string; lang: string }[] = [];
       for (const [index, v] of verdicts) {
         const row = batch[index];
         const claudeTitle = row.lang !== 'ko' && v.titleKo.trim() ? v.titleKo.trim().slice(0, 300) : null;
         const titleKo = claudeTitle ?? row.titleKo ?? null;
-        // 해외 기사인데 한국어 제목이 없으면 공개하지 않고 사람에게 넘김
-        const verdict = v.verdict === 'PUBLISH' && row.lang !== 'ko' && !titleKo ? 'HOLD' : v.verdict;
+        titles.set(index, titleKo);
+        if (row.lang !== 'ko' && titleKo && isBrokenKoreanTitle(titleKo)) {
+          retry.push({ index, title: row.title, lang: row.lang });
+        }
+      }
+      if (retry.length > 0 && this.titles.isConfigured()) {
+        const fixed = await this.titles.translate(retry.map((r) => ({ title: r.title, lang: r.lang })));
+        for (const [i, r] of retry.entries()) {
+          const titleKo = fixed.get(i);
+          if (titleKo) titles.set(r.index, titleKo);
+        }
+      }
+      for (const [index, v] of verdicts) {
+        const row = batch[index];
+        const titleKo = titles.get(index) ?? null;
+        // 해외 기사인데 한국어 제목이 없거나 한자·가나가 남아 있으면 공개하지 않고 사람에게 넘김
+        const readable = !!titleKo && !isBrokenKoreanTitle(titleKo);
+        const verdict = v.verdict === 'PUBLISH' && row.lang !== 'ko' && !readable ? 'HOLD' : v.verdict;
         const status =
           verdict === 'PUBLISH' ? NewsStatus.PUBLISHED : verdict === 'DISMISS' ? NewsStatus.DISMISSED : NewsStatus.NEW;
         await this.repo.update(row.id, {
