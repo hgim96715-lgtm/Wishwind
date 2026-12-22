@@ -61,7 +61,7 @@ export async function BriefingFeed() {
   const en = locale === "en";
   let data: Briefing;
   try {
-    data = await getBriefing();
+    data = await getBriefing(locale);
   } catch (error) {
     // 바람 브리핑은 부가 페이지라 API 오류가 나도 페이지 전체를 깨뜨리지 않고 안내만 보여 줌
     console.error(error instanceof ApiUnavailableError ? error.message : error);

@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { API_URL, ApiUnavailableError } from "@/lib/cases/api";
+import { API_URL, ApiUnavailableError, localeQuery } from "@/lib/cases/api";
+import type { Locale } from "@/i18n/config";
 import type { CaseCategory, CaseClosure, CaseStampKey, CaseStatus, Country } from "@/lib/cases/types";
 
 export type BriefingKind = "NOTICE" | "NEWS" | "CASE_UPDATE" | "OPINION";
@@ -42,6 +43,7 @@ export interface Briefing {
     cheers: { id: string; body: string; createdAt: string }[];
   };
   recentCases: {
+    id: string;
     slug: string;
     title: string;
     summary: string;
@@ -91,13 +93,13 @@ export interface Briefing {
  * 방문자가 늘어도 API·DB 집계는 1분에 한 번 정도만 돌고, 페이지는 캐시된 결과로 바로 그려짐.
  * (오류는 캐시하지 않으므로 API가 잠깐 꺼져도 다음 요청에서 다시 시도함)
  */
-export async function getBriefing(): Promise<Briefing> {
+export async function getBriefing(locale?: Locale): Promise<Briefing> {
   "use cache";
   cacheLife("minutes");
   cacheTag("briefing");
   let res: Response;
   try {
-    res = await fetch(`${API_URL}/briefing`);
+    res = await fetch(`${API_URL}/briefing${localeQuery(locale)}`);
   } catch (cause) {
     throw new ApiUnavailableError(`API 서버에 연결할 수 없습니다: ${API_URL}`, { cause });
   }

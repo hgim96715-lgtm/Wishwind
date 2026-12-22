@@ -147,6 +147,8 @@ export class BriefingRepository {
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       take,
       select: {
+        // 영어 화면에서 저장된 번역을 덧씌우려면 사건 id가 필요함
+        id: true,
         slug: true,
         title: true,
         summary: true,

@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { countRows, tallyVotes, toPublicNews, topSentenceIds, voteTotal } from './briefing.mapper.js';
 import { BriefingRepository } from './briefing.repository.js';
 import { withClosure } from '../cases/closure.js';
+import { CaseTranslationsRepository } from '../translations/case-translations.repository.js';
+import { translator, type TranslationLocale } from '../translations/case-translation.content.js';
 
 const POSTS = 30;
 const TOP = 5;
@@ -10,9 +12,24 @@ const NOTES = 3;
 /** 바람 브리핑에 보이는 것은 모두 공개(PUBLISHED) 데이터만 */
 @Injectable()
 export class BriefingService {
-  constructor(private readonly repo: BriefingRepository) {}
+  constructor(
+    private readonly repo: BriefingRepository,
+    private readonly translations: CaseTranslationsRepository,
+  ) {}
 
-  async overview() {
+  /** 영어 화면이면 저장된 사건 번역을 제목·요약에 덧씌움. 번역이 없는 사건은 원문 그대로 */
+  private async localizeCases<T extends { id: string; title: string; summary: string }>(items: T[], locale: TranslationLocale | null) {
+    if (!locale || items.length === 0) return items;
+    const contents = await this.translations.findContents(items.map((i) => i.id), locale);
+    return items.map((item) => {
+      const content = contents.get(item.id);
+      if (!content) return item;
+      const tr = translator(content);
+      return { ...item, title: tr('case.title', item.title), summary: tr('case.summary', item.summary) };
+    });
+  }
+
+  async overview(locale: TranslationLocale | null = null) {
     const [notices, posts, news, recentCases, missing, stats, opinions, participation, board] = await Promise.all([
       this.repo.notices(),
       this.repo.posts(POSTS),
@@ -25,7 +42,7 @@ export class BriefingService {
       this.repo.participationCounts(),
       this.notesBoard(),
     ]);
-    return { notices, posts, news: news.map(toPublicNews), recentCases: recentCases.map(withClosure), missing, stats, opinions, participation, board };
+    return { notices, posts, news: news.map(toPublicNews), recentCases: await this.localizeCases(recentCases.map(withClosure), locale), missing, stats, opinions, participation, board };
   }
 
   /** 사람들의 생각 게시판: 오늘의 질문 + 그 질문에 남긴 수사 노트(질문이 없을 때만 최근 노트). 공개(PUBLISHED) 글만 */
