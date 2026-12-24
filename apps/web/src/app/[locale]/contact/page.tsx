@@ -37,11 +37,6 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
           ? "If you've seen a missing person or have a tip about a crime, contact the police directly instead: 112 or 182 for missing persons in South Korea, or the official tip line on each card."
           : "실종자를 보셨거나 사건 제보가 있다면 이곳보다 경찰(112, 실종 182)에 바로 알려 주세요."}
       </p>
-      <p className="mt-2 text-sm text-subtle">
-        {en ? <>How we record cases and handle requests is set out in{" "}
-        <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">our principles</Link>.</> : <>어떤 기준으로 기록하고, 요청을 어떻게 처리하는지는{" "}
-        <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">운영 원칙</Link>에 정리해 두었습니다.</>}
-      </p>
       <Suspense fallback={<div className="sk-panel mt-8" style={{ height: "16rem" }} aria-hidden />}>
         {searchParams.then((sp) => (
           <ContactForm
@@ -50,6 +45,11 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
           />
         ))}
       </Suspense>
+      <p className="mt-6 text-sm text-subtle">
+        {en ? <>How we record cases and handle requests is set out in{" "}
+        <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">our principles</Link>.</> : <>어떤 기준으로 기록하고, 요청을 어떻게 처리하는지는{" "}
+        <Link href="/principles" className="font-semibold text-jade-ink hover:text-foreground">운영 원칙</Link>에 정리해 두었습니다.</>}
+      </p>
       </div>
     </PageShell>
   );

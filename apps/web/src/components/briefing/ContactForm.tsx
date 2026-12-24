@@ -20,10 +20,10 @@ interface MyInquiry {
 }
 
 const KINDS: { value: Kind; label: string; hint: string; en: string; enHint: string }[] = [
-  { value: "REMOVAL", label: "삭제·비공개 요청", hint: "피해자·유족·당사자", en: "Removal request", enHint: "Victims, families, people involved" },
-  { value: "CORRECTION", label: "정정 요청", hint: "사건 기록에서 틀린 내용", en: "Correction", enHint: "Something wrong in a case file" },
   { value: "QUESTION", label: "문의", hint: "궁금한 점", en: "Question", enHint: "Something you'd like to know" },
   { value: "FEEDBACK", label: "의견", hint: "사이트에 바라는 점", en: "Feedback", enHint: "Ideas for the site" },
+  { value: "CORRECTION", label: "정정 요청", hint: "사건 기록에서 틀린 내용", en: "Correction", enHint: "Something wrong in a case file" },
+  { value: "REMOVAL", label: "삭제·비공개 요청", hint: "피해자·유족·당사자", en: "Removal request", enHint: "Victims, families, people involved" },
 ];
 const KIND_LABEL: Record<Kind, string> = { QUESTION: "문의", CORRECTION: "정정 요청", FEEDBACK: "의견", REMOVAL: "삭제·비공개 요청" };
 const KIND_LABEL_EN: Record<Kind, string> = { QUESTION: "Question", CORRECTION: "Correction", FEEDBACK: "Feedback", REMOVAL: "Removal request" };
@@ -32,6 +32,15 @@ const STATUS_LABEL_EN: Record<Status, string> = { OPEN: "Being reviewed", ANSWER
 const MAX = 2000;
 const dateFmt = { ko: new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium" }), en: new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }) };
 const FAIL = { ko: "보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.", en: "Couldn't send. Please try again in a moment." };
+const MAIL = "wishwind.log@gmail.com";
+
+/** 주소를 통째로 붙여 넣어도 사건 주소만 골라냄. 골라내지 못하면 null (적은 내용은 본문에 함께 보냄) */
+function toCaseSlug(input: string) {
+  const text = input.trim().split(/[?#]/)[0].replace(/\/+$/, "");
+  const last = text.split("/").pop() ?? "";
+  const slug = decodeURIComponent(last).toLowerCase();
+  return /^[a-z0-9-]{1,200}$/.test(slug) ? slug : null;
+}
 
 export function ContactForm({ initialCase, initialKind }: { initialCase: string; initialKind?: Kind }) {
   const lang = useLocale();
@@ -55,10 +64,14 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
     setPending(true);
     setMessage(null);
     try {
+      const typed = caseSlug.trim();
+      const slug = typed ? toCaseSlug(typed) : null;
+      // 사건 주소를 골라내지 못하면 적은 그대로 본문에 붙여 보냄 (형식이 안 맞는다고 막지 않음)
+      const text = slug || !typed ? body : `${body}\n\n${en ? "Related case" : "관련 사건"}: ${typed}`.slice(0, MAX);
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ kind, body, caseSlug: caseSlug.trim() || undefined }),
+        body: JSON.stringify({ kind, body: text, caseSlug: slug ?? undefined }),
       });
       const data = (await res.json()) as { message?: string | string[]; mine?: MyInquiry[] };
       if (!res.ok) {
@@ -67,6 +80,7 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
       }
       setMessage({ ok: true, text: en ? "Sent. Thank you." : typeof data.message === "string" ? data.message : "보냈습니다." });
       setBody("");
+      setCaseSlug("");
       if (data.mine) setMine(data.mine);
     } catch {
       setMessage({ ok: false, text: FAIL[lang] });
@@ -110,23 +124,7 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
                 ? "Tell us which case (or whose information) and what you'd like taken down or hidden. We don't ask for proof of identity, and as a rule we hide the content first while we review it."
                 : "어느 사건(또는 어느 분의 정보)인지, 어떤 부분을 내리거나 가려 주기를 바라는지 적어 주세요. 신분을 증명할 서류는 받지 않으며, 확인이 끝날 때까지 해당 내용을 먼저 비공개로 돌리는 것을 원칙으로 합니다."}
             </p>
-            <p className="mt-1">
-              {en ? <>If you'd rather get a reply somewhere other than this page, you can also <a href="mailto:wishwind.log@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">email us</a>.</> : <>답변을 이 페이지가 아닌 곳에서 받기를 원하시면 <a href="mailto:wishwind.log@gmail.com" className="font-semibold text-jade-ink hover:text-foreground">메일</a>로 보내 주셔도 됩니다.</>}
-            </p>
           </div>
-        )}
-        {kind !== "FEEDBACK" && (
-          <label className="block">
-            <span className="mb-1 block text-sm font-medium">{en ? "Related case address (optional)" : "관련 사건 주소 (선택)"}</span>
-            <input
-              value={caseSlug}
-              onChange={(e) => setCaseSlug(e.target.value)}
-              placeholder={en ? "e.g. hwaseong-serial-murders" : "예: hwaseong-serial-murders"}
-              pattern="[a-z0-9\-]*"
-              maxLength={200}
-              className="w-full rounded-md border border-line bg-white/60 px-3 py-2 text-sm outline-none focus:border-foreground/50"
-            />
-          </label>
         )}
         <label className="block">
           <span className="mb-1 block text-sm font-medium">{en ? "Message" : "내용"}</span>
@@ -150,6 +148,18 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
             {body.length}/{MAX}
           </span>
         </label>
+        {kind !== "FEEDBACK" && (
+          <label className="block">
+            <span className="mb-1 block text-sm font-medium">{en ? "Which case is this about? (optional)" : "어떤 사건에 대한 내용인가요? (선택)"}</span>
+            <input
+              value={caseSlug}
+              onChange={(e) => setCaseSlug(e.target.value)}
+              placeholder={en ? "Paste the page link, or just the case name" : "사건 페이지 주소를 붙여 넣거나 사건 이름을 적어도 돼요"}
+              maxLength={200}
+              className="w-full rounded-md border border-line bg-white/60 px-3 py-2 text-sm outline-none focus:border-foreground/50"
+            />
+          </label>
+        )}
         {message && (
           <p role={message.ok ? "status" : "alert"} className={`text-sm ${message.ok ? "text-[#2f7a70]" : "text-clay-ink"}`}>
             {message.text}
@@ -157,11 +167,14 @@ export function ContactForm({ initialCase, initialKind }: { initialCase: string;
         )}
         <button
           type="submit"
-          disabled={pending || body.trim().length < 5}
-          className="rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-surface disabled:opacity-50"
+          disabled={pending}
+          className="w-full rounded-md bg-foreground px-5 py-3 text-sm font-semibold text-surface disabled:opacity-50 sm:w-auto"
         >
           {pending ? (en ? "Sending…" : "보내는 중…") : en ? "Send" : "보내기"}
         </button>
+        <p className="text-xs leading-5 text-subtle">
+          {en ? <>Your reply appears on this page when you come back in this browser. If you&apos;d rather be answered somewhere else, <a href={`mailto:${MAIL}`} className="font-semibold text-jade-ink hover:text-foreground">email us</a>.</> : <>답변은 이 브라우저로 이 페이지에 다시 오면 볼 수 있어요. 다른 곳에서 답을 받고 싶으면 <a href={`mailto:${MAIL}`} className="font-semibold text-jade-ink hover:text-foreground">메일</a>로 보내 주셔도 됩니다.</>}
+        </p>
       </form>
 
       {mine.length > 0 && (

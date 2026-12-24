@@ -469,6 +469,8 @@ html { overflow-x: hidden; touch-action: pan-y; touch-action: pan-y pinch-zoom; 
 
 /* 글 위주 방(운영 원칙·개인정보처리방침·문의): 새 머리말 아래 가운데 한 줄 */
 .pv2-doc { max-width: 56rem; margin: 0 auto; padding: 6rem 0 2rem; }
+/* 아래 탭바가 떠 있는 화면에서는 본문 끝이 가리지 않게 자리를 둠 */
+@media (max-width: 1099px) { .pv2-doc { padding-bottom: 9rem; } }
 @media (min-width: 768px) { .pv2-doc { padding-top: 8rem; } }
 .pv2-doc h1 { font-family: var(--serif-ko); font-weight: 700; }
 
