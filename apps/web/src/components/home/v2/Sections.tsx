@@ -84,7 +84,7 @@ export function Footer({ lang }: { lang: "ko" | "en" }) {
     <footer className="hv2-foot">
       <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" aria-label={en ? "Instagram @wishwind.log" : "인스타그램 @wishwind.log"}><FaInstagram aria-hidden /> @wishwind.log</a>
       <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" aria-label={en ? "YouTube @wishwindlog" : "유튜브 @wishwindlog"}><FaYoutube aria-hidden /> @wishwindlog</a>
-      <a href="mailto:wishwind.log@gmail.com"><LuMail aria-hidden /> {en ? "Contact" : "문의"}</a>
+      <Link href="/contact"><LuMail aria-hidden /> {en ? "Contact" : "문의·의견"}</Link>
       {support && <a href={support} target="_blank" rel="noreferrer noopener" className="font-semibold text-[color:var(--accent)]"><LuHeart aria-hidden /> {en ? "Support Wishwind" : "위시윈드 응원하기"}</a>}
       <Link href="/principles"><LuBookOpen aria-hidden /> {en ? "Principles" : "운영 원칙"}</Link>
       <Link href="/privacy">{en ? "Privacy" : "개인정보처리방침"}</Link>

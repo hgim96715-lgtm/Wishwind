@@ -297,10 +297,10 @@ export function HomeFooter() {
             <FaYoutube aria-hidden="true" className="size-4" />
             <span>YouTube</span>
           </a>
-          <a href="mailto:wishwind.log@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
+          <Link href="/contact" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
             <LuMail aria-hidden="true" className="size-4" />
             <span>{t.contact}</span>
-          </a>
+          </Link>
           {(lang === "ko" ? SUPPORT_URL_KO : SUPPORT_URL) && (
             <a href={lang === "ko" ? SUPPORT_URL_KO : SUPPORT_URL} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-2 font-semibold text-brand-fg transition-colors hover:text-foreground">
               <LuHeart aria-hidden="true" className="size-4" />
