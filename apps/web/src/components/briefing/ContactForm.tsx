@@ -42,11 +42,11 @@ function toCaseSlug(input: string) {
   return /^[a-z0-9-]{1,200}$/.test(slug) ? slug : null;
 }
 
-export function ContactForm({ initialCase, initialKind }: { initialCase: string; initialKind?: Kind }) {
+export function ContactForm({ initialCase, initialKind, initialBody = "" }: { initialCase: string; initialKind?: Kind; initialBody?: string }) {
   const lang = useLocale();
   const en = lang === "en";
   const [kind, setKind] = useState<Kind>(initialKind ?? (initialCase ? "CORRECTION" : "QUESTION"));
-  const [body, setBody] = useState("");
+  const [body, setBody] = useState(initialBody);
   const [caseSlug, setCaseSlug] = useState(initialCase);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);

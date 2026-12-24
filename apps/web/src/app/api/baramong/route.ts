@@ -1,6 +1,6 @@
 import { answer, route, type Intent } from "@/lib/baramong/answer";
 
-const INTENTS = new Set<Intent>(["hello", "today", "stats", "recent", "unsolved", "missing", "report", "help", "care", "briefing"]);
+const INTENTS = new Set<Intent>(["hello", "today", "stats", "recent", "unsolved", "missing", "report", "help", "care", "briefing", "ask"]);
 
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as { q?: unknown; intent?: unknown; lang?: unknown } | null;

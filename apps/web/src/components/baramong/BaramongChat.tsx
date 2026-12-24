@@ -12,6 +12,16 @@ import "./baramong.css";
 
 type Msg = { id: number; from: "me" | "bara"; text: string; reply?: Reply };
 
+/** 바라몽이 답을 못 찾았을 때, 물어본 말을 그대로 문의로 넘김 */
+async function sendInquiry(body: string) {
+  const res = await fetch("/api/inquiries", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ kind: "QUESTION", body }),
+  });
+  if (!res.ok) throw new Error("failed");
+}
+
 export const openBaramong = (intent?: Intent) => window.dispatchEvent(new CustomEvent("baramong:open", { detail: { intent } }));
 
 /** 바라몽 채팅: 정해진 질문과 낱말 검색으로 우리 기록에서만 답함 (AI 없음) */
@@ -22,6 +32,7 @@ export function BaramongChat() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
   const seq = useRef(0);
   const greeted = useRef(false);
   const list = useRef<HTMLDivElement>(null);
@@ -83,6 +94,21 @@ export function BaramongChat() {
   };
   const tapChip = (c: Chip) => { if (!busy) void ask(c.label, c.intent); };
   const lastBara = [...msgs].reverse().find((m) => m.from === "bara");
+  const lastMine = [...msgs].reverse().find((m) => m.from === "me")?.text ?? "";
+
+  const passOn = async () => {
+    const body = lastMine.trim();
+    if (sending || body.length < 5) return;
+    setSending(true);
+    try {
+      await sendInquiry(body);
+      setMsgs((m) => [...m, { id: ++seq.current, from: "bara", text: en ? "Passed it on. You can read the reply on the contact page in this browser." : "사람에게 전해 뒀어요. 답변은 이 브라우저로 문의 페이지에 오면 볼 수 있어요.", reply: { text: "", link: { href: "/contact", label: en ? "Go to the contact page" : "문의 페이지로" } } }]);
+    } catch {
+      setMsgs((m) => [...m, { id: ++seq.current, from: "bara", text: en ? "I couldn't pass it on just now. You can write to us directly here." : "지금은 전하지 못했어요. 문의 페이지에서 직접 남겨 주실래요?", reply: { text: "", link: { href: `/contact?q=${encodeURIComponent(body.slice(0, 300))}`, label: en ? "Write a message" : "문의·의견 남기기" } } }]);
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <div className="hv2-tokens">
@@ -115,6 +141,11 @@ export function BaramongChat() {
                 </Link>
               ))}
               {m.reply?.link && <Link href={m.reply.link.href} className="bm-go" onClick={() => setOpen(false)}>{m.reply.link.label} <LuArrowRight aria-hidden /></Link>}
+              {m.reply?.offerInquiry && m.id === lastBara?.id && lastMine.trim().length >= 5 && (
+                <button type="button" className="bm-pass" onClick={() => void passOn()} disabled={sending}>
+                  {sending ? (en ? "Passing it on…" : "전하는 중…") : en ? "Pass this question on to us" : "이 질문 그대로 문의로 남기기"}
+                </button>
+              )}
             </div>
           ))}
           {busy && <p className="bm-typing" aria-label={en ? "Baramong is looking" : "바라몽이 찾는 중"}><i /><i /><i /></p>}

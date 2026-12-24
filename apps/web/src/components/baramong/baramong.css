@@ -54,3 +54,8 @@ body:has(.cs2 [aria-modal="true"]) .bm-launch, body:has([data-sheet-bar]) .bm-la
 
 body:has([aria-modal="true"]) .bm-launch { opacity: 0; pointer-events: none; transform: scale(.8); }
 .bm-sheet[aria-modal="true"] ~ .bm-launch, .bm-launch[data-chat-open] { opacity: 0; }
+
+/* 바라몽이 답을 못 찾았을 때 '그대로 문의로 남기기' 버튼 */
+.bm-pass { margin-top: 0.5rem; display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 0.9rem; border-radius: 999px; border: 1px solid var(--hair); background: var(--card-solid); font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+.bm-pass:disabled { opacity: 0.6; }
+@media (hover: hover) { .bm-pass:hover { border-color: color-mix(in oklab, var(--accent) 55%, transparent); } }

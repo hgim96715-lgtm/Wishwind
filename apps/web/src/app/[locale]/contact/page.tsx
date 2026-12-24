@@ -42,6 +42,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
           <ContactForm
             initialCase={typeof sp.case === "string" ? sp.case : ""}
             initialKind={sp.kind === "removal" ? "REMOVAL" : sp.kind === "correction" ? "CORRECTION" : undefined}
+            initialBody={typeof sp.q === "string" ? sp.q.slice(0, 2000) : ""}
           />
         ))}
       </Suspense>

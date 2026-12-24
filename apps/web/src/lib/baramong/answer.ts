@@ -7,8 +7,8 @@ import type { Locale } from "@/i18n/config";
 
 export type Chip = { label: string; intent: Intent };
 export type CaseCard = { slug: string; title: string; meta: string; summary: string; stamp: { label: string; color: string } };
-export type Reply = { text: string; cards?: CaseCard[]; link?: { href: string; label: string }; chips?: Chip[] };
-export type Intent = "hello" | "today" | "stats" | "recent" | "unsolved" | "missing" | "report" | "help" | "care" | "briefing" | "search";
+export type Reply = { text: string; cards?: CaseCard[]; link?: { href: string; label: string }; chips?: Chip[]; offerInquiry?: boolean };
+export type Intent = "hello" | "today" | "stats" | "recent" | "unsolved" | "missing" | "report" | "help" | "care" | "briefing" | "ask" | "search";
 
 const kstToday = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const shortTitle = (t: string) => t.replace(/\s*\([^)]*\)\s*$/, "").trim();
@@ -30,6 +30,7 @@ export function chips(en: boolean, except?: Intent): Chip[] {
         { label: "I need help", intent: "help" },
         { label: "The garden", intent: "missing" },
         { label: "Someone is missing", intent: "report" },
+        { label: "Send us a message", intent: "ask" },
       ]
     : [
         { label: "오늘의 기억", intent: "today" },
@@ -39,6 +40,7 @@ export function chips(en: boolean, except?: Intent): Chip[] {
         { label: "도움이 필요해요", intent: "help" },
         { label: "실종자들의 정원", intent: "missing" },
         { label: "가족이 실종됐어요", intent: "report" },
+        { label: "문의하기", intent: "ask" },
       ];
   return all.filter((c) => c.intent !== except).slice(0, 5);
 }
@@ -74,6 +76,7 @@ export function route(q: string): { intent: Intent; filters?: CaseFilters } {
   if (/폭행|맞았|맞고|맞아서|때려|때리|괴롭|왕따|따돌|성폭|성추행|스토킹|가정폭력|학대|자살|죽고 ?싶|우울|외로|너무 ?힘들|힘들어|무서워|두려워|abused|assault|beaten|suicid|overwhelmed|so scared/i.test(s)) return { intent: "care" };
   if (/182|신고|실종됐|사라졌|연락이 안|report|went missing/i.test(s)) return { intent: "report" };
   if (/도움|상담|긴급|위험해|학대|폭력|스토킹|자살|죽고 ?싶|힘들|연락(해야|할 ?곳)|전화 ?번호|help|hotline|crisis|emergency|abuse|violence/i.test(s)) return { intent: "help" };
+  if (/문의|건의|제안|정정|틀렸|틀린|오류|잘못(된|됐)|삭제(해|해 ?주|요청)|내려 ?주|비공개|의견 ?보|연락(하|할) ?(방법|곳)|contact|feedback|correction|remove this|take (it|this) down/i.test(s)) return { intent: "ask" };
   if (/정원|실종자|garden|missing people/i.test(s)) return { intent: "missing" };
   if (/오늘의 기억|오늘.*(일어난|사건)|today/i.test(s)) return { intent: "today" };
   if (/몇 ?건|몇 ?개|통계|얼마나|how many|stats/i.test(s)) return { intent: "stats" };
@@ -182,6 +185,14 @@ export async function answer(intent: Intent, locale: Locale, filters?: CaseFilte
         link: { href: "/help", label: en ? "Numbers to call" : "신고·상담 번호" },
         chips: chips(en, "help"),
       };
+    case "ask":
+      return {
+        text: en
+          ? "You can leave a message for us. A question, something that looks wrong in a record, a removal request, or just an idea for the site. We don't ask for your name or contact details."
+          : "저에게 답이 없는 일은 사람에게 바로 남길 수 있어요. 궁금한 점, 기록에서 틀려 보이는 부분, 내려 달라는 요청, 사이트에 바라는 점 모두 괜찮아요. 이름이나 연락처는 묻지 않아요.",
+        link: { href: "/contact", label: en ? "Write a message" : "문의·의견 남기기" },
+        chips: chips(en, "ask"),
+      };
     case "briefing": {
       const lines = data.briefing.slice(0, 3);
       return {
@@ -195,8 +206,11 @@ export async function answer(intent: Intent, locale: Locale, filters?: CaseFilte
       const items = (await getCases(f, locale)).items;
       if (!items.length)
         return {
-          text: en ? "I don't have a record about that yet. Try another word, or browse the archive." : "아직 그 이야기는 기록에 없어요. 다른 낱말로 물어보거나 사건 기록실을 둘러봐 줄래요?",
+          text: en
+            ? "I don't have a record about that yet. You can browse the archive, or pass your question straight to us."
+            : "아직 그 이야기는 기록에 없어요. 사건 기록실을 둘러봐도 좋고, 이 질문을 그대로 사람에게 전해 줄 수도 있어요.",
           link: { href: "/cases", label: en ? "Open the archive" : "사건 기록실 가기" },
+          offerInquiry: true,
           chips: chips(en),
         };
       const top = items.slice(0, 3);
