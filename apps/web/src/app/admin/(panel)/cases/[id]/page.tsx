@@ -140,6 +140,7 @@ function RelatedFields({ item }: { item?: RelatedContent }) {
             <option value="en">영어</option>
             <option value="ja">일본어</option>
             <option value="zh">중국어</option>
+            <option value="da">덴마크어</option>
           </select>
         </Field>
       </div>
