@@ -468,12 +468,12 @@
         {
           "kind": "SERIES",
           "title": "더 인베스티게이션 (The Investigation / Efterforskningen)",
-          "platform": "HBO Max",
+          "platform": "HBO",
           "creator": "TV 2 덴마크, HBO",
-          "url": "https://www.hbomax.com/show/79706f44-b64a-42be-b029-3b8d229bb5f8",
+          "url": "https://www.themoviedb.org/tv/110333",
           "releaseYear": 2020,
           "language": "en",
-          "note": "사건 수사를 그린 6부작 드라마입니다. 킴 월의 부모와 협의해 만들어졌고 가해자는 화면에 등장하지 않으며, 각색 작품이라 실제와 다를 수 있습니다.",
+          "note": "사건 수사를 그린 6부작 드라마입니다. 킴 월의 부모와 협의해 만들어졌고 가해자는 화면에 등장하지 않으며, 각색 작품이라 실제와 다를 수 있습니다. 국내 OTT에는 들어와 있지 않아 작품 정보만 볼 수 있습니다.",
           "isDramatized": true
         }
       ]

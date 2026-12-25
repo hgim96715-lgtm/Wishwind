@@ -92,7 +92,7 @@ const BOOKSTORES = [
 ];
 
 /** 해외 영화 DB(IMDb 등) 주소는 감상처가 아니라 정보 페이지라고 알려 줌 */
-const isInfoOnly = (url: string) => /(^|\.)(imdb\.com|themoviedb\.org)$/.test(safeHost(url));
+const isInfoOnly = (url: string) => /(^|\.)(imdb\.com|themoviedb\.org|watcha\.com)$/.test(safeHost(url));
 function safeHost(url: string) {
   try {
     return new URL(url).hostname;
