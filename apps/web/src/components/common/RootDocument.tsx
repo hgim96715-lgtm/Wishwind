@@ -1,4 +1,5 @@
 import { ThemeColorSync } from "@/components/common/ThemeColorSync";
+import { ServiceWorkerRegister } from "@/components/common/ServiceWorkerRegister";
 import { ThemeGuard } from "@/components/common/ThemeGuard";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -145,6 +146,9 @@ export function RootDocument({ lang, children }: { lang: Locale; children: React
         </Suspense>
         <Suspense fallback={null}>
           <PageViewTracker />
+        </Suspense>
+        <Suspense fallback={null}>
+          <ServiceWorkerRegister />
         </Suspense>
         </LocaleProvider>
       </body>
