@@ -45,6 +45,8 @@ export const rootMetadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
   applicationName: SITE_NAME,
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: SITE_NAME_KO, statusBarStyle: "default" },
   openGraph: {
     type: "website",
     locale: "ko_KR",
