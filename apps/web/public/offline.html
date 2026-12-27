@@ -20,9 +20,18 @@
   <body>
     <main>
       <img src="/images/brand/icon-192.png" alt="" />
-      <h1>연결이 끊겼습니다</h1>
-      <p>인터넷에 다시 연결되면 보던 화면으로 돌아갈 수 있어요.</p>
-      <button type="button" onclick="location.reload()">다시 시도</button>
+      <h1 id="t">연결이 끊겼습니다</h1>
+      <p id="d">인터넷에 다시 연결되면 보던 화면으로 돌아갈 수 있어요.</p>
+      <button type="button" id="r" onclick="location.reload()">다시 시도</button>
+      <script>
+        if (!String(navigator.language || "").toLowerCase().startsWith("ko")) {
+          document.documentElement.lang = "en";
+          document.title = "You are offline | Wishwind";
+          document.getElementById("t").textContent = "You are offline";
+          document.getElementById("d").textContent = "Once you are back online, you can return to the page you were reading.";
+          document.getElementById("r").textContent = "Try again";
+        }
+      </script>
     </main>
   </body>
 </html>

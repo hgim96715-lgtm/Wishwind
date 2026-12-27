@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     ...rootMetadata,
     title: { default: `${SITE_NAME} - Remembering cases, waiting for the missing`, template: `%s | ${SITE_NAME}` },
     description: EN_DESCRIPTION,
+    manifest: "/manifest-en.webmanifest",
     openGraph: { ...rootMetadata.openGraph, locale: "en_US", description: EN_DESCRIPTION, url: "/en" },
     twitter: { ...rootMetadata.twitter, description: EN_DESCRIPTION },
   };
