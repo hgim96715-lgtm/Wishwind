@@ -74,7 +74,7 @@ export const rootMetadata: Metadata = {
   },
   formatDetection: { telephone: false },
   // Dark Reader 같은 다크 모드 확장 프로그램이 색을 뒤집지 않게 함
-  other: { "darkreader-lock": "lock" },
+  other: { "darkreader-lock": "lock", "apple-mobile-web-app-capable": "yes" },
 };
 
 const jsonLd = (lang: Locale) => ({
