@@ -96,6 +96,8 @@ const contentSchema = z.strictObject({
   summary: text(500),
   overview: longText.nullish(),
   victimCountNote: text(100).nullish(),
+  overviewLinkLabel: text(100).nullish(),
+  overviewLinkUrl: httpUrl.nullish(),
   country: z.enum(Country),
   category: z.enum(CaseCategory),
   status: z.enum(CaseStatus),
@@ -144,6 +146,14 @@ const contentSchema = z.strictObject({
       }),
     )
     .default([]),
+}).superRefine((content, ctx) => {
+  if (content.overviewLinkLabel && !content.overviewLinkUrl) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['overviewLinkUrl'],
+      message: '개요 링크 문구를 넣으려면 주소도 함께 넣어야 합니다',
+    });
+  }
 });
 
 const sourceSchema = z.strictObject({

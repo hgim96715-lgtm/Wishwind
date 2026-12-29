@@ -42,6 +42,13 @@ function caseData(content: ImportContent) {
     occurredAt: asDate(content.occurredAt),
     occurredAtPrecision: content.occurredAtPrecision,
     solvedAt: asDate(content.solvedAt),
+    // 개요 링크는 파일에 적었을 때만 건드림 (적지 않은 사건의 기존 링크를 지우지 않도록)
+    ...(content.overviewLinkUrl === undefined
+      ? {}
+      : {
+          overviewLinkLabel: content.overviewLinkLabel ?? null,
+          overviewLinkUrl: content.overviewLinkUrl ?? null,
+        }),
   };
 }
 
