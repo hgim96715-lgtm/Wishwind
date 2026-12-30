@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import type { Env } from '../../config/env.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { InstagramAccountRepository } from './instagram-account.repository.js';
+import { caseSlugsInCaption } from '../../cases/reel-case-link.js';
 
 const METRICS = ['views', 'reach', 'likes', 'saved', 'shares', 'ig_reels_avg_watch_time', 'reels_skip_rate'] as const;
 type Metric = typeof METRICS[number];
@@ -147,23 +148,34 @@ export class InstagramSyncService implements OnApplicationBootstrap, OnApplicati
         // 같은 날짜의 수동 기록은 제목이나 날짜만으로 동일하다고 추측하지 않는다.
         if (!existing && await this.prisma.instagramPost.findFirst({ where: { postedOn, kind: 'REEL', instagramMediaId: null } })) { skipped++; continue; }
         try {
-          const insights = await this.get(`${media.id}/insights`, { metric: METRICS.join(',') }) as { data?: Insight[] };
-          if (!Array.isArray(insights.data)) throw new Error('invalid insights');
-          const m = parseMetrics(insights.data);
+          // 올린 직후에는 인사이트가 아직 없다. 숫자가 없어도 기록은 만들어 둬야 사건 연결이 홈에 뜬다.
+          let m: Partial<Record<Metric, number>> = {};
+          try {
+            const insights = await this.get(`${media.id}/insights`, { metric: METRICS.join(',') }) as { data?: Insight[] };
+            if (Array.isArray(insights.data)) m = parseMetrics(insights.data);
+          } catch { /* 인사이트는 다음 수집에서 채움 */ }
           const count = (n: number | undefined) => n !== undefined && Number.isInteger(n) && n <= 100_000_000 ? n : undefined;
           const updates = {
             views: count(m.views), reach: count(m.reach), likes: count(m.likes), saves: count(m.saved), shares: count(m.shares),
             avgWatchSec: m.ig_reels_avg_watch_time !== undefined && m.ig_reels_avg_watch_time <= 3_600_000 ? m.ig_reels_avg_watch_time / 1000 : undefined,
             skipRate: m.reels_skip_rate !== undefined && m.reels_skip_rate <= 100 ? m.reels_skip_rate : undefined,
           };
-          if (Object.values(updates).every((v) => v === undefined)) { skipped++; continue; }
+          const hasNumbers = Object.values(updates).some((v) => v !== undefined);
+          // 관리실에서 직접 고른 사건은 건드리지 않고, 비어 있을 때만 캡션의 사건 주소로 채움
+          const fromCaption = async () => {
+            const slugs = caseSlugsInCaption(media.caption);
+            if (!slugs.length) return null;
+            const found = await this.prisma.case.findFirst({ where: { slug: { in: slugs }, isPublished: true }, select: { slug: true } });
+            return found?.slug ?? null;
+          };
           if (existing) {
-            await this.prisma.instagramPost.update({ where: { id: existing.id }, data: updates });
+            const caseSlug = existing.caseSlug ? null : await fromCaption();
+            if (!hasNumbers && !caseSlug) { skipped++; continue; }
+            await this.prisma.instagramPost.update({ where: { id: existing.id }, data: { ...(hasNumbers ? updates : {}), ...(caseSlug ? { caseSlug } : {}) } });
             updated++;
           } else {
-            // 필수 숫자가 빠진 새 게시물을 기본값 0으로 표시하지 않도록 다음 수집을 기다린다.
-            if ([updates.reach, updates.likes, updates.saves, updates.shares].some((n) => n === undefined)) { skipped++; continue; }
-            await this.prisma.instagramPost.create({ data: { ...updates, instagramMediaId: media.id, postedOn, kind: 'REEL', title: (media.caption?.trim().split('\n')[0] || '인스타그램 릴스').slice(0, 200), note: 'Instagram API 자동 수집. 프로필 방문·팔로워는 이 릴스에서 확인되지 않았음.' } });
+            const caseSlug = await fromCaption();
+            await this.prisma.instagramPost.create({ data: { ...updates, caseSlug, instagramMediaId: media.id, postedOn, kind: 'REEL', title: (media.caption?.trim().split('\n')[0] || '인스타그램 릴스').slice(0, 200), note: hasNumbers ? 'Instagram API 자동 수집. 프로필 방문·팔로워는 이 릴스에서 확인되지 않았음.' : 'Instagram API 자동 수집. 인사이트는 다음 수집에서 채웁니다.' } });
             created++;
           }
         } catch { failed++; }

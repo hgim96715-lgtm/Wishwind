@@ -2,6 +2,7 @@ import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { Env } from '../config/env.js';
+import { caseSlugsInCaption } from './reel-case-link.js';
 
 type Media = { id?: string; caption?: string; timestamp?: string; media_product_type?: string; media_type?: string; media_url?: string; thumbnail_url?: string; permalink?: string };
 type Reel = { id: string; title: string; videoUrl: string; thumbnailUrl: string | null; permalink: string; postedAt: string; caseSlug: string | null; caseTitle: string | null };
@@ -104,7 +105,9 @@ export class InstagramReelService {
       if (!videoUrl || !permalink) throw new Error('Instagram video unavailable');
       const thumbnailUrl = safeUrl(m.thumbnail_url, ['cdninstagram.com', 'fbcdn.net']);
       const post = await this.prisma.instagramPost.findUnique({ where: { instagramMediaId: m.id }, select: { caseSlug: true } });
-      const linked = post?.caseSlug ? await this.prisma.case.findFirst({ where: { slug: post.caseSlug, isPublished: true }, select: { slug: true, title: true } }) : null;
+      // 기록이 아직 없거나 사건을 안 골랐으면 캡션에 적힌 사건 주소로 연결함 (올린 직후에도 '사건 기록 펼쳐 보기'가 뜨도록)
+      const slugs = post?.caseSlug ? [post.caseSlug] : caseSlugsInCaption(m.caption);
+      const linked = slugs.length ? await this.prisma.case.findFirst({ where: { slug: { in: slugs }, isPublished: true }, select: { slug: true, title: true } }) : null;
       return { id: m.id!, title: m.caption?.trim().split('\n').find(Boolean)?.slice(0, 120) || 'Instagram Reel', videoUrl, thumbnailUrl, permalink, postedAt: m.timestamp!, caseSlug: linked?.slug ?? null, caseTitle: linked?.title ?? null };
     } catch { throw new ServiceUnavailableException('Instagram reel unavailable'); }
   }
