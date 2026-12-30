@@ -302,7 +302,6 @@ async function Report({ days }: { days: number }) {
           <Number_ label="페이스북" value={a.socialChannels?.facebook == null ? "확인 중" : `${a.socialChannels.facebook.toLocaleString("ko-KR")}명`} />
           <Number_ label="스레드" value={a.socialChannels?.threads == null ? "확인 중" : `${a.socialChannels.threads.toLocaleString("ko-KR")}명`} />
           <Number_ label="X (구 트위터)" value={a.socialChannels?.x == null ? "확인 중" : `${a.socialChannels.x.toLocaleString("ko-KR")}명`} />
-          <Number_ label="유튜브" value={a.socialChannels ? `${(a.socialChannels.youtube + a.socialChannels.youtubeShorts).toLocaleString("ko-KR")}명` : "확인 중"} hint="기존 쇼츠 링크 포함" />
         </div>
         <TrafficLinks />
       </Card>

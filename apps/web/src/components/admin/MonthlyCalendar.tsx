@@ -6,7 +6,7 @@ import { Card, inputClass } from "@/components/admin/ui";
 
 type Event = { id: string; date: string; title: string };
 type Mark = { date: string; title: string; type: "기념일" | "릴스" | "인스타 피드" | "유튜브" };
-const blankWorkspace: Workspace = { instagramGoal: "", youtubeGoal: "", siteGoal: "", experiment: "", observation: "" };
+const blankWorkspace: Workspace = { instagramGoal: "", siteGoal: "", experiment: "", observation: "" };
 const weekday = ["일", "월", "화", "수", "목", "금", "토"];
 
 export function MonthlyCalendar({ today, marks, unavailable }: { today: string; marks: Mark[]; unavailable: string[] }) {

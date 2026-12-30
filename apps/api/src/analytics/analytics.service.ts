@@ -64,11 +64,10 @@ export class AnalyticsService {
   private async loadPublicSocial(day: string, now: number) {
     const since = kstPeriodStart(30, now);
     const visits = await this.repo.firstVisits(since);
-    const counts = { instagram: 0, facebook: 0, youtube: 0 };
+    const counts = { instagram: 0, facebook: 0 };
     for (const visit of visits) {
       const channel = socialChannelOf(visit.host);
-      if (channel === 'instagram' || channel === 'facebook' || channel === 'youtube') counts[channel]++;
-      if (channel === 'youtubeShorts') counts.youtube++;
+      if (channel === 'instagram' || channel === 'facebook') counts[channel]++;
     }
     return { counts, periodStart: kstDay(since.getTime()), periodEnd: day, updatedAt: new Date().toISOString() };
   }

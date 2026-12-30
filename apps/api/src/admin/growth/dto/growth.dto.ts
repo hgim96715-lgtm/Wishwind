@@ -6,7 +6,6 @@ const date = z.union([z.iso.date(), z.literal('')]).optional();
 export const growthWorkspaceSchema = z.object({
   data: z.object({
     instagramGoal: z.string().max(500),
-    youtubeGoal: z.string().max(500),
     siteGoal: z.string().max(500),
     experiment: z.string().max(5000),
     observation: z.string().max(5000),
@@ -23,13 +22,10 @@ export const growthWorkspaceSchema = z.object({
       title: z.string().trim().min(1).max(200),
     })).max(500).optional(),
     instagramMetric: z.enum(['reelViews', 'followers']).optional(),
-    youtubeMetric: z.enum(['subscribers', 'views30']).optional(),
     siteMetric: z.enum(['visitors7', 'views7']).optional(),
     instagramTarget: target,
-    youtubeTarget: target,
     siteTarget: target,
     instagramStartedOn: date,
-    youtubeStartedOn: date,
     siteStartedOn: date,
   }),
   revision: z.number().int().min(0),
