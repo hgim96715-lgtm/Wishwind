@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "@/i18n/Link";
 import Image from "next/image";
-import { FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
 import { LuArrowRight, LuBookOpen, LuHeart, LuHeartHandshake, LuMail, LuShieldCheck } from "react-icons/lu";
 import { PageShell } from "@/components/v2/PageShell";
-import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO, YOUTUBE_URL } from "@/lib/site";
+import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO } from "@/lib/site";
 import { MySettings } from "./MySettings";
 import { loginPerks } from "./perks";
 import { connection } from "next/server";
@@ -180,7 +180,6 @@ function InfoLinks({ en }: { en: boolean }) {
     { href: "/contact", label: en ? "Contact us" : "문의하기", icon: <LuMail /> },
     ...(support ? [{ href: support, label: en ? "Support Wishwind" : "위시윈드 응원하기", icon: <LuHeart />, external: true }] : []),
     { href: INSTAGRAM_URL, label: "Instagram @wishwind.log", icon: <FaInstagram />, external: true },
-    { href: YOUTUBE_URL, label: "YouTube @wishwindlog", icon: <FaYoutube />, external: true },
     { href: "/privacy", label: en ? "Privacy policy" : "개인정보처리방침", icon: <LuShieldCheck /> },
   ];
   return (

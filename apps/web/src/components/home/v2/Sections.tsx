@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "@/i18n/Link";
-import { FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
 import { LuArrowRight, LuBookOpen, LuHeart, LuMail } from "react-icons/lu";
 import { ReelTheater } from "./ReelTheater";
 import { Tales } from "./Tales";
-import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO, YOUTUBE_URL } from "@/lib/site";
+import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO } from "@/lib/site";
 import type { ReelCaseItem } from "@/lib/cases/types";
 import type { HomeData } from "./data";
 
@@ -83,7 +83,6 @@ export function Footer({ lang }: { lang: "ko" | "en" }) {
   return (
     <footer className="hv2-foot">
       <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" aria-label={en ? "Instagram @wishwind.log" : "인스타그램 @wishwind.log"}><FaInstagram aria-hidden /> @wishwind.log</a>
-      <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" aria-label={en ? "YouTube @wishwindlog" : "유튜브 @wishwindlog"}><FaYoutube aria-hidden /> @wishwindlog</a>
       <Link href="/contact"><LuMail aria-hidden /> {en ? "Contact" : "문의·의견"}</Link>
       {support && <a href={support} target="_blank" rel="noreferrer noopener" className="font-semibold text-[color:var(--accent)]"><LuHeart aria-hidden /> {en ? "Support Wishwind" : "위시윈드 응원하기"}</a>}
       <Link href="/principles"><LuBookOpen aria-hidden /> {en ? "Principles" : "운영 원칙"}</Link>

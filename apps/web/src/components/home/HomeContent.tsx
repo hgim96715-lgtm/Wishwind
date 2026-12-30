@@ -7,13 +7,13 @@ import Image from "next/image";
 import Link from "@/i18n/Link";
 import { useEffect, useState } from "react";
 import { LuArrowRight, LuHeart, LuHeartHandshake, LuX, LuMenu, LuMail, LuFileSearch, LuSearch, LuNewspaper, LuHistory, LuBookOpen } from "react-icons/lu";
-import { FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { LangSwitch } from "@/components/common/LangSwitch";
 import { HomeConnectionNotice } from "@/components/home/HomeConnectionNotice";
 import { RoomBlades } from "@/components/home/RoomBlades";
 import { HomeLangProvider, useLang } from "@/components/home/HomeLangContext";
-import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO, YOUTUBE_URL } from "@/lib/site";
+import { INSTAGRAM_URL, SUPPORT_URL, SUPPORT_URL_KO } from "@/lib/site";
 import { useT } from "@/i18n/client";
 
 const KO = {
@@ -292,10 +292,6 @@ export function HomeFooter() {
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" aria-label={t.instagram} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
             <FaInstagram aria-hidden="true" className="size-4" />
             <span>@wishwind.log</span>
-          </a>
-          <a href={YOUTUBE_URL} target="_blank" rel="noreferrer noopener" aria-label={lang === "ko" ? "위시윈드 유튜브" : "Wishwind YouTube"} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
-            <FaYoutube aria-hidden="true" className="size-4" />
-            <span>YouTube</span>
           </a>
           <Link href="/contact" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
             <LuMail aria-hidden="true" className="size-4" />
