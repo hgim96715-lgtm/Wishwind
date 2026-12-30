@@ -1,4 +1,4 @@
-import { AudiencePie } from "@/components/admin/YoutubeAudienceCharts";
+import { AudiencePie } from "@/components/admin/AudienceCharts";
 import type { InstagramAudience } from "@/lib/admin/types";
 
 const COLORS = ["#82cdbb", "#e8906f", "#93b6e2", "#d7b363", "#bb9bdb", "#df9ab2", "#9fb86e", "#d1a07a"];

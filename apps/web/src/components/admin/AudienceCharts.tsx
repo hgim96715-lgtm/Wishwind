@@ -26,9 +26,3 @@ export function AudiencePie({ title, slices, unit }: { title: string; slices: Sl
     </div>
   </section>;
 }
-
-export function YoutubeAudienceCharts({ countries, demographics }: { countries: Row[] | null; demographics: Row[] | null }) {
-  const countrySlices = (countries ?? []).map((row) => ({ id: String(row.country), label: countryLabel(String(row.country)), value: Number(row.views) })).filter((row) => Number.isFinite(row.value) && row.value > 0).sort((a, b) => b.value - a.value).map((row, i) => ({ ...row, color: COLORS[i % COLORS.length] }));
-  const demographicSlices = (demographics ?? []).map((row) => ({ id: `${row.ageGroup}-${row.gender}`, label: `${ageLabel(String(row.ageGroup))} · ${genderLabel(String(row.gender))}`, value: Number(row.viewerPercentage) })).filter((row) => Number.isFinite(row.value) && row.value > 0).map((row, i) => ({ ...row, color: COLORS[i % COLORS.length] }));
-  return <><div className="mt-4 grid gap-4 xl:grid-cols-2"><AudiencePie title="국가별 조회" slices={countrySlices} unit="회" /><AudiencePie title="연령·성별 비율" slices={demographicSlices} unit="%" /></div><p className="mt-3 text-xs leading-5 text-muted">원형의 크기는 YouTube가 제공한 항목끼리의 비중입니다. 표본 제한으로 일부 항목이 빠지면 전체 시청자 구성과 다를 수 있습니다.</p></>;
-}
