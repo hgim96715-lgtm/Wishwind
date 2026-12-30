@@ -70,9 +70,6 @@ type InstagramReel = { id: string; title: string; videoUrl: string; thumbnailUrl
 
 function InstagramVideo({ reel, lang }: { reel: InstagramReel; lang: "ko" | "en" }) {
   const video = useRef<HTMLVideoElement>(null);
-  // 사용자가 확인한 릴스에 한해 운영 사이트의 공개 사건 기록을 연결한다.
-  const beverly = reel.id === "18576740926077416";
-  const knownCase = beverly ? { title: lang === "en" ? "Beverly Lynn Smith murder" : "베벌리 린 스미스 살인 사건", meta: lang === "en" ? "Unsolved · 1974 · Ontario, Canada" : "미제 · 1974 · 캐나다 온타리오주", url: "https://wishwind.org/cases/beverly-lynn-smith-murder" } : null;
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
@@ -108,10 +105,9 @@ function InstagramVideo({ reel, lang }: { reel: InstagramReel; lang: "ko" | "en"
       <div className="video-feature__body">
         <span className="video-feature__eyebrow">WISHWIND · INSTAGRAM REEL</span>
         <p className="video-feature__intro">{lang === "en" ? "The latest from Wishwind" : "위시윈드의 새로운 영상"}</p>
-        <h3>{reel.caseTitle || knownCase?.title || reel.title}</h3>
-        {knownCase && <p className="video-feature__meta">{knownCase.meta}</p>}
-        {reel.caseSlug ? <Link className="video-feature__case" href={`/cases/${encodeURIComponent(reel.caseSlug)}`}>{lang === "en" ? "Explore the full record" : "사건 기록 펼쳐 보기"} <span aria-hidden>→</span></Link> : knownCase && <a className="video-feature__case" href={knownCase.url}>{lang === "en" ? "Explore the full record" : "사건 기록 펼쳐 보기"} <span aria-hidden>→</span></a>}
-        {(reel.caseSlug || knownCase) && <ReelCaseActions slug={reel.caseSlug || "beverly-lynn-smith-murder"} title={reel.caseTitle || knownCase!.title} external={!reel.caseSlug} lang={lang} />}
+        <h3>{reel.caseTitle || reel.title}</h3>
+        {reel.caseSlug && <Link className="video-feature__case" href={`/cases/${encodeURIComponent(reel.caseSlug)}`}>{lang === "en" ? "Explore the full record" : "사건 기록 펼쳐 보기"} <span aria-hidden>→</span></Link>}
+        {reel.caseSlug && <ReelCaseActions slug={reel.caseSlug} title={reel.caseTitle || reel.title} lang={lang} />}
         <div className="video-feature__channels"><a className="video-feature__social" href={reel.permalink} target="_blank" rel="noopener noreferrer" aria-label={lang === "en" ? "View reel on Instagram (opens in a new tab)" : "인스타그램에서 릴스 보기 (새 창)"}><FaInstagram aria-hidden /></a></div>
       </div>
     </div>

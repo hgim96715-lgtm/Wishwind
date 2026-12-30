@@ -10,7 +10,7 @@ const rememberKey = (slug: string) => {
   return `wishwind:remember:${slug}${viewer ? `:${viewer}` : ""}`;
 };
 
-export function ReelCaseActions({ slug, title, external, lang }: { slug: string; title: string; external: boolean; lang: "ko" | "en" }) {
+export function ReelCaseActions({ slug, title, lang }: { slug: string; title: string; lang: "ko" | "en" }) {
   const en = lang === "en";
   const caseUrl = `https://wishwind.org/cases/${encodeURIComponent(slug)}`;
   const [remembered, setRemembered] = useState(false);
@@ -45,9 +45,7 @@ export function ReelCaseActions({ slug, title, external, lang }: { slug: string;
     if (flyerBusy) return;
     setFlyerBusy(true); setStatus("");
     try {
-      const local = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
-      const path = external && local ? `/api/reel-flyer/${encodeURIComponent(slug)}` : `/api/flyer/case/${encodeURIComponent(slug)}`;
-      const res = await fetch(path);
+      const res = await fetch(`/api/flyer/case/${encodeURIComponent(slug)}`);
       if (!res.ok || !res.headers.get("content-type")?.startsWith("image/png")) throw new Error("flyer");
       const blob = await res.blob();
       const file = new File([blob], `${title.slice(0, 40)}.png`, { type: "image/png" });
@@ -57,7 +55,7 @@ export function ReelCaseActions({ slug, title, external, lang }: { slug: string;
   };
   return <div className="reel-actions">
     <div className="reel-actions__buttons">
-      {external ? <a className="reel-actions__button" href={caseUrl} aria-label={en ? "Remember on the case page" : "사건 페이지에서 함께 기억하기"}><LuHeart aria-hidden /><span>{en ? "Remember" : "기억하기"}</span></a> : <button className="reel-actions__button" type="button" onClick={() => void remember()} disabled={busy} aria-pressed={remembered}><LuHeart aria-hidden className={remembered ? "reel-actions__filled" : undefined} /><span>{en ? "Remember" : "기억하기"}</span></button>}
+      <button className="reel-actions__button" type="button" onClick={() => void remember()} disabled={busy} aria-pressed={remembered}><LuHeart aria-hidden className={remembered ? "reel-actions__filled" : undefined} /><span>{en ? "Remember" : "기억하기"}</span></button>
       <button className="reel-actions__button" type="button" onClick={() => void share()}><LuShare2 aria-hidden /><span>{en ? "Share" : "공유"}</span></button>
       <button className="reel-actions__button" type="button" onClick={() => void saveFlyer()} disabled={flyerBusy}><LuDownload aria-hidden /><span>{flyerBusy ? (en ? "Preparing…" : "만드는 중…") : (en ? "Save flyer" : "전단지 저장")}</span></button>
     </div>
